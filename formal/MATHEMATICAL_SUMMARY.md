@@ -56,6 +56,7 @@ $$N_{\text{crit}}(\alpha) = \frac{2(1+\alpha)}{s_0 \Delta q_{\max} \cdot \alpha}
 | U1 | $\alpha_{\text{unit}} \propto 1/L$ (not $1/L^2$) | No diffusion wall for the composite unit |
 | U2 | $\gamma_{\text{crit,samp}} = 1/t_s > \gamma_{\text{crit,comp}}$ for local $t_s$ | Sampling is more decoherence-tolerant than computation |
 | U3 | $\alpha_n = \alpha_0$ for all $n$ | "Same unit at every scale" is a THEOREM |
+| U3' | $\alpha_n=\alpha_0\prod(s_i/r_i)$; quality needs $\kappa_n<\kappa_{\text{crit}}(\alpha_0,\varepsilon_{\text{floor}})$ | Scale invariance is necessary, **not sufficient**: variable ratio → critical depth (loop stops); variable $\kappa$ → quality wall (docs 17) |
 | U4 | $d_{\min} < 1$ for all $k \geq 2$, $n \geq 1$ | Consciousness (self-rep) never the binding constraint |
 | U5 | $\Delta I = \frac{1}{2}\ln(1+\rho^2\text{SNR}) > 0$ for $\rho \neq 0$ | Retrospective evaluation always helps in correlated env |
 | U6 | 6x factor difference at discriminator point | Clean experimental test of sampling vs computation |
