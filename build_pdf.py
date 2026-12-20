@@ -12,6 +12,7 @@ FILES = [
     ("docs/02_executive_pitch.md", "Intelligence Is a Conditional Strategy \u2014 executive view"),
     ("docs/03_academic_theory.md", "Full Theory: 14 Hypotheses with Status + Revision Program"),
     ("docs/04_ml_engineering.md", "Implementation Blueprint: JEPA Corollary + Test Protocol"),
+    ("docs/05_pitch_general.md", "Shareable Research Pitch — what I built, what it found (as measured), and the ask"),
     ("docs/07_scaling_and_nn_failure.md", "The Math: Scaling Theorem & Where Neural Networks Fail"),
     ("docs/08_microtubules_maps_retrospective.md", "Microtubules, MAPs & the Retrospective Loop"),
     ("docs/09_trace_propagation.md", "The Traveling Trace: what β·Mᵢ₋₁ actually does"),
