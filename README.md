@@ -48,7 +48,7 @@ The one-sentence version of N5: *a neural network fails to scale because depth i
 
 ### 3.1 Proven in Lean 4 (the load-bearing mathematics)
 
-- **Scale invariance $\alpha_n = \alpha_0$** for all hierarchy levels (U3.1, ring-proven in Lean, verified by substitution in sympy). “The same unit at every scale” is a *consequence* of nesting, not an assumption — the $k^n$ factor cancels between loop time and environment time.
+- **Scale invariance $\alpha_n = \alpha_0$** for all hierarchy levels (U3.1, ring-proven in Lean, verified by substitution in sympy). “The same unit at every scale” is a *consequence* of nesting, not an assumption — the $k^n$ factor cancels between loop time and environment time. **Honest boundary:** the proof takes as a premise that each level's environment changes on $k\times$ the timescale of the level below — that self-similar-timescale premise is the *empirical* claim (does biology nest this way?), not something the algebra settles; the theorem shows scale-invariance follows *if* the premise holds, with no free parameter. Designated test: measure the characteristic-timescale ratio across adjacent levels.
 - **No diffusion wall.** Loop time $\tau_{\text{loop}} = 2L/v + t_{\text{sample}}$; the unit’s tracking degrades only as $\alpha_{\text{unit}} \propto 1/L$, versus diffusion’s $1/L^2$. The size advantage is $\sim 10^4$: the diffusion wall $L^* = \sqrt{2D\tau} \approx 44.7\,\mu\text{m}$ (biological $D,\tau$) matches the observed size of single-celled organisms — the hard limit a lattice unit removes.
 - **Metabolic crossover $\lambda^* > 0$** (proven): a critical scarcity at which the speed-vs-cost mechanism ranking inverts — pay for speed below it, save above it.
 - **Theorems A–E (comparative mechanism fitness):** crossover shift ($L^* = [\sigma_T(2D)^{3/2}\tau^2/v]^{1/4}$); quantum hitting time ($O(\sqrt{N}/t)$ below $\gamma_c$, $\Omega(N^2/4t)$ above); rate hierarchy (mean fitness *increases* with $\alpha$ while Fisher speed *decreases* — the correct evolutionary metric is ceiling × timescale, not instantaneous rate); $N_{crit}$ transition ($\sim 40{,}000 \to \sim 40$ between diffusion and lattice speeds, finite floor as $v\to\infty$); and a phase diagram with two boundaries and one triple point, verified on a 40k-point grid.
@@ -103,6 +103,7 @@ But as a source of load-bearing evidence it **did not bear much fruit**: the sub
 | [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required |
 | [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / Strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
 | [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
+| [`docs/15_challenge_task_pilot.md`](docs/15_challenge_task_pilot.md) | The external-validation offer | The continual-learning + confidence-gated challenge tasks that turn internal model into external fact, disconfirmation conditions stated in advance |
 
 ---
 

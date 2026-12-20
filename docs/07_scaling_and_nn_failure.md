@@ -19,7 +19,7 @@ $$\mathcal{U} \;=\; \texttt{Eval} \circ \texttt{Sample} \circ \texttt{Integrate}
 
 run on a microtubule lattice. The three stages:
 - **Integrate** — a signal traverses the lattice of length $L$ at speed $v$;
-- **Sample** — one quantum (or stochastic) tunneling event generates *a candidate* (sampling, not Grover computation);
+- **Sample** — one quantum (or stochastic) tunneling event generates *a candidate* (sampling, not Grover computation). **Boundary:** this is a single noisy sampling event — stochastic or tunneling — which is exactly what the Tegmark decoherence bounds (*Phys. Rev. E* 2000) allow for warm tissue; the theory never requires sustained quantum coherence.
 - **Eval** — the candidate is evaluated retrospectively against the outcome, updating the model.
 
 The loop time for one cycle around a ring of length $L$:
@@ -42,7 +42,7 @@ which is the observed size of single-celled organisms — the hard size limit fo
 
 ## 2. The scaling theorem: $\alpha_n = \alpha_0$ (U3.1)
 
-This is the result that changes everything, and it is **not an assumption — it falls out of the nesting structure.** It is ring-proven in Lean and verified by substitution in sympy.
+The scale-invariance result is clean and, *within its assumptions*, not an assumption but a consequence of the nesting structure. It is ring-proven in Lean and verified by substitution in sympy. **Honesty note (stated before the math):** the proof takes as its second premise that the environment seen by level $n$ changes on exactly $k\times$ the timescale of the level below ($\tau_{\text{env},n}=k\,\tau_{\text{env},n-1}$). That self-similar-timescale premise is where the real scientific content lives — it is an *empirical* claim about whether neural hierarchies actually have self-similar timescale structure, not something the algebra settles. The theorem shows that *if* nesting is genuinely self-similar in timescale, then scale-invariance follows with no free parameter; the open question is whether biology satisfies the premise (§2 test).
 
 **Setup.** A hierarchy of depth $n$: level 0 is a single unit on a lattice of size $L_0$; level 1 is $k$ level-0 units coordinated by a parent; level 2 is $k$ parents, etc. The coordination rule: the parent's model is the average of its children's models plus an inter-child communication correction.
 
@@ -55,7 +55,9 @@ This is the result that changes everything, and it is **not an assumption — it
 Therefore:
 $$\boxed{\alpha_n \;=\; \frac{\tau_{\text{env},n}}{\tau_n} \;=\; \frac{\tau_{\text{env},0}\,k^n}{\tau_0\,k^n} \;=\; \frac{\tau_{\text{env},0}}{\tau_0} \;=\; \alpha_0.}$$
 
-The $k^n$ cancels. **QED.**
+The $k^n$ cancels. **QED** — *within the two premises above.*
+
+**What this theorem does and does not do (and the test).** The algebra proves *consistency*: self-similar nesting has no scale at which tracking quality must degrade — there is no hidden parameter that breaks as $n$ grows. It does **not** prove biology nests this way. The load-bearing empirical content is premise 2 — that each level's environment changes on $k\times$ the timescale of the level below. That is a *measurable* statement about hierarchical timescale structure, not something the Lean proof settles. **Designated test:** measure the ratio of characteristic timescales between adjacent levels (in the particle-brain hierarchy first, then in neural data); a systematic departure from $k$ falsifies the transfer. That measurement — not the proof — is what converts this centerpiece from dimensional analysis into an empirical claim.
 
 **Why this matters.** It removes the most controversial postulate in any "same mechanism at every scale" theory — you no longer have to argue *why* evolution would use the same unit from sponge to cortex. Given genuine nesting, it *has to*: any deviation from self-similarity would require the environment at level $n$ to fluctuate on a timescale that is **not** $k$× the level below — which would mean the levels aren't actually nested the way biology shows them to be.
 
