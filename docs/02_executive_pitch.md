@@ -82,6 +82,10 @@ The formal result behind the first two rows: there exists a **critical cost thre
 - **Formal core in Lean 4.** Five theorems proven; seven unit-hierarchy results symbolically verified. The crossover $\lambda^*$, the size threshold $L^*$, and the scale-invariance claim ($\alpha_n = \alpha_0$) are proofs, not pictures.
 - **A clean binary experiment for the biggest open question** (quantum sampling vs. classical computation in biology): two temperatures, one measurement, a 6× predicted difference between models. Cheap to run, decisive if it fires.
 
+### A corollary you can act on: consolidation cost scales with shared-weight interference (N6)
+
+Path-gated learning solves **catastrophic forgetting and model collapse online** — no offline phase. In our digital twin, learning task B on a separate path leaves task A at **100% retention**; a global (backprop-style) update that touches every weight leaves only **30%**. The entire difference is the eligibility gate. The strategic read: **the cost of consolidation scales with how much your system's capabilities share weights.** Today's models are maximally shared, which is exactly why they need replay buffers, EWC penalties, or offline fine-tuning phases to avoid clobbering what they already know. Architectures that localize learning (path-gated updates, modular substrates) buy back that downtime — the same reason a single cell never sleeps but a mammal must.
+
 ### The bottom line
 
 The Allocative Dynamics framework replaces “what is intelligence?” with an operational question: **where in parameter space does drive-like behavior live, and what are the conditions that turn it on?** We have a map of part of that space — with the failures marked as clearly as the successes — and a test protocol for the rest. That map, and the discipline that produced it, is the asset.

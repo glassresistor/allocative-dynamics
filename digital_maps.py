@@ -30,6 +30,7 @@ ETA        = 0.5    # learning rate
 WAVE_STEPS = 8      # substeps to let the seeded trace travel+fade within a cycle
 M_THRESH   = 0.02   # eligibility gate: only sites with M above this are updated
 AMPLITUDE  = 1.0    # MAP load deposited by an activated pathway
+G_DEMO     = 0.6    # fixed retrospective gap for the forgetting demo (task not fully achieved)
 rng        = random.Random(7)           # fixed seed -> reproducible
 
 import math
@@ -108,10 +109,42 @@ def demo_learn():
     print(f"  sites eligible for update: {elig}  (all on the NEW path; old elevated w persists but is no longer re-tagged)")
     return w, frames2
 
+# ---------------- (C) catastrophic forgetting: local vs global -------------
+def train_task(w, sites, target_fn, cycles=30, gate=True):
+    """Learn one task. gate=True -> path-gated (lattice); gate=False -> global."""
+    for c in range(cycles):
+        M = [0.0]*N
+        for i in sites: M[i] = AMPLITUDE          # eligibility tag on this task's path
+        for i in range(N):
+            grad = target_fn(i) - w[i]            # move toward this task's optimum
+            if gate and M[i] <= M_THRESH: continue   # locality: skip untagged sites
+            w[i] += ETA * G_DEMO * grad
+    return w
+
+def demo_forgetting():
+    print()
+    print("="*78)
+    print("(C) CATASTROPHIC FORGETTING: learn task A, then task B (disjoint paths)")
+    print("    lattice = path-gated (local);  global = update every site (backprop-style)")
+    print("="*78)
+    sitesA, sitesB = list(range(0,10)), list(range(12,22))
+    tA = lambda i: 1.0 if i in set(sitesA) else 0.0
+    tB = lambda i: 1.0 if i in set(sitesB) else 0.3   # B wants a DIFFERENT value on A's sites
+    ret = {}
+    for gate, key in [(True,"lattice"), (False,"global")]:
+        w = [0.0]*N
+        train_task(w, sitesA, tA, gate=gate); before = sum(w[i] for i in sitesA)
+        train_task(w, sitesB, tB, gate=gate); after  = sum(w[i] for i in sitesA)
+        ret[key] = (after/before) if before else 0.0
+        print(f"  {key:8s}: A-before={before:5.2f}  A-after-B={after:5.2f}  retention={ret[key]*100:5.1f}%")
+    print("     lattice: B's trace never touched A's path -> A fully retained (no downtime needed)")
+    print("     global : B updated every site -> A partially overwritten (catastrophic forgetting)")
+    return ret
+
 # ---------------- PNG: the wave + the localized learned weights --------------
-def save_png(w, frames):
+def save_png(w, frames, forget=None):
     from PIL import Image, ImageDraw, ImageFont
-    W, H = 1000, 640
+    W = 1000; H = 920 if forget else 640
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
     try:
@@ -120,6 +153,7 @@ def save_png(w, frames):
     except Exception:
         fnt = ImageFont.load_default(); fnt_s = fnt
     AMBER=(255,183,3); AMBER_D=(224,168,0); GREEN=(45,106,79); INK=(22,50,79); GREY=(159,176,194)
+    INK2=(35,80,122); CORAL=(231,111,81)
 
     def plot_panel(x0,y0,pw,ph,title,curves,colors,bars=None):
         d.rectangle([x0,y0,x0+pw,y0+ph], outline=(219,228,238), width=2)
@@ -148,10 +182,25 @@ def save_png(w, frames):
     plot_panel(40,330,920,250,"Learned conductivity w_i after 40 cycles @ goal=20 (locality)",
                [list(w)],[GREEN],bars=w)
     d.text((60,590),"green bars = w_i : elevated only on the path that was used; ~0 beyond the goal", fill=GREY, font=fnt_s)
+    if forget:
+        try:
+            x0,y0,pw,ph = 40,620,920,250
+            d.rectangle([x0,y0,x0+pw,y0+ph], outline=(219,228,238), width=2)
+            d.text((x0+14,y0+10),"Catastrophic forgetting: retention of task A after learning B (no downtime)", fill=INK, font=fnt)
+            base=y0+ph-40; topc=y0+70
+            for (name,val,col) in [("lattice (path-gated)",forget.get("lattice",0),GREEN),("global (backprop-style)",forget.get("global",0),(231,111,81))]:
+                cx=x0+140; bw=560; bh=(base-topc)*max(0.0,min(1.0,val))
+                d.rectangle([cx,base-bh,cx+bw,base], fill=col)
+                d.text((cx+bw+16,(base-bh)/2),f"{val*100:.0f}%", fill=INK, font=fnt)
+                d.text((cx,y0+ph-30),name, fill=GREY, font=fnt_s)
+            d.text((x0+14,y0+ph-14),"locality (the eligibility gate) is the only difference -> 100% vs 30%", fill=INK2, font=fnt_s)
+        except Exception as e:
+            print("WARN: panel 3 not drawn:", e)
     img.save("digital_maps_trace.png")
     print("\nwrote digital_maps_trace.png")
 
 if __name__ == "__main__":
     demo_wave()
     w, frames = demo_learn()
-    save_png(w, frames)
+    forget = demo_forgetting()
+    save_png(w, frames, forget)

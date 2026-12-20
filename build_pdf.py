@@ -17,6 +17,7 @@ FILES = [
     ("docs/09_trace_propagation.md", "The Traveling Trace: what β·Mᵢ₋₁ actually does"),
     ("docs/10_biological_story_and_digital_version.md", "The Cell's Loop, Told Twice: biology + a runnable digital twin"),
     ("docs/11_prior_work_and_refutations.md", "Prior Work, Refutations & the Novelty Verdict"),
+    ("docs/12_lattice_against_collapse_and_sleep.md", "The Lattice Against Collapse: no catastrophic forgetting, no model collapse, no sleep — and why"),
 ]
 FILES = [(f, d) for f, d in FILES if os.path.exists(f)]
 
@@ -147,7 +148,7 @@ def build():
   the experimental record (74 multi-seed tasks, ~300 replications, honest pass/fail
   scoreboard), the scaling mathematics of nested cellular intelligence, and a
   blueprint for predictive architectures.</div>
-  <div class="foot">Twelve documents \u00b7 general public \u00b7 executive \u00b7 academic \u00b7 ML engineering \u00b7 scaling math \u00b7 the traveling trace \u00b7 biology + digital twin \u00b7 prior work & refutations</div>
+  <div class="foot">Thirteen documents \u00b7 general public \u00b7 executive \u00b7 academic \u00b7 ML engineering \u00b7 scaling math \u00b7 the traveling trace \u00b7 biology + digital twin \u00b7 prior work & refutations \u00b7 collapse & sleep</div>
 </div>"""
     tocpage = ('<section class="tocpage"><h1>Contents</h1>' + "\n".join(toc) +
                '<p class="small-note">Page numbers refer to this compiled volume.</p></section>')

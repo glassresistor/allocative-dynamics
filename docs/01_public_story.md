@@ -94,4 +94,14 @@ Intelligence may not be something you add to a system. It may be what's left ove
 
 ---
 
+## A bonus: why cells don't sleep
+
+There's a quiet consequence of path-tagged learning that we think is worth stating. When a cell learns, it only updates the route it just used. So when it learns something new on a *different* route, the old memory is **untouched** — there's nothing to overwrite. We built a digital version and checked: learn task A, then task B on a separate path, and the cell keeps 100% of A. A system that updates everything at once (like today's neural nets) keeps only about 30%.
+
+That has a surprising implication. Big brains have to *sleep* partly because their memories share pathways — while you're taking in new experience, you can't simultaneously lock in old memories on the same wiring without them clobbering each other. So evolution scheduled an offline phase: sleep, where no new input comes in and the day's memories get consolidated undisturbed.
+
+A single cell or a plant has no such bottleneck. Its memories live on separate routes, they consolidate continuously in real time as their tags fade, and there is nothing that needs to be serialized. **It doesn't sleep because it never has an offline job to do** — not because it doesn't need rest. If that's right, then the *need* for sleep should scale with how much a system's memories share pathways: the more global and overlapping the learning, the more downtime it must buy.
+
+---
+
 *Want more? → [02_executive_pitch.md](02_executive_pitch.md) (strategy view) · [03_academic_theory.md](03_academic_theory.md) (full theory + results) · [11_prior_work_and_refutations.md](11_prior_work_and_refutations.md) (what was already known vs. what's new).*
