@@ -12,7 +12,7 @@ The biological theory is **SCAD**. Its information-science/neural extension is p
 > **SCAD+ — Scaled Cellular Allocative Dynamics, Neural Extension.**
 > The architecture class it defines: **Nested Self-Modeling Networks (NSN)** — *information-preserving nesting of self-modeling units.*
 
-Alternates if you prefer a different register: **SCAD+ Neural Nesting (NN)**, or **SCAD+ Self-Modeling Network Architectures (SMNA)**. All three denote the same object; "Nested Self-Modeling Networks" is the recommended one because it names both the *mechanism* (nesting) and the *property* (self-modeling) that SCAD+ says are jointly necessary.
+**Canonical name across the corpus: Nested Self-Modeling Networks (NSN).** This is the single term used in all documents (the biological theory is **SCAD**; its information-science extension is **SCAD+**, whose architecture class is **NSN**). It names both the *mechanism* (nesting) and the *property* (self-modeling) that SCAD+ says are jointly necessary. *(Earlier working labels — "SCAD+ Neural Nesting" / "SMNA" — are retired; use NSN.)*
 
 **What SCAD+ is, in one line.** A flat network fails to scale not for data reasons but because it has no *information-preserving composition*: there is no quantity that stays constant as you add depth. SCAD+ identifies that quantity — a **sustainable per-level information rate** $R(\alpha,\kappa)$ — shows exactly what keeps it non-degenerate, and specifies the architecture in which nesting it preserves $R$ across scales.
 

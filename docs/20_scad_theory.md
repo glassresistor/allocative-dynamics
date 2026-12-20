@@ -97,4 +97,6 @@ A single neuron is therefore **already a complete intelligent unit with its own 
 
 The self-map fixed point and its basin are **structural** claims about *where a persistent self can exist in parameter space* and *how robustly*. They do not establish that anything is conscious: the system is one computation with no causal mind/body split. Positive results are necessary evidence for the dynamics; the vector-space clause blocks any scalar reduction of drive or consciousness. SCAD licenses a precise account of **why nested allocators scale and flat ones don't**, and falsifiable measurements of where each fails — not a statement about experience.
 
-**The extension.** The same two walls, recast as *information-rate* constraints with $\alpha$ as channel budget and $\kappa$ as conditioning, become the information-science theory **SCAD+** (docs 21) — which is where the architecture implications for neural systems live.
+**The extension.** The same two walls, recast as *information-rate* constraints with $\alpha$ as channel budget and $\kappa$ as conditioning, become the information-science theory **SCAD+** (docs 21), whose architecture class is **Nested Self-Modeling Networks (NSN)** — *information-preserving nesting of self-modeling units*. That is where the constructive implications for neural systems live.
+
+> **Naming, used consistently everywhere:** biological theory = **SCAD**; information-science extension = **SCAD+**; its architecture class = **NSN** (Nested Self-Modeling Networks).
