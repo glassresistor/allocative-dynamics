@@ -23,6 +23,8 @@ FILES = [
     ("docs/17_variable_k_and_kappa_by_scale.md", "Scaling with Variable k and κ by Scale: the two hidden uniformity assumptions, real-world estimates & test protocols"),
     ("docs/18_visual_catching_model.md", "Hand-Eye Coordination from the Scaling Walls: ball catching in the human visual system"),
     ("docs/19_walking_model.md", "Walking, Predicted Forward From the Scaling Walls: birth-to-walking and trauma relearning, with the learning curve held out as a test"),
+    ("docs/20_scad_theory.md", "SCAD — Scaled Cellular Allocative Dynamics: the biological theory, named and unified"),
+    ("docs/21_scad_plus_neural.md", "SCAD+ — Neural Extension: information-rate walls and the Nested Self-Modeling Network architecture"),
 ]
 FILES = [(f, d) for f, d in FILES if os.path.exists(f)]
 

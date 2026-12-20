@@ -1,6 +1,8 @@
-# Allocative Dynamics: A Structural Theory of Cellular Intelligence
+# Allocative Dynamics (SCAD): A Structural Theory of Cellular Intelligence
 
 **What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a **Lean-proven core**, instantiated as a **well-controlled mechanism** (a microtubule lattice with MAP eligibility traces), and verified in small simulations. It also yields a precise structural diagnosis of why flat neural networks fail to scale, and a constructive blueprint for architectures that would not.
+
+**Two names, two sides.** The biological theory is **SCAD — Scaled Cellular Allocative Dynamics**: one goal-seeking allocation manifold, nested from cell to organism, with quality preserved across scales (synthesis: [docs 20](docs/20_scad_theory.md)). Its information-science extension is **SCAD+ — the Neural Extension**, architecture class **Nested Self-Modeling Networks (NSN)**: the same scaling walls recast as constraints on an achievable *information rate* $R(\alpha,\kappa)$, plus the architecture that would not fail to scale (synthesis: [docs 21](docs/21_scad_plus_neural.md)).
 
 **How to read it — priors → hypotheses → clear results → meaning.** §1 lists the established prior work that gave rise to these ideas. §2 states what is genuinely new, labeled as hypotheses with status. §3 presents the **clear, load-bearing results**: the Lean-proven formal core and the mechanism verified in controlled simulation. §4 notes the early large-scale work (particle-brain) that helped *pathfind* but did not bear much fruit — its observations are carried forward as hypotheses to re-test, not established results. §5 discusses what it all means.
 
@@ -100,6 +102,10 @@ But as a source of load-bearing evidence it **did not bear much fruit**: the sub
 | [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md) | Everyone who’s asked why cells don’t sleep | How local plasticity ends catastrophic forgetting & model collapse without downtime — and what that makes of sleep |
 | [`docs/11_prior_work_and_refutations.md`](docs/11_prior_work_and_refutations.md) | Reviewers | Prior work, refutations ranked by threat, and the per-claim novelty verdict |
 | [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | Researchers | The full theory, the formal core, and the early-work record with honest status |
+| **[`docs/20_scad_theory.md`](docs/20_scad_theory.md)** | **Anyone who wants the named theory** | **SCAD — Scaled Cellular Allocative Dynamics: the core object, postulates, proven theorem stack, and biological instantiation in one place** |
+| **[`docs/21_scad_plus_neural.md`](docs/21_scad_plus_neural.md)** | **Information scientists / ML architects** | **SCAD+ (Neural Extension): the two walls as information-rate constraints, $R(\alpha,\kappa)$ that generalizes U5, and the Nested Self-Modeling Network architecture spec** |
+| [`docs/17_variable_k_and_kappa_by_scale.md`](docs/17_variable_k_and_kappa_by_scale.md) | Theorists / experimenters | What breaks when $k$ or $\kappa$ vary by scale: the two walls, real-world estimates, and lab/sim test protocols |
+| [`docs/18_visual_catching_model.md`](docs/18_visual_catching_model.md) / [`19_walking_model.md`](docs/19_walking_model.md) | Applied readers | The walls applied to real tasks: hand-eye coordination (ball catching), and walking predicted forward with the learning curve held out as a test |
 | [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required |
 | [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / Strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
 | [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
