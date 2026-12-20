@@ -18,6 +18,8 @@
 | **W2 quality** | conditioning $\kappa_{\text{eff}}<\kappa_{\text{crit}}(\alpha,\varepsilon)$ | $\kappa$ too high to converge within budget |
 | **W3 plant** | the body can *execute* the action ($E>E_{\min}$) | legs/jaws/hands not yet capable (developmental floor) |
 
+> **“Plant” = a control-theory term for the physical system being controlled** (your body), as opposed to the controller (your brain). W3 is the only wall you **cannot practice under** — it’s a floor the body must grow into, so it sets absolute developmental timing that training cannot remove. (Full definition: docs 20 §3.)
+
 Plus the **SCAD+ rate** $R(\alpha,\kappa)$: tighter $\alpha$ → less online rescue → more pure-prediction → slower to learn. The central cross-task result below falls straight out of this.
 
 ---

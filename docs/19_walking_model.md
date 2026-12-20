@@ -37,6 +37,8 @@ Fewer cycles → a *much* tighter quality wall. This single fact produces both t
 
 **And walking needs a third wall (W3) that catching did not.** Catching's hardware (eyes, hands) was present at birth; walking's hardware — *load-bearing legs and trunk control* — is not. So beyond the two docs-17/18 walls, walking requires **plant capability** $E>E_{\min}$: the legs must be able to actually *execute* the counter-torque. No internal model helps if the plant can't produce the force.
 
+> **What “plant” means (W3).** The term is borrowed from **control theory**, where a system splits into the **controller** (the part that decides — your brain) and the **plant** (the physical thing being controlled — your body). The controller issues a command; the plant is what actually moves. W3 asks whether the *plant* can carry out the command: are the muscles, bones, joints, teeth, grip strong enough to produce the required force? Unlike W1 (time) and W2 (brain conditioning), which you can improve with practice, **W3 is a floor you cannot practice under — the body has to grow.** That is why it sets an *absolute* developmental timing that no amount of training removes: a baby walks late because its legs aren't there yet, not because its brain is slow; a child can't hold a bow draw because their grip isn't strong enough, not because they lack aim.
+
 ---
 
 ## 2. Birth → walking: the forward predictions (assumptions only)
