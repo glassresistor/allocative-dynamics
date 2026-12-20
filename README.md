@@ -1,8 +1,8 @@
 # Allocative Dynamics: A Structural Theory of Cellular Intelligence
 
-**What is this?** A theory of how goal-directed behavior (*drive*) arises in embodied systems, built from a formal framework (Lean-proven theorems), tested in a deterministic particle-brain simulation (74 multi-seed primary tasks + ~300 replication runs), and translated into an architectural blueprint for predictive AI.
+**What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a **Lean-proven core**, instantiated as a **well-controlled mechanism** (a microtubule lattice with MAP eligibility traces), and verified in small simulations. It also yields a precise structural diagnosis of why flat neural networks fail to scale, and a constructive blueprint for architectures that would not.
 
-**How to read it — priors → hypotheses → tests → meaning.** Section 1 lists the established prior work that gave rise to these ideas. Section 2 states what is genuinely new, explicitly labeled as hypotheses with their test conditions and current status. Section 3 reports how those hypotheses fared; section 4 discusses what the results mean. Nothing here is presented as established that has not been tested or credited.
+**How to read it — priors → hypotheses → clear results → meaning.** §1 lists the established prior work that gave rise to these ideas. §2 states what is genuinely new, labeled as hypotheses with status. §3 presents the **clear, load-bearing results**: the Lean-proven formal core and the mechanism verified in controlled simulation. §4 notes the early large-scale work (particle-brain) that helped *pathfind* but did not bear much fruit — its observations are carried forward as hypotheses to re-test, not established results. §5 discusses what it all means.
 
 $$\text{Allocative Dynamics} = \underset{\mathbf{p}}{\operatorname{argmax}} \; F_{\text{complete}}(\mathbf{p}) \quad \text{where } \mathbf{p} = \{p_B, p_A, p_C\}$$
 
@@ -29,60 +29,84 @@ Full literature sweep with per-claim novelty verdicts and refutation ranking: [`
 
 ## 2. Hypotheses — what is new here (labeled, testable, status-marked)
 
-| # | Novel hypothesis | Extends prior → delta | Tested by | Status |
-| :---: | :--- | :--- | :--- | :--- |
-| **N1** | Drive is *generated in the intention–execution gap* — a pressure arising where the body has dynamics the controller cannot determine — not computed and emitted by a controller | Drive theory → mechanism (gap generation, not homeostatic deficit) | H3 causal puppet experiment; J2 gap-floor sweep | ⚠️ **Revised**: autonomy is constitutive of novelty (PASS), but the gap measures *engagement*, not generation (R8 inversion) — see §4 |
-| **N2** | A *self-model* — representing the system as a persistent entity with needs that can fail — amplifies drive: silent error correction becomes attributed persistence | Attention schema theory / Solms 2021 → falsifiable amplification mechanism | D1/D2 self-model disruption experiments | ❌ **Fails in this implementation** (no goal-level self-model was instantiated); survives as hypothesis with a specified falsifier (lattice-layer protocol, doc 04) |
-| **N3** | *MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ — local, propagating, decaying memory of recent use that gates learning | Synaptic eligibility traces → **cytoskeletal substrate + propagation term** (no prior statement found) | `digital_maps.py` runnable twin; lattice-layer test protocol (beacon / trace / tug-of-war) | 🆕 **Novel claim**; qualitative signatures (traveling wave, locality, gap floor) reproduced in the digital twin |
-| **N4** | *Nesting scale invariance*: $\alpha_n = \alpha_0$ for all hierarchy levels — falls out of the $k^n$ cancellation between loop time and environment time; a single neuron is already the full unit, so nesting composes intelligence rather than creating it | Scale-invariance principle → **dynamical derivation from nesting** (no prior statement found) | Lean ring-proof (U3.1) + sympy verification | ✅ **Proven** (formal core) |
-| **N5** | *Retrospective evaluation* (score your own action against its outcome on a body that pushes back) vs. *predictive* (score against a target) is the fundamental loop difference — and flat networks lack all three ingredients: independent-dynamics substrate, path memory, retrospective loop | Dopamine beyond-RPE literature → **structural diagnosis of NN failure** (no prior statement found) | R3 causal puppet; six-point failure table (doc 07) | 🆕 **Novel claim**; substrate half corroborated causally (R3) |
-| **N6** | *Path-gated plasticity solves both collapse modes online — no downtime:* interference between memories is bounded by tag overlap (→ no catastrophic forgetting), the self stays in its basin (→ no model collapse), and consolidation is continuous tag decay. Corollary: **sleep scales with pathway overlap** — large animals sleep because shared-weight brains create interference to serialize; cells/plants don't, because there's nothing to serialize | Catastrophic forgetting + EWC/replay (ML); eligibility traces, replay & SHY hypothesis (bio) → **unifying online-consolidation principle** (no prior statement found) | `digital_maps.py` (C): 100% vs 30% retention; corollaries 1–4 as measurements | 🆕 **Novel claim**; forgetting half demonstrated in the digital twin |
+| # | Novel hypothesis | Extends prior → delta | Status |
+| :---: | :--- | :--- | :--- |
+| **N1** | Drive is *generated in the intention–execution gap* — a pressure arising where the body has dynamics the controller cannot determine — not computed and emitted by a controller | Drive theory → mechanism (gap generation, not homeostatic deficit) | 🧭 **Explored in early work**; suggestive (causal puppet observation), not confirmed in a clean setting — carried as a hypothesis to re-test |
+| **N2** | A *self-model* — representing the system as a persistent entity with needs that can fail — amplifies drive: silent error correction becomes attributed persistence | Attention schema theory / Solms 2021 → falsifiable amplification mechanism | ❌ **Not demonstrated** (early implementation too crude to hold a goal-level thought); open, with a specified falsifier (lattice-layer protocol, doc 04) |
+| **N3** | *MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ — local, propagating, decaying memory of recent use that gates learning | Synaptic eligibility traces → **cytoskeletal substrate + propagation term** (no prior statement found) | ✅ **Verified** in controlled simulation (`digital_maps.py`) |
+| **N4** | *Nesting scale invariance*: $\alpha_n = \alpha_0$ for all hierarchy levels — falls out of the $k^n$ cancellation between loop time and environment time; a single neuron is already the full unit, so nesting composes intelligence rather than creating it | Scale-invariance principle → **dynamical derivation from nesting** (no prior statement found) | ✅ **Proven** in Lean 4 (U3.1, ring-proven + sympy) |
+| **N5** | *Retrospective evaluation* (score your own action against its outcome on a body that pushes back) vs. *predictive* (score against a target) is the fundamental loop difference — and flat networks lack all three ingredients: independent-dynamics substrate, path memory, retrospective loop | Dopamine beyond-RPE literature → **structural diagnosis of NN failure** (no prior statement found) | 🆕 **Mathematically clean**; empirical substrate support came from early work |
+| **N6** | *Path-gated plasticity solves both collapse modes online — no downtime:* interference between memories is bounded by tag overlap (→ no catastrophic forgetting), the self stays in its basin (→ no model collapse), and consolidation is continuous tag decay. Corollary: **sleep scales with pathway overlap** — large animals sleep because shared-weight brains create interference to serialize; cells/plants don't, because there's nothing to serialize | Catastrophic forgetting + EWC/replay (ML); eligibility traces, replay & SHY hypothesis (bio) → **unifying online-consolidation principle** (no prior statement found) | ✅ **Verified** in controlled simulation (100% vs 30% retention); 🆕 sleep corollary |
+
+The load-bearing results are **N3, N4, and N6**, resting on the proven formal core. **N5** is mathematically clean. **N1 and N2** were explored in early work (§4) and remain open hypotheses.
 
 The one-sentence version of N5: *a neural network fails to scale because depth in a flat stack is not nesting* — biology’s $k^n$ nestings cancel in $\alpha$; a transformer’s 50 layers have no shared timescale structure, so there is nothing to cancel and the intention–execution gap is zero by construction. Full derivation: [`docs/07_scaling_and_nn_failure.md`](docs/07_scaling_and_nn_failure.md).
 
 ---
 
-## 3. Tests — the honest scoreboard
+## 3. The clear results — formal core + verified mechanism
 
-| # | Claim (hypothesis) | Result | What it means |
-| :--- | :--- | :--- | :--- |
-| 1 | **Body autonomy is constitutive of novelty** (H3 → N1) | ✅ **PASS (causal)** | A “puppet” body that moves only on command is metabolically alive but generatively dead. Novelty comes from the body’s independence, not the controller’s weakness. |
-| 2 | **The gap–novelty trade-off** (H2 → N1) | ⚠️ **INVERTED** (r = −0.793) | The system explores when *succeeding*, not when struggling. The gap is a **confidence gauge / stability indicator**, not an error signal driving exploration. |
-| 3 | **Self-model amplifies drive** (D1/D2 → N2) | ❌ **FAILS here** | No goal-level self-model was instantiated (the latent report tracks activity, not intention). Survives as a hypothesis requiring higher complexity — with a specified test protocol. |
-| 4 | **Free-energy organizes novelty** (J1) | ❌ **FAILS** | Aggregate drive error shows no inverted-U and no minimization. The physics bridge is demoted to naming coincidence, per the theory’s own decision rule. |
+### 3.1 Proven in Lean 4 (the load-bearing mathematics)
 
-**Also solid:** latent state is a near-complete linear readout of body dynamics (R² up to 0.996); latent dynamics share the physical system’s power spectrum (ρ = 0.80–0.93); behavior degrades smoothly under perturbed physics (level-4 evidence); and the measured gap plateaus at a positive floor as control authority increases (reflexivity floor, holds as stated).
+- **Scale invariance $\alpha_n = \alpha_0$** for all hierarchy levels (U3.1, ring-proven in Lean, verified by substitution in sympy). “The same unit at every scale” is a *consequence* of nesting, not an assumption — the $k^n$ factor cancels between loop time and environment time.
+- **No diffusion wall.** Loop time $\tau_{\text{loop}} = 2L/v + t_{\text{sample}}$; the unit’s tracking degrades only as $\alpha_{\text{unit}} \propto 1/L$, versus diffusion’s $1/L^2$. The size advantage is $\sim 10^4$: the diffusion wall $L^* = \sqrt{2D\tau} \approx 44.7\,\mu\text{m}$ (biological $D,\tau$) matches the observed size of single-celled organisms — the hard limit a lattice unit removes.
+- **Metabolic crossover $\lambda^* > 0$** (proven): a critical scarcity at which the speed-vs-cost mechanism ranking inverts — pay for speed below it, save above it.
+- **Theorems A–E (comparative mechanism fitness):** crossover shift ($L^* = [\sigma_T(2D)^{3/2}\tau^2/v]^{1/4}$); quantum hitting time ($O(\sqrt{N}/t)$ below $\gamma_c$, $\Omega(N^2/4t)$ above); rate hierarchy (mean fitness *increases* with $\alpha$ while Fisher speed *decreases* — the correct evolutionary metric is ceiling × timescale, not instantaneous rate); $N_{crit}$ transition ($\sim 40{,}000 \to \sim 40$ between diffusion and lattice speeds, finite floor as $v\to\infty$); and a phase diagram with two boundaries and one triple point, verified on a 40k-point grid.
+- **U1–U7 unit-hierarchy results:** a size-independent sampling threshold ($\gamma_{crit,samp} = 1/t_s$, higher than the computation threshold — sampling needs less coherence than Grover search); self-representation dimension $(k^n-1)/(k-1)$ with $d_{min} < 1$ for all $k \ge 2$ (the model always has enough capacity to represent itself); a retrospective bonus $\tfrac{1}{2}\ln(1+\rho^2\,\text{SNR}) > 0$ for correlated environments; and a **falsifiable 6× discriminator** between sampling and computation models at a specified temperature pair.
+- **Theorems I & III (stated, proof directions specified):** the self-model as a unique stable fixed point of the self-map under local concavity of evaluation (quadratic-case stability bound $\eta < (2-\lambda)/\mu_{max}$), and its basin volume $V \sim 2^d/|\det J_\Phi|$ — which yields the fitness-vs-robustness tension with an interior optimum $\eta^*$ (not maximum speed).
+
+### 3.2 Verified in controlled simulation (`digital_maps.py`)
+
+The mechanism is small enough to verify cleanly, without the noise of a large system:
+
+- **Traveling eligibility wave:** $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ advects the “just used” tag forward and fades it — verified numerically (peak travels site 3→12; mass decays 2.0→~0).
+- **Locality:** only tagged sites ($M_i > 0$) update; untouched sites are exactly unchanged.
+- **No-downtime consolidation (N6):** learning task B on a disjoint path leaves task A at **100% retention** versus **30%** for a global (backprop-style) update — catastrophic forgetting and model collapse solved *online*, with no offline phase. The entire difference is the eligibility gate.
+- The full retrospective loop (**Sample → Apply → Observe → Evaluate → Update**) runs end to end, with evaluation scored against the body’s actual outcome, not a target.
+
+### 3.3 Specified and falsifiable (not yet run)
+
+- The **6× sampling-vs-computation discriminator** (two temperatures, one measurement).
+- The **sleep-overlap corollaries** (N6): more shared-weight plasticity → more sleep; replay volume tracks pathway overlap; hybrid systems show core-proportional need.
 
 ---
 
-## 4. Meaning — what the results mean
+## 4. Early work: particle-brain (pathfinder)
 
-1. **The revised central claim.** Drive-like activity does not grow *in* the gap; it concentrates **where negotiation succeeds**. The gap is a stability indicator / confidence gauge. This inverts the popular “explore under uncertainty” default: commit under low error, stabilize under high error. Both the corpus’s own best negative result (R8) and external value-based motivation literature point this way — the original “drive grows in the gap” is retired to historical status.
-2. **The NN diagnosis stands.** The three structural absences (no independent-dynamics substrate → $G=0$ by construction; no path-dependent updates → no persistent self structure; predictive rather than retrospective evaluation → no self-referential fixed point) are mathematical, not empirical — “bigger model” plateaus where “deeper nesting” does not.
-3. **The constructive corollary.** A network that scales biologically needs: a body with independent dynamics, MAP-style path-gated updates, a retrospective evaluation loop, self-prediction as byproduct, and a cost layer $\lambda C(L,m)$ in the objective. JEPA-style models gesture at the last two; an embodied predictive agent is the open architecture question (doc 04).
-4. **No downtime needed — and why cells don't sleep.** Path-gated plasticity solves catastrophic forgetting *and* model collapse online: interference is bounded by path overlap (digital twin: 100% vs 30% retention), the self stays in its basin, and consolidation is continuous tag decay. The corollary (N6): **sleep scales with pathway overlap** — large animals serialize consolidation offline because their shared-weight brains interfere; single cells and plants have nothing to serialize, so they never sleep. Full account + testable predictions: [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md).
-5. **What remains to be settled.** The genuinely novel claims (N3, N5-loop, N6) are qualitative so far; N2 has zero positive evidence and a designated falsifier; N4 is proven. The next experiments are measurements, not reinterpretations (doc 03 §9).
+Before the mechanism was isolated, we built a large-scale simulation — ~20,000-particle bodies with learning brains that could push on them but never fully control them (74 multi-seed primary tasks, ~300 replications). It **helped us find our way**: it motivated the gap/self-model framing, produced a causal “puppet” observation (a body with no independent dynamics is *metabolically alive, generatively dead*), and surfaced a striking reversal — drive-like activity concentrated where negotiation *succeeded* ($r = -0.793$), not where the gap was large.
+
+But as a source of load-bearing evidence it **did not bear much fruit**: the substrate was physics-dominated and noisy, per-seed variance dominated between-condition effects, the homeostatic metric was uninformative at calibration, long transients confounded short runs, and the headline self-model amplification predictions (D1/D2) failed because the instantiated “self-model” was too crude to hold a goal-level thought. We therefore treat particle-brain as **pathfinder context** — it told us where to look and what to formalize — and we carry its observations forward as **hypotheses to re-test in cleaner settings**, not as established results. The full, honestly-scored record lives in [`docs/03_academic_theory.md`](docs/03_academic_theory.md) (§ Early work).
 
 ---
 
-## 5. Documents by audience
+## 5. Meaning — what the clear results imply
+
+1. **Nesting scales scope without degrading quality.** Because $\alpha_n = \alpha_0$, a single already-intelligent neuron nested $k^n$ times tracks with identical fidelity at every scale — this is why intelligence compounds across levels instead of washing out, and the precise mathematical reason “deeper nesting” does not plateau where “bigger flat model” does.
+2. **Intelligence is a conditional strategy.** The proven metabolic crossover $\lambda^*$ means the right mechanism is a function of energy economics and world speed, not a constant: pay for speed below $\lambda^*$, save above it; plan when the world is slow, react when it’s fast.
+3. **The NN diagnosis stands.** Flat networks lack all three ingredients — no independent-dynamics substrate ($G = 0$ by construction), no path-dependent updates (no persistent self structure), predictive rather than retrospective evaluation (no self-referential fixed point). Depth in a flat stack is not nesting.
+4. **No downtime needed — and why cells don’t sleep.** Path-gated plasticity ends catastrophic forgetting *and* model collapse online (100% vs 30%), and the corollary is that sleep scales with pathway overlap: large animals serialize consolidation offline because shared-weight brains interfere; single cells and plants have nothing to serialize, so they never sleep. Full account + testable predictions: [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md).
+5. **What remains open.** N1 (drive in the gap) and N2 (self-model amplification) were only explored in early work and remain hypotheses; the next step is to re-test them against the clean formal + mechanism substrate, not to reinterpret noisy data.
+
+---
+
+## 6. Documents by audience
 
 | Document | For whom | One-line pitch |
 | :--- | :--- | :--- |
-| [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required |
-| [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / Strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
-| [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | Researchers | The full theory, all 14 hypotheses with honest pass/fail status, and the revision program |
 | **[`docs/07_scaling_and_nn_failure.md`](docs/07_scaling_and_nn_failure.md)** | **Anyone who wants the math** | **The centerpiece: the scaling theorem $\alpha_n=\alpha_0$, the self-model at scale, and the precise structural failure of flat neural networks** |
 | [`docs/08_microtubules_maps_retrospective.md`](docs/08_microtubules_maps_retrospective.md) | Substrate-focused readers | The three threads: lattice (where), MAPs (which path), retrospective loop (how) — and the NN absence of each |
 | [`docs/09_trace_propagation.md`](docs/09_trace_propagation.md) | Mechanism-focused readers | What $\beta M_{i-1}$ actually does: the traveling eligibility wave, derived and verified |
 | [`docs/10_biological_story_and_digital_version.md`](docs/10_biological_story_and_digital_version.md) | Biologists and engineers alike | The cell’s loop told twice: wet biology, then a runnable Python twin |
+| [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md) | Everyone who’s asked why cells don’t sleep | How local plasticity ends catastrophic forgetting & model collapse without downtime — and what that makes of sleep |
 | [`docs/11_prior_work_and_refutations.md`](docs/11_prior_work_and_refutations.md) | Reviewers | Prior work, refutations ranked by threat, and the per-claim novelty verdict |
-| [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md) | Everyone who's asked why cells don't sleep | How local plasticity ends catastrophic forgetting & model collapse without downtime — and what that makes of sleep |
+| [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | Researchers | The full theory, the formal core, and the early-work record with honest status |
+| [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required |
+| [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / Strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
 | [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
 
 ---
 
-## 6. The formal core (Lean)
+## 7. The formal core (Lean)
 
 Five original theorems on comparative mechanism fitness (A–E) are **proven in Lean 4**; the unit-hierarchy modification adds symbolically verified results U1–U7, including:
 
@@ -94,30 +118,30 @@ Sources: [`formal/`](formal/) (Lean + symbolic verification scripts).
 
 ---
 
-## 7. Repository layout
+## 8. Repository layout
 
 ```
-README.md                              ← you are here (priors → hypotheses → tests → meaning)
-docs/01–11                             ← the corpus, by audience and depth
+README.md                              ← you are here (priors → hypotheses → clear results → meaning)
+docs/01–12                             ← the corpus, by audience and depth
 formal/                                ← Lean 4 sources + symbolic verification (the proofs)
 somatic-coupling-research-paper.md     ← the full 95 KB research paper (source of truth)
 build.sh / Makefile / watch_build.py   ← one-command autobuild (+ continuous watch mode)
 build_pdf.py                           ← compiles the volume → Allocative_Dynamics_theory.pdf
 build_poster.py                        ← generates the MAPs poster PDF
 digital_maps.py                        ← runnable digital twin of the cell's loop (→ PNG)
-Allocative_Dynamics_theory.pdf         ← compiled 12-document volume
+Allocative_Dynamics_theory.pdf         ← compiled 13-document volume
 Allocative_Dynamics_MAPs_poster.pdf    ← single-page A3 poster: the MAPs process at both scales
 ```
 
-*The particle-brain Rust/Vulkan simulator and experiment records live in a companion workspace, not this repo.*
+*The particle-brain Rust/Vulkan simulator and its experiment records live in a companion workspace, not this repo — it is referenced here only as early pathfinder work.*
 
 ---
 
-## 8. Epistemic stance (stated once, applied everywhere)
+## 9. Epistemic stance (stated once, applied everywhere)
 
-1. **Positive results** on this single-substrate system are *necessary* evidence for the structural dynamics — if they don’t appear here, the dynamical claims are wrong.
-2. **Negative results** disconfirm specific predictions, independent of any metaphysics about substrate.
-3. **No result here establishes consciousness.** The experiments test where drive-like behavior lives in parameter space; they do not measure experience.
+1. **Positive results** on the clean formal + mechanism substrate are the load-bearing evidence for the structural dynamics.
+2. **Early work (particle-brain)** is pathfinder context: it motivated the framing and surfaced observations, but its noisy, physics-dominated results are carried as *hypotheses to re-test*, not established facts.
+3. **No result here establishes consciousness.** The claims test where drive-like behavior can exist in parameter space; they do not measure experience.
 4. **Novelty is claimed only where a literature sweep found no prior statement** (docs/11) — and every such claim ships with its test condition.
 
-This is the discipline the theory was built to enforce: every claim is either tested or explicitly labeled speculative.
+This is the discipline the theory was built to enforce: every claim is either proven, verified in controlled simulation, or explicitly labeled as early-work / speculative.

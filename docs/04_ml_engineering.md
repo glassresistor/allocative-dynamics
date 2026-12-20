@@ -3,6 +3,8 @@
 
 *Audience: ML engineers, researchers implementing JEPA-style or embodied-agent systems. Includes a concrete test protocol and reference metrics.*
 
+> **Provenance note.** The design rules below are *hypotheses extracted from early work*, not established law. The two most-cited empirical anchors — the “puppet” observation (a closed-gap substrate is metabolically alive, generatively dead) and the confidence-gauge reversal (drive-like activity concentrates where negotiation succeeds) — came from a large but noisy early simulation (*particle-brain*), which we now treat as pathfinder context rather than load-bearing evidence. The rules are worth building toward; validate them in your own substrate before treating them as settled.
+
 ---
 
 ## 1. The mapping (biology → architecture)
@@ -12,7 +14,7 @@
 | Microtubule lattice ($L$, $v_{sig}$) | Structured latent space with path-dependent geometry | The representation carries *where you've been*, enabling a stable self-map fixed point (Theorem III basin) instead of an amnesiac embedding |
 | Neuron / decision node | Policy head + self-prediction head over $z_t$ | Intention $\hat{u}$ becomes explicit and measurable against outcome $\hat{v}$ |
 | Dimer learning rule (eligibility trace $M_i$, weight update $w_i \leftarrow w_i + \eta G M_i \nabla_i G$) | Local, path-credited updates: only recently-used latent pathways are modified; traces propagate ($\beta M_{i-1}$) and decay ($-\kappa M_i$) | Learning is local in space; forgetting is built in; $\beta/\kappa$ sets memory timescale — a hyperparameter you can tune like LTP/LTD |
-| Control gap $G = 1 - |\cos(\hat{u}, \hat{v})|$ | Alignment between intended action and achieved state (not raw loss magnitude) | A **confidence gauge** (R8): small $G$ → commit; large $G$ → stabilize. Use it to gate exploration, inverting the naive "explore under uncertainty" default |
+| Control gap $G = 1 - |\cos(\hat{u}, \hat{v})|$ | Alignment between intended action and achieved state (not raw loss magnitude) | A **confidence gauge** (an early-work observation, to validate): small $G$ → commit; large $G$ → stabilize. Use it to gate exploration, inverting the naive "explore under uncertainty" default |
 | Self-model $\mathbf{M}$ | The latent context $z_t$ predicting its own next state ($z_{t+1}$) | Persistent "I" across timesteps; the structural seed of drive. Per R11: verify it is *goal-level* (tracks intention alignment), not merely *motor-level* (tracks activity) — the difference decides whether persistence effects exist at all |
 | Metabolic cost $\lambda \cdot C(L, m)$ | Compute/energy budget as a Lagrange multiplier on the objective | Cost-aware mechanism selection: below $\lambda^*$ pay for speed; above it, optimize reach-per-cost. The crossover has a formula (Lean-proven), not a vibe |
 | Regime parameter $\alpha = \tau_{env}/\tau_{int}$ | Environment non-stationarity rate ÷ your integration/decision loop time | Context switch: $\alpha < 1$ → stop investing in foresight, shorten decision loops; $\alpha \gg 1$ → long-horizon planning is affordable |
@@ -21,7 +23,7 @@
 
 ## 2. Three concrete architectural changes
 
-### 2.1 Confidence-gated exploration (from R8)
+### 2.1 Confidence-gated exploration (early-work hypothesis)
 Replace uniform or error-proportional exploration with:
 
 ```
@@ -38,7 +40,7 @@ stabilize_gain = h(G)        # h increasing: rigid correction when struggling
 3. **Commit rule:** commit to $\hat{z}_{t+1}$ when spread is low; widen the search (more samples, higher temperature, structural exploration) when spread is high *and* confidence is low. The two signals are distinct and both matter — prediction error gauges confidence; distribution spread gauges option value.
 
 ### 2.3 Structured latent space with eligibility traces (the lattice lesson)
-Per R3, a perfectly controlled substrate is "metabolically alive, generatively dead." Concretely:
+An early-work “puppet” observation suggests a perfectly controlled substrate is "metabolically alive, generatively dead." Concretely:
 - Add **path-dependent structure** to the latent: per-pathway weights updated only by recent use (eligibility trace $M_i$), with propagation and decay.
 - **Preserve substrate stochasticity.** Do not chase zero-variance rollouts. Our causal result: removing independent dynamics removes generativity while keeping motion.
 - Verify with the OOD test (our L4, PASS): perturb the environment's "physics" without retraining; behavior should degrade *smoothly and monotonically* with perturbation size (we measured N = 1.006 → 0.268 across force factor 1.0 → 0.25). Collapse or a threshold means the model memorized trajectories, not laws.

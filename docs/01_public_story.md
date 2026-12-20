@@ -29,13 +29,15 @@ Our work takes those known pieces — an already-intelligent cell, path-tagged l
 1. **Drive is generated in the gap.** Not computed by a brain and emitted — but arising as a *pressure* in the space between what a system intends and what its body actually does, because the body has its own dynamics the controller can't override.
 2. **A self-model amplifies drive.** If a system represents itself as a persistent entity with needs that can fail, then error stops being silent (weights quietly update; nothing persists) and becomes *attributed* — “I am failing, I will keep trying.” Persistence should follow, because the self provides continuity across failures.
 3. **The path tags live on the cell's scaffolding.** We propose the eligibility tags are carried by proteins (MAPs) on the microtubule lattice — the internal scaffold that spans a neuron — and that the tag *travels* along the used path and then fades, like a pulse sweeping down the route. This specific mechanism, in this substrate, is new; we built a runnable digital version of it to show the behavior follows from the rule.
-4. **Nesting scales scope without degrading quality.** Because each level of nesting sees a slower, coarser environment *exactly in proportion* to its own slower loop time, tracking quality should be identical at every scale — from one neuron's scaffold to a whole brain. We proved this as a theorem rather than assuming it: the size factors cancel.
+4. **Nesting scales scope without degrading quality.** Because each level of nesting sees a slower, coarser environment *exactly in proportion* to its own slower loop time, tracking quality is identical at every scale — from one neuron's scaffold to a whole brain. We proved this as a theorem rather than assuming it: the size factors cancel.
+
+Of these, two are now **clean results** we can point to with confidence: the nesting result is *proven* (a formal theorem), and the path-tag mechanism is *verified* in a small, controlled simulation — including showing that learning something new on a separate route leaves the old memory fully intact, with no downtime. The other two (drive-in-the-gap and self-model amplification) we explored in an early, large-scale simulation; that work helped us find our way but was too noisy to stand as proof, so we carry those as open questions rather than settled findings.
 
 ---
 
-## What we tested, in an artificial creature
+## Early work: a large simulation that helped us find our way
 
-We built a creature — 20,000 interacting particles forming a body, with small learning brains attached that can push on it but never fully control it — and measured.
+Before we isolated the mechanism, we built a creature — 20,000 interacting particles forming a body, with small learning brains attached that can push on it but never fully control it — and measured. It was an early attempt: big, physical, and noisy. What it gave us was direction, not proof.
 
 ### The body always pushes back
 

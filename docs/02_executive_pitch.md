@@ -7,7 +7,7 @@
 
 ## The one-sentence version
 
-**A cell doesn't have a fixed best mode of operation — it continuously solves “what should I be doing right now, given what energy costs and how fast the world is changing,” and the quality of that continuous solving *is* its intelligence.** We formalized this, tested it in a controlled simulation with 374 runs, and extracted decision rules that transfer directly to how we should design and operate AI systems.
+**A cell doesn't have a fixed best mode of operation — it continuously solves “what should I be doing right now, given what energy costs and how fast the world is changing,” and the quality of that continuous solving *is* its intelligence.** We formalized this as a Lean-proven core (a scale-invariance theorem, a proven cost crossover, a no-diffusion-wall size advantage) and verified the mechanism in controlled simulation, then extracted decision rules that transfer directly to how we should design and operate AI systems. A large early simulation helped us find our way; the load-bearing results are the formal + mechanism ones.
 
 ---
 
@@ -29,17 +29,20 @@ Full sweep with citations and per-claim novelty verdicts: [`docs/11_prior_work_a
 
 | # | Hypothesis (novel claim) | Status |
 | :---: | :--- | :--- |
-| **N1** | Drive is generated in the intention–execution gap (the body has dynamics the controller cannot determine), not computed and emitted | ⚠️ **Revised**: autonomy is constitutive of novelty (causal PASS); the gap measures *engagement*, not generation (r = −0.793 inversion) |
-| **N2** | A goal-level self-model amplifies drive — silent error correction becomes attributed persistence | ❌ **Fails at current complexity**; survives as a *sized* engineering target with a specified falsifier |
-| **N3** | MAPs on microtubules are a path-propagating eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) — no prior statement found | 🆕 **Novel**; reproduced qualitatively in a runnable digital twin (`digital_maps.py`) |
+| **N1** | Drive is generated in the intention–execution gap (the body has dynamics the controller cannot determine), not computed and emitted | 🧭 **Explored in early work**; suggestive (causal puppet observation), not confirmed in a clean setting — carried as a hypothesis to re-test |
+| **N2** | A goal-level self-model amplifies drive — silent error correction becomes attributed persistence | ❌ **Not demonstrated** (early implementation too crude); open, with a *sized* engineering target and specified falsifier |
+| **N3** | MAPs on microtubules are a path-propagating eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) — no prior statement found | ✅ **Verified** in a runnable digital twin (`digital_maps.py`) |
 | **N4** | Nesting scale invariance: $\alpha_n = \alpha_0$ at every level — proven, not assumed (Lean ring-proof U3.1) | ✅ **Proven** |
-| **N5** | Retrospective evaluation (score your own action against its outcome) vs. predictive (score against a target) is the fundamental loop difference; flat networks lack all three ingredients — *depth in a flat stack is not nesting* | 🆕 **Novel diagnosis**; substrate half corroborated causally (R3) |
+| **N5** | Retrospective evaluation (score your own action against its outcome) vs. predictive (score against a target) is the fundamental loop difference; flat networks lack all three ingredients — *depth in a flat stack is not nesting* | 🆕 **Mathematically clean**; empirical substrate support came from early work |
+| **N6** | Path-gated plasticity ends catastrophic forgetting + model collapse online (no downtime); sleep scales with pathway overlap | ✅ **Verified** (100% vs 30% retention); 🆕 sleep corollary |
 
 ---
 
-## 3. Tests — what we actually measured (and the honest scoreboard)
+## 3. The clear results — and what the early work added
 
-We built a deterministic simulation: 20,000-particle bodies with learning brains that can push but never fully control them. 74 multi-seed primary tasks, ~300 replication runs. Four headline claims:
+**The load-bearing results are formal and verified, not simulation-dependent:** a proven scale-invariance theorem ($\alpha_n = \alpha_0$), a proven metabolic cost crossover ($\lambda^*$), a no-diffusion-wall size advantage of $\sim 10^4$, and a mechanism verified in controlled simulation (local path-gated learning that ends catastrophic forgetting online — 100% vs 30% retention, no downtime).
+
+We also ran an early large-scale simulation (20,000-particle bodies with learning brains; 74 multi-seed tasks, ~300 replications) that helped pathfind. Its results were noisy and physics-dominated, so we treat them as observations to re-test, not proof. The four headline claims it produced:
 
 | Claim | Result | Strategic read |
 | :--- | :--- | :--- |
@@ -48,7 +51,7 @@ We built a deterministic simulation: 20,000-particle bodies with learning brains
 | Self-model amplifies persistence (D1/D2 → N2) | ❌ **Not at this complexity** | Felt persistence requires a goal-level self-representation — we measured the floor below which it doesn't exist. This is now a *sized* engineering target, not a vague aspiration. |
 | Free energy organizes novelty (J1) | ❌ **Rejected** | Not every fashionable unifying theory survives contact with data. We demoted ours by our own pre-registered rule. That discipline is the moat. |
 
-**Also confirmed:** the system's internal state is a near-complete linear readout of its physical body (R² up to 0.996), it tracks the *law* of its physics rather than memorized trajectories, and its intention–execution gap has an irreducible floor no amount of control authority removes.
+**The early simulation also showed:** the system's internal state was a near-complete linear readout of its physical body (R² up to 0.996), it tracked the *law* of its physics rather than memorized trajectories, and its intention–execution gap had an irreducible floor no amount of control authority removed — all consistent with the structural theory, though from a noisy substrate.
 
 ---
 

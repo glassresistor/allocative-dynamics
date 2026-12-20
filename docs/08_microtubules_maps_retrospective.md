@@ -32,7 +32,7 @@ where $f_{\text{lattice}}$ is **not determined by** $g_{\text{brain}}$. The brai
 
 A weight matrix $W$ is a **pure function of training**. Given $W$ and input $x$, the output $y = f_W(x)$ is deterministic. There is no component of the dynamics that the controller cannot determine, because there is no body — only a computation. The "lattice" in an NN is the weight matrix itself, which is fully under the controller's control (it *is* the controller). This is why $G = 0$ by construction in a forward pass: intention and execution are the same event.
 
-**The structural absence:** no independent dynamics → no gap → no generativity (R3, causal puppet result).
+**The structural absence:** no independent dynamics → no gap → no generativity. (An early-work “puppet” observation from the large *particle-brain* simulation is consistent with this; we treat it as pathfinder context, not load-bearing evidence.)
 
 ---
 
@@ -151,7 +151,7 @@ The outcome depends on $M$ (through the action), and the evaluation scores $M$ a
 
 JEPA (Joint Embedding Predictive Architecture) moves from "predict pixels" to "predict the latent representation of the next state." This is a step toward the retrospective loop: the model now predicts *its own* internal state rather than an external target. But it still lacks:
 
-1. **A body with independent dynamics.** JEPA's "body" is the data stream, which has no autonomous dynamics the model cannot determine. Per R3, this is exactly the component without which generativity collapses.
+1. **A body with independent dynamics.** JEPA's "body" is the data stream, which has no autonomous dynamics the model cannot determine. This is exactly the component without which generativity collapses — consistent with an early-work “puppet” observation.
 2. **Path-dependent updates.** JEPA uses standard gradient descent on all parameters. There is no MAP gate, no locality, no propagation.
 3. **Retrospective evaluation against its own actions.** JEPA predicts $z_{t+1}$ from $z_t$; it does not *act* on a body and evaluate the outcome of that action. The loop is still forward-predictive, not act-observe-evaluate.
 
@@ -165,7 +165,7 @@ Remove any one of the three, and you get a specific failure mode:
 
 | Remove | What remains | Failure mode (from experiments) |
 |:---|:---|:---|
-| **Microtubules** (independent dynamics) | Brain + predictive loop on a passive substrate | "Metabolically alive, generatively dead" — moves but doesn't generate novelty (R3, puppet arm) |
+| **Microtubules** (independent dynamics) | Brain + predictive loop on a passive substrate | "Metabolically alive, generatively dead" — moves but doesn't generate novelty (consistent with an early-work “puppet” observation) |
 | **MAPs** (eligibility trace) | Lattice + retrospective loop but global updates | Learning is not local; no path memory; the self-map has no persistent structure to converge to (Theorem III basin empty) |
 | **Retrospective loop** (replace with predictive) | Lattice + MAPs but forward-predictive training | The model predicts data, not itself; no self-reference in the evaluation → no fixed point $M^*$ → no persistent self (R11: report is motor-level, not goal-level) |
 
