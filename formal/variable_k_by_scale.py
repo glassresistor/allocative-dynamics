@@ -174,6 +174,88 @@ check("larger alpha_0 (slower-tracking regime) tolerates larger kappa",
       kappa_crit(20.0, 0.10) > kappa_crit(1.5, 0.10))
 
 # ============================================================================
+# PART 3 — real-world biological calibration of the numbers
+# ----------------------------------------------------------------------------
+# Goal: give ORDER-OF-MAGNITUDE estimates for alpha_0, the per-level ratio r,
+# the critical depth n_crit, and where plausible neural kappa sit vs kappa_crit.
+# Every number is derived from a named biological anchor + stated assumption;
+# none are fitted. These are the quantities a lab/simulation test would replace
+# with measurements.
+# ============================================================================
+print()
+print("="*72)
+print("PART 3: real-world calibration (order-of-magnitude, anchored)")
+print("="*72)
+
+import math
+
+# --- Base-level loop time tau_loop,0 ----------------------------------------
+# Anchor: single-neuron integration cycle ~ membrane time constant tau_m = Rm*Cm.
+# Cortical pyramidal cells: tau_m ~ 10-50 ms (central ~20 ms). This is the
+# Integrate->Sample->Evaluate cycle at the base (single-unit) level.
+tau_base_lo, tau_base_hi = 10.0, 50.0   # ms
+tau_base = 20.0                          # ms, central
+print(f"  tau_loop,base ~ {tau_base_lo:.0f}-{tau_base_hi:.0f} ms (central {tau_base:.0f})"
+      f"   [anchor: membrane time constant tau_m=Rm*Cm]")
+
+# --- Effective per-level loop-time ratio r ----------------------------------
+# Naive assumption r = k_spatial ~ 10 would make the TOP of a 5-level hierarchy
+# run at tau_base*10^5 ~ 3e6 ms ~ 50 min -- absurdly slow for lobe dynamics.
+# Parallelism across children compresses the effective ratio well below k_spatial.
+# Self-consistent calibration: require the level-5 loop to be s-to-minutes scale.
+def top_loop(tau_b, r, n=5):
+    return tau_b * (r**n)   # ms
+for r in [2.0, 3.0, 10.0]:
+    print(f"    r={r:4.1f} -> tau_loop(level 5) = {top_loop(tau_base,r):9.1f} ms"
+          f"   ({top_loop(tau_base,r)/60000.0:7.2f} min)")
+r_eff = 2.0   # adopted effective ratio (parallelism-compressed); NOT k_spatial
+print(f"  -> adopt effective r ~ {r_eff} (lobe-level loop ~ {top_loop(tau_base,r_eff)/1000:.2f} s, plausible)")
+check("self-consistent: r~2 gives lobe-level loop in seconds-to-minutes band",
+      0.3 < top_loop(tau_base, r_eff)/1000.0 < 60.0)
+
+# --- alpha_0 = tau_env/tau_loop at base -------------------------------------
+# Loop must run (alpha_0>1). Sensory integration windows ~ tens-hundreds of ms.
+# With tau_loop~20 ms and tau_env~100-200 ms -> alpha_0 ~ 5-10. Central ~5.
+print(f"  alpha_0 = tau_env/tau_loop ~ 3-10 (central {alpha_0:.0f})"
+      f"   [anchor: sensory integration window / membrane time constant]")
+
+# --- Critical depth n_crit(m) for the loop-stops wall -----------------------
+# alpha_n = alpha_0 * m^n crosses 1 when n = ln(alpha_0)/ln(1/m).
+def n_crit_const_m(m, a0=alpha_0):
+    if m >= 1.0: return None
+    return math.log(a0)/math.log(1.0/m)
+print("\n  loop-stops critical depth n_crit = ln(alpha_0)/ln(1/m)  [constant per-level mismatch m]:")
+for m in [0.95, 0.90, 0.85, 0.80, 0.70, 0.50]:
+    nc = n_crit_const_m(m)
+    print(f"    m={m:.2f} -> n_crit={nc:6.1f} levels")
+# the mismatch that makes a 7-level (top of biology) hierarchy just hit the wall:
+m_star_7 = math.exp(-math.log(alpha_0)/7.0)
+m_star_5 = math.exp(-math.log(alpha_0)/5.0)
+print(f"  -> to hit the wall within a 5-level hierarchy: m <= {m_star_5:.3f}")
+print(f"     to hit it by level 7 (top of brain):        m <= {m_star_7:.3f}")
+check("mild mismatch (m=0.95) does NOT kill a 5-7 level biology hierarchy",
+      n_crit_const_m(0.95) > 7.0)
+check("a ~20%/level compression mismatch (m=0.8) hits the wall near level 7",
+      6.0 <= n_crit_const_m(0.80) <= 8.0)
+
+# --- Where plausible neural kappa sit vs kappa_crit -------------------------
+# kappa = condition number of -grad^2 E at the fixed point = anisotropy of the
+# evaluation landscape. A sharply-tuned population is anisotropic -> kappa>>1.
+print("\n  quality wall: level converges in time iff kappa_n < kappa_crit(alpha_0, eps_floor):")
+print(f"    base level (alpha_0={alpha_0:.0f}):  eps_floor=0.1 -> kappa_crit={kappa_crit(alpha_0,0.10):5.2f}"
+      f"   |  eps_floor=0.5 -> kappa_crit={kappa_crit(alpha_0,0.50):6.2f}")
+print(f"    deep slow level (alpha_0=20):       eps_floor=0.1 -> kappa_crit={kappa_crit(20.0,0.10):5.2f}"
+      f"   |  eps_floor=0.5 -> kappa_crit={kappa_crit(20.0,0.50):6.2f}")
+# plausible neural condition-number bands (sharp vs flat tuning directions):
+for kap in [3.0, 10.0, 50.0]:
+    base_ok = kap < kappa_crit(alpha_0, 0.10)
+    deep_ok = kap < kappa_crit(20.0, 0.10)
+    print(f"    plausible kappa~{kap:4.0f}: base level {'OK ' if base_ok else 'OVER wall'}"
+          f" | slow deep level {'OK' if deep_ok else 'OVER wall'}")
+check("tight criterion: sharp-tuned populations (kappa~10-50) exceed base-level kappa_crit",
+      10.0 > kappa_crit(alpha_0, 0.10))
+
+# ============================================================================
 # Figure
 # ============================================================================
 fig, ax = plt.subplots(2, 2, figsize=(12, 9))

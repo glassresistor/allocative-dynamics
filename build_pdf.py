@@ -20,6 +20,7 @@ FILES = [
     ("docs/12_lattice_against_collapse_and_sleep.md", "The Lattice Against Collapse: no catastrophic forgetting, no model collapse, no sleep — and why"),
     ("docs/15_challenge_task_pilot.md", "The Challenge-Task Pilot — turning internal model into external fact"),
     ("docs/16_n1_n2_clean_substrate_retest.md", "N1 & N2 Re-Test on the Clean Mechanism Substrate (beacon / trace / tug-of-war)"),
+    ("docs/17_variable_k_and_kappa_by_scale.md", "Scaling with Variable k and κ by Scale: the two hidden uniformity assumptions, real-world estimates & test protocols"),
 ]
 FILES = [(f, d) for f, d in FILES if os.path.exists(f)]
 

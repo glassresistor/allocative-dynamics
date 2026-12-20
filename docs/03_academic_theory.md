@@ -155,9 +155,14 @@ Where JEPA is a corollary and not an identity: it lacks the **body** — no auto
 
 ## 9. Next program (each item a measurement, not a reinterpretation)
 
-1. **Complete the proofs** of Theorems I & III (concavity → unique stable fixed point; basin volume bound).
-2. **Run the 6× discriminator** (U6.1): two temperatures, one measurement — sampling vs. computation.
-3. **Re-test N1 and N2 on the clean mechanism substrate** (the lattice/MAP twin extended with a goal-level self-model), using the lattice-layer test protocol (beacon / trace / tug-of-war) as acceptance criteria.
+**Completed this cycle:**
+- ✅ **Theorems I & III proven** — unique stable fixed point + basin nonempty/open + robustness-weighted speed optimum (`formal/theorems_I_III_proofs.md`, 8/8 checks).
+- ✅ **N1/N2 re-tested on the clean substrate** — all six beacon / trace / tug-of-war signatures pass; status “threshold located” in a minimal model (`docs/16`).
+
+**Active (in priority order):**
+1. **Measure the variable-$k$ critical depth** (docs 17, Part 1): fit per-level timescale ratios $m_i=s_i/r_i$ across a hierarchy; predict $m_i\approx1$. A sustained $m_i\lesssim0.8$ trend falsifies scale invariance and locates $n_{\text{crit}}=\ln\alpha_0/\ln(1/m)$. Simulation S1 first, then lab L1/L3.
+2. **Measure the variable-$\kappa$ quality wall** (docs 17, Part 2): estimate per-level condition number $\kappa_n$; predict a bounded plateau below $\kappa_{\text{crit}}(\alpha_0,\varepsilon_{\text{floor}})$ or a crossover at a specific depth. Simulation S2/S4 first, then lab L2/L4.
+3. **Run the 6× discriminator** (U6.1): two temperatures, one measurement — sampling vs. computation.
 4. **Build the goal-level self-model** complex enough to carry an intention-alignment report; run D1/D2 again against it.
 5. **Test the sleep-overlap corollaries** (N6): pathway overlap → consolidation-time requirement, in a controlled multi-task setting.
 6. **Fit the noise-only null** to any gap-floor measurement before making a mechanistic claim.

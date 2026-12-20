@@ -5,6 +5,30 @@
 
 > **Why this document exists.** The headline scaling result $\alpha_n = \alpha_0$ (U3.1) is proven under a *single uniform ratio* at every level, and the self-model quality results (Theorem I's convergence rate, stability window) depend on the condition number $\kappa$ with **no cross-level variation stated**. This document makes both into explicit functions of scale/depth and measures exactly what breaks. The short version: **$\alpha_n=\alpha_0$ is necessary but not sufficient for quality to hold at depth.** Two independent walls appear, each absent from the uniform-$k$/uniform-$\kappa$ analysis.
 
+### Variables used in this document (defined at first use)
+
+| Symbol | Name | Definition / meaning | Units |
+|:---|:---|:---|:---|
+| $\alpha$ (alpha) | regime parameter | $\tau_{\text{env}}/\tau_{\text{loop}}$ — how many integration cycles complete before the environment changes meaningfully; $\alpha>1$ means the loop runs | – |
+| $\tau_{\text{loop}}$ | loop time | duration of one full Integrate→Sample→Evaluate cycle at a level; base ≈ membrane time constant $R_mC_m$ | s (ms) |
+| $\tau_{\text{env}}$ | environment timescale | how fast the environment seen by a level changes meaningfully | s (ms) |
+| $n$ | depth | hierarchy level index; $0$ = single base unit, $n$ = $k^n$ nestings up | – |
+| $k$ | branching / size ratio | per-level spatial growth factor ($\sim10$: neuron→organism in 5–7 levels); in the uniform-$k$ theorem also the per-level timescale ratio | – |
+| $r_i$ | loop-time ratio (level $i$) | $\tau_{\text{loop},i}/\tau_{\text{loop},i-1}$ — how much slower the loop gets going one level up | – |
+| $s_i$ | env-timescale ratio (level $i$) | $\tau_{\text{env},i}/\tau_{\text{env},i-1}$ | – |
+| $m_i$ | per-level mismatch | $s_i/r_i$; the cancellation $\alpha_n=\alpha_0$ holds **iff** $m_i=1$ at every level | – |
+| $\kappa$ (kappa) | condition number | $\mu_{\max}/\mu_{\min}$ — anisotropy of the evaluation landscape $-\nabla^2E(M^*)$; higher = more ill-conditioned = slower convergence | – |
+| $\mu_{\max},\mu_{\min}$ | curvature bounds | largest / smallest eigenvalue magnitude of $-\nabla^2E(M^*)$ at the fixed point | – |
+| $\lambda$ | damping | coefficient in the self-map $\Phi(M)=(1-\lambda)M+\eta\nabla E(M)$; keeps updates from overshooting; $\in[0,1)$ | – |
+| $\eta$ | step size | learning rate of the self-map update | – |
+| $\rho(\eta)$ | contraction rate | per-step error reduction near $M^* = \max_i\lvert(1-\lambda)-\eta\mu_i\rvert$; speed-optimal $\rho^*=(1-\lambda)(\kappa-1)/(\kappa+1)$ | – |
+| $\varepsilon_{\text{floor}}$ | convergence floor | residual self-model error below which tracking quality no longer improves (set by SNR) | – |
+| $q$ | intermediate | $\varepsilon_{\text{floor}}^{1/\alpha_0}$; appears in the $\kappa_{\text{crit}}$ formula | – |
+| $n_{\text{crit}}$ | critical depth | first level where $\alpha_n<1$ (the loop stops running) | levels |
+| $\kappa_{\text{crit}}$ | maximal tolerable condition number | largest $\kappa$ that still lets a level converge within its env window | – |
+| $T_{\text{adapt}}$ | adaptation time | env-cycles needed to reach $\varepsilon_{\text{floor}}$; $\to\infty$ as $\kappa\to\kappa_{\text{crit}}$ | env-cycles |
+| $d$ | model capacity | dimension of the self-representation subspace | – |
+
 ---
 
 ## 0. The two hidden uniformity assumptions
@@ -101,15 +125,70 @@ The original corpus asserts neither; both are *measurable* properties of a real 
 
 ---
 
-## 4. Falsifiable predictions (measurements, not reinterpretations)
+## 4. Real-world estimates (biological calibration)
 
-1. **Ratio mismatch trend.** Measure adjacent-level timescale ratios; fit $m_i=s_i/r_i$. Predict $m_i=1$ (uniform). A monotonic $m_i<1$ trend falsifies scale invariance and gives $n_{\text{crit}}$ directly from $\sum\log m_i=-\log\alpha_0$.
-2. **Condition number by depth.** Estimate per-level $\kappa_n$ (e.g. from the spectrum of each level's evaluation/response Jacobian). Predict either a bounded plateau below $\kappa_{\text{crit}}$, or a crossover at a specific depth where tracking quality measurably degrades.
-3. **Fastest-first degradation.** If $\kappa_n$ is roughly scale-invariant but $\alpha_0$ varies by level, quality should degrade first at the *fastest-tracking* (smallest-$\alpha_0$) levels, per the $\kappa_{\text{crit}}(\alpha_0)$ table — not at the largest.
+The closed forms above have three free inputs — $\alpha_0$, the per-level mismatch $m_i$, and the per-level condition number $\kappa_n$. This section anchors each to a named biological quantity so the numbers are order-of-magnitude real, not arbitrary. All values are derived below and asserted in `formal/variable_k_by_scale.py` (Part 3); a lab/simulation test replaces them with measurements.
+
+**Calibration table.**
+
+| Quantity | Biological anchor | Estimate | Key assumption |
+|:---|:---|:---|:---|
+| $\tau_{\text{loop,base}}$ | single-neuron membrane time constant $\tau_m=R_mC_m$ (cortical pyramidal ~10–50 ms) | **~20 ms** | one Integrate→Sample→Evaluate cycle ≈ one membrane-time-constant integration window |
+| $r$ (effective loop-time ratio/level) | lobe-level dynamics are s-to-minutes, not 33 min (below) | **~2**, *not* $k_{\text{spatial}}\sim10$ | parallelism across children compresses the per-level slowdown well below the spatial branching factor |
+| $\alpha_0=\tau_{\text{env}}/\tau_{\text{loop}}$ | sensory integration window (~100–200 ms) ÷ membrane time constant (~20 ms) | **~3–10 (central 5)** | loop must run ($\alpha_0>1$); env changes on tens-to-hundreds of ms |
+| $m_i=s_i/r_i$ | whether higher levels' environments slow in step with loop time | **unknown sign — the measurement** | self-similar ⇒ $m_i=1$; timescale compression ⇒ $m_i<1$ |
+| $\kappa_n$ | anisotropy of a level's evaluation/response landscape (sharp vs flat tuning directions) | **~10–50 plausible** for tuned populations | condition number of $-\nabla^2E$ ≈ ratio of steepest to flattest response direction |
+| $\varepsilon_{\text{floor}}$ | precision below which the environment's own noise dominates; ~1/SNR | **~0.1 (SNR~10)** | diminishing returns in self-model precision near 1/SNR |
+
+**Why $r$ is ~2 and not $k_{\text{spatial}}\sim10$.** If the loop time grew by the *spatial* branching factor each level ($r=10$), a 5-level hierarchy's top would run at $\tau_{\text{base}}\cdot10^{5}\approx3\times10^{6}$ ms ≈ **33 minutes** per cycle — absurd for lobe dynamics. Real higher levels integrate *in parallel* across many children, so the effective per-level slowdown is far smaller. Requiring the level-5 loop to be seconds-scale gives $r\approx2$ ($\tau_{\text{top}}\approx0.6$ s). This is a calibration constraint, not a theorem: **$r$ must be measured, not assumed equal to $k$.** It is also exactly the quantity Part 1 tests — if $r$ and $s$ do not match, $\alpha$ drifts.
+
+**Critical depth for a real brain.** With $\alpha_0=5$, the loop-stops wall sits at $n_{\text{crit}}=\ln(\alpha_0)/\ln(1/m)$:
+
+| per-level mismatch $m$ | $n_{\text{crit}}$ (levels) |
+|:---:|:---:|
+| 0.95 (mild) | 31 |
+| 0.90 | 15 |
+| 0.85 | 10 |
+| **0.80** | **7.2** |
+| 0.70 | 4.5 |
+| 0.50 (strong) | 2.3 |
+
+A biological hierarchy is only ~5–7 levels deep. So a *mild* constant mismatch ($m=0.95$) never bites within a real brain — the wall is at depth 31. **To falsify scale invariance in an actual 5–7 level brain, the per-level timescale compression must reach $m\lesssim0.8$** (loop time grows >20%/level faster than the environment slows), which puts the loop-stops wall right at the top of the hierarchy. That is a sharp, quantitative threshold for the measurement: we are not looking for *some* mismatch, we are looking for **at least ~20%/level sustained compression**.
+
+**The condition-number tension (the honest problem).** The quality-wall criterion is *tight*. At the base level ($\alpha_0=5$), $\kappa_{\text{crit}}\approx4.4$ ($\varepsilon_{\text{floor}}=0.1$) or 14.5 ($\varepsilon_{\text{floor}}=0.5$). Plausible condition numbers for sharply-tuned neural populations are ~10–50 — **at or above the base-level wall.** Taken at face value, the theory predicts that fast-tracking, sharply-tuned levels should *not* converge within their environment window unless one of three things is true:
+
+1. **Effective $\kappa$ is actively bounded** below the raw anisotropy — by compartmentalization, gain normalization, or the eligibility-trace forgetting (N3) that keeps effective rank low;
+2. **Deep/fast levels track more slowly** (larger $\alpha_0$), which raises $\kappa_{\text{crit}}$ ($\alpha_0=20 \Rightarrow \kappa_{\text{crit}}\approx17$–58); or
+3. **$\varepsilon_{\text{floor}}$ is looser** where precision does not buy quality ($\varepsilon_{\text{floor}}=0.5$ relaxes the wall ~3×).
+
+This is not a flaw to hide — it is the theory's most informative prediction: *if* real per-level $\kappa$ exceeds $\kappa_{\text{crit}}$ and *none* of the three relief mechanisms operate, then tracking quality should measurably degrade at specific, predictable depths (fastest-tracking levels first). Measuring whether the relief mechanisms actually bound $\kappa$ is itself a test.
 
 ---
 
-## 5. Honest scope
+## 5. Test protocols (lab + simulation)
+
+Each protocol states what to measure, how, and the **disconfirmation condition** — the observation that would falsify the corresponding claim. Simulation tests double as an internal consistency check: they must reproduce the closed forms ($n_{\text{crit}}$, $\kappa_{\text{crit}}$) before any biological number is trusted.
+
+### 5.1 Simulation (run first — validates the math, cheap)
+
+Extend the clean lattice/MAP twin (`n1n2_retest.py`) into a *nested* hierarchy of depth $n$ with **per-level** $r_i$, $s_i$, and $\kappa_n$ as free inputs. Then:
+- **S1 — critical-depth check.** Sweep constant mismatch $m$; measure the depth where tracking quality (alignment or decoding accuracy) collapses to $\alpha<1$. **Must match** $n_{\text{crit}}=\ln(\alpha_0)/\ln(1/m)$. *Disconfirmation:* simulated collapse at a depth inconsistent with the closed form → the analytic identity (P1) is misapplied.
+- **S2 — quality-wall check.** Fix $\alpha$ invariant; sweep $\kappa_n$ by level; measure residual error $\varepsilon_n=\rho_n^{\alpha_0}$. **Must match** the wall at $\kappa_{\text{crit}}(\alpha_0,\varepsilon_{\text{floor}})$. *Disconfirmation:* no sharp transition at $\kappa_{\text{crit}}$ → the step-budget $T\approx\alpha_0$ assumption is wrong.
+- **S3 — fastest-first degradation.** Set $\kappa_n$ scale-invariant but $\alpha_0$ varying by level; verify quality degrades first at the smallest-$\alpha_0$ levels, per the $\kappa_{\text{crit}}(\alpha_0)$ table.
+- **S4 — relief mechanisms.** Add eligibility-trace forgetting / gain normalization to a high-$\kappa$ level; measure whether *effective* $\kappa$ is bounded below raw anisotropy and the wall recedes. This directly tests hypothesis 1 above in silico.
+
+### 5.2 Lab (the designated empirical measurements)
+
+- **L1 — timescale-ratio trend (Part 1).** Record multi-electrode activity across a cortical hierarchy; estimate each level's characteristic timescale $\tau$ (from LFP/population power spectrum, autocorrelation decay, or drift-diffusion integration fits). Compute adjacent-level ratios $r_i$ (loop/integration) and $s_i$ (env) and the mismatch $m_i=s_i/r_i$. **Predict:** $m_i\approx1$ (scale invariance). **Disconfirmation:** a sustained $m_i\lesssim0.8$ trend → scale invariance is false *in this brain*, with $n_{\text{crit}}$ located directly from $\sum\log m_i=-\log\alpha_0$. A first-pass estimate can come from published timescale atlases (integration windows lengthen with hierarchical level) before any new recording.
+- **L2 — condition number by depth (Part 2).** Drive each level with structured (white-noise or multi-sine) input; fit a local quadratic response surface (Volterra/kernel estimation or a linear-nonlinear model); form the Hessian of the fitted evaluation/response function and take $\kappa_n=\lambda_{\max}/\lambda_{\min}$. **Predict:** either a bounded plateau $\kappa_n<\kappa_{\text{crit}}$, or a crossover at a specific depth where decoding/tracking accuracy drops. **Disconfirmation:** $\kappa_n>\kappa_{\text{crit}}$ at some depth with *no* accompanying quality drop → the quality-wall claim (Part 2) is false for that substrate.
+- **L3 — causal slowdown.** Pharmacologically slow one level's conduction/integration (e.g. reduce Na⁺-channel conductance, or mild cooling to slow $\tau_m$) so that $r_i$ at that level increases; measure whether downstream tracking degrades at the predicted depth. This converts L1 from correlational to causal and tests the critical-depth prediction directly. **Disconfirmation:** no downstream degradation consistent with $n_{\text{crit}}$ despite a confirmed local slowdown.
+- **L4 — fastest-first test.** Compare tracking quality across levels that differ in $\alpha_0$ but have similar $\kappa$; verify degradation is greatest at the fastest-tracking (smallest-$\alpha_0$) level, per the $\kappa_{\text{crit}}(\alpha_0)$ table.
+
+**Sequencing.** Run S1–S4 first (deterministic, reproduce the closed forms). Then L1/L2 on existing or new hierarchical data to locate $m_i$ and $\kappa_n$. Only if both point to a wall within 5–7 levels do L3/L4 causal tests follow — they are the expensive, decisive step and are only worth running when the cheap measurements predict a wall in-range.
+
+---
+
+## 6. Honest scope
 
 - Part 1's identity (P1) is **rigorous** algebra; the critical-depth numbers are exact for the stated $m_i$ curves. The biological claim (that biology's $m_i$ deviate from 1) is *not* established — it is the designated measurement.
 - Part 2's $\kappa_{\text{crit}}$ closed form (P3) is **rigorous** for the scalar speed-optimal rate; the per-level curves are illustrative shapes, not fitted to any organism. The step-budget $T\approx\alpha_0$ assumes the self-map iterates once per loop cycle — a modeling choice stated here, not a theorem.
