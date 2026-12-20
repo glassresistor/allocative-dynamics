@@ -109,6 +109,7 @@ But as a source of load-bearing evidence it **did not bear much fruit**: the sub
 | [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required |
 | [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / Strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
 | [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
+| [`docs/05_pitch_general.md`](docs/05_pitch_general.md) | General audience / any neuro-AI team | Shareable research pitch: what I built, what it found (as measured), and the external-validation ask |
 | [`docs/15_challenge_task_pilot.md`](docs/15_challenge_task_pilot.md) | The external-validation offer | The continual-learning + confidence-gated challenge tasks that turn internal model into external fact, disconfirmation conditions stated in advance |
 
 ---

@@ -7,7 +7,7 @@
 
 ## The one-sentence version
 
-**A cell doesn't have a fixed best mode of operation — it continuously solves “what should I be doing right now, given what energy costs and how fast the world is changing,” and the quality of that continuous solving *is* its intelligence.** We formalized this as a Lean-proven core (a scale-invariance theorem, a proven cost crossover, a no-diffusion-wall size advantage) and verified the mechanism in controlled simulation, then extracted decision rules that transfer directly to how we should design and operate AI systems. A large early simulation helped us find our way; the load-bearing results are the formal + mechanism ones.
+**A cell doesn't have a fixed best mode of operation — it continuously solves “what should I be doing right now, given what energy costs and how fast the world is changing,” and the quality of that continuous solving *is* its intelligence.** I've formalized that as a structural theory, verified the core mechanism in a small controlled setting, and pre-registered what would kill each claim — reporting the failures with equal weight to the successes. The load-bearing results are one clean mechanism (local, path-gated learning that ends catastrophic forgetting online) plus a Lean-proven scaling core; the next step is one external measurement that turns the internal model into a reproducible number.
 
 ---
 

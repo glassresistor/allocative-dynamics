@@ -55,7 +55,7 @@ The scale-invariance result is clean and, *within its assumptions*, not an assum
 Therefore:
 $$\boxed{\alpha_n \;=\; \frac{\tau_{\text{env},n}}{\tau_n} \;=\; \frac{\tau_{\text{env},0}\,k^n}{\tau_0\,k^n} \;=\; \frac{\tau_{\text{env},0}}{\tau_0} \;=\; \alpha_0.}$$
 
-The $k^n$ cancels. **QED** — *within the two premises above.*
+The $k^n$ cancels. Within those two premises, this follows with no free parameter.
 
 **What this theorem does and does not do (and the test).** The algebra proves *consistency*: self-similar nesting has no scale at which tracking quality must degrade — there is no hidden parameter that breaks as $n$ grows. It does **not** prove biology nests this way. The load-bearing empirical content is premise 2 — that each level's environment changes on $k\times$ the timescale of the level below. That is a *measurable* statement about hierarchical timescale structure, not something the Lean proof settles. **Designated test:** measure the ratio of characteristic timescales between adjacent levels (in the particle-brain hierarchy first, then in neural data); a systematic departure from $k$ falsifies the transfer. That measurement — not the proof — is what converts this centerpiece from dimensional analysis into an empirical claim.
 
