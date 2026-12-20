@@ -130,7 +130,7 @@ build.sh / Makefile / watch_build.py   ← one-command autobuild (+ continuous w
 build_pdf.py                           ← compiles the volume → Allocative_Dynamics_theory.pdf
 build_poster.py                        ← generates the MAPs poster PDF
 digital_maps.py                        ← runnable digital twin of the cell's loop (→ PNG)
-Allocative_Dynamics_theory.pdf         ← compiled shareable volume (README + docs 01–12, 13, 15; doc 14 is personal prep and not compiled)
+Allocative_Dynamics_theory.pdf         ← compiled shareable volume (README + docs 01–13, 15, 16; doc 14 is personal interview prep and intentionally not compiled)
 Allocative_Dynamics_MAPs_poster.pdf    ← single-page A3 poster: the MAPs process at both scales
 ```
 
