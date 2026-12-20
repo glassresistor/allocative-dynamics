@@ -22,6 +22,7 @@ FILES = [
     ("docs/16_n1_n2_clean_substrate_retest.md", "N1 & N2 Re-Test on the Clean Mechanism Substrate (beacon / trace / tug-of-war)"),
     ("docs/17_variable_k_and_kappa_by_scale.md", "Scaling with Variable k and κ by Scale: the two hidden uniformity assumptions, real-world estimates & test protocols"),
     ("docs/18_visual_catching_model.md", "Hand-Eye Coordination from the Scaling Walls: ball catching in the human visual system"),
+    ("docs/19_walking_model.md", "Walking, Predicted Forward From the Scaling Walls: birth-to-walking and trauma relearning, with the learning curve held out as a test"),
 ]
 FILES = [(f, d) for f, d in FILES if os.path.exists(f)]
 

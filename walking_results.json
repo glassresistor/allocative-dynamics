@@ -1,0 +1,43 @@
+{
+  "params": {
+    "lam": 0.0,
+    "eps_floor": 0.1
+  },
+  "part1": {
+    "alpha_balance": 2.0,
+    "alpha_catch": 15.0,
+    "kappa_crit_balance": 1.924950591148529,
+    "kappa_crit_catch": 13.054408693747055,
+    "paradox_kappa": 6.0,
+    "catches_ball": true,
+    "falls_on_balance": true
+  },
+  "part2": {
+    "naive_age_years": 5.684815405056638,
+    "corrected_age_years": 1.0515203317792279,
+    "naive_tau_mat": 1.2,
+    "naive_wall": 1.924950591148529,
+    "corrected_tau_mat": 0.4,
+    "corrected_wall": 5.0
+  },
+  "part3": {
+    "caseA_stroke": "W2 only -> days-weeks",
+    "caseB_plant_change": "re-fit W2 (+maybe W3) -> weeks-months",
+    "caseC_execution_SCI": "W3 broken -> plateau, needs hardware bypass",
+    "asymmetry": "developmental ~1yr (floor grows) vs adult relearning ~weeks"
+  },
+  "part4": {
+    "reality_months": {
+      "head_control": 4,
+      "sitting": 6,
+      "pull_to_stand": 9,
+      "cruising": 10,
+      "independent_steps": 12.5,
+      "walking_well": 18
+    },
+    "naive_pred_mo": 68.21778486067966,
+    "corrected_pred_mo": 12.618243981350734,
+    "naive_overpredicts_factor": 5.457422788854372,
+    "corrected_brackets": true
+  }
+}
