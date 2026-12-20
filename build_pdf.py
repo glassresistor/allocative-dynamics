@@ -26,6 +26,7 @@ FILES = [
     ("docs/19_walking_model.md", "Walking, Predicted Forward From the Scaling Walls: birth-to-walking and trauma relearning, with the learning curve held out as a test"),
     ("docs/20_scad_theory.md", "SCAD — Scaled Cellular Allocative Dynamics: the biological theory, named and unified"),
     ("docs/21_scad_plus_neural.md", "SCAD+ — Neural Extension: information-rate walls and the Nested Self-Modeling Network architecture"),
+    ("docs/22_scad_applied_three_tasks.md", "SCAD Applied Blindly: eating, whale swim-and-breathe, and the bow & arrow — three structures, forward-predicted with learning curves held out"),
 ]
 FILES = [(f, d) for f, d in FILES if os.path.exists(f)]
 

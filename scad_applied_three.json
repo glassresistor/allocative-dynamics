@@ -1,0 +1,59 @@
+{
+  "params": {
+    "eps_floor": 0.1
+  },
+  "T1": {
+    "alpha_swallow": 3.0,
+    "kc_swallow": 2.732449671921037,
+    "pred_suckling_mo": 0.5,
+    "pred_chewing_mo": 6,
+    "pred_selffeed_mo": 10,
+    "order_ok": true
+  },
+  "T2": {
+    "alpha_swim": 75.0,
+    "alpha_breath": 15.0,
+    "kappa_crit_breath": 13.054408693747055,
+    "pred_swim_hours": 6,
+    "pred_firstbreath_min": 15,
+    "naive_human_swim_months": 4.800000000000001,
+    "real_swim_days": 3,
+    "overpredict_factor": 48.00000000000001
+  },
+  "T3": {
+    "T_arrow_ms": 100.0,
+    "alpha_bow_fast": 1.25,
+    "kc_bow_fast": 1.376678093031748,
+    "R_bow": 0.07814286935854757,
+    "R_catch": 0.09293527064169377,
+    "pred_adult_competent": "hours-to-weeks of practice (W2 model-building; W3 plant present)",
+    "new_prediction": "slower per-trial learning than a trackable task (outcome-only + channel~closed)"
+  },
+  "cross_task": {
+    "bow fast-loop": {
+      "alpha": 1.25,
+      "kappa_crit": 1.376678093031748,
+      "R": 0.07814286935854757
+    },
+    "balance (walk)": {
+      "alpha": 2.0,
+      "kappa_crit": 1.924950591148529,
+      "R": 0.10655702103439182
+    },
+    "swallow gate": {
+      "alpha": 3.0,
+      "kappa_crit": 2.732449671921037,
+      "R": 0.11120407291736997
+    },
+    "whale breathing": {
+      "alpha": 15.0,
+      "kappa_crit": 13.054408693747055,
+      "R": 0.11627554593649218
+    },
+    "catching": {
+      "alpha": 15.0,
+      "kappa_crit": 13.054408693747055,
+      "R": 0.09293527064169377
+    }
+  }
+}
