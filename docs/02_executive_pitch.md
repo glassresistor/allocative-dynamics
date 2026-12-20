@@ -1,17 +1,60 @@
 # Intelligence Is a Conditional Strategy
 ### The executive view of the Allocative Dynamics framework
 
-*Audience: executives, strategy leads, research investors. ~7 minute read.*
+*Audience: executives, strategy leads, research investors. ~8 minute read. Structure: priors → hypotheses → tests → meaning.*
 
 ---
 
 ## The one-sentence version
 
-**A cell doesn't have a fixed best mode of operation — it continuously solves "what should I be doing right now, given what energy costs and how fast the world is changing," and the quality of that continuous solving *is* its intelligence.** We formalized this, tested it in a controlled simulation with 374 runs, and extracted decision rules that transfer directly to how we should design and operate AI systems.
+**A cell doesn't have a fixed best mode of operation — it continuously solves “what should I be doing right now, given what energy costs and how fast the world is changing,” and the quality of that continuous solving *is* its intelligence.** We formalized this, tested it in a controlled simulation with 374 runs, and extracted decision rules that transfer directly to how we should design and operate AI systems.
 
 ---
 
-## The problem with "just make it faster / bigger / smarter"
+## 1. Priors — established ground we build on (and don't claim)
+
+| Established fact | Why it matters here |
+| :--- | :--- |
+| Neurons are sophisticated processors in their own right (dendritic computation; *Science* 2021, “Architectures of neuronal circuits”) | The base unit of any biological scaling story is an already-intelligent cell — not a dumb component. Any architecture that treats the base level as passive starts from the wrong ontology. |
+| Eligibility traces: cells tag recently used paths and gate learning on the tag (established at synapses; Frontiers 2018, bioRxiv 2023) | Local, path-gated learning is real biology. Our claim (N3) extends it to the cytoskeletal scaffold — a specific, testable substrate choice. |
+| Brain circuits are self-similar across scales (minicolumn → lobe; *Sci. Rep.* 2021) | Nesting is how biology actually organizes. Any scaling theory must explain *why quality holds* across those nestings — ours proves it (N4). |
+| Motivation arises from internal states of need (drive theory, 100+ years; Solms 2021 revision ties drive to consciousness and free energy) | The phenomenon we model. The closest competing formalization builds on the predictive/free-energy camp — which is exactly what our experiments test against. |
+| Decoherence bounds rule out sustained quantum computation in warm tissue (Tegmark, *Phys. Rev. E* 2000) | Our claims respect this boundary: one noisy sampling event, never quantum magic. This is what keeps the theory defensible against the standard objection. |
+
+Full sweep with citations and per-claim novelty verdicts: [`docs/11_prior_work_and_refutations.md`](11_prior_work_and_refutations.md).
+
+---
+
+## 2. Hypotheses — what's new, labeled and status-marked
+
+| # | Hypothesis (novel claim) | Status |
+| :---: | :--- | :--- |
+| **N1** | Drive is generated in the intention–execution gap (the body has dynamics the controller cannot determine), not computed and emitted | ⚠️ **Revised**: autonomy is constitutive of novelty (causal PASS); the gap measures *engagement*, not generation (r = −0.793 inversion) |
+| **N2** | A goal-level self-model amplifies drive — silent error correction becomes attributed persistence | ❌ **Fails at current complexity**; survives as a *sized* engineering target with a specified falsifier |
+| **N3** | MAPs on microtubules are a path-propagating eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) — no prior statement found | 🆕 **Novel**; reproduced qualitatively in a runnable digital twin (`digital_maps.py`) |
+| **N4** | Nesting scale invariance: $\alpha_n = \alpha_0$ at every level — proven, not assumed (Lean ring-proof U3.1) | ✅ **Proven** |
+| **N5** | Retrospective evaluation (score your own action against its outcome) vs. predictive (score against a target) is the fundamental loop difference; flat networks lack all three ingredients — *depth in a flat stack is not nesting* | 🆕 **Novel diagnosis**; substrate half corroborated causally (R3) |
+
+---
+
+## 3. Tests — what we actually measured (and the honest scoreboard)
+
+We built a deterministic simulation: 20,000-particle bodies with learning brains that can push but never fully control them. 74 multi-seed primary tasks, ~300 replication runs. Four headline claims:
+
+| Claim | Result | Strategic read |
+| :--- | :--- | :--- |
+| Novelty comes from the body's independence (H3 → N1) | ✅ **Confirmed causally** | You cannot buy generation by tightening control. Autonomy in the substrate is a *feature*, not friction to be eliminated. In AI terms: stochasticity and physical structure in your stack are generative assets. |
+| Struggle drives exploration (H2 → N1) | ⚠️ **Inverted** — r = −0.793 | Systems explore when *succeeding*. Error is a confidence gauge, not an exploration trigger. **Don't design systems that panic-explore under high error; design them to commit under low error and stabilize under high error.** |
+| Self-model amplifies persistence (D1/D2 → N2) | ❌ **Not at this complexity** | Felt persistence requires a goal-level self-representation — we measured the floor below which it doesn't exist. This is now a *sized* engineering target, not a vague aspiration. |
+| Free energy organizes novelty (J1) | ❌ **Rejected** | Not every fashionable unifying theory survives contact with data. We demoted ours by our own pre-registered rule. That discipline is the moat. |
+
+**Also confirmed:** the system's internal state is a near-complete linear readout of its physical body (R² up to 0.996), it tracks the *law* of its physics rather than memorized trajectories, and its intention–execution gap has an irreducible floor no amount of control authority removes.
+
+---
+
+## 4. Meaning — intelligence is a conditional strategy
+
+### The problem with “just make it faster / bigger / smarter”
 
 The default engineering instinct is unidimensional: more compute, more data, more capability. But our formal results show that the *right* mechanism is a **conditional variable**, not a constant:
 
@@ -24,47 +67,25 @@ The default engineering instinct is unidimensional: more compute, more data, mor
 
 The formal result behind the first two rows: there exists a **critical cost threshold $\lambda^*$** (proven in Lean) at which the expensive-but-fast mechanism stops being worth its bill. Below $\lambda^*$, pay for speed. Above it, save. This is not a heuristic — it's a crossover with a formula.
 
-**The strategic error this catches:** running your "fast bus" when energy economics say you should be in exploration mode. The cell that does this starves. The company that does this burns its runway.
+**The strategic error this catches:** running your “fast bus” when energy economics say you should be in exploration mode. The cell that does this starves. The company that does this burns its runway.
 
----
+### Three decision rules you can use this week
 
-## What we actually measured (and the honest scoreboard)
-
-We built a deterministic simulation: 20,000-particle bodies with learning brains that can push but never fully control them. 74 multi-seed primary tasks, ~300 replication runs. Four headline claims:
-
-| Claim | Result | Strategic read |
-| :--- | :--- | :--- |
-| Novelty comes from the body's independence (H3) | ✅ **Confirmed causally** | You cannot buy generation by tightening control. Autonomy in the substrate is a *feature*, not friction to be eliminated. In AI terms: stochasticity and physical structure in your stack are generative assets. |
-| Struggle drives exploration (H2) | ⚠️ **Inverted** — r = −0.793 | Systems explore when *succeeding*. Error is a confidence gauge, not an exploration trigger. **Don't design systems that panic-explore under high error; design them to commit under low error and stabilize under high error.** |
-| Self-model amplifies persistence (D1/D2) | ❌ **Not at this complexity** | Felt persistence requires a goal-level self-representation — we measured the floor below which it doesn't exist. This is now a *sized* engineering target, not a vague aspiration. |
-| Free energy organizes novelty (J1) | ❌ **Rejected** | Not every fashionable unifying theory survives contact with data. We demoted ours by our own pre-registered rule. That discipline is the moat. |
-
-**Also confirmed:** the system's internal state is a near-complete linear readout of its physical body (R² up to 0.996), it tracks the *law* of its physics rather than memorized trajectories, and its intention–execution gap has an irreducible floor no amount of control authority removes.
-
----
-
-## Three decision rules you can use this week
-
-1. **Confidence-gated exploration.** Gate your exploratory spend (R&D bets, architecture experiments, novel data regimes) on *measured confidence*, not on error magnitude. High confidence → allocate slack to novelty. High error → rigid stabilization first. This inverts the common "explore when uncertain" default and is directly implementable as a policy knob.
-
+1. **Confidence-gated exploration.** Gate your exploratory spend (R&D bets, architecture experiments, novel data regimes) on *measured confidence*, not on error magnitude. High confidence → allocate slack to novelty. High error → rigid stabilization first. This inverts the common “explore when uncertain” default and is directly implementable as a policy knob.
 2. **Cost-aware mechanism selection.** Before scaling up any expensive capability, compute your $\lambda^*$: does the benefit differential clear the cost differential at *current* energy/compute prices? If not, you're in diffusion mode — optimize for reach per unit cost, not speed.
-
 3. **Don't over-control the substrate.** Our strongest causal result says that removing a system's independent dynamics removes its generativity while keeping it moving. In practice: preserve stochasticity, physical structure, and autonomy in your pipelines; don't chase zero-variance systems and call it quality. A perfectly controlled system maintains; it does not grow.
 
----
-
-## Why this is defensible work (not another theory blog)
+### Why this is defensible work (not another theory blog)
 
 - **Pre-registered falsification.** Every hypothesis shipped with its disconfirmation condition *before* the runs. Four of fourteen failed or inverted, and we report them as such — including the one that carries the theory's most distinctive content.
+- **Novelty audited against the literature.** A full sweep (doc 11) credits every prior work, ranks refutations by threat, and asserts novelty only for two claims — both shipped with test conditions. The Tegmark decoherence boundary is stated explicitly so the standard objection doesn't apply.
 - **Formal core in Lean 4.** Five theorems proven; seven unit-hierarchy results symbolically verified. The crossover $\lambda^*$, the size threshold $L^*$, and the scale-invariance claim ($\alpha_n = \alpha_0$) are proofs, not pictures.
 - **A clean binary experiment for the biggest open question** (quantum sampling vs. classical computation in biology): two temperatures, one measurement, a 6× predicted difference between models. Cheap to run, decisive if it fires.
 
----
+### The bottom line
 
-## The bottom line
-
-The Allocative Dynamics framework replaces "what is intelligence?" with an operational question: **where in parameter space does drive-like behavior live, and what are the conditions that turn it on?** We have a map of part of that space — with the failures marked as clearly as the successes — and a test protocol for the rest. That map, and the discipline that produced it, is the asset.
+The Allocative Dynamics framework replaces “what is intelligence?” with an operational question: **where in parameter space does drive-like behavior live, and what are the conditions that turn it on?** We have a map of part of that space — with the failures marked as clearly as the successes — and a test protocol for the rest. That map, and the discipline that produced it, is the asset.
 
 ---
 
-*Deeper: [03_academic_theory.md](03_academic_theory.md) (full results) · [04_ml_engineering.md](04_ml_engineering.md) (implementation blueprint).*
+*Deeper: [03_academic_theory.md](03_academic_theory.md) (full results) · [04_ml_engineering.md](04_ml_engineering.md) (implementation blueprint) · [11_prior_work_and_refutations.md](11_prior_work_and_refutations.md) (prior work & novelty audit).*
