@@ -3,6 +3,8 @@
 
 **Current state:** 21 theorems proven (algebraically verified via sympy, partially formalized in Lean). The `admit` gaps in Lean are where future work goes.
 
+> **Staleness notice (2026-12-21):** the Tier 1 admits listed below were largely discharged or restructured during the 2026-12-20/21 repair passes — zero tactic admits remain in `src/`, and some theorem names no longer match. Current ground truth: `formal/AUDIT_LEDGER.md` §1.
+
 ---
 
 ## Tier 1: Complete the Existing Lean Proofs

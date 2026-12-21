@@ -48,7 +48,7 @@ This changes the math from "find where curves cross" to "does this functional eq
 **Why it's true.** Three ingredients combine:
 1. **U3.1 (proven):** $\alpha_n = \alpha_0 > 1$ for all $n$, so the loop runs at every level.
 2. **U4.2 (proven):** $d \cdot k^n \geq d_{\text{self}}(n)$ for all $n$ when $d \geq 1$, so the model has enough capacity to represent itself.
-3. **T4.1 (needs proof):** If the evaluation function $E$ is strictly concave (negative definite Hessian), then $\Phi$ has a unique fixed point that is stable for $\eta < (2-\lambda)/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue of the Hessian. *(Audit fix: earlier line said $2\lambda/\mu_{\max}$ — contradicted the derivation below and `theorems_I_III_proofs.md`.)*
+3. **T4.1 (PROVEN in Lean, restated):** If the evaluation function $E$ is strictly concave (negative definite Hessian) with spectrum bounded from below by $\mu_{\max}$ — i.e. $\sum_i (Hv)_i v_i \ge -\mu_{\max}\lVert v\rVert^2$, automatic for symmetric $H$ — then $\Phi$ has a unique fixed point that is stable for $\eta < (2-\lambda)/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue magnitude of the Hessian. *(Audit fix: earlier line said $2\lambda/\mu_{\max}$ — contradicted the derivation below and `theorems_I_III_proofs.md`. Final-pass note: negative definiteness alone bounds eigenvalues in sign only, never magnitude (e.g. $H=-\mathrm{diag}(10^{-3},10^6)$ is concave yet unstable for every $\eta>0$), so the spectral cap is an explicit hypothesis (`hbound`/`hspec`) in the kernel-checked Lean statement; "stable for all $\eta\in(0,2\lambda)$" was dropped as insufficient.)*
 
 **Proof direction for T4.1.**
 - Write $E(M) = -\frac{1}{2}M^T A M + b^T M$ (quadratic approximation near the optimum)
@@ -62,7 +62,7 @@ This changes the math from "find where curves cross" to "does this functional eq
 
 **Remaining step.** Show that the retrospective evaluation function IS strictly concave in the model variables. This requires specifying $E$ explicitly for a Markov environment. For a Gaussian environment with linear-Gaussian dynamics, $E$ is quadratic and the result follows immediately. For general environments, need a local concavity condition.
 
-**Lean status.** Statement exists in `unit_hierarchy.lean`. The UNIQUE FIXED POINT conjunct is kernel-checked separately (`unique_fixed_point_of_concavity`, M* = 0 via the negative-definite quadratic form); the STABILITY conjunct remains **admitted** — it needs the spectral bound η < (2−λ)/μ_max above, which no current hypothesis supplies. Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`).
+**Lean status.** **Kernel-checked** as of the final repair pass (2026-12-21): `unique_stable_fixed_point` in `unit_hierarchy.lean` proves both conjuncts — unique fixed point M* = 0 (`unique_fixed_point_of_concavity`) and stability |c| < 1 for every real eigenvalue c of the true Jacobian J_Φ = I + ηH − λI, under explicit hypotheses: negative-definite quadratic form (`hconcave`), spectral cap ∑ᵢ(Hv)ᵢ·vᵢ ≥ −μ_max∑ᵢ vᵢ² (`hbound`) and η·μ_max < 2−λ (`hspec`). The file has zero tactic admits. `is_stable` was repaired at definition level (true Jacobian; real-eigenvalue quantification — the old all-ℂ/μ.re-only predicate was unsound). Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`). The modeling-level "remaining step" below — showing E IS strictly concave for general environments — is unchanged and still open.
 
 ---
 

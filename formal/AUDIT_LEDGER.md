@@ -4,14 +4,14 @@
 
 ---
 
-## 1. Lean compilation ground truth (measured 2026-12-21 after repair pass; toolchain v4.15.0)
+## 1. Lean compilation ground truth (re-measured 2026-12-21 after the FINAL repair pass; toolchain v4.15.0)
 
 | File | Errors | Tactic admits | Status |
 |:--|:--:|:--:|:--|
 | `AllocativeDynamics.lean` | 0 | 0 | imports only |
 | `fitness_formal.lean` | 0 | **0** | fully compiles; Theorems A–E stated and proven in restructured form (crossover witness via rpow algebra; N_crit monotonicity via explicit derivative computation). One axiom by design: `spectral_gap_bound_by_entropy` over the opaque `eigenvalue_1` placeholder. |
 | `metabolic_plasticity.lean` | 0 | **0** | fully compiles; M1–M8/P1–P4 + crossover theorems kernel-checked (λ* = ΔU/(γL) constructed explicitly in `metabolic_crossover_exists`). Header documents statement-level hypothesis fixes made during repair. |
-| `unit_hierarchy.lean` | 0 | **1** | fully compiles; the single remaining admit is the T4.1 STABILITY conjunct, marked DEFECT/OPEN in-file (see §6). Since the last measurement: T2.1 restated + proven unconditionally (γ_samp > v/L); fixed-point part of T4.1 kernel-checked as `unique_fixed_point_of_concavity`; T4.3 restated via `RepresentsHierarchy` and proven by dimension counting, threshold formula in `d_self_hierarchy_sum`. U-results and T1.x/T2.2/T2.3/T3.1/T3.3/T4.4/T5.x are kernel-checked; three theorems gained explicit positivity hypotheses during repair (`tau_loop_large_L`, `alpha_unit_large_L`, `max_depth_bound`) — otherwise statements unchanged. |
+| `unit_hierarchy.lean` | 0 | **0** | fully compiles; ZERO tactic admits — the last DEFECT-marked admit (T4.1 STABILITY) is now kernel-checked in restated `unique_stable_fixed_point`: negative definiteness alone bounds eigenvalues in sign only, never magnitude, so the statement carries an explicit spectral cap (`hbound`, supplying μ_max via ∑ᵢ(Hv)ᵢ·vᵢ ≥ −μ_max∑ᵢ vᵢ²) plus η·μ_max < 2−λ (`hspec`) — exactly UNIT_HIERARCHY_PROOFS.md T4.1's binding constraint; `is_stable`/eigenvalue predicate repaired at definition level (true Jacobian I + ηH − λI replacing ηH − λI, and sound real-eigenvalue quantification replacing the old all-ℂ/μ.re-only test that made stability false for any map with a real eigenvalue). Since earlier passes: T2.1 restated + proven unconditionally (γ_samp > v/L); fixed-point part kernel-checked as `unique_fixed_point_of_concavity`; T4.3 restated via `RepresentsHierarchy` and proven by dimension counting, threshold formula in `d_self_hierarchy_sum`. U-results and T1.x/T2.2/T2.3/T3.1/T3.3/T4.4/T5.x are kernel-checked; three theorems gained explicit positivity hypotheses during repair (`tau_loop_large_L`, `alpha_unit_large_L`, `max_depth_bound`) — otherwise statements unchanged. |
 
 Intentional non-tactic placeholders that remain: restatement axioms for A–E in
 `unit_hierarchy.lean` (`lemma_crossover_shifted`, `lemma_Ncrit_antitone_in_v`,
@@ -22,6 +22,18 @@ schematic `self_model_existence` / `consciousness_as_basin`. Do not cite these a
 is now green end-to-end); metabolic_plasticity repaired from 27 errors to zero admits; fitness_formal
 restructured and fully proven (was 14 admits); unit_hierarchy discharged 10 of 12 original
 admits (T2.1 by restatement; T4.1 split into a kernel-checked fixed-point part + an open stability conjunct).
+
+**Final pass log (2026-12-21):** the last admit — T4.1 STABILITY — is discharged; unit_hierarchy now has
+ZERO tactic admits (`lake build` green). Statement-level repairs, each marked in-file:
+(i) `hbound`/`hspec` hypotheses supply the spectral bound η < (2−λ)/μ_max that negative definiteness alone
+cannot (counterexample: H = −diag(10⁻³, 10⁶) is negative definite yet unstable for every η > 0);
+(ii) "stable for η ∈ (0, 2λ)" replaced by the conditional — it was never sufficient;
+(iii) definition-level repair of `is_stable` + eigenvalue predicate: true Jacobian I + ηH − λI
+(matching `self_map` and the docs' J_Φ derivation), and real-eigenvalue quantification (the old
+all-ℂ/μ.re-only test made stability FALSE for any map with a real eigenvalue, so T4.1 was unprovable
+as stated — which is why it had survived earlier passes as an admit).
+What remains open is modeling-level only: showing E IS strictly concave for general environments
+(UNIT_HIERARCHY_PROOFS.md "remaining step") — outside Lean's scope.
 
 **Consequence:** Theorems A–E, the U-results, the M/P-layer claims and T5.x are now machine-checked in
 Lean (per-file notes above); I/III remain paper-proof + sympy-verified (8/8 `theorems_I_III_verify.py`).
@@ -88,14 +100,14 @@ All 15 rows of `unit_hierarchy_verification.py` **re-ran clean this audit** (SIM
 
 ## 6. Open items (status after repair pass, 2026-12-21)
 1. ~~`metabolic_plasticity.lean`: 27 compile errors~~ **DONE** — compiles with zero admits; λ* constructed explicitly.
-2. ~~fitness_formal quick wins + rest~~ **DONE for fitness_formal** (zero tactic admits; A–E proven in restructured form). `unit_hierarchy.lean`: 11 of 12 original admits discharged across three repair passes; only ONE admit remains, DEFECT-marked rather than merely incomplete:
+2. ~~fitness_formal quick wins + rest~~ **DONE for fitness_formal** (zero tactic admits; A–E proven in restructured form). `unit_hierarchy.lean`: 12 of 12 original admits discharged across four repair passes — ZERO tactic admits remain:
    - ~~T2.1 `sampling_vs_computation_regime`~~ **RESOLVED by restatement (2026-12-21)** — original claim was FALSE for d_model ≥ 2; theorem now states and proves the unconditional content γ_crit_sampling > v/L_cell, with a historical note preserving why "always more lenient" fails (needs √d ≤ 1) and pointing to CORRECTED THEOREM (`sample_time_independent_of_L`) for the local-t_sample regime.
-   - **T4.1 `unique_stable_fixed_point`** — PARTIALLY REPAIRED: hypothesis defect fixed (`hconcave` now in sum form ∑ᵢ(Hv)ᵢ·vᵢ < 0; was a pointwise-product mis-elaboration); the UNIQUE FIXED POINT conjunct is kernel-checked separately in `unique_fixed_point_of_concavity` (M* = 0). REMAINING: stability needs the spectral bound η < (2−λ)/μ_max per UNIT_HIERARCHY_PROOFS.md T4.1, and concavity of E for general environments is open in the docs themselves.
+   - ~~T4.1 `unique_stable_fixed_point`~~ **RESOLVED — restated + kernel-checked (2026-12-21 final pass)**. Hypothesis defect fixed earlier (`hconcave` now in sum form ∑ᵢ(Hv)ᵢ·vᵢ < 0; was a pointwise-product mis-elaboration); UNIQUE FIXED POINT conjunct kernel-checked as `unique_fixed_point_of_concavity` (M* = 0). STABILITY: the old statement was unprovable AND false-as-stated — `is_stable` quantified over all μ : ℂ but tested only μ.re (false for any map with a real eigenvalue) and used ηH − λI instead of the true Jacobian I + ηH − λI. Both repaired at definition level; T4.1 restated with explicit spectral hypotheses (`hbound` supplies μ_max, `hspec` imposes η·μ_max < 2−λ = UNIT_HIERARCHY_PROOFS.md's binding constraint) and proven elementarily (no spectral theory needed: any real eigenvector of J_Φ is an eigenvector of H with eigenvalue s = (c+λ−1)/η, so concavity gives c < 1−λ and the cap gives c > −1). Non-vacuous: H = diag(−1,−2), M = 2, η = 0.4, λ = 0.9 satisfies all hypotheses. Concavity of E for general environments remains open at the modeling level (docs' "remaining step"), not in Lean.
    - ~~T4.3 `consciousness_emergence`~~ **RESOLVED by restatement + proof (2026-12-21)** — original RHS `True` made the statement false as written. Now: `RepresentsHierarchy U k n ↔ d_model ≥ d_self(n)`, where RepresentsHierarchy = existence of an injective encoding of each threshold-many representation slot into a distinct model dimension — exactly the docs' own "dimension-counting argument" reading (cf. Theorem 4.2's phrasing). Both directions kernel-checked (pigeonhole via `Fintype.card_le_of_injective`; explicit injection via `Fin.castLE`). Arithmetic core proven separately: threshold = geometric series (`d_self_hierarchy_sum`) and strictly increasing in depth (`d_self_hierarchy_lt_succ`). DESIGN NOTE for review: the bridge from "consciousness exists" to RepresentsHierarchy is an operationalization documented in-file, not a derivation — flag if different predicate semantics are preferred.
 3. ~~lakefile `[[lean_lib]]`~~ **DONE** — stanza added; `lake build` green end-to-end against mathlib v4.15.0.
 4. α*≈3.5: derive from J(α)=f̄·R or delete (done earlier: flagged/removed).
 
 ## 7. Cosmetic / structural notes
 - **Duplicate doc numbering:** two files numbered `05_` (`05_pitch_astera.md`, `05_pitch_general.md`). Left as-is to avoid breaking inbound links; renumber in a future pass if desired.
-- **lakefile.toml** declares `defaultTargets = ["AllocativeDynamics"]` but has no `[[lean_lib]]` stanza, so `lake build AllocativeDynamics` fails with "no target". Either add a lib stanza or keep using `lake env lean <file>`.
+- ~~**lakefile.toml** declares `defaultTargets = ["AllocativeDynamics"]` but has no `[[lean_lib]]` stanza~~ **FIXED (2026-12-21)** — `[[lean_lib]] name = "AllocativeDynamics"` with `srcDir = "src"`, `globs = ["AllocativeDynamics.+"]`; `lake build` is green end-to-end.
 - **Stale `.lean4` references** (files were renamed to `.lean`) fixed across MATHEMATICAL_SUMMARY, PROOF_DIRECTIONS, PROOF_EXPLAINER, UNIT_HIERARCHY_PROOFS, and two Lean headers by this audit.

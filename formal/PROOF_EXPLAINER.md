@@ -4,6 +4,8 @@
 **Companion to:** `fitness_formal.lean` and `metabolic_plasticity.lean`
 **How to read this document:** Each section shows the Lean code, then explains what it says in plain English, then gives the full human-readable proof.
 
+> **Staleness notice (2026-12-21):** this explainer predates the 2026-12-20/21 repair passes; several `admit`s it references have since been proven or discharged, and some theorem names no longer exist in `src/`. Current ground truth: `formal/AUDIT_LEDGER.md` §1.
+
 ---
 
 ## Table of Contents

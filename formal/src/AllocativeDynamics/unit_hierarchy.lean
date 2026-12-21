@@ -11,15 +11,18 @@
       superposition.
 
   The five original theorems (A–E) from fitness_formal.lean become LEMMAS
-  constraining the single unit. AUDIT STATUS (2026-12-21, post-repair pass):
-  fitness_formal.lean now compiles with ZERO admitted declarations; this file retains ONE
-  DEFECT-marked admit (the T4.1 stability conjunct) plus the A–E restatement axioms and
-  schematic placeholders below — do not cite any of them as kernel-checked. Since the last
-  audit: T2.1 was restated and proven unconditionally; the fixed-point part of T4.1 is
-  kernel-checked in `unique_fixed_point_of_concavity`; T4.3 was restated via an explicit
-  representation predicate (`RepresentsHierarchy`) and proven by dimension counting, with
-  the threshold formula itself kernel-checked in `d_self_hierarchy_sum`. The mathematics is
-  established by sympy/numeric verification instead (see formal/AUDIT_LEDGER.md).
+  constraining the single unit. AUDIT STATUS (2026-12-21, final pass): this file now compiles
+  with ZERO tactic admits — the last open item, T4.1's stability conjunct, is kernel-checked in
+  `unique_stable_fixed_point`, restated at statement level to carry the spectral bound that
+  negative definiteness alone cannot supply (see its docstring; AUDIT_LEDGER.md §6). The A–E
+  restatement axioms and schematic placeholders below remain intentional non-tactic stand-ins —
+  do not cite any of them as kernel-checked. Since the last audit: T2.1 was restated and proven
+  unconditionally; `is_stable`/the eigenvalue predicate were repaired (true Jacobian I + ηH − λI,
+  sound real-eigenvalue quantification); T4.3 was restated via an explicit representation
+  predicate (`RepresentsHierarchy`) and proven by dimension counting, with the threshold formula
+  itself kernel-checked in `d_self_hierarchy_sum`. The mathematics is additionally established by
+  sympy/numeric verification (see formal/AUDIT_LEDGER.md). Concavity of E for general environments
+  remains a modeling-level open question in UNIT_HIERARCHY_PROOFS.md — outside this file's scope.
 
   Dependencies:
     - fitness_formal.lean: core parameter definitions, crossover statements
@@ -464,48 +467,41 @@ def self_map (eta lam : ℝ) (grad_E : (Fin d → ℝ) → (Fin d → ℝ)) (M :
 def is_fixed_point (eta lam : ℝ) (grad_E : (Fin d → ℝ) → (Fin d → ℝ)) (M : Fin d → ℝ) :
   Prop := ∀ i, grad_E M i = (lam / eta) * M i
 
-/-- Self-contained eigenvalue predicate for a real linear map `A : (Fin d → ℝ) → (Fin d → ℝ)`.
-    `HasEigenvalueAt A μ` means there is a nonzero real vector `v` with `A v = μ • v`
-    (here `μ` is coerced to the scalar acting on the real vector space). This avoids
-    depending on Mathlib's `IsEigenvalue`, whose module path varies across versions. -/
-def HasEigenvalueAt {d : ℕ} (A : (Fin d → ℝ) → (Fin d → ℝ)) (μ : ℂ) : Prop :=
-  ∃ v : Fin d → ℝ, v ≠ 0 ∧ ∀ i, A v i = (μ.re * v i)
+/-- Real-eigenvalue predicate for a real linear map `A : (Fin d → ℝ) → (Fin d → ℝ)`:
+    `HasRealEigenvalueAt A c` means there is a nonzero REAL vector `v` with `A v = c • v`.
+    This avoids depending on Mathlib's `IsEigenvalue`, whose module path varies across versions.
 
-/-- Stability: the fixed point is attracting iff the Jacobian of Φ at M*
-    has all eigenvalues with |λ_i| < 1.
-    J_Φ = I + η·Hessian(E)|_{M*} - λ·I = η·Hessian(E)|_{M*} - (λ-η)·I
-    (approximately, for small η) -/
+    REPAIR NOTE (2026-12-21): the previous predicate (`HasEigenvalueAt`) quantified over all
+    `μ : ℂ` but only tested `μ.re`, so every complex number with real part equal to a real
+    eigenvalue satisfied it — making stability FALSE for any map possessing a real eigenvalue
+    (take μ = eig + i·t) and T4.1 unprovable as stated. The honest real-eigenvalue version below
+    is exact linear stability whenever the spectrum is entirely real, which holds in the setting
+    of UNIT_HIERARCHY_PROOFS.md T4.1 (H a symmetric Hessian). -/
+def HasRealEigenvalueAt {d : ℕ} (A : (Fin d → ℝ) → (Fin d → ℝ)) (c : ℝ) : Prop :=
+  ∃ v : Fin d → ℝ, v ≠ 0 ∧ ∀ i, A v i = c * v i
+
+/-- Stability: the fixed point of Φ is attracting iff every real eigenvalue of the TRUE Jacobian
+    J_Φ = D(Φ)|_{M*} has absolute value < 1. Linearizing `self_map` (Φ(M) = M + η·∇E(M) − λ·M with
+    ∇E linear, H := D(∇E)):
+      J_Φ x = x + η·H·x − λ·x = (1−λ)·x + η·H·x.
+    With H = −A for A positive definite (eigenvalues μ_i > 0), the eigenvalues of J_Φ are
+    (1−λ) − η·μ_i, so stability is exactly |(1−λ) − η·μ_max| < 1 ⟺ η·μ_max < 2 − λ — the binding
+    constraint derived in UNIT_HIERARCHY_PROOFS.md T4.1.
+
+    REPAIR NOTE (2026-12-21): the previous definition tested the matrix η·H − λ·I, dropping the
+    identity term of D(Φ) = I + η·H − λ·I; its comment's algebra ("= η·H − (λ−η)·I") was also wrong.
+    Fixed to match `self_map` and the docs' derivation. -/
 def is_stable (eta lam : ℝ) (hessian_E : Matrix (Fin d) (Fin d) ℝ) :
   Prop :=
-  ∀ μ : ℂ, -- all eigenvalues of (η·H - λ·I) have |μ| < 1
-    HasEigenvalueAt (fun (x : Fin d → ℝ) =>
-      fun i => eta * (hessian_E.mulVec x) i - lam * x i)
-    μ → Complex.abs μ < 1
-
-/-- THEOREM 4.1: If E is a strictly concave function of M (negative definite
-    Hessian), then the self-map has a UNIQUE fixed point, and it is stable
-    for η ∈ (0, 2λ). -/
-theorem unique_stable_fixed_point (eta lam : ℝ) (H : Matrix (Fin d) (Fin d) ℝ)
-    (heta : 0 < eta ∧ eta < 2 * lam) (hlam : lam > 0)
-    (hconcave : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i < 0) :
-  ∃! Mstar, is_fixed_point eta lam (fun M => fun i => (H.mulVec M) i) Mstar ∧
-    is_stable eta lam H := by
-  -- OPEN — STABILITY conjunct only. REPAIR STATUS (2026-12-21):
-  --   FIXED: `hconcave` previously used `(H.mulVec v) • v`, which elaborated via Pi.instSMul/Pi.instLT
-  --       as a POINTWISE product — NOT negative definiteness; now stated in sum form ∑ᵢ(Hv)ᵢ·vᵢ < 0.
-  --   PROVEN SEPARATELY: the UNIQUE FIXED POINT conjunct is kernel-checked in
-  --       `unique_fixed_point_of_concavity` below (M* = 0 by negative definiteness of the quadratic form).
-  --   STILL OPEN: STABILITY needs a spectral bound absent from the hypotheses — per
-  --       UNIT_HIERARCHY_PROOFS.md T4.1 the binding constraint is η < (2−λ)/μ_max with μ_max the largest
-  --       eigenvalue of −Hessian(E); `hconcave` alone bounds no |eigenvalue| from above, so
-  --       |η·eig(H) − λ| can exceed 1. Also open in the docs themselves: concavity of E for general
-  --       environments ("remaining step"). Do NOT cite as proven; see AUDIT_LEDGER.md §6.
-  admit
+  ∀ c : ℝ, -- every real eigenvalue of J_Φ = I + η·H − λ·I satisfies |c| < 1
+    HasRealEigenvalueAt (fun (x : Fin d → ℝ) =>
+      fun i => x i + eta * (hessian_E.mulVec x) i - lam * x i)
+    c → abs c < 1
 
 /-- THEOREM 4.1a (fixed-point conjunct of T4.1, kernel-checked): under strict concavity in the
     quadratic-form sense (negative-definite Hessian), the linearized self-map has exactly one fixed
-    point, namely M* = 0 — provided λ/η > 0, which holds for η, λ > 0. Stability is NOT claimed here;
-    see `unique_stable_fixed_point` above for what remains open and why. -/
+    point, namely M* = 0 — provided λ/η > 0, which holds for η, λ > 0. Stability is proven
+    separately in `unique_stable_fixed_point` below, under an explicit spectral-bound hypothesis. -/
 theorem unique_fixed_point_of_concavity (eta lam : ℝ) (H : Matrix (Fin d) (Fin d) ℝ)
     (heta : 0 < eta) (hlam : lam > 0)
     (hconcave : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i < 0) :
@@ -533,6 +529,79 @@ theorem unique_fixed_point_of_concavity (eta lam : ℝ) (H : Matrix (Fin d) (Fin
         by_contra hall; push_neg at hall; exact hMne (funext hall)
       exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
     linarith [hsum1, hsum2, hpos]
+
+/-- THEOREM 4.1 (restated + kernel-checked): if E is strictly concave in the quadratic-form sense
+    (negative-definite Hessian, `hconcave`) and its spectrum is bounded from below — there exists M
+    with ∑ᵢ(Hv)ᵢ·vᵢ ≥ −M·∑ᵢ vᵢ² for all v ≠ 0 (`hbound`; for symmetric H this means every eigenvalue
+    μ satisfies μ ≥ −M, so max|eig(H)| ≤ M) — then the self-map has a UNIQUE fixed point (M* = 0)
+    and it is STABLE provided η·M < 2 − λ (`hspec`), i.e. exactly η < (2−λ)/μ_max as
+    UNIT_HIERARCHY_PROOFS.md T4.1 derives.
+
+    REPAIR STATUS (2026-12-21) — this was the file's last `admit`; it is now PROVEN, at the cost of
+    three statement-level repairs:
+      (i)  negative definiteness alone cannot imply stability: it bounds eigenvalues in sign only,
+           never in magnitude (H = −diag(10⁻³, 10⁶) is negative definite yet unstable for every η>0).
+           The missing ingredient — the docs' own binding constraint — is now explicit: `hbound`
+           supplies μ_max and `hspec` imposes η·μ_max < 2 − λ.
+      (ii) the original claim "stable for η ∈ (0, 2λ)" was too strong; it is replaced by the
+           conditional above (for symmetric H with eigenvalues in [−M, 0), hspec is exactly that).
+      (iii) `is_stable`/eigenvalue predicate repaired (see their REPAIR NOTEs): true Jacobian and
+           sound real-eigenvalue quantification. Without those fixes the old theorem was FALSE as
+           stated and unprovable — which is why it had survived earlier repair passes as an admit.
+    The unique-fixed-point conjunct is unchanged (`unique_fixed_point_of_concavity` above). What
+    remains open is modeling-level, not formal: showing E IS strictly concave for general
+    environments (UNIT_HIERARCHY_PROOFS.md "remaining step"). -/
+theorem unique_stable_fixed_point (eta lam M : ℝ) (H : Matrix (Fin d) (Fin d) ℝ)
+    (heta : 0 < eta) (hlam : 0 < lam)
+    (hspec : eta * M < 2 - lam)
+    (hconcave : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i < 0)
+    (hbound : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i ≥ -M * ∑ i, v i ^ 2) :
+    ∃! Mstar, is_fixed_point eta lam (fun M => fun i => (H.mulVec M) i) Mstar ∧
+      is_stable eta lam H := by
+  have hfpt : ∃! Mstar, is_fixed_point eta lam (fun M => fun i => (H.mulVec M) i) Mstar :=
+    unique_fixed_point_of_concavity eta lam H heta hlam hconcave
+  -- Stability: bound every real eigenvalue c of J_Φ = I + η·H − λ·I by |c| < 1.
+  have hstab : is_stable eta lam H := by
+    intro c hc
+    obtain ⟨v, hv0, hveq⟩ := hc
+    have heq' : ∀ i, v i + eta * H.mulVec v i - lam * v i = c * v i := fun i => hveq i
+    -- S = ∑ᵢ vᵢ² = ‖v‖² > 0; the eigenvalue equation rearranges to η·(H·v)ᵢ = (c + λ − 1)·vᵢ.
+    set S := ∑ i, v i ^ 2 with hSdef
+    have hSpos : 0 < S := by
+      obtain ⟨i, hi⟩ : ∃ i, v i ≠ 0 := by
+        by_contra hall; push_neg at hall; exact hv0 (funext hall)
+      exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
+    have heq : ∀ i, eta * H.mulVec v i = (c + lam - 1) * v i := by
+      intro i; linarith [heq' i]
+    -- Multiplying the quadratic form ∑ᵢ(Hv)ᵢ·vᵢ by η gives exactly (c + λ − 1)·S.
+    have hkey : eta * ∑ i, H.mulVec v i * v i = (c + lam - 1) * S := by
+      calc eta * ∑ i, H.mulVec v i * v i
+          = ∑ i, eta * (H.mulVec v i * v i) := by rw [Finset.mul_sum]
+        _ = ∑ i, ((c + lam - 1) * v i) * v i := by
+            apply Finset.sum_congr rfl; intro i _; rw [← mul_assoc, heq i]
+        _ = (c + lam - 1) * ∑ i, v i ^ 2 := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl; intro i _; ring
+        _ = (c + lam - 1) * S := by rw [← hSdef]
+    -- UPPER bound: concavity gives ∑ᵢ(Hv)ᵢ·vᵢ < 0, hence c + λ − 1 < 0 and c < 1 − λ < 1.
+    have hup : c < 1 - lam := by
+      have hneg : eta * ∑ i, H.mulVec v i * v i < 0 := mul_neg_of_pos_of_neg heta (hconcave v hv0)
+      have hX : (c + lam - 1) * S < 0 * S := by rw [zero_mul]; linarith [hkey]
+      have hc' : c + lam - 1 < 0 := lt_of_mul_lt_mul_right hX hSpos.le
+      linarith [hlam]
+    -- LOWER bound: the spectral cap gives ∑ᵢ(Hv)ᵢ·vᵢ ≥ −M·∑ᵢ vᵢ², hence c + λ − 1 ≥ −η·M;
+    -- with η·M < 2 − λ this yields c > −1. Both bounds together give |c| < 1.
+    have hlo : -1 < c := by
+      have hge : -(eta * M) * S ≤ eta * ∑ i, H.mulVec v i * v i := by
+        calc -(eta * M) * S = eta * (-M * S) := by ring
+          _ ≤ eta * ∑ i, H.mulVec v i * v i :=
+            mul_le_mul_of_nonneg_left (by linarith [hbound v hv0]) heta.le
+      have hX : -(eta * M) * S ≤ (c + lam - 1) * S := by linarith [hkey]
+      have hc' : -(eta * M) ≤ c + lam - 1 := le_of_mul_le_mul_right hX hSpos
+      linarith [hspec]
+    exact abs_lt.mpr ⟨hlo, by linarith [hup, hlam]⟩
+  obtain ⟨Mstar, hMstar, huniq⟩ := hfpt
+  exact ⟨Mstar, ⟨hMstar, hstab⟩, fun y hy => huniq y hy.1⟩
 
 /-- THEOREM 4.2 (Self-Representation Threshold):
     A model of dimension d can represent the dynamics of a system with

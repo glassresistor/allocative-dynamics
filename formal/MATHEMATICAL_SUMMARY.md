@@ -2,7 +2,7 @@
 ## Comparative Evolutionary Fitness of Life's Integration Mechanisms
 
 **Date:** 2026-12-11
-**Status (rev. 2026-12-20 audit):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization was **repaired** (2026-12-21 passes): all three files compile with zero tactic admits in fitness_formal and metabolic_plasticity; unit_hierarchy retains ONE DEFECT-marked admit (the T4.1 stability conjunct) pending spectral-bound formalization; since then T2.1 was restated and proven unconditionally, the fixed-point part of T4.1 is kernel-checked (`unique_fixed_point_of_concavity`), and T4.3 was restated via an explicit representation predicate (`RepresentsHierarchy`) and proven by dimension counting. See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
+**Status (rev. 2026-12-21 final pass):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization is now **complete at the tactic level**: all three files compile with ZERO admits. The last open item — T4.1's stability conjunct — is kernel-checked in restated `unique_stable_fixed_point`, which carries the explicit spectral bound η·μ_max < 2−λ that negative definiteness alone cannot supply (see its docstring; `formal/AUDIT_LEDGER.md` §6); `is_stable` was also repaired at definition level (true Jacobian I + ηH − λI, sound real-eigenvalue quantification). What remains open is modeling-level only: showing E IS strictly concave for general environments (`UNIT_HIERARCHY_PROOFS.md`, "remaining step"). See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
 
 ---
 
@@ -109,7 +109,7 @@ theorem my_thm (h : x > 0) : my_def x > 0 := by  -- Theorem + proof
 formal/
   src/AllocativeDynamics/
     fitness_formal.lean         -- C vs B vs A + Theorems A–E restructured (0 admits; 1 design axiom)
-    unit_hierarchy.lean         -- Composite unit + hierarchy (1 DEFECT-marked admit remains)
+    unit_hierarchy.lean         -- Composite unit + hierarchy (0 tactic admits; T4.1 stability kernel-checked under explicit spectral-bound hypothesis)
     metabolic_plasticity.lean   -- Metabolic + plasticity layer (fully proven, 0 admits)
   symbolic_verification.py       -- Sympy verification, original framework
   unit_hierarchy_verification.py-- Sympy verification, hierarchy framework
@@ -140,7 +140,7 @@ theorem diffusion_wall_iff (D tau_env L : Real) (hD : D > 0)
 
 ### What `admit` Means
 
-Several theorems end with `admit`. This means the formal Lean proof is incomplete (missing imports or intermediate lemmas), NOT that the mathematics is wrong. Every `admit`-ed result has a complete computational proof in the corresponding Python file.
+As of the final repair pass (2026-12-21) **no declaration in `src/` ends with `admit`**. Historically several did: an `admit` means the formal Lean proof is incomplete (missing imports or intermediate lemmas), NOT that the mathematics is wrong — every such result had a complete computational proof in the corresponding Python file. The remaining non-tactic placeholders are deliberate design axioms (`lemma_crossover_shifted`, `self_model_existence`, `consciousness_as_basin`, …); see AUDIT_LEDGER.md §1.
 
 ---
 
