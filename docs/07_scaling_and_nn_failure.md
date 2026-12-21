@@ -124,11 +124,11 @@ $$\text{Basin}(M^*) = \{M_0 : \Phi_n^t(M_0)\to M^*\},$$
 is non-empty (open dense) if the fixed point is stable. Its volume sets robustness:
 $$V \;\sim\; \frac{2^d}{|\det J_\Phi|} \;=\; \frac{2^d}{\prod_i |(1-\lambda)-\eta\mu_i|}.$$
 
-**The tension (this is the deep result).** Faster loops (larger $v$, smaller $\tau_{\text{loop}}$) permit a larger learning rate $\eta$ before instability — but a larger $\eta$ **shrinks the basin**. So:
+**The tension (this is the deep result).** Faster loops (larger $v$, smaller $\tau_{\text{loop}}$) permit a larger learning rate $\eta$ before instability — but higher $\eta$ raises tracking variance while lowering lag. So:
 - faster integration → better tracking → higher mean fitness $\bar f$;
-- faster integration → smaller basin → *less robust* self-representation.
+- higher $\eta$ → less lag but more misadjustment noise → *less robust* self-representation.
 
-There is an interior optimum $\eta^*$ maximizing $\bar f(\alpha)\cdot V(\alpha)$ — **not maximum speed, but the speed that best balances adapting fast and keeping a stable self.** This is the "tension theorem" (stated, proof direction specified): evolution should select for robustness-weighted speed, not raw speed.
+The steady-state cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$ — **not maximum speed, but the speed that best balances adapting fast and keeping a stable self.** This is the Tension Theorem (`formal/theorems_I_III_proofs.md` §3): rigorous in the scalar case, numerically verified for $d=2,3,5$; evolution should select for robustness-weighted speed, not raw speed. *(Audit correction: an earlier draft said "a larger $\eta$ shrinks the basin" via $V\sim 2^d/|\det J_\Phi|$ — that direction is false under the correct measure (stronger contraction → *larger* one-step preimage); $2^d/|\det J_\Phi|$ is only a local linearized scale, and robustness is governed by the bias/variance trade-off above.)*
 
 **The Fisher-speed subtlety (Theorem C) sharpens this.** The steady-state mean fitness is *increasing* in $\alpha$:
 $$\bar f(\alpha) = 1 - \frac{c\sigma^2}{1+\alpha^2} \quad (\uparrow),$$

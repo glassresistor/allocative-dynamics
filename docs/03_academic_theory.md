@@ -9,12 +9,12 @@
 
 We develop a structural theory of motivation and self-modeling in embodied systems. The load-bearing claims are formal and clean:
 
-- **Scale invariance.** A single composite unit — `Eval ∘ Sample ∘ Integrate` on a microtubule lattice, already a complete intelligent unit with its own self-model — nested $k^n$ times tracks with *identical* fidelity at every level: the regime parameter is invariant, $\alpha_n = \alpha_0$, because the $k^n$ factor cancels between loop time and environment time. This is **proven in Lean 4** (U3.1), not assumed.
+- **Scale invariance.** A single composite unit — `Eval ∘ Sample ∘ Integrate` on a microtubule lattice, already a complete intelligent unit with its own self-model — nested $k^n$ times tracks with *identical* fidelity at every level: the regime parameter is invariant, $\alpha_n = \alpha_0$, because the $k^n$ factor cancels between loop time and environment time. This is **proven algebraically** (U3.1; ring-checked + sympy) and formalized in Lean *under its explicit premise* that each level's environment timescale scales as $\tau_{\text{env},n} = \tau_{\text{env},0}\,k^n$ — a self-similar-timescale premise whose empirical content is the designated test in docs 05/17. Scale invariance is **necessary but not sufficient** for quality at depth: variable per-level ratios produce a critical depth $n_{\text{crit}}$, and variable condition numbers produce a quality wall (docs 17).
 - **A mechanism with no diffusion wall.** The unit’s tracking degrades only as $\alpha_{\text{unit}} \propto 1/L$, versus diffusion’s $1/L^2$; the size advantage is $\sim 10^4$, and the diffusion wall $L^* = \sqrt{2D\tau} \approx 44.7\,\mu\text{m}$ matches the observed size of single-celled organisms.
 - **A proven metabolic crossover** $\lambda^* > 0$ at which the speed-vs-cost mechanism ranking inverts, and a **falsifiable 6× discriminator** between sampling and computation models at a specified temperature pair.
 - **A verified mechanism.** The MAP eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) is a *traveling* wave; learning is *local* (gated by the trace); and path-gated plasticity solves catastrophic forgetting and model collapse *online*, with no offline consolidation phase (100% vs 30% retention in controlled simulation).
 
-These are supported by five **proven** theorems on comparative mechanism fitness (A–E), seven **symbolically verified** unit-hierarchy results (U1–U7), and two **stated** theorems with proof directions specified (I: self-model existence; III: consciousness as attractor basin).
+These are supported by five theorems on comparative mechanism fitness (A–E: algebraically verified; Lean statements written, proofs partially admitted — see `formal/AUDIT_LEDGER.md`), seven **symbolically verified** unit-hierarchy results (U1–U7), and two theorems with complete paper proofs plus machine-checked algebra and numerics (I: self-model existence; III: basin robustness + the Tension theorem).
 
 We also report, with full honesty, an **earlier large-scale simulation** (*particle-brain*, ~20,000-particle bodies with learning brains; 74 multi-seed tasks, ~300 replications) that **helped pathfind** — it motivated the gap/self-model framing and surfaced a causal “puppet” observation and a striking reversal — but whose noisy, physics-dominated results **did not bear much fruit** as load-bearing evidence. We carry its observations forward as hypotheses to re-test in cleaner settings, not as established results (§6).
 
@@ -54,12 +54,14 @@ The cleanest instance of the separation is within one organism: cerebrum (slow, 
 
 This is the load-bearing result set. Proven in Lean 4 unless marked otherwise.
 
-### 4.1 Comparative mechanism fitness (Theorems A–E, all proven)
+### 4.1 Comparative mechanism fitness (Theorems A–E)
+
+*Evidence status: each result is algebraically verified (sympy) and/or grid-verified; Lean statements in `fitness_formal.lean` now compile with zero admitted placeholders for Theorems A–E (`formal/AUDIT_LEDGER.md` §1, repair pass 2026-12-21); the self-map/consciousness layer retains documented open items (T2.1/T4.1/T4.3). "Proven" below means mathematically established; kernel-checked status per claim is tracked in the ledger.*
 
 | Theorem | Statement | Key formula |
 | :--- | :--- | :--- |
 | **A** (crossover shift) | If thermal noise $\sigma_T$ exceeds a threshold, the size at which Lattice beats Diffusion in *net fitness* exceeds the kinematic crossover $2D/v$ — the fast bus needs extra size to be *useful*, not just faster | $L^* = [\sigma_T(2D)^{3/2}\tau^2/v]^{1/4}$ |
-| **B** (quantum hitting time) | Coherent quantum walk: $T_{hit} = O(\sqrt{N}/t)$ below $\gamma_c$; $\Omega(N^2/4t)$ above — Θ-bounded, numerically verified | $\gamma_c = v_g\sqrt{N}/L$ |
+| **B** (quantum hitting time) | Coherent quantum walk: $T_{hit} = O(\sqrt{N}/t)$ below $\gamma_c$; $\Omega(N^2/4t)$ above — Θ-bounded, numerically verified. For $N=100$, $L=10\,\mu$m, $v_g=10^5$ m/s: $\gamma_c = 10^{11}\,$s$^{-1}$, coherence needed $>10$ ps | $\gamma_c = v_g\sqrt{N}/L$ |
 | **C** (rate hierarchy) | Steady-state mean fitness $\bar{f}(\alpha) = 1 - c\sigma^2/(1+\alpha^2)$ strictly increasing in regime parameter $\alpha$; adaptation time $T_{adapt} = 1/\alpha$ decreasing. Subtlety: Fisher-geometric speed *decreases* with $\alpha$ — the correct rate measure is ceiling × timescale | — |
 | **D** ($N_{crit}$) | Minimum viable population strictly decreasing in integration speed, with finite floor as $v \to \infty$ | $N_{crit}(\alpha) = 2(1+\alpha)/(s_0\Delta q_{max}\cdot\alpha)$ |
 | **E** (phase diagram) | Two continuous boundaries (diffusion wall $L=\sqrt{2D\tau}$; decoherence curve $\gamma = v_g\sqrt{N}/L$), one triple point, three open regions — verified on a 40k-point grid | — |
@@ -75,22 +77,22 @@ $$\alpha_n = \frac{\tau_{env,n}}{\tau_n} = \frac{\tau_{env,0}\,k^n}{\tau_0\,k^n}
 “Same unit at every scale” falls out of the nesting structure rather than being postulated.
 - **U4:** self-representation dimension $(k^n-1)/(k-1)$ with $d_{min} < 1$ for all $k \ge 2$ — the model always has enough capacity to represent itself.
 - **U5:** retrospective bonus $\tfrac{1}{2}\ln(1+\rho^2\,\text{SNR}) > 0$ for correlated environments.
-- **U6.1:** **falsifiable discriminator: a 6× factor difference** between sampling and computation models at a specified temperature pair.
+- **U6.1:** **falsifiable discriminator.** Protocol (script §7): two temperatures where $\gamma$ differs 10×, with $\gamma_1$ below both thresholds and $\gamma_2$ above the computation threshold but below the sampling threshold ($t_s=1$ ps, $\gamma_{crit,comp}=10^{11}$ s⁻¹). Sampling predicts residual advantage $\approx 6\times$ classical at $T_2$ (smooth decay $e^{-\gamma t_s}\sqrt{N}$); computation predicts exactly $1\times$ (advantage vanishes). **The 6× is the ratio of the two models' predictions at $T_2$, not a decay factor.**
 - **U7:** hierarchy spans neuron→organism in 5–7 levels at $k \sim 10$.
 
 ### 4.3 Metabolic layer (proven)
 
 Net utility $U_{net} = U(\alpha) - \lambda \cdot C(L, m)$ with per-mechanism costs (diffusion: constant $\epsilon$; lattice: $\gamma_{cost}\cdot L$; quantum: $\delta_{cost}\cdot$ sampling rate). Proven: a critical scarcity $\lambda^* = [U(\alpha_B) - U(\alpha_C)] / (\gamma_{cost}L - \epsilon) > 0$ at which the mechanism ranking inverts — lattice dominates below, diffusion above.
 
-### 4.4 Self-model existence and robustness (Theorems I & III, stated; proof directions specified)
+### 4.4 Self-model existence and robustness (Theorems I & III — proven on paper; algebra + numerics machine-checked)
 
-**Theorem I (self-model existence).** Let $\mathcal{U}$ have model capacity $d \ge 1$ and hierarchy depth $n$, branching $k \ge 2$. If $\alpha_0 > 1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $M^*$ in the self-representation subspace. Three ingredients combine: U3.1 ($\alpha_n = \alpha_0 > 1$), U4.2 (enough capacity to represent itself), and concavity of evaluation $E$. Quadratic-case stability: with $E(M) = -\tfrac12 M^T A M + b^T M$, $A \succ 0$, the fixed point is unique and stable for
+**Theorem I (self-model existence).** Let $\mathcal{U}$ have model capacity $d \ge 1$ and hierarchy depth $n$, branching $k \ge 2$. If $\alpha_0 > 1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $M^*$ in the self-representation subspace. Three ingredients combine: U3.1 ($\alpha_n = \alpha_0 > 1$), U4.2 (enough capacity to represent itself), and concavity of evaluation $E$ — **assumed, not derived** for general environments (quadratic case is exact; the general-concavity step is the open remainder, flagged in `formal/UNIT_HIERARCHY_PROOFS.md`). Quadratic-case stability: with $E(M) = -\tfrac12 M^T A M + b^T M$, $A \succ 0$, the fixed point is unique and stable for
 $$\eta < \frac{2-\lambda}{\mu_{max}}.$$
 A stable self-map fixed point is a *persistent self*: the system tracks *itself tracking the environment*, and that representation converges — the structural seed of “there is something it is like to be this system.” (Structural claim, not a consciousness claim.)
 
-**Theorem III (robustness).** The basin of attraction of $M^*$ has volume
-$$V \sim \frac{2^d}{|\det J_\Phi|} = \frac{2^d}{\prod_i |(1-\lambda)-\eta\mu_i|}.$$
-Faster loops permit a larger $\eta$ before instability — but a larger $\eta$ *shrinks the basin*. Hence an interior optimum $\eta^*$ maximizing $\bar f(\alpha)\cdot V(\alpha)$: **not maximum speed, but the speed that best balances adapting fast and keeping a stable self.** Evolution should select for robustness-weighted speed, not raw speed.
+**Theorem III (basin robustness).** The basin of attraction of $M^*$ is nonempty and open; its *local linearized scale* — the one-step preimage volume of a unit region — is
+$$V_{\text{local}}(\eta) = \frac{2^d}{|\det J_\Phi(M^*)|} = \frac{2^d}{\prod_i |(1-\lambda)-\eta\mu_i|},$$
+which is an estimate for the true nonlinear basin, not its full measure (global analysis not claimed). **Correction to an earlier draft:** "a larger $\eta$ shrinks the basin" is *false* under this measure — stronger local contraction makes the one-step preimage *larger*. The genuine trade-off is the tracking bias / misadjustment-variance tension: steady-state cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$ (more noise → slower/stabler; more drift → faster/less-lag), rigorous in the scalar case and numerically verified for $d=2,3,5$. Evolution should select for **robustness-weighted speed**, not raw speed (`formal/theorems_I_III_proofs.md`, 8/8 checks).
 
 ---
 

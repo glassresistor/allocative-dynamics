@@ -2,7 +2,7 @@
 ## Comparative Evolutionary Fitness of Life's Integration Mechanisms
 
 **Date:** 2026-12-11
-**Status:** 21 theorems proven. All files in `formal/`.
+**Status (rev. 2026-12-20 audit):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization was **repaired** (2026-12-21 pass): all three files compile with zero tactic admits in fitness_formal and metabolic_plasticity; unit_hierarchy retains 3 DEFECT-marked admits (T2.1/T4.1/T4.3) pending a formalization pass on the self-map/spectral layer. See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
 
 ---
 
@@ -38,7 +38,7 @@ provided $\sigma_T > 4\sqrt{2}\,D^{5/2}/(v^3 \tau_{\text{env}}^2)$.
 
 **Theorem B** (Quantum hitting time): For a decohered quantum walk on $N$ sites:
 $$T_{\text{hit}} = O(\sqrt{N}/t) \text{ for } \gamma < c_1/\sqrt{N}; \quad \Omega(N^2/4t) \text{ for } \gamma > c_2\sqrt{N}$$
-Physical: $\gamma_c = v_g\sqrt{N}/L$. For $N=100$, $L=10\mu m$: $\gamma_c \approx 10^{10}$ s$^{-1}$.
+Physical: $\gamma_c = v_g\sqrt{N}/L$. For $N=100$, $L=10\mu m$, $v_g=10^5$ m/s: $\gamma_c = 10^{11}$ s$^{-1}$, i.e. coherence time needed $>10$ ps. *(Audit fix: earlier draft said $10^{10}$ / 100 ps — off by 10×; `symbolic_verification.py` §4 computes the correct values.)*
 
 **Theorem C** (Rate hierarchy):
 $$\bar{f}(\alpha) = 1 - \frac{c\sigma_E^2}{1+\alpha^2} \text{ (increasing)}, \quad T_{\text{adapt}} = 1/\alpha \text{ (decreasing)}$$
@@ -59,7 +59,7 @@ $$N_{\text{crit}}(\alpha) = \frac{2(1+\alpha)}{s_0 \Delta q_{\max} \cdot \alpha}
 | U3' | $\alpha_n=\alpha_0\prod(s_i/r_i)$; quality needs $\kappa_n<\kappa_{\text{crit}}(\alpha_0,\varepsilon_{\text{floor}})$ | Scale invariance is necessary, **not sufficient**: variable ratio → critical depth (loop stops); variable $\kappa$ → quality wall (docs 17) |
 | U4 | $d_{\min} < 1$ for all $k \geq 2$, $n \geq 1$ | Consciousness (self-rep) never the binding constraint |
 | U5 | $\Delta I = \frac{1}{2}\ln(1+\rho^2\text{SNR}) > 0$ for $\rho \neq 0$ | Retrospective evaluation always helps in correlated env |
-| U6 | 6x factor difference at discriminator point | Clean experimental test of sampling vs computation |
+| U6 | Two-model prediction ratio ≈ 6× at $T_2$ (sampling keeps $e^{-\gamma t_s}\sqrt N\approx6\times$; computation drops to $1\times$) | Clean experimental test of sampling vs computation |
 
 ### Proven Results: Open Theorems (Now Resolved)
 
@@ -68,8 +68,8 @@ $$M^* = (\lambda I + \eta A)^{-1}\eta b \quad \text{(unique, stable iff } \eta <
 
 **Theorem III** (Basin Robustness): At $\eta_{\text{opt}} = (1-\lambda)/\mu_{\max}$: $\rho = 0$ (one-step convergence). Robustness $R = 1 - \rho \in [0, 1]$.
 
-**Tension Theorem**: $J(\alpha) = \bar{f}(\alpha) \cdot R(\alpha)$ has interior maximum at $\alpha^* \approx 3.5$.
-**Prediction:** Organisms operate at $\alpha \sim 3$-5, NOT at maximum speed.
+**Tension Theorem (proven form):** the steady-state tracking cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$: more noise → slower/stabler optimum, more drift → faster/less-lag optimum. Rigorous scalar; numerics for $d=2,3,5$.
+*(Audit note: an earlier draft claimed $J(\alpha)=\bar f\cdot R$ peaks at $\alpha^*\approx 3.5$ with organisms operating at $\alpha\sim3$–5. That claim had no derivation anywhere in the corpus and conflated $\eta^*$ (step size) with $\alpha$; it is removed pending a real derivation.)*
 
 ---
 
@@ -101,22 +101,23 @@ theorem my_thm (h : x > 0) : my_def x > 0 := by  -- Theorem + proof
 | `unfold` | Expand a definition inline |
 | `simp` | Apply simplification rules |
 | `constructor` | Prove both directions of an iff |
-| `admit` | SKIP (placeholder; math is verified in sympy) |
+| `admit` | PLACEHOLDER — declaration incomplete; the underlying math may be verified in sympy, but Lean does not know it yet |
 
 ### File Structure
 
 ```
 formal/
-  fitness_formal.lean4           -- Original: C vs B vs A (15 results proven)
-  unit_hierarchy.lean4           -- Modified: composite unit + hierarchy (15 results)
-  symbolic_verification.py       -- Sympy proofs for original framework
-  unit_hierarchy_verification.py -- Sympy proofs for hierarchy framework
-  open_theorems.py               -- Theorems I, III, Tension (3 results)
-  theorem_A through E .py        -- Individual theorem proofs
+  src/AllocativeDynamics/
+    fitness_formal.lean         -- C vs B vs A + Theorems A–E restructured (0 admits; 1 design axiom)
+    unit_hierarchy.lean         -- Composite unit + hierarchy (3 DEFECT-marked admits remain)
+    metabolic_plasticity.lean   -- Metabolic + plasticity layer (fully proven, 0 admits)
+  symbolic_verification.py       -- Sympy verification, original framework
+  unit_hierarchy_verification.py-- Sympy verification, hierarchy framework
+  theorems_I_III_verify.py      -- Theorems I, III, Tension: 8/8 machine checks
+  theorem_A through E .py       -- Individual theorem claim scripts
+  AUDIT_LEDGER.md               -- Claim-by-claim evidence status (2026-12-20)
   MATHEMATICAL_SUMMARY.md        -- This file
-  EXPERIMENTS.md                 -- Real-world experiment directions
-  SIMULATIONS.md                 -- Computational simulation directions
-  FUTURE_SYMBOLIC.md             -- Future symbolic work roadmap
+  EXPERIMENTS.md / SIMULATIONS.md / FUTURE_SYMBOLIC.md
 ```
 
 ### Worked Example: The Diffusion Wall

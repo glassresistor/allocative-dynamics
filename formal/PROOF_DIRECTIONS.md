@@ -3,7 +3,7 @@
 
 **Status:** ALL 5 MAJOR THEOREMS PROVEN. 15+ supporting results verified symbolically.
 **Files:**
-- `fitness_formal.lean4` — Lean 4 definitions + theorem statements (with proofs where possible)
+- `fitness_formal.lean` — Lean 4 definitions + theorem statements (with proofs where possible)
 - `symbolic_verification.py` — Sympy verification of algebraic core
 - `theorem_E_phase_diagram.py` — Theorem E: phase diagram completeness
 - `theorem_D_ncrit.py` — Theorem D: N_crit monotonicity  

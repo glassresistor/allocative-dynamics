@@ -2,8 +2,8 @@
 ## The Cytoskeletal Loop as Composite Operator with Self-Referential Scaling
 
 **Status:** 15 results verified symbolically. 4 major theorems stated with proof sketches.
-**Files:** `unit_hierarchy.lean4` (definitions + theorems), `unit_hierarchy_verification.py` (sympy)
-**Companion:** `fitness_formal.lean4` + `symbolic_verification.py` (original comparison framework, Theorems A–E)
+**Files:** `unit_hierarchy.lean` (definitions + theorems), `unit_hierarchy_verification.py` (sympy)
+**Companion:** `fitness_formal.lean` + `symbolic_verification.py` (original comparison framework, Theorems A–E)
 
 ---
 
@@ -48,7 +48,7 @@ This changes the math from "find where curves cross" to "does this functional eq
 **Why it's true.** Three ingredients combine:
 1. **U3.1 (proven):** $\alpha_n = \alpha_0 > 1$ for all $n$, so the loop runs at every level.
 2. **U4.2 (proven):** $d \cdot k^n \geq d_{\text{self}}(n)$ for all $n$ when $d \geq 1$, so the model has enough capacity to represent itself.
-3. **T4.1 (needs proof):** If the evaluation function $E$ is strictly concave (negative definite Hessian), then $\Phi$ has a unique fixed point that is stable for $\eta < 2\lambda/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue of the Hessian.
+3. **T4.1 (needs proof):** If the evaluation function $E$ is strictly concave (negative definite Hessian), then $\Phi$ has a unique fixed point that is stable for $\eta < (2-\lambda)/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue of the Hessian. *(Audit fix: earlier line said $2\lambda/\mu_{\max}$ — contradicted the derivation below and `theorems_I_III_proofs.md`.)*
 
 **Proof direction for T4.1.**
 - Write $E(M) = -\frac{1}{2}M^T A M + b^T M$ (quadratic approximation near the optimum)
@@ -62,7 +62,7 @@ This changes the math from "find where curves cross" to "does this functional eq
 
 **Remaining step.** Show that the retrospective evaluation function IS strictly concave in the model variables. This requires specifying $E$ explicitly for a Markov environment. For a Gaussian environment with linear-Gaussian dynamics, $E$ is quadratic and the result follows immediately. For general environments, need a local concavity condition.
 
-**Lean status.** Stated as `NewTheorems.self_model_existence` (axiom).
+**Lean status.** Statement exists in `unit_hierarchy.lean`; proof **admitted** (placeholder) pending the formalization pass. Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`).
 
 ---
 
@@ -104,7 +104,7 @@ The optimal loop speed balances these: fast enough to track the environment, slo
 4. Show $V$ decreases monotonically with $\eta$ (faster learning → smaller basin)
 5. Identify the optimal $\eta^*$ that maximizes fitness × basin volume
 
-**Lean status.** Stated as `NewTheorems.consciousness_as_basin` (axiom).
+**Lean status.** `consciousness_as_basin` in `unit_hierarchy.lean` is an **axiom over a placeholder predicate** (`basin_volume x := x > 0` evaluated at a constant) — it carries no information as written and must be restated over a real spectral definition before any proof obligation is meaningful. Paper-level content: Theorem III in `theorems_I_III_proofs.md` (basin nonempty+open, local scale), machine-checked.
 
 ---
 
@@ -114,11 +114,11 @@ The experimental discriminator is fully specified:
 - **Setup:** Measure adaptation speed in cells at two temperatures where $\gamma$ differs by 10×
 - **Sampling model predicts:** advantage drops by factor $e^{-9\gamma_1 t_s}$ (smooth, partial)
 - **Computation model predicts:** advantage drops to zero if $\gamma_2 > \gamma_{\text{crit,comp}}$ (sharp, complete)
-- **For the specific parameters** ($t_s = 1$ ps, $\gamma_{\text{crit,comp}} = 10^{11}$ s⁻¹): the two models differ by a factor of **6×** at the discriminator point
+- **For the specific parameters** ($t_s = 1$ ps, $\gamma_{\text{crit,comp}} = 10^{11}$ s⁻¹): at the $T_2$ operating point ($\gamma_2 = 5\times10^{11}$ s⁻¹ — above the computation threshold, below the sampling threshold), the two models' predictions differ by a factor of **6.1×** (sampling retains $e^{-0.5}\sqrt{N}\approx6.07$; computation gives exactly $1$). *(Audit clarification: the 6× is the ratio of model predictions at $T_2$, per `unit_hierarchy_verification.py` §7 — not the $e^{-9}$ decay factor, which describes a different regime where both thresholds are crossed.)*
 
 This is a clean, binary experimental test. No further math needed.
 
-**Lean status.** Proven as `NewTheorems.falsifiable_prediction` (exp properties).
+**Lean status.** Statement exists in `unit_hierarchy.lean` (`NewTheorems.falsifiable_prediction`); proof **complete** (exp_pos + exp_lt_one_iff). The numerical discriminator is computed and verified by `unit_hierarchy_verification.py` §7.
 
 ---
 
@@ -127,7 +127,7 @@ This is a clean, binary experimental test. No further math needed.
 | Original | Status | Key Result | Role in Unit Hierarchy |
 |----------|--------|-----------|----------------------|
 | **A** (crossover shift) | ✅ PROVEN | $L^* = [\sigma_T(2D)^{3/2}\tau^2/v]^{1/4}$; requires $\sigma_T > 4\sqrt{2}D^{5/2}/(v^3\tau^2)$ | Minimum size for the unit's lattice stage. Below $L^*$, diffusion suffices; above it, the lattice is necessary. Sets lower bound on unit size. |
-| **B** (quantum hitting time) | ✅ PROVEN | $T_{\text{hit}} = O(\sqrt{N}/t)$ for $\gamma < c_1/\sqrt{N}$; $\Omega(N^2/4t)$ above. Physical: $\gamma_c = v_g\sqrt{N}/L \approx 10^{10}$ s⁻¹ | Upper bound on sampling quality. Above $\gamma_{\text{crit,comp}}$, even the sampling step degrades to random selection. But the SAMPLING threshold ($1/t_s$) is higher, so partial advantage persists. |
+| **B** (quantum hitting time) | ✅ PROVEN | $T_{\text{hit}} = O(\sqrt{N}/t)$ for $\gamma < c_1/\sqrt{N}$; $\Omega(N^2/4t)$ above. Physical: $\gamma_c = v_g\sqrt{N}/L \approx 10^{11}$ s⁻¹ (for $v_g=10^5$ m/s, $N=100$, $L=10\,\mu$m; audit fix — earlier draft said $10^{10}$) | Upper bound on sampling quality. Above $\gamma_{\text{crit,comp}}$, even the sampling step degrades to random selection. But the SAMPLING threshold ($1/t_s$) is higher, so partial advantage persists. |
 | **C** (rate hierarchy) | ✅ PROVEN | $\bar{f}(\alpha) = 1 - c\sigma^2/(1+\alpha^2)$ increasing; $T_{\text{adapt}} = 1/\alpha$ decreasing. Fisher speed $v_F$ DECREASES with $\alpha$ (subtle!) | Becomes: $r_C \leq r_{\text{unit}} \leq r_B + \Delta I_{\text{retro}}$. The "rate hierarchy" holds for steady-state fitness and adaptation time, NOT for instantaneous Fisher speed. The correct combined measure is ceiling × timescale. |
 | **D** ($N_{\text{crit}}$) | ✅ PROVEN | $N_{\text{crit}}(\alpha) = 2(1+\alpha)/(s_0\Delta q_{\max}\cdot\alpha)$; $dN/d\alpha < 0$; limit as $\alpha\to\infty$: $2/(s_0\Delta q_{\max})$ | Minimum population of units per hierarchy level. Constrains branching: need $k \geq N_{\text{crit}}(v)$ per parent. As $v \to \infty$, $N_{\text{crit}} \to 2/(s_0\Delta q_{\max})$ (finite floor). |
 | **E** (phase diagram) | ✅ PROVEN | Two continuous boundaries, one triple point at $(\sqrt{2D\tau},\; v_g\sqrt{N}/\sqrt{2D\tau})$, three open regions. Verified on 40k-point grid. | Combined with U3.1 ($\alpha$ is RG-invariant): if the base level is functional, ALL levels are functional. Phase diagram reduces to single threshold on $L_0$. |

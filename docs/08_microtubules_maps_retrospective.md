@@ -40,7 +40,7 @@ A weight matrix $W$ is a **pure function of training**. Given $W$ and input $x$,
 
 ### 2.1 What MAPs do in the formal model
 
-In the Lean formalization (`metabolic_plasticity.lean4`), the lattice state at each site $i$ has three components:
+In the Lean formalization (`metabolic_plasticity.lean`), the lattice state at each site $i$ has three components:
 
 ```lean
 structure LatticeState (N : ℕ) where

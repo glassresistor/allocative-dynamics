@@ -68,7 +68,7 @@ The default engineering instinct is unidimensional: more compute, more data, mor
 | World stable ($\alpha = \tau_{env}/\tau_{int} \gg 1$) | **Proactive / predictive mode** — plan ahead | Long-horizon planning is affordable |
 | World fast ($\alpha < 1$) | **Reactive mode** — your models are perpetually stale; don't pretend otherwise | Shorten decision loops; stop over-investing in foresight |
 
-The formal result behind the first two rows: there exists a **critical cost threshold $\lambda^*$** (proven in Lean) at which the expensive-but-fast mechanism stops being worth its bill. Below $\lambda^*$, pay for speed. Above it, save. This is not a heuristic — it's a crossover with a formula.
+The formal result behind the first two rows: there exists a **critical cost threshold $\lambda^*$** (proved algebraically; Lean statement written, formalization in progress — see `formal/AUDIT_LEDGER.md`) at which the expensive-but-fast mechanism stops being worth its bill. Below $\lambda^*$, pay for speed. Above it, save. This is not a heuristic — it's a crossover with a formula.
 
 **The strategic error this catches:** running your “fast bus” when energy economics say you should be in exploration mode. The cell that does this starves. The company that does this burns its runway.
 

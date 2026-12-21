@@ -1,7 +1,7 @@
 # Line-by-Line Proof Explainer
 ## Comparative Evolutionary Fitness of Signaling Mechanisms (C, B, A)
 
-**Companion to:** `fitness_formal.lean4` and `metabolic_plasticity.lean4`
+**Companion to:** `fitness_formal.lean` and `metabolic_plasticity.lean`
 **How to read this document:** Each section shows the Lean code, then explains what it says in plain English, then gives the full human-readable proof.
 
 ---
@@ -711,7 +711,7 @@ $$T_C > T_B > T_A$$
 
 ## 13. Metabolic Costs and Net Utility
 
-### The Lean Code (from `metabolic_plasticity.lean4`)
+### The Lean Code (from `metabolic_plasticity.lean`)
 
 ```lean
 structure MetabolicParams where
