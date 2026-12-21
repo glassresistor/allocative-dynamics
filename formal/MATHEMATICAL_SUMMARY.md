@@ -2,7 +2,7 @@
 ## Comparative Evolutionary Fitness of Life's Integration Mechanisms
 
 **Date:** 2026-12-11
-**Status (rev. 2026-12-20 audit):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization was **repaired** (2026-12-21 pass): all three files compile with zero tactic admits in fitness_formal and metabolic_plasticity; unit_hierarchy retains 3 DEFECT-marked admits (T2.1/T4.1/T4.3) pending a formalization pass on the self-map/spectral layer. See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
+**Status (rev. 2026-12-20 audit):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization was **repaired** (2026-12-21 passes): all three files compile with zero tactic admits in fitness_formal and metabolic_plasticity; unit_hierarchy retains 2 DEFECT-marked admits (T4.1 stability conjunct, T4.3) pending a formalization pass on the self-map/spectral layer — T2.1 was restated and proven unconditionally, and the fixed-point part of T4.1 is kernel-checked (`unique_fixed_point_of_concavity`). See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
 
 ---
 
@@ -109,7 +109,7 @@ theorem my_thm (h : x > 0) : my_def x > 0 := by  -- Theorem + proof
 formal/
   src/AllocativeDynamics/
     fitness_formal.lean         -- C vs B vs A + Theorems A–E restructured (0 admits; 1 design axiom)
-    unit_hierarchy.lean         -- Composite unit + hierarchy (3 DEFECT-marked admits remain)
+    unit_hierarchy.lean         -- Composite unit + hierarchy (2 DEFECT-marked admits remain)
     metabolic_plasticity.lean   -- Metabolic + plasticity layer (fully proven, 0 admits)
   symbolic_verification.py       -- Sympy verification, original framework
   unit_hierarchy_verification.py-- Sympy verification, hierarchy framework

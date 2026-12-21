@@ -62,7 +62,7 @@ This changes the math from "find where curves cross" to "does this functional eq
 
 **Remaining step.** Show that the retrospective evaluation function IS strictly concave in the model variables. This requires specifying $E$ explicitly for a Markov environment. For a Gaussian environment with linear-Gaussian dynamics, $E$ is quadratic and the result follows immediately. For general environments, need a local concavity condition.
 
-**Lean status.** Statement exists in `unit_hierarchy.lean`; proof **admitted** (placeholder) pending the formalization pass. Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`).
+**Lean status.** Statement exists in `unit_hierarchy.lean`. The UNIQUE FIXED POINT conjunct is kernel-checked separately (`unique_fixed_point_of_concavity`, M* = 0 via the negative-definite quadratic form); the STABILITY conjunct remains **admitted** — it needs the spectral bound η < (2−λ)/μ_max above, which no current hypothesis supplies. Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`).
 
 ---
 

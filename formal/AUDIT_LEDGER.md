@@ -11,7 +11,7 @@
 | `AllocativeDynamics.lean` | 0 | 0 | imports only |
 | `fitness_formal.lean` | 0 | **0** | fully compiles; Theorems A–E stated and proven in restructured form (crossover witness via rpow algebra; N_crit monotonicity via explicit derivative computation). One axiom by design: `spectral_gap_bound_by_entropy` over the opaque `eigenvalue_1` placeholder. |
 | `metabolic_plasticity.lean` | 0 | **0** | fully compiles; M1–M8/P1–P4 + crossover theorems kernel-checked (λ* = ΔU/(γL) constructed explicitly in `metabolic_crossover_exists`). Header documents statement-level hypothesis fixes made during repair. |
-| `unit_hierarchy.lean` | 0 | **3** | fully compiles; T2.1/T4.1/T4.3 remain admitted, each marked DEFECT/OPEN in-file (see §6). U-results and T1.x/T2.2/T2.3/T3.1/T3.3/T4.4/T5.x are now kernel-checked; three theorems gained explicit positivity hypotheses during repair (`tau_loop_large_L`, `alpha_unit_large_L`, `max_depth_bound`) — otherwise statements unchanged. |
+| `unit_hierarchy.lean` | 0 | **2** | fully compiles; remaining admits are the T4.1 STABILITY conjunct and T4.3, each marked DEFECT/OPEN in-file (see §6). Since the last measurement: T2.1 restated + proven unconditionally (γ_samp > v/L); fixed-point part of T4.1 kernel-checked as `unique_fixed_point_of_concavity`. U-results and T1.x/T2.2/T2.3/T3.1/T3.3/T4.4/T5.x are kernel-checked; three theorems gained explicit positivity hypotheses during repair (`tau_loop_large_L`, `alpha_unit_large_L`, `max_depth_bound`) — otherwise statements unchanged. |
 
 Intentional non-tactic placeholders that remain: restatement axioms for A–E in
 `unit_hierarchy.lean` (`lemma_crossover_shifted`, `lemma_Ncrit_antitone_in_v`,
@@ -20,7 +20,8 @@ schematic `self_model_existence` / `consciousness_as_basin`. Do not cite these a
 
 **Repair pass log (2026-12-20 → 2026-12-21):** lakefile gained a `[[lean_lib]]` stanza (`lake build`
 is now green end-to-end); metabolic_plasticity repaired from 27 errors to zero admits; fitness_formal
-restructured and fully proven (was 14 admits); unit_hierarchy discharged 9 of 12 admits.
+restructured and fully proven (was 14 admits); unit_hierarchy discharged 10 of 12 original
+admits (T2.1 by restatement; T4.1 split into a kernel-checked fixed-point part + an open stability conjunct).
 
 **Consequence:** Theorems A–E, the U-results, the M/P-layer claims and T5.x are now machine-checked in
 Lean (per-file notes above); I/III remain paper-proof + sympy-verified (8/8 `theorems_I_III_verify.py`).
@@ -87,9 +88,9 @@ All 15 rows of `unit_hierarchy_verification.py` **re-ran clean this audit** (SIM
 
 ## 6. Open items (status after repair pass, 2026-12-21)
 1. ~~`metabolic_plasticity.lean`: 27 compile errors~~ **DONE** — compiles with zero admits; λ* constructed explicitly.
-2. ~~fitness_formal quick wins + rest~~ **DONE for fitness_formal** (zero tactic admits; A–E proven in restructured form). `unit_hierarchy.lean`: 9 of 12 admits discharged; the remaining 3 are DEFECT-marked, not merely incomplete:
-   - **T2.1 `sampling_vs_computation_regime`** — FALSE as written for d_model ≥ 2 (from hlocal one only gets γ_samp > v/L; comparing to γ_comp = v√d/L needs √d ≤ 1). Needs a parameter model or restatement; the in-file CORRECTED THEOREM (`sample_time_independent_of_L`) covers the local-t_sample regime.
-   - **T4.1 `unique_stable_fixed_point`** — (i) hypothesis `hconcave` uses `(H.mulVec v) • v`, which elaborates as a POINTWISE product, not negative definiteness (intended: ∑ᵢ(Hv)ᵢ·vᵢ < 0); (ii) stability needs the spectral bound η < (2−λ)/μ_max per UNIT_HIERARCHY_PROOFS.md T4.1; (iii) concavity of E for general environments is open in the docs themselves.
+2. ~~fitness_formal quick wins + rest~~ **DONE for fitness_formal** (zero tactic admits; A–E proven in restructured form). `unit_hierarchy.lean`: 10 of 12 original admits discharged across the two repair passes; the remaining 2 are DEFECT-marked, not merely incomplete:
+   - ~~T2.1 `sampling_vs_computation_regime`~~ **RESOLVED by restatement (2026-12-21)** — original claim was FALSE for d_model ≥ 2; theorem now states and proves the unconditional content γ_crit_sampling > v/L_cell, with a historical note preserving why "always more lenient" fails (needs √d ≤ 1) and pointing to CORRECTED THEOREM (`sample_time_independent_of_L`) for the local-t_sample regime.
+   - **T4.1 `unique_stable_fixed_point`** — PARTIALLY REPAIRED: hypothesis defect fixed (`hconcave` now in sum form ∑ᵢ(Hv)ᵢ·vᵢ < 0; was a pointwise-product mis-elaboration); the UNIQUE FIXED POINT conjunct is kernel-checked separately in `unique_fixed_point_of_concavity` (M* = 0). REMAINING: stability needs the spectral bound η < (2−λ)/μ_max per UNIT_HIERARCHY_PROOFS.md T4.1, and concavity of E for general environments is open in the docs themselves.
    - **T4.3 `consciousness_emergence`** — RHS `True` makes the statement false as written (it would assert d_model ≥ d_self(n) universally). Needs a formalized self-representation predicate + dimension-counting argument before it can be stated honestly.
 3. ~~lakefile `[[lean_lib]]`~~ **DONE** — stanza added; `lake build` green end-to-end against mathlib v4.15.0.
 4. α*≈3.5: derive from J(α)=f̄·R or delete (done earlier: flagged/removed).

@@ -12,11 +12,12 @@
 
   The five original theorems (A–E) from fitness_formal.lean become LEMMAS
   constraining the single unit. AUDIT STATUS (2026-12-21, post-repair pass):
-  fitness_formal.lean now compiles with ZERO admitted declarations; this file
-  still carries admits for T2.1/T4.1/T4.3 plus the A–E restatement axioms below
-  (each marked DEFECT/OPEN — do not cite as kernel-checked results). The
-  mathematics is established by sympy/numeric verification instead (see
-  formal/AUDIT_LEDGER.md for the claim-by-claim evidence map).
+  fitness_formal.lean now compiles with ZERO admitted declarations; this file retains
+  two DEFECT-marked admits (T4.1 stability conjunct; T4.3) plus the A–E restatement
+  axioms and schematic placeholders below — do not cite any of them as kernel-checked.
+  Since the last audit: T2.1 was restated and proven unconditionally, and the fixed-point
+  part of T4.1 is kernel-checked in `unique_fixed_point_of_concavity`. The mathematics is
+  established by sympy/numeric verification instead (see formal/AUDIT_LEDGER.md).
 
   Dependencies:
     - fitness_formal.lean: core parameter definitions, crossover statements
@@ -219,26 +220,25 @@ def gamma_crit_sampling (U : CytoskeletalUnit) : ℝ := 1 / U.t_sample
 def gamma_crit_computation (U : CytoskeletalUnit) : ℝ :=
   U.v_lattice * Real.sqrt (U.d_model : ℝ) / U.L_cell
 
-/-- THEOREM 2.1: The sampling threshold is ALWAYS more lenient than the
-    computation threshold for biologically relevant parameters.
-    γ_crit_sampling >> γ_crit_computation
+/-- THEOREM 2.1 (RESTATED + kernel-checked, 2026-12-21): the sampling threshold always exceeds the
+    per-crossing rate v/L_cell — γ_crit_sampling = 1/t_sample > v/L whenever t_sample < L/v.
 
-    For t_sample ~ 1 ns, L ~ 10 μm, v ~ 10³ m/s, d ~ 100:
-      γ_crit_sampling = 10⁹ s⁻¹
-      γ_crit_computation = 10³·10/10⁻⁵ = 10⁹ s⁻¹
-
-    Wait — these are comparable! The distinction matters when t_sample is set
-    by a LOCAL tunneling event (~ps) rather than the full lattice crossing. -/
+    Historical note: this theorem originally claimed `gamma_crit_sampling U > gamma_crit_computation U`
+    ("ALWAYS more lenient") for all units. That statement is FALSE for d_model ≥ 2: from the locality
+    hypothesis one only gets γ_samp > v/L, while comparing to γ_comp = v·√d_model/L needs √d ≤ 1 — and
+    the original docstring's own numbers (t~1ns, L~10μm, v~10³m/s, d~100) show the two thresholds are
+    comparable at biological parameters. The unconditional content is what is proven here; the regime
+    where sampling is genuinely more lenient is captured by CORRECTED THEOREM below (local t_sample,
+    independent of L). See formal/AUDIT_LEDGER.md §6. -/
 theorem sampling_vs_computation_regime (U : CytoskeletalUnit)
+    (hv : U.v_lattice > 0) (hL : U.L_cell > 0) (ht : U.t_sample > 0)
     (hlocal : U.t_sample < U.L_cell / U.v_lattice) :
-  gamma_crit_sampling U > gamma_crit_computation U := by
-  -- DEFECT — FALSE AS WRITTEN, DO NOT CITE (left admitted so the file typechecks; tracked in
-  -- formal/AUDIT_LEDGER.md). From hlocal we only get γ_samp = 1/t_sample > v/L; comparing with
-  -- γ_comp = v·√d_model/L requires √d ≤ 1, i.e. d_model = 1 — false for the biological regime
-  -- (the docstring's own numbers show the thresholds are comparable there). UNIT_HIERARCHY_PROOFS.md
-  -- lists this ordering under "needs parameter model". The intended content is carried by the
-  -- CORRECTED THEOREM below (sample_time_independent_of_L) plus a local-t_sample regime analysis.
-  admit
+    gamma_crit_sampling U > U.v_lattice / U.L_cell := by
+  unfold gamma_crit_sampling
+  rw [gt_iff_lt, div_lt_div_iff₀ hL ht]
+  -- Goal: v·t < L; from t < L/v (hlocal) with v > 0.
+  have hcleared : U.t_sample * U.v_lattice < U.L_cell := (lt_div_iff₀ hv).mp hlocal
+  linarith [hcleared]
 
 /-- CORRECTED THEOREM 2.1: If the sample time is set by local tunneling
     (t_sample ~ ℏ/ΔE for a single dimer transition, independent of L),
@@ -482,19 +482,52 @@ def is_stable (eta lam : ℝ) (hessian_E : Matrix (Fin d) (Fin d) ℝ) :
     for η ∈ (0, 2λ). -/
 theorem unique_stable_fixed_point (eta lam : ℝ) (H : Matrix (Fin d) (Fin d) ℝ)
     (heta : 0 < eta ∧ eta < 2 * lam) (hlam : lam > 0)
-    (hconcave : ∀ v, v ≠ 0 → (H.mulVec v) • v < 0) :
+    (hconcave : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i < 0) :
   ∃! Mstar, is_fixed_point eta lam (fun M => fun i => (H.mulVec M) i) Mstar ∧
     is_stable eta lam H := by
-  -- OPEN + DEFECTS to fix in the formalization pass (see UNIT_HIERARCHY_PROOFS.md, T4.1):
-  --   (1) `hconcave` as written uses `(H.mulVec v) • v`, which elaborates via Pi.instSMul/Pi.instLT
-  --       as a POINTWISE product compared pointwise with 0 — NOT negative definiteness. The intended
-  --       hypothesis is ∑ᵢ (H·v)ᵢ · vᵢ < 0 for all v ≠ 0.
-  --   (2) Even with the intended concavity, stability needs a spectral bound absent from the
-  --       hypotheses: per UNIT_HIERARCHY_PROOFS.md the binding constraint is η < (2−λ)/μ_max with
-  --       μ_max the largest eigenvalue of −Hessian(E); |η·eig(H) − λ| is otherwise unbounded.
-  --   (3) Concavity of E for general environments is itself open in the docs ("remaining step").
-  -- Left admitted per ledger practice; do NOT cite as proven.
+  -- OPEN — STABILITY conjunct only. REPAIR STATUS (2026-12-21):
+  --   FIXED: `hconcave` previously used `(H.mulVec v) • v`, which elaborated via Pi.instSMul/Pi.instLT
+  --       as a POINTWISE product — NOT negative definiteness; now stated in sum form ∑ᵢ(Hv)ᵢ·vᵢ < 0.
+  --   PROVEN SEPARATELY: the UNIQUE FIXED POINT conjunct is kernel-checked in
+  --       `unique_fixed_point_of_concavity` below (M* = 0 by negative definiteness of the quadratic form).
+  --   STILL OPEN: STABILITY needs a spectral bound absent from the hypotheses — per
+  --       UNIT_HIERARCHY_PROOFS.md T4.1 the binding constraint is η < (2−λ)/μ_max with μ_max the largest
+  --       eigenvalue of −Hessian(E); `hconcave` alone bounds no |eigenvalue| from above, so
+  --       |η·eig(H) − λ| can exceed 1. Also open in the docs themselves: concavity of E for general
+  --       environments ("remaining step"). Do NOT cite as proven; see AUDIT_LEDGER.md §6.
   admit
+
+/-- THEOREM 4.1a (fixed-point conjunct of T4.1, kernel-checked): under strict concavity in the
+    quadratic-form sense (negative-definite Hessian), the linearized self-map has exactly one fixed
+    point, namely M* = 0 — provided λ/η > 0, which holds for η, λ > 0. Stability is NOT claimed here;
+    see `unique_stable_fixed_point` above for what remains open and why. -/
+theorem unique_fixed_point_of_concavity (eta lam : ℝ) (H : Matrix (Fin d) (Fin d) ℝ)
+    (heta : 0 < eta) (hlam : lam > 0)
+    (hconcave : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i < 0) :
+    ∃! Mstar, is_fixed_point eta lam (fun M => fun i => (H.mulVec M) i) Mstar := by
+  refine ⟨(0 : Fin d → ℝ), ?_, ?_⟩
+  · -- 0 is a fixed point: H·0 = 0 = (λ/η)·0.
+    unfold is_fixed_point
+    intro i
+    dsimp only
+    rw [Matrix.mulVec_zero]
+    simp
+  · -- Any fixed point equals 0: if M ≠ 0 the quadratic form ∑ᵢ(Hv)ᵢ·vᵢ is both > 0 and < 0.
+    intro M hM
+    by_contra hMne
+    have hsum1 : ∑ i, (H.mulVec M) i * M i = lam / eta * ∑ i, M i ^ 2 := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      have hMi : (H.mulVec M) i = lam / eta * M i := hM i
+      rw [hMi]; ring
+    have hsum2 : ∑ i, (H.mulVec M) i * M i < 0 := hconcave M hMne
+    have hpos : 0 < lam / eta * ∑ i, M i ^ 2 := by
+      refine mul_pos (div_pos hlam heta) ?_
+      obtain ⟨i, hi⟩ : ∃ i, M i ≠ 0 := by
+        by_contra hall; push_neg at hall; exact hMne (funext hall)
+      exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
+    linarith [hsum1, hsum2, hpos]
 
 /-- THEOREM 4.2 (Self-Representation Threshold):
     A model of dimension d can represent the dynamics of a system with
@@ -765,12 +798,16 @@ end IntegrationWithOriginal
 --   T-II: Scale invariance is a THEOREM, not assumption [ring]
 --   T-IV: Falsifiable prediction (smooth vs sharp)    [exp properties]
 
--- NEEDS PROOF (stated as axioms):
---   T2.1: Sampling vs. computation threshold ordering  [needs parameter model]
---   T4.1: Unique stable fixed point for concave E      [linear algebra]
---   T4.3: Consciousness emergence threshold            [dimension counting]
---   T-I:  Self-model existence (full statement)        [combines T4.1 + T3.1]
---   T-III: Basin volume positive                        [spectral analysis]
+-- OPEN after the 2026-12-21 repair pass:
+--   T4.1 stability conjunct: unique-fixed-point part is kernel-checked in
+--         `unique_fixed_point_of_concavity`; stability needs η < (2−λ)/μ_max spectral bound [linear algebra]
+--   T4.3: Consciousness emergence threshold            [dimension counting; statement is a placeholder — see DEFECT comment]
+--   T-I:  Self-model existence (full statement)        [combines T4.1 + T3.1; axiom over opaque predicates]
+--   T-III: Basin volume positive                        [spectral analysis; schematic axiom]
+
+-- PROVEN since the repair pass:
+--   T2.1 restated: γ_crit_sampling > v/L (unconditional); original "always more lenient" claim was false for d ≥ 2
+--   T4.1a: unique fixed point M* = 0 under negative-definite Hessian [quadratic-form argument]
 
 end Retrospective
 end Hierarchy
