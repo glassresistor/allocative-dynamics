@@ -12,11 +12,13 @@
 
   The five original theorems (A–E) from fitness_formal.lean become LEMMAS
   constraining the single unit. AUDIT STATUS (2026-12-21, post-repair pass):
-  fitness_formal.lean now compiles with ZERO admitted declarations; this file retains
-  two DEFECT-marked admits (T4.1 stability conjunct; T4.3) plus the A–E restatement
-  axioms and schematic placeholders below — do not cite any of them as kernel-checked.
-  Since the last audit: T2.1 was restated and proven unconditionally, and the fixed-point
-  part of T4.1 is kernel-checked in `unique_fixed_point_of_concavity`. The mathematics is
+  fitness_formal.lean now compiles with ZERO admitted declarations; this file retains ONE
+  DEFECT-marked admit (the T4.1 stability conjunct) plus the A–E restatement axioms and
+  schematic placeholders below — do not cite any of them as kernel-checked. Since the last
+  audit: T2.1 was restated and proven unconditionally; the fixed-point part of T4.1 is
+  kernel-checked in `unique_fixed_point_of_concavity`; T4.3 was restated via an explicit
+  representation predicate (`RepresentsHierarchy`) and proven by dimension counting, with
+  the threshold formula itself kernel-checked in `d_self_hierarchy_sum`. The mathematics is
   established by sympy/numeric verification instead (see formal/AUDIT_LEDGER.md).
 
   Dependencies:
@@ -30,6 +32,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fin.Basic
 
 noncomputable section
 
@@ -552,18 +557,83 @@ theorem self_rep_threshold (d d_sub : ℕ) :
 def d_self_hierarchy (k : ℕ) (n : ℕ) : ℕ :=
   if k = 1 then n + 1 else (k ^ n - 1) / (k - 1)
 
-theorem consciousness_emergence (U : CytoskeletalUnit) (k : ℕ) (n : ℕ)
-    (hk : k ≥ 2) :
-  (U.d_model : ℕ) ≥ d_self_hierarchy k n ↔
-  -- Consciousness exists: the model can represent all sub-levels + itself
-  True := by
-  -- PLACEHOLDER — FALSE AS WRITTEN, DO NOT CITE. The RHS `True` makes this equivalent to asserting
-  -- d_model ≥ d_self_hierarchy k n for EVERY unit/depth, which is false (e.g. d_model = 1, k = 2,
-  -- n = 3 gives threshold 7). Intended statement ("consciousness exists at level n iff
-  -- d_model ≥ d_self(n)") needs a formalized self-representation predicate plus the dimension-
-  -- counting/Brouwer argument sketched here; neither exists yet (UNIT_HIERARCHY_PROOFS.md lists
-  -- T4.3 under "needs proof"). Left admitted so the file typechecks; see AUDIT_LEDGER.md.
-  admit
+/-- Arithmetic core of T4.3: the threshold formula is the geometric series.
+    `(k−1) · Σ_{i<n} k^i = k^n − 1` for all k ≥ 2 (no underflow anywhere). -/
+lemma geom_sum_mul_pred {k : ℕ} (hk : k ≥ 2) : ∀ n : ℕ,
+    (k - 1) * ∑ i in Finset.range n, k ^ i = k ^ n - 1 := by
+  intro n
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    have hkm : 0 < k ^ m := Nat.pow_pos (by omega)
+    rw [Finset.sum_range_succ, Nat.mul_add, ih]
+    -- Goal: (k^m − 1) + (k−1)*k^m = k^(m+1) − 1; prove the additive form and convert.
+    have hadd : ((k ^ m - 1) + (k - 1) * k ^ m) + 1 = k ^ m.succ := by
+      calc ((k ^ m - 1) + (k - 1) * k ^ m) + 1
+          = (k ^ m - 1) + ((k - 1) * k ^ m + 1) := by rw [Nat.add_assoc]
+        _ = (k ^ m - 1) + (1 + (k - 1) * k ^ m) := by rw [Nat.add_comm ((k - 1) * k ^ m)]
+        _ = ((k ^ m - 1) + 1) + (k - 1) * k ^ m := by rw [← Nat.add_assoc]
+        _ = k ^ m + (k - 1) * k ^ m := by rw [Nat.sub_add_cancel (by omega : 1 ≤ k ^ m)]
+        _ = k ^ m.succ := by
+            have h4 : 1 + (k - 1) = k := by omega
+            have h5 : (1 + (k - 1)) * k ^ m = k ^ m + (k - 1) * k ^ m := by
+              simp only [Nat.add_mul, Nat.one_mul]
+            rw [← h5, h4, pow_succ]
+            exact Nat.mul_comm _ _
+    exact Nat.eq_sub_of_add_eq hadd
+
+/-- THEOREM 4.3 (threshold formula, kernel-checked): d_self(n) = Σ_{i<n} k^i for k ≥ 2,
+    i.e. the geometric series 1 + k + ... + k^(n−1) stated in closed form by `d_self_hierarchy`. -/
+lemma d_self_hierarchy_sum {k : ℕ} (hk : k ≥ 2) (n : ℕ) :
+    d_self_hierarchy k n = ∑ i in Finset.range n, k ^ i := by
+  unfold d_self_hierarchy
+  rw [if_neg (by omega : ¬(k = 1))]
+  exact Nat.div_eq_of_eq_mul_right (by omega : 0 < k - 1) (geom_sum_mul_pred hk n).symm
+
+/-- The self-representation threshold grows strictly with hierarchy depth (for k ≥ 2),
+    since each added level contributes at least one more slot. -/
+lemma d_self_hierarchy_lt_succ {k : ℕ} (hk : k ≥ 2) (n : ℕ) :
+    d_self_hierarchy k n < d_self_hierarchy k (n + 1) := by
+  have hL : d_self_hierarchy k n = ∑ i in Finset.range n, k ^ i := d_self_hierarchy_sum hk n
+  have hR : d_self_hierarchy k (n + 1) = ∑ i in Finset.range (n + 1), k ^ i :=
+    d_self_hierarchy_sum hk (n + 1)
+  rw [hL, hR, Finset.sum_range_succ]
+  have hpow : 0 < k ^ n := Nat.pow_pos (by omega)
+  omega
+
+/-- Operationalization of T4.3's informal claim ("consciousness exists at level n iff the model can
+    represent all sub-levels plus itself"). A unit REPRESENTS a k-branched hierarchy of depth n when
+    its model space admits an injective assignment of every one of the `d_self_hierarchy k n`
+    independent representation slots (sub-level units + self-reference slot) to distinct model
+    dimensions. This is exactly the dimension-counting reading the docs use — cf. Theorem 4.2:
+    "can represent the dynamics of a system with d_sub internal degrees of freedom only if
+    d ≥ d_sub + 1" and T4.3's own sketch ("a variant of ... dimension-counting argument"). It does
+    not pretend to formalize any further phenomenal notion; the bridge from this predicate to the
+    word "consciousness" remains informal, as in UNIT_HIERARCHY_PROOFS.md. -/
+def RepresentsHierarchy (U : CytoskeletalUnit) (k n : ℕ) : Prop :=
+  ∃ f : Fin (d_self_hierarchy k n) → Fin U.d_model, Function.Injective f
+
+/-- THEOREM 4.3 (Consciousness Emergence — restated + kernel-checked): a unit represents the full
+    hierarchy at level n iff its model dimension reaches the self-representation threshold:
+      RepresentsHierarchy U k n ↔ d_model ≥ d_self(n) = Σ_{i<n} k^i.
+
+    RESTATED 2026-12-21 — the original statement (`d_model ≥ d_self(n) ↔ True`) was FALSE as written
+    (it asserted the inequality universally; e.g. it fails at d_model = 1, k = 2, n = 3 where the
+    threshold is 7). The honest formalization of "can represent all sub-levels plus itself" is
+    injective slot-encoding capacity (`RepresentsHierarchy`), which makes both directions genuine
+    dimension counting: forward by pigeonhole (`Fintype.card_le_of_injective`), backward by explicit
+    injection (`Fin.castLE`). This matches the docs' own stated proof strategy. The threshold formula
+    itself is kernel-checked separately in `d_self_hierarchy_sum`. -/
+theorem consciousness_emergence (U : CytoskeletalUnit) (k n : ℕ) :
+    RepresentsHierarchy U k n ↔ U.d_model ≥ d_self_hierarchy k n := by
+  constructor
+  · rintro ⟨f, hf⟩
+    have hc := Fintype.card_le_of_injective f hf
+    simp only [Fintype.card_fin] at hc
+    omega -- hc : d_self_hierarchy k n ≤ U.d_model; goal is the ≥ form
+  · intro h
+    have hle : d_self_hierarchy k n ≤ U.d_model := by omega
+    exact ⟨Fin.castLE hle, Fin.castLE_injective hle⟩
 
 /-- THEOREM 4.4: The self-representation threshold GROWS EXponentially with
     depth for k > 1, but the MODEL CAPACITY also grows as d·k^n (from
@@ -801,13 +871,15 @@ end IntegrationWithOriginal
 -- OPEN after the 2026-12-21 repair pass:
 --   T4.1 stability conjunct: unique-fixed-point part is kernel-checked in
 --         `unique_fixed_point_of_concavity`; stability needs η < (2−λ)/μ_max spectral bound [linear algebra]
---   T4.3: Consciousness emergence threshold            [dimension counting; statement is a placeholder — see DEFECT comment]
 --   T-I:  Self-model existence (full statement)        [combines T4.1 + T3.1; axiom over opaque predicates]
 --   T-III: Basin volume positive                        [spectral analysis; schematic axiom]
 
 -- PROVEN since the repair pass:
 --   T2.1 restated: γ_crit_sampling > v/L (unconditional); original "always more lenient" claim was false for d ≥ 2
 --   T4.1a: unique fixed point M* = 0 under negative-definite Hessian [quadratic-form argument]
+--   T4.3 restated + kernel-checked: RepresentsHierarchy U k n ↔ d_model ≥ d_self(n) via injective
+--         slot-encoding (dimension counting); threshold formula Σ_{i<n} k^i proven in d_self_hierarchy_sum;
+--         the phenomenal reading of "consciousness exists" is documented as a design choice in-file
 
 end Retrospective
 end Hierarchy

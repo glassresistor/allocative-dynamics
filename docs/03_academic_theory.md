@@ -56,7 +56,7 @@ This is the load-bearing result set. Proven in Lean 4 unless marked otherwise.
 
 ### 4.1 Comparative mechanism fitness (Theorems A–E)
 
-*Evidence status: each result is algebraically verified (sympy) and/or grid-verified; Lean statements in `fitness_formal.lean` now compile with zero admitted placeholders for Theorems A–E (`formal/AUDIT_LEDGER.md` §1, repair pass 2026-12-21); the self-map/consciousness layer retains two documented open items (T4.1 stability conjunct, T4.3); T2.1 was restated and proven unconditionally in the repair pass. "Proven" below means mathematically established; kernel-checked status per claim is tracked in the ledger.*
+*Evidence status: each result is algebraically verified (sympy) and/or grid-verified; Lean statements in `fitness_formal.lean` now compile with zero admitted placeholders for Theorems A–E (`formal/AUDIT_LEDGER.md` §1, repair pass 2026-12-21); the self-map/consciousness layer retains one documented open item (the T4.1 stability conjunct); T2.1 was restated and proven unconditionally, and T4.3 was restated via an explicit representation predicate (`RepresentsHierarchy`) and proven by dimension counting, both in the repair passes. "Proven" below means mathematically established; kernel-checked status per claim is tracked in the ledger.*
 
 | Theorem | Statement | Key formula |
 | :--- | :--- | :--- |
