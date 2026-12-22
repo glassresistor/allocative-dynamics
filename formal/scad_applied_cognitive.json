@@ -1,0 +1,145 @@
+{
+  "params": {
+    "eps_floor": 0.1
+  },
+  "T1": {
+    "tau_loop_s": 0.25,
+    "tau_env_s": 0.3,
+    "alpha": 1.2,
+    "kappa_crit": 1.3440611194371168,
+    "kappa_eff_hypothesis": [
+      8.0,
+      12.0
+    ],
+    "R_range": [
+      0.0558798237866294,
+      0.06862999987898183
+    ]
+  },
+  "T2": {
+    "tau_loop_s": 0.4,
+    "single_thread": {
+      "alpha": 7.5
+    },
+    "concurrency": [
+      {
+        "threads": 1,
+        "tau_env_agg_s": 3.0,
+        "alpha": 7.5,
+        "kappa_crit": 6.565505583775931,
+        "R_at_kc": 0.11347312455166893
+      },
+      {
+        "threads": 2,
+        "tau_env_agg_s": 1.5,
+        "alpha": 3.75,
+        "kappa_crit": 3.358908389293221,
+        "R_at_kc": 0.12597369774644915
+      },
+      {
+        "threads": 4,
+        "tau_env_agg_s": 0.75,
+        "alpha": 1.875,
+        "kappa_crit": 1.8283120800220463,
+        "R_at_kc": 0.12516314295400605
+      },
+      {
+        "threads": 8,
+        "tau_env_agg_s": 0.375,
+        "alpha": 0.9375,
+        "kappa_crit": 1.1876323274914247,
+        "R_at_kc": 0.0
+      }
+    ]
+  },
+  "T3": {
+    "tau_loop_s": 45.0,
+    "tau_env_s": 300.0,
+    "alpha": 6.666666666666667,
+    "kappa_crit": 5.848043592805362,
+    "kappa_eff_hypothesis": [
+      2.0,
+      4.0
+    ],
+    "R_range": [
+      0.10659614688511392,
+      0.12436687915555772
+    ]
+  },
+  "ranking": {
+    "reading \u2014 early decoding": {
+      "alpha": 1.2,
+      "R": 0.0558798237866294
+    },
+    "bow & arrow": {
+      "alpha": 1.25,
+      "R": 0.078
+    },
+    "balance (walk)": {
+      "alpha": 2.0,
+      "R": 0.107
+    },
+    "swallow gate": {
+      "alpha": 3.0,
+      "R": 0.111
+    },
+    "juggling 2 threads": {
+      "alpha": 3.75,
+      "R": 0.12597369774644915
+    },
+    "chess (intermediate)": {
+      "alpha": 6.666666666666667,
+      "R": 0.10659614688511392
+    },
+    "single conversation": {
+      "alpha": 7.5,
+      "R": 0.11604285553822939
+    },
+    "whale breathing": {
+      "alpha": 15.0,
+      "R": 0.116
+    },
+    "catching (ball)": {
+      "alpha": 15.0,
+      "R": 0.093
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "forward_claim": "F2 sub-skill order & decoding duration",
+      "held_out": "Held out: phonemic awareness typically preschool-early grade 1; formal decoding grades 1-2 (~age 6-7); fluent automaticity by end of grade 2/3 (~age 8).",
+      "check": "MATCH on order and on 'decoding is the multi-year phase' \u2014 tight alpha + high kappa predicts slow online learning, exactly what early reading instruction looks like."
+    },
+    {
+      "id": "C2",
+      "forward_claim": "F5-A neural-substrate floor for reading onset",
+      "held_out": "Held out: children with phonological-processing deficits show persistent decoding difficulty despite intensive intervention; yet dyslexic adults/older children improve substantially.",
+      "check": "HYBRID confirmed: a real un-practicable developmental window exists (A), but it is softer than muscle \u2014 the floor deforms under sustained targeted training."
+    },
+    {
+      "id": "C3",
+      "forward_claim": "F3b sustainable concurrency ~2-3 demanding threads",
+      "held_out": "Held out: divided-attention research and heavy-media-multitasker findings show performance degradation with concurrent demands, real switch costs of hundreds of ms, and no large practice gains in switching ability.",
+      "check": "BAND MATCHES (~2-4 threads before collapse); exact ceiling is rate-dependent \u2014 robust qualitatively, NOT constant-independent quantitatively."
+    },
+    {
+      "id": "C4",
+      "forward_claim": "F4 chess: W2 model building, no critical-period floor for basic play",
+      "held_out": "Held out: basic chess competence can be acquired at any age; rating grows steadily over years of study; elite pattern recognition requires massive deliberate practice (~10k hours); fluid-speed ceilings appear later in life.",
+      "check": "MATCH on W2-dominance and absence of an onset critical period; the late-life decline nuance belongs to a different ceiling (fluid capacity), not W3-as-growth."
+    },
+    {
+      "id": "C5",
+      "forward_claim": "F1b reading decoding slower per-trial than ball catching",
+      "held_out": "Held out: children catch a thrown ball within months by age ~5-6; word-level decoding typically takes years of instruction.",
+      "check": "DIRECTION MATCHES (alpha 1.2 vs 15, kappa_crit 1.34 vs huge headroom); practice volume differs \u2014 consistent but not a controlled test."
+    }
+  ],
+  "verdict": {
+    "ranking_holds_for_cognition": true,
+    "W3_verdict": "A-hybrid: developmental substrate floor (reading onset window) + fixed adult capacity ceiling (WM/switching); B rejected \u2014 both tasks show un-practicable floors",
+    "W4_mapping": "clean for fixation commitment in reading (all-or-nothing per word, deadline = fixation duration); SOFT/gradable for conversation turn deadlines",
+    "framework_gap": "self-paced deliberative work (writing) has no exogenous event clock \u2014 alpha framing degenerates"
+  }
+}
