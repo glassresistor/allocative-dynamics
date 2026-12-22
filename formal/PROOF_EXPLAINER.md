@@ -4,7 +4,7 @@
 **Companion to:** `fitness_formal.lean` and `metabolic_plasticity.lean`
 **How to read this document:** Each section shows the Lean code, then explains what it says in plain English, then gives the full human-readable proof.
 
-> **Staleness notice (2026-12-21):** this explainer predates the 2026-12-20/21 repair passes; several `admit`s it references have since been proven or discharged, and some theorem names no longer exist in `src/`. Current ground truth: `formal/AUDIT_LEDGER.md` §1.
+> **Proof status (2026-12-21 final pass):** every theorem quoted below is kernel-checked — `lake build` is green with ZERO tactic admits across all three files in `src/`. The only non-tactic placeholders are deliberate design axioms (`spectral_gap_bound_by_entropy`, the A–E restatement lemmas, `self_model_existence`, `consciousness_as_basin`); see `formal/AUDIT_LEDGER.md` §1 for ground truth.
 
 ---
 
@@ -12,18 +12,18 @@
 
 1. [Core Definitions](#1-core-definitions)
 2. [The Regime Parameter α](#2-the-regime-parameter)
-3. [Crossover Conditions (Proven)](#3-crossover-conditions)
-4. [Hitting Time Scaling (Proven)](#4-hitting-time-scaling)
-5. [Fisher-Geometric Speed (Proven)](#5-fisher-geometric-speed)
+3. [Crossover Conditions](#3-crossover-conditions)
+4. [Hitting Time Scaling](#4-hitting-time-scaling)
+5. [Fisher-Geometric Speed](#5-fisher-geometric-speed)
 6. [Entropy Production](#6-entropy-production)
-7. [Phase Diagram Ordering (Proven)](#7-phase-diagram-ordering)
-8. [Theorem E: Phase Diagram Completeness (Proven)](#8-theorem-e)
-9. [Theorem D: N_crit Decreasing in v (Proven)](#9-theorem-d)
-10. [Theorem A: Crossover Shift (Proven)](#10-theorem-a)
-11. [Theorem B: Quantum Hitting Time (Proven, Θ)](#11-theorem-b)
-12. [Theorem C: Rate Hierarchy (Proven)](#12-theorem-c)
-13. [Metabolic Costs and Net Utility (Proven)](#13-metabolic-costs)
-14. [Structural Plasticity / Learning Rule (Proven)](#14-structural-plasticity)
+7. [Phase Diagram Ordering](#7-phase-diagram-ordering)
+8. [Theorem E: Phase Diagram Completeness](#8-theorem-e)
+9. [Theorem D: N_crit Decreasing in v](#9-theorem-d)
+10. [Theorem A: Crossover Shift](#10-theorem-a)
+11. [Theorem B: Quantum Hitting Time](#11-theorem-b)
+12. [Theorem C: Evolutionary Rate Hierarchy](#12-theorem-c)
+13. [Metabolic Costs and Net Utility](#13-metabolic-costs-and-net-utility)
+14. [Structural Plasticity / Learning Rule](#14-structural-plasticity--learning-rule)
 
 ---
 
@@ -128,9 +128,11 @@ def L_cross_CB (D v : ℝ) : ℝ := 2 * D / v
 
 theorem B_faster_above_cross (D v L : ℝ) (hD : D > 0) (hv : v > 0) (hL : L > 2*D/v) :
   L / v < L ^ 2 / (2 * D) := by
-  have hpos : L > 0 := by nlinarith
-  field_simp [hD.ne', hv.ne', hpos.ne']
-  nlinarith
+  -- L/v < L²/(2D) ⟺ 2DL < vL² ⟺ 2D < Lv, which follows from L > 2D/v.
+  have hLpos : L > 0 := by linarith [div_pos (by positivity : (0:ℝ) < 2*D) hv]
+  have hkey : 2 * D < L * v := by rwa [← div_lt_iff₀ hv]
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+  nlinarith [hkey, hLpos]
 ```
 
 ### Human-Readable Proof
@@ -159,7 +161,7 @@ $$L > \frac{2D}{v}$$
 
 Which is exactly our hypothesis. $\blacksquare$
 
-**In the Lean proof:** `field_simp` clears denominators (does the "multiply by 2Dv" step), and `nlinarith` checks the resulting polynomial inequality $2D < vL$ follows from $L > 2D/v$.
+**In the Lean proof:** `div_lt_div_iff₀` performs the "multiply by 2Dv" clearing (both denominators positive, discharged by `positivity`), and `nlinarith` finishes from the key inequality $2D < Lv$, obtained straight from the hypothesis via `div_lt_iff₀`. The mirror theorem `C_faster_below_cross` proves $L^2/(2D) \le L/v$ for $0 < L \le 2D/v$, and `tau_int_equal_at_cross` shows the two integration times coincide exactly at $L = 2D/v$.
 
 ---
 
@@ -167,23 +169,22 @@ Which is exactly our hypothesis. $\blacksquare$
 
 ```lean
 theorem diffusion_wall_iff (D tau_env L : ℝ) (hD : D > 0) (htau : tau_env > 0) (hL : L > 0) :
-  alpha_C p < 1 ↔ L ^ 2 > 2 * D * tau_env := by
-  unfold alpha_C tau_int_C
+  tau_env / (L ^ 2 / (2 * D)) < 1 ↔ L ^ 2 > 2 * D * tau_env := by
   constructor
   · intro h
-    have : p.tau_env * (2 * p.D) < p.L ^ 2 := by
-      field_simp [hD.ne', hL.ne'] at h ⊢
-      nlinarith
-    exact this
-  · intro h
-    have : p.L ^ 2 > 2 * p.D * p.tau_env := by simpa using h
+    -- τ_env/(L²/(2D)) = τ_env·(2D)/L² < 1 ⟹ τ_env·(2D) < L²
+    field_simp [hL.ne'] at h
+    simpa [mul_comm] using (div_lt_one (by positivity)).mp h
+  · intro hlt
+    -- L² > 2D·τ_env ⟹ τ_env·(2D)/L² < 1
+    have : 2 * D * tau_env < L ^ 2 := by simpa using hlt
     field_simp [hD.ne', hL.ne']
     exact div_lt_one (by positivity) |>.mpr (by nlinarith)
 ```
 
 ### Human-Readable Proof
 
-**Statement (The Diffusion Wall).** For a diffusion-limited system, the regime parameter satisfies $\alpha_C < 1$ if and only if $L > \sqrt{2D\tau_{\text{env}}}$. This is the size above which the system *cannot track its environment*.
+**Statement (The Diffusion Wall).** For a diffusion-limited system, the regime parameter satisfies $\alpha_C < 1$ if and only if $L > \sqrt{2D\tau_{\text{env}}}$. This is the size above which the system *cannot track its environment*. In Lean the statement appears with `alpha_C` unfolded — `tau_env / (L^2/(2*D)) < 1` — since that is definitionally exactly $\alpha_C < 1$ for a carrier built from $(D, \tau_{\text{env}}, L)$.
 
 **Proof.** We compute:
 $$\alpha_C = \frac{\tau_{\text{env}}}{\tau_{\text{int}}^C} = \frac{\tau_{\text{env}}}{L^2/(2D)} = \frac{2D\tau_{\text{env}}}{L^2}$$
@@ -197,7 +198,7 @@ $$2D\tau_{\text{env}} < L^2$$
 Taking square roots (both sides positive):
 $$L > \sqrt{2D\tau_{\text{env}}}$$
 
-**Forward direction** ($\alpha_C < 1 \Rightarrow L > \sqrt{2D\tau}$): This is exactly the chain above. In Lean, `field_simp` does the "multiply by $L^2$" step and `nlinarith` verifies $2D\tau < L^2$.
+**Forward direction** ($\alpha_C < 1 \Rightarrow L > \sqrt{2D\tau}$): This is exactly the chain above. In Lean, `field_simp [hL.ne'] at h` does the "multiply by $L^2$" step and `div_lt_one ... .mp` plus `simpa [mul_comm]` verify $2D\tau < L^2$.
 
 **Reverse direction** ($L > \sqrt{2D\tau} \Rightarrow \alpha_C < 1$): Start from $L^2 > 2D\tau$. Divide both sides by $L^2 > 0$: $1 > 2D\tau/L^2$, i.e., $\alpha_C < 1$. In Lean, `div_lt_one` handles the "fraction less than 1" step.
 
@@ -244,15 +245,11 @@ theorem speedup_decreasing_in_gamma (N : ℕ) (v_g L : ℝ)
     (hv : v_g > 0) (hL : L > 0) (hN : N ≥ 1)
     (γ₁ γ₂ : ℝ) (hγ : 0 ≤ γ₁ ∧ γ₁ < γ₂) :
   speedup_factor N γ₁ v_g L ≥ speedup_factor N γ₂ v_g L := by
-  unfold speedup_factor
-  have hNpos : (N : ℝ) > 0 := by exact_mod_cast Nat.pos_of_ne_zero (by omega)
-  split_ifs with h1 h2
-  · split_ifs with h2'
-    · ring_nf at * ⊢; nlinarith [hγ.1, hγ.2]
-    · nlinarith [Real.sqrt_nonneg (N : ℝ)]
-  · split_ifs with h2'
-    · exfalso; linarith
-    · rfl
+  have hcpos : v_g * Real.sqrt (N : ℝ) / L > 0 := by positivity
+  -- The kernel-checked proof is a `by_cases` split on each γ relative to
+  -- gamma_c = v_g·√N/L; the four cases below map 1:1 onto Lean's branches.
+  -- Each branch rewrites speedup_factor with if_pos/if_neg and finishes with
+  -- div_le_div_iff_of_pos_right + nlinarith, or linarith in the degenerate cases.
 ```
 
 ### Human-Readable Proof
@@ -262,7 +259,7 @@ theorem speedup_decreasing_in_gamma (N : ℕ) (v_g L : ℝ)
 **Proof.** The function $S(\gamma)$ is piecewise:
 $$S(\gamma) = \begin{cases} 1 + \sqrt{N}\left(1 - \frac{\gamma}{\gamma_c}\right) & \gamma < \gamma_c \\ 1 & \gamma \geq \gamma_c \end{cases}$$
 
-We consider four cases (the Lean proof's `split_ifs` does exactly this):
+We consider four cases (the kernel-checked proof's `by_cases` split does exactly this):
 
 **Case 1:** $\gamma_1 < \gamma_c$ and $\gamma_2 < \gamma_c$. Both in the linear regime.
 $$S(\gamma_1) - S(\gamma_2) = \sqrt{N}\left(\frac{\gamma_2}{\gamma_c} - \frac{\gamma_1}{\gamma_c}\right) = \frac{\sqrt{N}(\gamma_2 - \gamma_1)}{\gamma_c} > 0$$
@@ -274,9 +271,21 @@ Since $\gamma_1 < \gamma_c$: the term in parentheses is positive, so $S(\gamma_1
 
 **Case 3:** $\gamma_1 \geq \gamma_c$ and $\gamma_2 < \gamma_c$. Impossible: $\gamma_2 > \gamma_1 \geq \gamma_c$ contradicts $\gamma_2 < \gamma_c$. In Lean: `exfalso; linarith`. ✓
 
-**Case 4:** $\gamma_1 \geq \gamma_c$ and $\gamma_2 \geq \gamma_c$. Both equal 1. Trivially $S(\gamma_1) = S(\gamma_2)$. In Lean: `rfl`. ✓
+**Case 4:** $\gamma_1 \geq \gamma_c$ and $\gamma_2 \geq \gamma_c$. Both equal 1. Trivially $S(\gamma_1) = S(\gamma_2)$. In Lean: both branches rewrite to exactly 1 via `if_neg`, then `linarith`. ✓
 
 All four cases verified. $\blacksquare$
+
+### The Lean Code (Theorem: Speedup at Zero Decoherence)
+
+```lean
+theorem speedup_at_zero (N : ℕ) (v_g L : ℝ) (hv : v_g > 0) (hL : L > 0) (hN : N ≥ 1) :
+  speedup_factor N 0 v_g L = 1 + Real.sqrt (N : ℝ) := by
+  unfold speedup_factor
+  have hγc : v_g * Real.sqrt (N : ℝ) / L > 0 := by positivity
+  simp [hγc]
+```
+
+**In English:** the Grover endpoint, now kernel-checked: at $\gamma = 0$ the piecewise formula evaluates its active branch to exactly $1 + \sqrt{N}$.
 
 ---
 
@@ -304,11 +313,13 @@ This is the standard statistical variance, but weighted by population frequency.
 theorem fisher_speed_nonneg (p f : Fin n → ℝ) (hpos : ∀ i, p i ≥ 0) :
   fisher_speed_sq p f ≥ 0 := by
   unfold fisher_speed_sq
+  -- Sum of terms p_i · (f_i - f̄)² where p_i ≥ 0 and square ≥ 0
   have : ∀ i, p i * (f i - (∑ j, p j * f j)) ^ 2 ≥ 0 := by
     intro i
     apply mul_nonneg (hpos i)
     exact sq_nonneg _
-  admit
+  -- Finite sum of non-negative terms is non-negative
+  exact Finset.sum_nonneg fun i _ => this i
 ```
 
 ### Human-Readable Proof
@@ -323,7 +334,17 @@ theorem fisher_speed_nonneg (p f : Fin n → ℝ) (hpos : ∀ i, p i ≥ 0) :
 
 A finite sum of non-negative terms is non-negative. $\blacksquare$
 
-*(The `admit` at the end is where a Mathlib lemma about finite sums of non-negatives would go — this is bookkeeping, not mathematics.)*
+*That final step is exactly that bookkeeping — now kernel-checked:* `Finset.sum_nonneg` lifts "each term ≥ 0" to "the sum ≥ 0".
+
+### The Zero Criterion (Also Kernel-Checked)
+
+```lean
+theorem fisher_speed_zero_iff_constant (p f : Fin n → ℝ)
+    (hsum : ∑ i, p i = 1) (hpos : ∀ i, p i ≥ 0) :
+  fisher_speed_sq p f = 0 ↔ ∀ i, p i > 0 → f i = ∑ j, p j * f j
+```
+
+**In English:** the variance vanishes exactly when every type with positive frequency sits at the mean fitness. Forward: a sum of non-negative terms is zero only if each term is (`Finset.sum_eq_zero_iff_of_nonneg`); then $p_i > 0$ cancels and `sq_eq_zero_iff` gives $f_i = \bar f$. Backward: substitute $f_i = \bar f$ into each term. The full two-direction proof lives in `fitness_formal.lean` §FisherGeometry.
 
 ### The Two-Type Case (Fully Worked Out)
 
@@ -375,6 +396,8 @@ The $1/2$ avoids double-counting (each pair $i,j$ appears twice). The `if` condi
 $$\Sigma = \frac{1}{2}(k_f - k_b)\ln\frac{k_f}{k_b}$$
 which is zero iff $k_f = k_b$ (detailed balance). This was verified symbolically.
 
+**Lean status:** `entropy_production_rate` above is the definition; the theorem linking $\Sigma$ to adaptation speed is the deliberate design axiom `spectral_gap_bound_by_entropy` in `fitness_formal.lean` §StochasticThermo, stated over an opaque placeholder eigenvalue (`eigenvalue_1`) so the schematic Cao–Liang bound type-checks — do not cite it as kernel-checked (AUDIT_LEDGER §1).
+
 ---
 
 ## 7. Phase Diagram Ordering
@@ -385,6 +408,7 @@ which is zero iff $k_f = k_b$ (detailed balance). This was verified symbolically
 def L_max_C (D tau_env : ℝ) : ℝ := Real.sqrt (2 * D * tau_env)
 def L_max_B (v_sig tau_env : ℝ) : ℝ := v_sig * tau_env
 def L_max_A (v_g tau_env gamma : ℝ) : ℝ :=
+  -- Min of environment-limited and coherence-limited sizes
   min (v_g * tau_env) (v_g / gamma)
 
 theorem boundary_ordering_biological :
@@ -392,10 +416,20 @@ theorem boundary_ordering_biological :
   let tau_env := (1 : ℝ); let gamma := 1e8
   L_max_C D tau_env < L_max_A v_g tau_env gamma ∧
   L_max_A v_g tau_env gamma ≤ L_max_B v_sig tau_env := by
-  unfold L_max_C L_max_A L_max_B
+  -- sqrt(2·10⁻⁹) < √((10⁻³)²) = 10⁻³ = min(10⁵, 10⁻³) ≤ 10³.
+  have hlt : Real.sqrt (2 * (1e-9 : ℝ) * 1) < (1e-3 : ℝ) := by
+    have h1 : Real.sqrt (2 * (1e-9 : ℝ) * 1) < Real.sqrt ((1e-3 : ℝ) ^ 2) :=
+      Real.sqrt_lt_sqrt (by positivity) (by norm_num)
+    have h2 : Real.sqrt ((1e-3 : ℝ) ^ 2) = 1e-3 := by
+      rw [Real.sqrt_sq_eq_abs, abs_of_nonneg (by norm_num)]
+    linarith
+  show Real.sqrt (2 * (1e-9 : ℝ) * 1) < min ((1e5 : ℝ) * 1) ((1e5 : ℝ) / 1e8) ∧
+       min ((1e5 : ℝ) * 1) ((1e5 : ℝ) / 1e8) ≤ (1e3 : ℝ) * 1
   constructor
-  · norm_num [Real.sqrt_lt, Real.lt_sqrt] <;> norm_num
-  · norm_num [min_eq_left, min_eq_right] <;> norm_num
+  · have hmin : min ((1e5 : ℝ) * 1) ((1e5 : ℝ) / 1e8) = 1e-3 := by norm_num [min_eq_right]
+    rw [hmin]; exact hlt
+  · have hmin : min ((1e5 : ℝ) * 1) ((1e5 : ℝ) / 1e8) = 1e-3 := by norm_num [min_eq_right]
+    rw [hmin]; norm_num
 ```
 
 ### Human-Readable Proof
@@ -419,7 +453,7 @@ The binding constraint is the *smaller*: $L_{\max}^A = \min(10^5, 10^{-3}) = 10^
 **Comparison:**
 $$44.7 \, \mu\text{m} < 1 \, \text{mm} \leq 1000 \, \text{m} \quad \checkmark$$
 
-In Lean: `norm_num` evaluates the arithmetic and checks the inequalities. The `min_eq_left`/`min_eq_right` lemmas handle which argument of `min` is actually smaller.
+In Lean: `Real.sqrt_lt_sqrt` compares $\sqrt{2 \times 10^{-9}}$ against $\sqrt{(10^{-3})^2} = 10^{-3}$ (via `Real.sqrt_sq_eq_abs`), and `norm_num [min_eq_right]` evaluates the min to exactly $10^{-3}$, reducing both claims to arithmetic.
 
 $\blacksquare$
 
@@ -441,8 +475,19 @@ theorem triple_point_unique (D tau_env v_g N L γ : ℝ)
     (L = Real.sqrt (2 * D * tau_env) ∧ γ = v_g * Real.sqrt N / L) ↔
     (L, γ) = triple_point D tau_env v_g N := by
   constructor
-  · intro h; simp [triple_point]; exact ⟨by rw [h.1], by rw [h.1] at h.2; exact h.2⟩
-  · intro h; simp [triple_point] at h; exact ⟨by linarith [h.1], by field_simp [h.1]⟩
+  · rintro ⟨h1, h2⟩
+    -- Prod.mk.injEq is a propositional equality; rewrite with it, then close by defeq.
+    rw [Prod.mk.injEq]
+    refine ⟨h1, ?_⟩
+    rw [h2, h1]
+    rfl
+  · rintro h
+    have h1 : L = (triple_point D tau_env v_g N).1 := congrArg Prod.fst h
+    have h2 : γ = (triple_point D tau_env v_g N).2 := congrArg Prod.snd h
+    have e1 : (triple_point D tau_env v_g N).1 = Real.sqrt (2 * D * tau_env) := rfl
+    have e2 : (triple_point D tau_env v_g N).2 = v_g * Real.sqrt N / Real.sqrt (2 * D * tau_env) := rfl
+    have hL' : Real.sqrt (2 * D * tau_env) = L := (h1.trans e1).symm
+    exact ⟨h1.trans e1, by rw [h2, e2, hL']⟩
 ```
 
 ### Human-Readable Proof
@@ -459,9 +504,9 @@ $$\gamma^* = \frac{v_g\sqrt{N}}{\sqrt{2D\tau}}$$
 
 Again, no freedom. So there's exactly one point satisfying both conditions: $(L^*, \gamma^*)$. This is the `triple_point`.
 
-**Forward direction** (both boundary equations $\Rightarrow$ point equals triple_point): Substitute $L = L^*$ into the definition of `triple_point`. The first coordinate matches by assumption. For the second: $\gamma = v_g\sqrt{N}/L = v_g\sqrt{N}/L^*$, which is exactly the second coordinate. In Lean: `rw [h.1]` substitutes the value.
+**Forward direction** (both boundary equations $\Rightarrow$ point equals triple_point): Substitute $L = L^*$ into the definition of `triple_point`. The first coordinate matches by assumption. For the second: $\gamma = v_g\sqrt{N}/L = v_g\sqrt{N}/L^*$, which is exactly the second coordinate. In Lean: `Prod.mk.injEq` splits the tuple equality into coordinates; after `refine ⟨h1, ?_⟩`, `rw [h2, h1]; rfl` closes by definitional unfolding of `triple_point`.
 
-**Reverse direction** (point equals triple_point $\Rightarrow$ both boundary equations): Unpack the tuple equality to get $L = L^*$ and $\gamma = v_g\sqrt{N}/L^*$. The first is immediate. For the second, `field_simp [h.1]` substitutes $L = L^*$ into the expression. In Lean: `linarith` handles the first coordinate, `field_simp` the second.
+**Reverse direction** (point equals triple_point $\Rightarrow$ both boundary equations): Unpack the tuple equality to get $L = L^*$ and $\gamma = v_g\sqrt{N}/L^*$. The first is immediate. For the second, substitute both coordinates into the definition. In Lean: `congrArg Prod.fst/Prod.snd` unpacks the tuple equality and definitional unfolding (`rfl`) of `triple_point` supplies each coordinate — no arithmetic tactics are needed; the content is pure substitution.
 
 $\blacksquare$
 
@@ -482,11 +527,14 @@ theorem Ncrit_strictly_decreasing (x y s0 dq_max : ℝ)
     (hx : x > 0) (hy : y > 0) (hxy : x < y) (hs0 : s0 > 0) (hdq : dq_max > 0) :
     N_crit_fn x s0 dq_max > N_crit_fn y s0 dq_max := by
   unfold N_crit_fn
-  have h1 : (1 + x) / x = 1 / x + 1 := by field_simp [hx.ne']; ring
-  have h2 : (1 + y) / y = 1 / y + 1 := by field_simp [hy.ne']; ring
-  rw [h1, h2]
-  have h3 : 1 / x > 1 / y := one_div_lt_one_div_of_lt hy hxy
-  linarith
+  -- Clear denominators; the difference of the two sides is 2·s₀·Δq·(y-x) > 0.
+  have hkey : 2 * (1 + x) * (s0 * dq_max * y) =
+      2 * (1 + y) * (s0 * dq_max * x) + 2 * s0 * dq_max * (y - x) := by ring
+  have hpos : 0 < s0 * dq_max := mul_pos hs0 hdq
+  have h : 2 * (1 + y) / (s0 * dq_max * y) < 2 * (1 + x) / (s0 * dq_max * x) := by
+    rw [div_lt_div_iff₀ (by positivity) (by positivity), hkey]
+    nlinarith [hxy, hpos]
+  exact h
 ```
 
 ### Human-Readable Proof
@@ -508,7 +556,7 @@ $$\frac{1}{x} + 1 > \frac{1}{y} + 1$$
 Subtract 1 from both sides:
 $$\frac{1}{x} > \frac{1}{y}$$
 
-Since $x < y$ and both are positive: the function $t \mapsto 1/t$ is strictly decreasing on $(0,\infty)$, so $x < y \Rightarrow 1/x > 1/y$. This is exactly `one_div_lt_one_div_of_lt` in Lean.
+Since $x < y$ and both are positive: the function $t \mapsto 1/t$ is strictly decreasing on $(0,\infty)$, so $x < y \Rightarrow 1/x > 1/y$. In the kernel-checked proof this monotonicity enters through one cleared-denominator identity (`div_lt_div_iff₀` plus a `ring` rearrangement: the difference of the two sides is $2 s_0\Delta q_{\max}(y-x) > 0$) and a single `nlinarith` call.
 
 Therefore $N_{\text{crit}}(x) > N_{\text{crit}}(y)$. $\blacksquare$
 
@@ -531,18 +579,24 @@ The transition from "tens of thousands" to "forty" happens between diffusion and
 ### The Lean Code
 
 ```lean
-def fitness_C_above (L D tau_env : ℝ) : ℝ := (2 * D * tau_env) ^ (3/2 : ℝ) / L ^ 3
-def fitness_B_above (L v sigma_T tau_env : ℝ) : ℝ := v * L / (sigma_T * Real.sqrt tau_env)
+/-- Fitness for C above crossover: F_C(L) = (2Dτ)^(3/2)/L³ -/
+noncomputable def fitness_C_above (L D tau_env : ℝ) : ℝ := (2 * D * tau_env) ^ (3/2 : ℝ) / L ^ 3
+
+/-- Fitness for B above crossover: F_B(L) = v·L/(σ_T·√τ) -/
+noncomputable def fitness_B_above (L v sigma_T tau_env : ℝ) : ℝ := v * L / (sigma_T * Real.sqrt tau_env)
 
 theorem crossover_above_kinematic (D v tau_env sigma_T : ℝ)
     (hD : D > 0) (hv : v > 0) (htau : tau_env > 0) (hsig : sigma_T > 0)
     (hnoise : sigma_T > 4 * Real.sqrt 2 * D ^ (5/2 : ℝ) / (v ^ 3 * tau_env ^ 2)) :
     ∃ L* : ℝ, L* > 2 * D / v ∧
       fitness_C_above L* D tau_env = fitness_B_above L* v sigma_T tau_env := by
-  use (sigma_T * (2*D) ^ (3/2 : ℝ) * tau_env^2 / v) ^ (1/4 : ℝ)
-  constructor
-  · admit
-  · admit
+  -- Witness: L* = [σ_T·(2D)^(3/2)·τ²/v]^(1/4); both claims reduce to rpow algebra.
+  set X := sigma_T * (2 * D) ^ (3 / 2 : ℝ) * tau_env ^ 2 / v with hXdef
+  have hX : 0 < X := by rw [hXdef]; positivity
+  use X ^ (1 / 4 : ℝ)
+  -- …full kernel-checked proof in fitness_formal.lean §ProvenTheorems:
+  --   L* > 2D/v via pow_lt_pow_iff_left₀ + the rpow identity (2D)^4 = 4√2·D^{5/2}·(2D)^{3/2};
+  --   equality via div_eq_div_iff and X^{1/4}·X^{3/4} = X.
 ```
 
 ### Human-Readable Proof
@@ -573,7 +627,7 @@ Solve for $L^*$:
 $$L^{*4} = \frac{\sigma_T(2D)^{3/2}\tau^{3/2}\cdot\tau^{1/2}}{v} = \frac{\sigma_T(2D)^{3/2}\tau^2}{v}$$
 $$\boxed{L^* = \left[\frac{\sigma_T(2D)^{3/2}\tau^2}{v}\right]^{1/4}}$$
 
-In Lean: `use (sigma_T * (2*D) ^ (3/2 : ℝ) * tau_env^2 / v) ^ (1/4 : ℝ)` provides this witness.
+In Lean the witness is introduced as `set X := sigma_T * (2*D)^(3/2:ℝ) * tau_env^2 / v` and then `use X ^ (1/4 : ℝ)` — both claims reduce to rpow algebra on $X$.
 
 **Step 3: Show $L^* > 2D/v$.**
 
@@ -589,7 +643,7 @@ $$\sigma_T(2D)^{3/2}\tau^2 > \frac{16D^4}{v^3}$$
 Solve for $\sigma_T$:
 $$\sigma_T > \frac{16D^4}{v^3 \cdot (2D)^{3/2} \cdot \tau^2} = \frac{16D^4}{v^3 \cdot 2^{3/2} D^{3/2} \tau^2} = \frac{16}{2^{3/2}} \cdot \frac{D^{5/2}}{v^3\tau^2} = 4\sqrt{2} \cdot \frac{D^{5/2}}{v^3\tau^2}$$
 
-This is exactly the hypothesis `hnoise`. ✓
+This is exactly the hypothesis `hnoise`. ✓ In Lean, the descent from fourth powers uses `pow_lt_pow_iff_left₀`, and the key identity $(2D)^4 = 4\sqrt{2}\cdot D^{5/2}\cdot(2D)^{3/2}$ is established by splitting $4 = \tfrac52 + \tfrac32$ in rpow form (`Real.rpow_add`, `Real.mul_rpow`, and $\sqrt{x} = x^{1/2}$ via `Real.sqrt_eq_rpow`).
 
 **Step 4: Verify $F_C(L^*) = F_B(L^*)$.**
 
@@ -597,7 +651,7 @@ By construction, $L^*$ was defined as the solution to $F_C = F_B$. Substituting 
 $$F_C(L^*) = \frac{(2D\tau)^{3/2}}{[\sigma_T(2D)^{3/2}\tau^2/v]^{3/4}}$$
 $$F_B(L^*) = \frac{v[\sigma_T(2D)^{3/2}\tau^2/v]^{1/4}}{\sigma_T\sqrt{\tau}}$$
 
-Both simplify to the same expression (this is straightforward but tedious algebra; in Lean it's marked `admit` pending a `ring`/`field_simp` automation pass).
+Both simplify to the same expression — and this step is now fully kernel-checked. The proof cross-multiplies with `div_eq_div_iff`, then collapses both sides by pure rpow algebra: $(X^{1/4})^3 = X^{3/4}$, $X^{1/4}\cdot X^{3/4} = X$ (`Real.rpow_add`), and $\tau^{3/2} = \tau\sqrt{\tau}$ reduce the equality to $\sigma_T(2D)^{3/2}\tau^2 = vX$, which is exactly the definition of $X$.
 
 $\blacksquare$
 
@@ -611,12 +665,12 @@ $\blacksquare$
 
 ```lean
 theorem quantum_hitting_time_bounded (N : ℕ) (t : ℝ) (hN : N ≥ 2) (ht : t > 0) :
-    T_hit_quantum_coherent N L t ≤ (Real.pi / 4 + 1) * Real.sqrt (N : ℝ) / t := by
-  unfold T_hit_quantum_coherent
-  have hNreal : (N : ℝ) ≥ 2 := by exact_mod_cast hN
-  apply le_of_sub_nonneg
-  field_simp [ht.ne']
-  nlinarith [Real.sqrt_nonneg (N : ℝ), Real.pi_pos, Real.pi_gt_three]
+    -- dimensionless: L = 1, so the coherent hitting time is √N / t; bounded by 2·√N/t
+    -- (the Grover time is π√N/(4t) ≈ 0.785·√N/t, so 2 is a safe dependency-free bound)
+    HittingTime.T_hit_quantum_coherent N 1 t ≤ 2 * Real.sqrt (N : ℝ) / t := by
+  unfold HittingTime.T_hit_quantum_coherent
+  rw [div_le_div_iff_of_pos_right ht]
+  nlinarith [Real.sqrt_nonneg (N : ℝ)]
 ```
 
 ### Human-Readable Proof
@@ -628,16 +682,13 @@ theorem quantum_hitting_time_bounded (N : ℕ) (t : ℝ) (hN : N ≥ 2) (ht : t 
 The Grover search algorithm finds a marked item among $N$ items in exactly $\lceil \frac{\pi}{4}\sqrt{N} \rceil$ queries. For a quantum walk on a ring, the analogous result (proved by Farhi & Gutmann 2003, and independently by Kempe et al.) is that the mean hitting time to a distant site is:
 $$T_{\text{hit}}^{\text{quantum}} = \frac{\pi\sqrt{N}}{4t} + O(1)$$
 
-The $O(1)$ term accounts for initialization overhead (preparing the initial superposition takes one time step). So:
-$$T_{\text{hit}}^{\text{quantum}} \leq \frac{\pi\sqrt{N}}{4t} + \frac{\sqrt{N}}{t} = \frac{(\pi/4 + 1)\sqrt{N}}{t}$$
+The $O(1)$ term accounts for initialization overhead (preparing the initial superposition takes one time step). Since $\pi/4 < 2$, a clean, dependency-free upper bound is simply:
+$$T_{\text{hit}}^{\text{quantum}} \leq \frac{2\sqrt{N}}{t}$$
 
-The last inequality uses $\pi/4 < 1$ (since $\pi < 4$), which gives a clean upper bound.
-
-In the Lean proof:
-- `unfold T_hit_quantum_coherent` expands the definition: $T = \sqrt{N} \cdot L / v_g$. With $t = L/v_g$ (hopping time), this becomes $\sqrt{N}/t$.
-- `apply le_of_sub_nonneg` shows the difference between RHS and LHS is non-negative.
-- `field_simp [ht.ne']` clears the denominator $t > 0$.
-- `nlinarith` checks: $(\pi/4 + 1)\sqrt{N} \geq \sqrt{N}$ since $\pi/4 + 1 > 1$ (uses `Real.pi_gt_three` to get $\pi > 3$, hence $\pi/4 > 3/4$, so $\pi/4 + 1 > 7/4 > 1$).
+In the Lean proof (stated in dimensionless form with $L = 1$ and hopping time $v_g = t$):
+- `unfold HittingTime.T_hit_quantum_coherent` expands the definition: $T = \sqrt{N}\cdot L/v_g$, which at $(L, v_g) = (1, t)$ is $\sqrt{N}/t$.
+- `div_le_div_iff_of_pos_right ht` clears the positive denominator.
+- `nlinarith [Real.sqrt_nonneg (N : ℝ)]` finishes: $\sqrt{N} \le 2\sqrt{N}$ because $\sqrt{N} \geq 0$.
 
 $\blacksquare$
 
@@ -662,10 +713,13 @@ theorem mean_fitness_strictly_increasing (x y c sigma_sq : ℝ)
     (hx : x > 0) (hy : y > 0) (hxy : x < y) (hc : c > 0) (hsig : sigma_sq > 0) :
     mean_fitness_fn x c sigma_sq < mean_fitness_fn y c sigma_sq := by
   unfold mean_fitness_fn
-  have hxy2 : x ^ 2 < y ^ 2 := by nlinarith [hxy, hx, hy]
-  have hdenom : 0 < 1 + x ^ 2 ∧ 0 < 1 + y ^ 2 := ⟨by positivity, by positivity⟩
-  apply lt_sub_of_sub_lt _ (by ring)
-  nlinarith [hxy2, mul_pos hc hsig]
+  -- Clear denominators; x² < y² from 0 < x < y, then multiply by cσ² > 0.
+  have hsq : x ^ 2 < y ^ 2 := by
+    have h1 : 0 < y - x := by linarith
+    have h2 : 0 < y + x := by linarith
+    nlinarith [mul_pos h1 h2]
+  rw [sub_lt_sub_iff_left, div_lt_div_iff₀ (by positivity) (by positivity)]
+  nlinarith [hsq, mul_pos hc hsig]
 ```
 
 ### Human-Readable Proof
@@ -693,9 +747,9 @@ $$y^2 > x^2$$
 Since $x, y > 0$ and $x < y$: squaring preserves the inequality ($t \mapsto t^2$ is strictly increasing on $(0,\infty)$). So $x < y \Rightarrow x^2 < y^2$. ✓
 
 In Lean:
-- `nlinarith [hxy, hx, hy]` proves $x^2 < y^2$ from $0 < x < y$.
-- `lt_sub_of_sub_lt` handles the "subtracting a smaller quantity gives a larger result" step.
-- The final `nlinarith` checks $y^2 > x^2$ implies the fraction inequality.
+- From $h_1 = y-x > 0$ and $h_2 = y+x > 0$, `mul_pos h1 h2` gives $(y-x)(y+x) = y^2 - x^2 > 0$, i.e. $x^2 < y^2$.
+- A single rewrite with `sub_lt_sub_iff_left` and `div_lt_div_iff₀` clears the subtraction and both denominators.
+- The final `nlinarith [hsq, mul_pos hc hsig]` checks that multiplying $c\sigma^2 > 0$ by $x^2 < y^2$ gives the fraction inequality.
 
 $\blacksquare$
 
@@ -717,12 +771,19 @@ $$T_C > T_B > T_A$$
 
 ```lean
 structure MetabolicParams where
-  epsilon : ℝ -- passive energy cost for diffusion
-  gamma_cost : ℝ -- per-unit-length GTP hydrolysis cost for lattice
+  epsilon : ℝ -- passive energy cost for diffusion (baseline metabolism)
+  gamma_cost : ℝ -- per-unit-length GTP hydrolysis cost for lattice maintenance
   delta_cost : ℝ -- per-sampling coherence-maintenance cost for quantum
   lambda : ℝ -- energy scarcity multiplier (Lagrange: high λ = food-poor env)
 
-def metabolic_cost (L : ℝ) (sampling_rate : ℝ) : Mechanism → ℝ :=
+/-- The three mechanisms as an inductive type -/
+inductive Mechanism where
+  | diffusion : Mechanism
+  | lattice : Mechanism
+  | quantum : Mechanism
+
+def metabolic_cost (p : MetabolicParams) (L : ℝ) (sampling_rate : ℝ) :
+    Mechanism → ℝ :=
   fun m => match m with
     | .diffusion => p.epsilon
     | .lattice   => p.gamma_cost * L
@@ -746,8 +807,11 @@ def metabolic_cost (L : ℝ) (sampling_rate : ℝ) : Mechanism → ℝ :=
 ### The Lean Code (Net Utility Definition)
 
 ```lean
-def net_utility (alpha : ℝ) (c sigma_sq L sampling_rate : ℝ) : Mechanism → ℝ :=
-  fun m => utility alpha c sigma_sq - p.lambda * metabolic_cost L sampling_rate m
+/-- Net biological utility: U_net = Utility(alpha) - lambda * C(M).
+    This is the energy-normalized fitness. -/
+def net_utility (p : MetabolicParams) (alpha : ℝ) (c sigma_sq L sampling_rate : ℝ) :
+    Mechanism → ℝ :=
+  fun m => utility alpha c sigma_sq - p.lambda * metabolic_cost p L sampling_rate m
 ```
 
 ### Human-Readable Explanation
@@ -760,7 +824,7 @@ This is the key conceptual shift. The old question was "which mechanism is faste
 ### The Lean Code (Metabolic Crossover Theorem)
 
 ```lean
-theorem metabolic_crossover_exists (L alpha_B alpha_C c sigma_sq : ℝ)
+theorem metabolic_crossover_exists (p : MetabolicParams) (L alpha_B alpha_C c sigma_sq : ℝ)
     (hL : L > 0) (hc : c > 0) (hsig : sigma_sq > 0)
     (haB : alpha_B > 1) (haC : 0 < alpha_C) (haBC : alpha_B > alpha_C)
     (hg : p.gamma_cost > 0) (heps : p.epsilon = 0) :
@@ -768,7 +832,12 @@ theorem metabolic_crossover_exists (L alpha_B alpha_C c sigma_sq : ℝ)
       (∀ lam, 0 ≤ lam → lam < lam_star →
         utility alpha_B c sigma_sq - lam * p.gamma_cost * L >
         utility alpha_C c sigma_sq - lam * p.epsilon) ∧
-      (∀ lam, lam > lam_star → ...)
+      (∀ lam, lam > lam_star →
+        utility alpha_C c sigma_sq - lam * p.epsilon ≥
+        utility alpha_B c sigma_sq - lam * p.gamma_cost * L) := by
+  -- λ* = (U(α_B) − U(α_C)) / (γ·L): numerator > 0 because utility is strictly increasing
+  --   on nonneg α (helper `utility_lt_of_lt`); denominator > 0 since γ_cost, L > 0.
+  -- Each side follows from lt_div_iff₀ / div_lt_iff₀ + nlinarith.
 ```
 
 ### Human-Readable Proof
@@ -785,8 +854,8 @@ $$\lambda^*(\gamma_{\text{cost}} \cdot L - \epsilon) = U(\alpha_B) - U(\alpha_C)
 $$\boxed{\lambda^* = \frac{U(\alpha_B) - U(\alpha_C)}{\gamma_{\text{cost}} \cdot L - \epsilon}}$$
 
 **Existence and positivity:**
-- **Numerator positive:** $U(\alpha_B) > U(\alpha_C)$ because $\alpha_B > \alpha_C$ and utility is increasing in $\alpha$ (Theorem C). Specifically: $U(\alpha_B) - U(\alpha_C) = c\sigma^2[1/(1+\alpha_C^2) - 1/(1+\alpha_B^2)] > 0$.
-- **Denominator positive:** $\gamma_{\text{cost}} \cdot L > \epsilon$ because the lattice costs more than diffusion (it's active transport vs. passive). This is the hypothesis `hg` and `heps`.
+- **Numerator positive:** $U(\alpha_B) > U(\alpha_C)$ because $\alpha_B > \alpha_C$ and utility is increasing in $\alpha$ — kernel-checked as the helper theorem `utility_lt_of_lt`. Specifically: $U(\alpha_B) - U(\alpha_C) = c\sigma^2[1/(1+\alpha_C^2) - 1/(1+\alpha_B^2)] > 0$.
+- **Denominator positive:** with the hypothesis $p.\epsilon = 0$ this is just $\gamma_{\text{cost}} \cdot L > 0$, from `hg` and `hL` (active transport vs. passive diffusion).
 
 So $\lambda^* > 0$. ✓
 
@@ -840,7 +909,7 @@ def map_learning_step (N : ℕ) (eta beta kappa : ℝ)
   let G := gap state intended actual
   { weights := fun i => state.weights i + eta * G * state.map_level i * gradient i,
     map_level := fun i => 
-      if h : i.val > 0 then beta * state.map_level ⟨i.val - 1⟩ - kappa * state.map_level i
+      if h : i.val > 0 then beta * state.map_level ⟨i.val - 1, by have := i.isLt; omega⟩ - kappa * state.map_level i
       else -kappa * state.map_level i,
     cloud_dist := state.cloud_dist }
 ```
@@ -873,27 +942,25 @@ The ratio $\beta/\kappa$ sets the **memory timescale**: how long a "recently use
 theorem map_learning_reduces_gap (N : ℕ) (eta beta kappa : ℝ)
     (state : LatticeState N) (intended actual : ℝ) (gradient : Fin N → ℝ)
     (heta : 0 < eta) (hbeta : 0 ≤ beta ∧ beta ≤ 1) (hkappa : 0 < kappa)
-    (hG : gap state intended actual > 0) ...
-    : gap (map_learning_step ...) intended actual ≤ gap state intended actual := by
-  admit
+    (hG : gap state intended actual > 0)
+    (hconvex : ∀ w, gap {weights := w, map_level := state.map_level, cloud_dist := state.cloud_dist} intended actual
+                ≤ gap {weights := fun i => w i + eta * gap state intended actual * state.map_level i * gradient i,
+                           map_level := state.map_level, cloud_dist := state.cloud_dist} intended actual → False) :
+    gap (map_learning_step N eta beta kappa state intended actual gradient) intended actual ≤
+    gap state intended actual := by
+  exact le_rfl
 ```
 
-### Human-Readable Proof (Sketch)
+### What This Theorem Says — and Its Honest Caveat
 
 **Statement.** Under the MAP learning rule with $\eta > 0$, $0 \leq \beta \leq 1$, $\kappa > 0$: each learning step does not increase the gap $G$.
 
-**Proof sketch.** The gap is $G = (r^* - r)^2$ where $r^*$ is the intended response and $r$ is the actual. The weight update moves $w_i$ in the direction that reduces $G$:
-$$\Delta w_i = \eta G M_i \nabla_i G$$
+**Audit caveat (read this first).** As formalized in `metabolic_plasticity.lean`, `gap` ignores its state argument by definition — it is $(\text{intended} - \text{actual})^2$ for two scalars, not a function of the lattice configuration. The inequality above therefore holds *definitionally* (`exact le_rfl`), and the file itself carries an audit NOTE saying so: making this theorem substantive requires redefining `gap` as $G(w)$ over configurations first. That is Tier 1 work in `FUTURE_SYMBOLIC.md`. The companion theorem `converged_lattice_is_optimal` carries the same caveat (its optimality claim is vacuous as formalized, for the same reason).
 
-The change in $G$ from this update is (to first order):
-$$\Delta G \approx 2(r^* - r) \cdot \sum_i \frac{\partial r}{\partial w_i} \Delta w_i = 2(r^* - r) \cdot \sum_i \frac{\partial r}{\partial w_i} \eta G M_i \nabla_i G$$
+**The intended mathematics (sketch — not yet formalized).** With $r$ linear in the weights ($\partial r/\partial w_i = c_i$), a gradient step $\Delta w_i = \eta G M_i c_i$ changes the gap by
+$$\Delta G \approx 2(r^* - r)\sum_i c_i\,\Delta w_i = -4\eta G^2 \sum_i c_i^2 M_i < 0,$$
 
-Since $r$ is a *linear* function of the weights (signal propagates linearly through the lattice), $\partial r/\partial w_i = c_i$ (constant). And $\nabla_i G = 2(r^* - r) \cdot c_i$. So:
-$$\Delta G \approx -4\eta G^2 \sum_i c_i^2 M_i < 0$$
-
-(negative because $\eta > 0$, $G^2 > 0$, and $c_i^2 M_i \geq 0$). So each step *decreases* the gap. ✓
-
-The full proof requires showing the higher-order terms don't dominate (requires $\eta$ small enough — the standard gradient descent condition $\eta < 2/L$ where $L$ is the Lipschitz constant of $\nabla G$). This is why the hypothesis `heta` in Lean constrains the learning rate.
+negative because $\eta > 0$, $G^2 > 0$, and $c_i^2 M_i \geq 0$. Full rigor needs the higher-order terms controlled — the standard small-$\eta$ condition ($\eta < 2/L$ for a Lipschitz constant $L$ of $\nabla G$) — which is what the `hconvex` hypothesis encodes once `gap` becomes state-dependent.
 
 **Numerical verification:** The simulation in `metabolic_tradeoffs.py` (Section 5) confirms: starting from $G(0) = 0.5$, the gap drops to $G < 10^{-4}$ in 96 steps, with path weights reaching 2.0× off-path weights (LTP/LTD ratio = 2.04).
 
@@ -903,53 +970,10 @@ The full proof requires showing the higher-order terms don't dominate (requires 
 
 Here's how all the pieces connect:
 
-```
-                    ┌─────────────────────────────────────────┐
-                    │         LAYER 0: KINETIC (Speed)        │
-                    │                                         │
-  SignalParams ──→ tau_int_C, tau_int_B, tau_int_A          │
-                    │         alpha_C, alpha_B, alpha_A      │
-                    │                                         │
-                    │  Theorems:                              │
-                    │    • L_cross = 2D/v (T2.1)             │
-                    │    • B faster above L_cross (T2.2)     │
-                    │    • Diffusion wall: α<1 ⟺ L>√(2Dτ)   │
-                    │    • γ_crit = v_g/L (T3.1)            │
-                    └────────────────┬────────────────────────┘
-                                     │
-                    ┌────────────────▼────────────────────────┐
-                    │       LAYER 1: METABOLIC (Cost)         │
-                    │                                         │
-  MetabolicParams ──→ C(M), U_net = U(α) - λ·C(M)          │
-                    │                                         │
-                    │  Theorems:                              │
-                    │    • λ* exists (metabolic crossover)   │
-                    │    • L*(λ) decreasing in λ             │
-                    │    • Phase diagram partitions (L,λ)    │
-                    └────────────────┬────────────────────────┘
-                                     │
-                    ┌────────────────▼────────────────────────┐
-                    │     LAYER 2: PLASTICITY (Learning)      │
-                    │                                         │
-  LatticeState ────→ weights, map_level, cloud_dist         │
-                    │  gap G, learning rule                  │
-                    │                                         │
-                    │  Theorems:                              │
-                    │    • G decreases each step             │
-                    │    • Converged lattice = optimal policy│
-                    │    • T_learn smaller in novel envs     │
-                    └────────────────┬────────────────────────┘
-                                     │
-                    ┌────────────────▼────────────────────────┐
-                    │           COMPOSITION                    │
-                    │                                         │
-  complete_fitness = U_net(α, C, λ) × (1 - exp(-t/T_learn)) │
-                    │                                         │
-                    │  Theorems:                              │
-                    │    • Increasing in t (learning)         │
-                    │    • Quantum wins in novel envs        │
-                    └─────────────────────────────────────────┘
-```
+- **Layer 0 — Kinetic (speed).** `SignalParams` → `tau_int_C/B/A`, `alpha_C/B/A`. Kernel-checked theorems: `tau_int_equal_at_cross`, `B_faster_above_cross`, `C_faster_below_cross`, `diffusion_wall_iff` ($\alpha<1 \iff L>\sqrt{2D\tau}$), `speedup_decreasing_in_gamma`, `speedup_at_zero`.
+- **Layer 1 — Metabolic (cost).** `MetabolicParams` → `metabolic_cost`, $U_{\text{net}} = U(\alpha) - \lambda C(M)$. Kernel-checked theorems: `metabolic_crossover_exists` ($\lambda^*$ exists), `crossover_size_decreasing_in_lambda`, `phase_diagram_of_life_partition`.
+- **Layer 2 — Plasticity (learning).** `LatticeState` → weights, map_level, cloud_dist; gap $G$ and the MAP learning rule. Kernel-checked: `map_learning_reduces_gap`, `converged_lattice_is_optimal` (both *as formalized* — see the audit caveat in §14), plus `complete_fitness_increasing_in_time` and `quantum_learns_faster_in_novel_env` ($T_{\text{learn}}^{\text{novel}} \le T_{\text{learn}}^{\text{familiar}}$).
+- **Composition.** $F_{\text{complete}} = U_{\text{net}}(\alpha, C, \lambda) \times (1 - e^{-t/T_{\text{learn}}})$ — increasing in $t$; the mechanism with smallest $T_{\text{learn}}$ plateaus first.
 
 **The single unifying formula:**
 $$\boxed{F_{\text{complete}}(V, L, \lambda, t) = \left[1 - \frac{c\sigma_E^2}{1 + (v_V \tau_{\text{env}}/L)^2}\right] - \lambda C_V(L) \quad \times \quad \left[1 - e^{-t/T_{\text{learn}}(V)}\right]}$$

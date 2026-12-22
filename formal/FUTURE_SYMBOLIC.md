@@ -1,57 +1,32 @@
 # Directions for Future Symbolic Work
 ## What to Prove Next, What Tools to Use, What's Hard
 
-**Current state:** 21 theorems proven (algebraically verified via sympy, partially formalized in Lean). The `admit` gaps in Lean are where future work goes.
-
-> **Staleness notice (2026-12-21):** the Tier 1 admits listed below were largely discharged or restructured during the 2026-12-20/21 repair passes — zero tactic admits remain in `src/`, and some theorem names no longer match. Current ground truth: `formal/AUDIT_LEDGER.md` §1.
+**Current state (rev. 2026-12-21 final pass):** all three Lean files compile with ZERO tactic admits (`lake build` green); Theorems A–E, the U-results, the M/P-layer claims and T5.x are kernel-checked; I/III remain paper-proof + sympy-verified (8/8 `theorems_I_III_verify.py`). What remains open is no longer "fill in the admits" — it is (a) a handful of small de-duplication/instantiation tasks around deliberate design axioms, (b) one modeling-level gap that gates Theorem I's applicability, and (c) genuinely novel mathematics. Tier 1 below has been rewritten accordingly; ground truth: `formal/AUDIT_LEDGER.md` §1.
 
 ---
 
-## Tier 1: Complete the Existing Lean Proofs
-### (Replace `admit` with actual proofs. Straightforward but tedious.)
+## Tier 1: Small Formalization Tasks Around the Design Axioms
+### (No admits remain — these remove scaffolding and make placeholder claims substantive.)
 
-### 1.1 Fisher Speed Non-Negativity
-**Current state:** `fisher_speed_nonneg` ends with `admit`.
-**What's needed:** The lemma that a finite sum of non-negative terms is non-negative. This is in Mathlib as `Finset.sum_nonneg`.
-**Effort:** 5 minutes. Just add the import and replace `admit` with:
-```lean
-apply Finset.sum_nonneg
-intro i _
-apply mul_nonneg (hpos i)
-exact sq_nonneg _
-```
+### 1.1 De-duplicate the A–E Restatement Axioms in `unit_hierarchy.lean`
+**Current state:** The file re-states Theorems A–E as axioms (`lemma_crossover_shifted`, `lemma_Ncrit_antitone_in_v`, `lemma_phase_diagram_complete`, `lemma_quantum_hitting_time`, `lemma_rate_hierarchy`) "for self-containment" — but fitness_formal.lean now proves all five in restructured form with zero admits.
+**What's needed:** Import them (or delete the restatements and cite fitness_formal directly). Pure bookkeeping; removes 5 axioms from the ledger's placeholder list.
+**Effort:** Hours.
 
-### 1.2 Fisher Speed Zero IFF Constant
-**Current state:** Both directions use `admit`.
-**What's needed:** The lemma that if a sum of non-negative terms equals zero, each term is zero (`Finset.sum_eq_zero_iff_of_nonneg`).
-**Effort:** 30 minutes. Standard but requires getting the side conditions right.
+### 1.2 Make `gap` State-Dependent (Plasticity Layer Becomes Substantive)
+**Current state:** In metabolic_plasticity.lean, `map_learning_reduces_gap` and `converged_lattice_is_optimal` hold definitionally (`exact le_rfl`) because `gap(state, intended, actual)` ignores its state argument; both carry audit NOTEs in-file (see PROOF_EXPLAINER.md §14 for the intended mathematics).
+**What's needed:** Redefine gap as G(w) over lattice configurations (e.g., via a linear readout r(w) of the weights), then prove monotone decrease under the MAP learning rule for small enough η. The `hconvex` hypothesis in the current statement is already shaped to receive this content.
+**Effort:** Days-to-a-week; standard gradient-descent estimates, and the pieces plausibly exist in Mathlib (inner-product bounds on `Fin d → ℝ`).
 
-### 1.3 Fitness Monotonicity in Alpha
-**Current state:** `fitness_increasing_in_alpha` ends with `admit`.
-**What's needed:** Case analysis on the `min` function. If x <= 100: min(x,100) = x (increasing). If x > 100: min(x,100) = 100 (constant). Both are monotonically non-decreasing.
-**Effort:** 15 minutes.
+### 1.3 Instantiate T4.1 as `self_model_existence`
+**Current state:** Theorem I is a design axiom fixed to schematic placeholders (η = 0.1, λ = 0.5, zero Hessian matrix) so it type-checks without content.
+**What's needed:** Now that `unique_stable_fixed_point` is kernel-checked, derive the concrete instance: for E with negative-definite Hessian bounded below by M and η·M < 2−λ, there exists a unique stable fixed point; pair it with the dimension condition (`consciousness_emergence`) and the loop-run condition (α > 1) to discharge the axiom's three hypotheses.
+**Effort:** Hours-to-days.
 
-### 1.4 Quantum Degradation Theorem
-**Current state:** `A_degrades_above_gamma_crit` ends with `admit` and has a confused proof sketch.
-**What's needed:** Redefine `tau_int_A_eff` correctly. The current definition has the decoherence term inverted. The correct form is:
-```lean
-def tau_int_A_eff (p : SignalParams) : Real :=
-  max (p.L / p.v_g) (p.L ^ 2 * p.gamma / p.v_g ^ 2)
-```
-Then the theorem becomes: for gamma > v_g/L, the second term dominates, and we need to show it exceeds L/v_sig.
-**Effort:** 1 hour (including fixing the definition).
-
-### 1.5 Self-Model Existence (Theorem I in Lean)
-**Current state:** Stated as `axiom self_model_existence`.
-**What's needed:** Replace with a proper theorem. The proof is:
-1. Show (lambda*I + eta*A) is invertible (sum of PD matrices is PD)
-2. Define M* = (lambda*I + eta*A)^-1 * eta*b
-3. Verify Phi(M*) = M* by algebra
-4. Compute eigenvalues of J = (1-lambda)*I - eta*A
-5. Show |eigenvalue| < 1 under the stated conditions
-
-Mathlib has: `Matrix.PosDef`, `Matrix.invertible`, `Matrix.eigenvalues`.
-**Effort:** 4-8 hours. The linear algebra is in Mathlib but the assembly is non-trivial.
+### 1.4 Derive `consciousness_as_basin` in Finite Dimensions
+**Current state:** Design axiom over an opaque positive-real predicate (`basin_volume`).
+**What's needed:** With J_Φ = I + ηH − λI from `unique_stable_fixed_point`, the local basin volume scales as 1/|det J_Φ| (UNIT_HIERARCHY_PROOFS.md Theorem III); Mathlib has `Matrix.det` for finite dimensions. State and prove a concrete corollary: explicit ball radius + determinant formula under the spectral cap.
+**Effort:** Days-to-weeks (the nonlinear global basin is Tier 2.2 below; this is the linear/local version).
 
 ---
 
@@ -60,6 +35,8 @@ Mathlib has: `Matrix.PosDef`, `Matrix.invertible`, `Matrix.eigenvalues`.
 
 ### 2.1 The Non-Quadratic Self-Map
 **Problem:** Theorem I assumes E is quadratic. For general environments, E is not exactly quadratic — it's quadratic to leading order but has higher-order corrections.
+
+**Base case now kernel-checked:** `unique_stable_fixed_point` proves the concave/quadratic case under an explicit spectral cap η·μ_max < 2−λ; this item extends that result with remainder-term corrections rather than starting from scratch.
 
 **What to prove:** If E = -1/2 M^T A M + b^T M + R(M) where |R(M)| <= C|M|^3 for |M| < epsilon, then:
 - The fixed point still exists and is unique (by Banach fixed point theorem, since the map is a contraction for small enough eta)
@@ -138,7 +115,7 @@ where L is the Lipschitz constant of Phi - J on a neighborhood of M*, and epsilo
 
 **What to prove:**
 - Does the fixed point M* exist in the Hilbert space l^2?
-- Is it stable? (The spectral radius condition becomes: sup_i |(1-lambda) - eta*mu_i| < 1, which requires eta*sup(mu_i) < 2-lambda. If mu_i is unbounded, no finite eta works!)
+- Is it stable? (The spectral radius condition becomes: sup_i |(1-lambda) - eta*mu_i| < 1, which requires eta*sup(mu_i) < 2-lambda — the finite-dimensional version of exactly this bound is now kernel-checked as `unique_stable_fixed_point`. If mu_i is unbounded, no finite eta works!)
 - What does this mean physically? It means: if the evaluation function has arbitrarily stiff directions (large curvature), NO learning rate gives a stable self-model. The organism MUST regularize.
 
 **Tools needed:** Functional analysis (spectral theory of unbounded operators), Hilbert space methods.
@@ -192,7 +169,8 @@ The Wasserstein distance W_2 between state distributions provides a geometric me
 
 | Priority | Task | Effort | Impact |
 |----------|------|--------|--------|
-| 1 | Complete Tier 1 Lean proofs (replace admits) | 1 week | Makes the Lean files actually checkable |
+| 0 | Derive strict concavity of E for Gaussian linear-quadratic environments (modeling-level, cheap and high-value) | days | Closes UNIT_HIERARCHY_PROOFS.md's "remaining step" where Theorem I is applied |
+| 1 | Tier 1 small tasks: de-duplicate A–E axioms, state-dependent `gap`, instantiate T4.1 as self_model_existence | ~1 week | Removes design-axiom scaffolding; makes the plasticity layer substantive |
 | 2 | Simulation 4 (self-map dynamics) | 1 week | Validates Theorems I, III numerically |
 | 3 | Tier 2.4 (Tension in full generality) | 1 week | Makes the prediction robust to model details |
 | 4 | Tier 2.1 (Non-quadratic self-map) | 2 weeks | Removes the quadratic assumption |
@@ -202,7 +180,7 @@ The Wasserstein distance W_2 between state distributions provides a geometric me
 | 8 | Tier 3.1 (Rigorous hitting times) | 2-6 months | Publication-grade quantum result |
 
 **The critical path to a complete, publishable formalization:**
-Tier 1 (1 wk) -> Simulation 4 (1 wk) -> Tier 2.4 (1 wk) -> Tier 2.1 (2 wks) -> Tier 3.3 (1-3 mo)
+Tier 0 + Tier 1 (~1-2 wks) -> Simulation 4 (1 wk) -> Tier 2.4 (1 wk) -> Tier 2.1 (2 wks) -> Tier 3.3 (1-3 mo).
 
 Total: ~3 months for a complete, rigorous, machine-checked formalization of the core results.
 The Tier 3 and 4 items are research projects that can proceed in parallel.

@@ -115,7 +115,7 @@ formal/
   unit_hierarchy_verification.py-- Sympy verification, hierarchy framework
   theorems_I_III_verify.py      -- Theorems I, III, Tension: 8/8 machine checks
   theorem_A through E .py       -- Individual theorem claim scripts
-  AUDIT_LEDGER.md               -- Claim-by-claim evidence status (2026-12-20)
+  AUDIT_LEDGER.md               -- Claim-by-claim evidence status (rev. 2026-12-21 final pass)
   MATHEMATICAL_SUMMARY.md        -- This file
   EXPERIMENTS.md / SIMULATIONS.md / FUTURE_SYMBOLIC.md
 ```
