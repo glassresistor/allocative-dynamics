@@ -62,6 +62,7 @@ Each lane below states its tier. **Note: this sandbox currently reports NO CUDA 
 ## 6. Status board (append one line per milestone; do not edit others')
 
 - [2026-12-22 · session D] Charter + registry v1.1 done; sim results recorded; Lean sketch compiled (zero admits); probe run once, interpretation appended; doc 28 spec drafted; this handoff created.
-- [ ] Lane A: doc 28 §1 completed with citations → first U6 run
+- [x] Lane A: doc 28 §1 completed with citations → first U6 run
+- [2026-12-22 · session A] Doc 28 §1 done (constants cited from `unit_hierarchy_verification.py` §2/§7 + docs/03:80; **citation correction recorded**: `open_theorems.py` carries no U6 constants). Harness `u6_discriminator/u6_harness.py` built, run twice deterministically — R(T₂)=6.0653 vs documented ≈6.07, all 5 reproduction checks PASS, golden hash `0b67f6780352d8d975e85aa82c07f0ff`, results in `u6_discriminator/results.json` with scope label (no cellular measurement; §2 decision rule awaits external data). PENDING-EXTERNAL-MEASUREMENT row appended to meta_registry.json (v1.2 log entry).
 - [ ] Lane B: power analysis filed → hardware decision if needed → retest run
 - [ ] Lane C: collaborator one-pager draft circulated

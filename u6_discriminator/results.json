@@ -1,0 +1,24 @@
+{
+  "results": {
+    "gamma_1_s^-1": 50000000000.0,
+    "gamma_2_s^-1": 500000000000.0,
+    "t_sample_s": 1e-12,
+    "gamma_crit_comp_s^-1": 100000000000.0,
+    "adv_sampling_T1": 9.51229424500714,
+    "adv_sampling_T2": 6.065306597126334,
+    "adv_computation_T1": 10.0,
+    "adv_computation_T2": 1.0,
+    "R_ratio_at_T2": 6.065306597126334,
+    "checks": {
+      "T1_below_both_thresholds": true,
+      "T2_above_comp_below_samp": true,
+      "samp_T2_matches_documented": true,
+      "comp_T2_is_exactly_one": true,
+      "ratio_approx_6x_per_docs03": true
+    },
+    "reproduction_pass": true
+  },
+  "golden_hash": "0b67f6780352d8d975e85aa82c07f0ff",
+  "determinism_check": "run twice, hashes equal",
+  "scope_label": "Model-prediction reproduction on published parameters only; no cellular measurement. Decision rule (docs/28 \u00a72) awaits external data."
+}
