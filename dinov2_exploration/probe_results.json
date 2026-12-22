@@ -1,0 +1,54 @@
+{
+ "config": {
+  "N_REF": 192,
+  "SEED": 42,
+  "model": "facebook/dinov2-small (frozen)",
+  "runtime_sec": 49.5,
+  "torch_threads": 6
+ },
+ "cells": {
+  "clean": {
+   "median_knn": 0.47473660111427307,
+   "mean_knn": 0.4709263741970062,
+   "std_knn": 0.07585404813289642,
+   "within_spread": 0.8523994055839776
+  },
+  "noise_0.1": {
+   "median_knn": 0.6105805039405823,
+   "mean_knn": 0.6066646575927734,
+   "std_knn": 0.05198486149311066,
+   "within_spread": 0.5126917165079148
+  },
+  "noise_0.2": {
+   "median_knn": 0.6590375900268555,
+   "mean_knn": 0.6587629914283752,
+   "std_knn": 0.039582058787345886,
+   "within_spread": 0.33423125549678745
+  },
+  "noise_0.4": {
+   "median_knn": 0.7009559869766235,
+   "mean_knn": 0.7015328407287598,
+   "std_knn": 0.036281224340200424,
+   "within_spread": 0.22059924990915336
+  },
+  "bright_x0.7": {
+   "median_knn": 0.4769062101840973,
+   "mean_knn": 0.47148481011390686,
+   "std_knn": 0.07623139023780823,
+   "within_spread": 0.8491826357029468
+  },
+  "bright_x1.3": {
+   "median_knn": 0.47561272978782654,
+   "mean_knn": 0.4760136902332306,
+   "std_knn": 0.0772017389535904,
+   "within_spread": 0.8458419914726645
+  }
+ },
+ "checks": {
+  "C1_smoothness": "FAIL-threshold(memorization signature)",
+  "C2_sensitivity": "shift-blind signature (collapse-consistent) (d_max/d_clean=1.48)",
+  "C3_distinguishability": "shift-type-aware (cross/within=2.13)"
+ },
+ "known_confound": "brightness family partly in-distribution for DINOv2 augmentation; DESCRIPTIVE only",
+ "golden_hash": "2b9c1e4d3b186e911ca85fdf95abf45c"
+}

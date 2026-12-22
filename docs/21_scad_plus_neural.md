@@ -111,3 +111,11 @@ The design rule: **nest the *unit*, not the projection.** Every property biology
 - $R(\alpha,\kappa)$ is a **model** of the sustainable rate (Gaussian-channel form), not a measurement; its constants ($P$, $\sigma_{\text{obs}}$, $\rho_{\text{env}}$, drift) are placeholders for whatever the real system's values are. The *structure* — which factor each architectural requirement makes non-degenerate, and where the walls sit — is the robust content.
 - The **architecture spec is a constructive hypothesis**, not a built-and-benchmarked system. Prediction 1 (NSN preserves rate vs depth) is the decisive test; nothing here claims an NSN has been implemented and shown to out-scale a flat stack yet.
 - Nothing here claims consciousness or intelligence-in-kind. SCAD+ locates *where information-preserving nesting can exist in parameter space* and what breaks it — the same structural register as SCAD (docs 20) and docs 07/17.
+
+---
+
+## Addendum (2026-12-22): metric discipline for Prediction 1 + exploration pointer — additive (see [`docs/25`](25_jepa_prh_alignment.md))
+
+**Metric rule M-1 (functional probes only).** Plato's Key (Stanford Hazy Research, 2026-11-25) shows that mKNN — the Platonic Representation Hypothesis paper's own similarity metric — selects transfer layers at only ~2/3 the accuracy of *functional* selection: geometric similarity does not guarantee functional interchangeability. Prediction 1 ("NSN preserves rate vs depth") therefore must measure a **tracking/decoding-quality proxy**, never an embedding-similarity proxy; otherwise it reproduces the mKNN failure mode and its verdict is uninterpretable. This constrains how Prediction 1 will be scored in the registry (`dinov2_exploration/meta_registry.json`, rule M-1) — it does not change the prediction.
+
+**Exploration started.** `dinov2_exploration/flat_vs_body_sim.py` operationalizes Prediction 2 (body coupling restores generativity: gap floor G* > 0 and residual information appear while maintenance is preserved) in a minimal two-condition simulation with a dose-response sweep over substrate stochasticity. Results land in `dinov2_exploration/RESULTS.md`. Toy proxy for the *structure* of the prediction — not a measurement of DINOv2 or any trained model.

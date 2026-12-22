@@ -64,3 +64,17 @@ No measurement was found of a single-neuron self-representation. Dendritic compu
 6. **Cite the Unity Theorem (2026)** (C8) as a philosophical neighbor: fixed-point-of-self-reference is now being claimed independently in consciousness philosophy; the corpus's mechanistic version (learned map, Jacobian-bounded stability, basin volume $\sim 1/|\det J_\Phi|$) is more specific and should be positioned against it.
 
 **Bottom line:** the theory has not been said before *as a whole*; two of its claims are new; one of its central claims was already refuted (by itself) and revised; and its most speculative claim (single-neuron self-models) is precisely the one an experiment can settle. That is a defensible position — if, and only if, it is stated with these boundaries.
+
+---
+
+## Addendum (2026-12-22): JEPA/PRH-lineage prior work — additive entries (see [`docs/25`](25_jepa_prh_alignment.md))
+
+Per the registry protocol in doc 25 §3, three external sources are added to the prior-work ledger with pre-assigned verdicts. **No existing R1–R5 verdict was modified.**
+
+| Source | Relation to corpus | Verdict |
+|--------|--------------------|---------|
+| The Platonic Representation Hypothesis (arXiv:2405.07987, Huh et al., ICML 2024) | Both posit that the right representation is determined by environmental statistics; PRH = convergence across models, SCAD+ = preservation across nesting | **ORTHOGONAL** to load-bearing claims; framing CONSISTENT-WITH |
+| Proving and Improving PRH with JEPAs (arXiv:2610.39302, Balestriero & LeCun) | Formal precedent for "view/objective structure over scale" (good views ⇒ alignment up to rotation; 42× sample efficiency); supports docs/07 meta-thesis only | **SUPPORTS** META thesis; **ORTHOGONAL** to P1–P4 and nesting |
+| DINOv2 (arXiv:2304.07193) | Instantiation of the flat-stack diagnosis: elite pattern matcher that maintains but does not grow (no body, no path-dependent updates, no retrospective loop) | **SUPPORTS** diagnostic framing — *two-sided*: representation quality scales fine in flat stacks, so the failure claim is about generativity/nesting, never capability |
+
+Also noted for citation hygiene: arXiv:2612.26987 (Lean-verified impossibility constructions showing provable predictive objectives can admit task-useless optima) qualifies any "provable anti-collapse" claim, including LeJEPA/SIGReg — cite with scope conditions, per the AUDIT_LEDGER discipline.

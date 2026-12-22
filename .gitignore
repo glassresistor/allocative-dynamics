@@ -9,6 +9,9 @@ combined.html
 poster_maps.html
 MAPs_poster_preview-1.png
 
+# --- Large fetched assets for the DINOv2 probe (regenerable via dinov2_exploration/downloads/fetch_assets.py) ---
+dinov2_exploration/downloads/
+
 # --- Unrelated sandbox projects & toolchains (not part of this repo) ---
 .cache/
 .nagacheck/

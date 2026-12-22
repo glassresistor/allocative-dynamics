@@ -1,0 +1,67 @@
+# HANDOFF — Parallel Agent Lanes (created 2026-12-22)
+
+**Purpose:** let multiple agents work in this sandbox simultaneously without collisions, frozen-zone violations, or resource-commitment drift. Read §1–§3 before touching anything; each lane's acceptance criteria are in its section.
+
+---
+
+## 1. Current state (snapshot — verify with `git status` + `ls docs/` on entry)
+
+- **Core theory: FROZEN.** No theorem, proof-status, or claim edits outside an explicit review cycle (doc 25 §3.4). `formal/*.lean`, `digital_maps.py`, README claim statuses are read-only for every lane except the designated core-review owner.
+- **Done this session:** doc 25 alignment + addenda; `dinov2_exploration/` sim results, registry v1.1, REVIEW_CHARTER.md, compiled Lean sketch (LEAN_STATUS.md); real-checkpoint DINOv2 probe run once with post-run interpretation appended (PROBE_RESULTS.md); docs/28 U6 spec drafted.
+- **Already in flight from other sessions:** `butterfly_memory.*`, `cross_taxa.*`, `voltinism_p5.*`, docs 26–27 — do not duplicate or renumber over them. **Check `ls docs/` before claiming a new doc number.**
+
+## 2. Resource-commitment gate (user's rule, binding on every lane)
+
+Commit GPU/multi-GPU/large-sim resources only if ALL hold:
+- **(a) High value** — advances a load-bearing claim or the external-validation goal;
+- **(b) High meaning** — the result changes what we believe or can say to collaborators;
+- **(c) Clear load-bearing outcome on success OR failure** — pre-committed decision rule, no post-hoc reinterpretation.
+
+Each lane below states its tier. **Note: this sandbox currently reports NO CUDA (`torch.cuda.is_available() == False`).** Any lane needing GPU must write the hardware request into its status line first and wait for explicit approval — do not assume it exists.
+
+## 3. Shared conventions (all lanes)
+
+1. **Pre-register before running:** decision rules, seeds, metrics frozen in a doc/script header *before* first execution; fixes logged in debug history + full re-run (charter §3 crit. 4).
+2. **Determinism:** `default_rng(42)` unless the task specifies otherwise; golden-hash results JSONs; single PRNG stream.
+3. **Honest scope labels:** every result file states what it does NOT show (the corpus's own discipline — docs/03 §6.2, PROBE_RESULTS.md pattern).
+4. **Append-only shared files:** meta_registry.json rows/evolution_log outside review windows; HANDOFF status lines below; no rewriting others' sections.
+5. **Verdict scoring happens only at quarterly review** (REVIEW_CHARTER.md) — lanes record results, never self-promote registry verdicts.
+
+## 4. Lane assignments
+
+### Lane A — U6 discriminator (CPU-cheap · tier: approved by spec)
+- **Owns:** `docs/28_u6_discriminator_spec.md` (completion edits), new dir `u6_discriminator/`.
+- **First action:** complete §1 of doc 28 from `formal/open_theorems.py` with file/line citations — copy constants, don't re-derive. Then run the frozen decision rule (≥4× supports / ≤2× computation-favored + mandatory faithfulness re-audit / inconclusive → sensitivity analysis only).
+- **Acceptance:** harness reproduces documented ≈6× vs ≈1× on published parameters; results JSON golden-hashed; PENDING registry row added post-run.
+
+### Lane B — doc-16 noisy-substrate retest (MEDIUM compute · tier: POWER ANALYSIS FIRST)
+- **Owns:** new dir `doc16_retest/`, new doc number after checking `ls docs/`.
+- **First action, mandatory:** pre-registered power analysis using effect sizes already measured in the corpus (docs/03 §6.2 hierarchy: physics d≈3.5 ≫ latent disruption d≈3.0 ≫ everything else d≤0.2; convergence rule CV(N)<0.1 over final quarter). Compute required seeds for 80% power at α=0.05 against the D1/D2 effect sizes — **write it down before any run**.
+- **Gate:** if the analysis demands more than a CPU-day-equivalent, stop and file the hardware request per §2; do not launch particle-brain-scale runs on assumption.
+- **Acceptance:** power analysis doc merged first; then D1/D2 retest with disconfirmation conditions copied verbatim from docs/04 §3 (if goal-level self-model still fails D1/D2, claim dies — stated in advance).
+
+### Lane C — external-validation package (ZERO compute)
+- **Owns:** one new deliverable doc + edits to nothing else; source material: docs 05/06/14/15.
+- **First action:** distill the wet-lab ask into a collaborator-facing one-pager: MAP-GFP/calcium-imaging readout of eligibility-trace propagation, what each measurement settles, cost/timeline placeholders for the lab side. Include the doc-28 discriminator result slot as "pending" — it strengthens the pitch when Lane A lands.
+- **Acceptance:** a reader outside this project can execute the ask without reading the theory docs; every claim carries its evidence status (✅ proven / 🧭 hypothesis / ❌ falsified-here).
+
+### Lane D — JEPA/DINOv2 track: CLOSED for now
+- **Status:** frozen after this session's deliverables. Maintenance = charter-driven ingestion only during review windows (first window opens 2027-03-08, target 2027-03-25).
+- **Anti-rabbit-hole clause binding here:** any new literature/exploration idea must map to {a docs/03 §9 item, a doc-15 falsifier, a Lane C pitch deliverable} or it gets recorded ORTHOGONAL and archived — no follow-up work generated.
+
+## 5. Collision map (who may write what)
+
+| Path | Owner/writer |
+|---|---|
+| `formal/*.lean`, `digital_maps.py`, README claims, theorem statuses | FROZEN for all lanes |
+| `dinov2_exploration/meta_registry.json` | append-only rows/log; scoring fields review-window only |
+| `docs/25…27`, `butterfly_memory.*`, `cross_taxa.*`, `voltinism_p5.*` | existing sessions — read-only unless their owner signs off |
+| `u6_discriminator/`, Lane B dir, Lane C doc | respective lane only |
+| this file (§ status lines) | append-only, timestamped |
+
+## 6. Status board (append one line per milestone; do not edit others')
+
+- [2026-12-22 · session D] Charter + registry v1.1 done; sim results recorded; Lean sketch compiled (zero admits); probe run once, interpretation appended; doc 28 spec drafted; this handoff created.
+- [ ] Lane A: doc 28 §1 completed with citations → first U6 run
+- [ ] Lane B: power analysis filed → hardware decision if needed → retest run
+- [ ] Lane C: collaborator one-pager draft circulated

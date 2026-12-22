@@ -118,3 +118,13 @@ The only difference between the two columns is the eligibility gate. That single
 ## 7. The one-sentence version
 
 *A cell forgets nothing it should keep and never needs to sleep, because its learning is local: each memory lives on its own path, consolidates in real time as its tag fades, and cannot be overwritten by a memory on a different path — so there is no interference to serialize, and no downtime to pay for it. Large animals sleep only because their shared-weight brains create that interference, and sleep is the schedule they run to live with it.*
+
+---
+
+## Addendum (2026-12-22): positioning N6 against objective-level anti-collapse regularizers — additive (see [`docs/25`](25_jepa_prh_alignment.md))
+
+The 2025–2026 JEPA literature introduced *objective-level* collapse control: LeJEPA/SIGReg (arXiv:2511.08544) matches embedding distributions to an isotropic Gaussian so predictive training cannot collapse by distribution matching; S²-JEPA (arXiv:2612.29447) shows sparsity cliffs are largely optimization cost, recoverable by pacing rather than capacity changes.
+
+**Repositioning (no claim changed):** N6 is an *update-rule-level* mechanism — path-gated local updates prevent interference-based forgetting and basin escape online. SIGReg-style regularizers act at the *objective level* against dimensional/distributional collapse. These are **complementary channels, not competitors**: "N6 solves the forgetting/collapse channel that objective regularization does not; objective regularization solves distributional collapse that path-gating does not." The corpus's 100%-vs-30% retention result (digital_maps.py §C) remains untouched and is *not* evidence either way about SIGReg.
+
+**Citation caution:** arXiv:2612.26987 shows even provable predictive objectives can admit task-useless optima at every global optimum; "provable anti-collapse" claims must carry their scope conditions, exactly as this ledger does for its own results.
