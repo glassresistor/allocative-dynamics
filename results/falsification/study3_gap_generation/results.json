@@ -1,0 +1,186 @@
+{
+ "cells": {
+  "\u03c9=0.3_\u03be=0.05": {
+   "puppet": {
+    "D_mean": 4.2993558271089826e-10,
+    "D_sd": 5.169878828456423e-26,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "noise_only": {
+    "D_mean": 0.0274136987013213,
+    "D_sd": 0.0008981580121489,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "autonomous": {
+    "D_mean": 0.02664138825549326,
+    "D_sd": 0.0008041332465979712,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.049610071466365105
+   }
+  },
+  "\u03c9=0.3_\u03be=0.2": {
+   "puppet": {
+    "D_mean": 4.2993558271089826e-10,
+    "D_sd": 5.169878828456423e-26,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "noise_only": {
+    "D_mean": null,
+    "D_sd": NaN,
+    "n_used": 0,
+    "achieved": 0,
+    "gap_integral": null
+   },
+   "autonomous": {
+    "D_mean": null,
+    "D_sd": NaN,
+    "n_used": 0,
+    "achieved": 0,
+    "gap_integral": null
+   }
+  },
+  "\u03c9=0.7_\u03be=0.05": {
+   "puppet": {
+    "D_mean": 4.2993558271089826e-10,
+    "D_sd": 5.169878828456423e-26,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "noise_only": {
+    "D_mean": 0.0274136987013213,
+    "D_sd": 0.0008981580121489,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "autonomous": {
+    "D_mean": 0.028454422368428628,
+    "D_sd": 0.000988313392891603,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.05342876421139222
+   }
+  },
+  "\u03c9=0.7_\u03be=0.2": {
+   "puppet": {
+    "D_mean": 4.2993558271089826e-10,
+    "D_sd": 5.169878828456423e-26,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "noise_only": {
+    "D_mean": null,
+    "D_sd": NaN,
+    "n_used": 0,
+    "achieved": 0,
+    "gap_integral": null
+   },
+   "autonomous": {
+    "D_mean": null,
+    "D_sd": NaN,
+    "n_used": 0,
+    "achieved": 0,
+    "gap_integral": null
+   }
+  },
+  "\u03c9=1.1_\u03be=0.05": {
+   "puppet": {
+    "D_mean": 4.2993558271089826e-10,
+    "D_sd": 5.169878828456423e-26,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "noise_only": {
+    "D_mean": 0.0274136987013213,
+    "D_sd": 0.0008981580121489,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "autonomous": {
+    "D_mean": 0.03230733414966164,
+    "D_sd": 0.001383366384150317,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.061512832307207145
+   }
+  },
+  "\u03c9=1.1_\u03be=0.2": {
+   "puppet": {
+    "D_mean": 4.2993558271089826e-10,
+    "D_sd": 5.169878828456423e-26,
+    "n_used": 40,
+    "achieved": 40,
+    "gap_integral": 0.0
+   },
+   "noise_only": {
+    "D_mean": null,
+    "D_sd": NaN,
+    "n_used": 0,
+    "achieved": 0,
+    "gap_integral": null
+   },
+   "autonomous": {
+    "D_mean": null,
+    "D_sd": NaN,
+    "n_used": 0,
+    "achieved": 0,
+    "gap_integral": null
+   }
+  }
+ },
+ "falsifier_verdicts": {
+  "\u03c9=0.3_\u03be=0.05": {
+   "delta_mean": -0.000772310445828046,
+   "delta_sd": 0.0009011032572619262,
+   "ci95": [
+    -0.001046405016115503,
+    -0.0005071853758182128
+   ],
+   "separation_ratio": 0.8570720831425831,
+   "noise_floor": 0.0008041332465979712,
+   "verdict": "FALSIFIES N1-as-stated \u2014 autonomous dynamics add nothing over plain disturbance"
+  },
+  "\u03c9=0.3_\u03be=0.2": {
+   "verdict": "INCONCLUSIVE \u2014 insufficient achieved seeds"
+  },
+  "\u03c9=0.7_\u03be=0.05": {
+   "delta_mean": 0.0010407236671073255,
+   "delta_sd": 0.0010967851783026813,
+   "ci95": [
+    0.0007043379767831904,
+    0.0013714010757858261
+   ],
+   "separation_ratio": 0.9488856046704486,
+   "noise_floor": 0.000988313392891603,
+   "verdict": "WEAK \u2014 \u0394 CI excludes zero but separation below the pre-registered 2\u00d7 floor bar"
+  },
+  "\u03c9=0.7_\u03be=0.2": {
+   "verdict": "INCONCLUSIVE \u2014 insufficient achieved seeds"
+  },
+  "\u03c9=1.1_\u03be=0.05": {
+   "delta_mean": 0.004893635448340332,
+   "delta_sd": 0.0013698650999386885,
+   "ci95": [
+    0.004466874860200336,
+    0.0053045692724220045
+   ],
+   "separation_ratio": 3.5723484367616622,
+   "noise_floor": 0.001383366384150317,
+   "verdict": "SUPPORTS N1 \u2014 autonomous dynamics add persistence beyond plain disturbance"
+  },
+  "\u03c9=1.1_\u03be=0.2": {
+   "verdict": "INCONCLUSIVE \u2014 insufficient achieved seeds"
+  }
+ }
+}

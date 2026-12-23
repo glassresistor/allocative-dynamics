@@ -1,0 +1,34 @@
+{
+ "full": {
+  "mean_retention": {
+   "naive": 7.781887702977985e-11,
+   "trace": 2.6438865369818234e-09,
+   "ewc": 0.29328774893977616
+  },
+  "gap_trace_minus_ewc_ci95": [
+   -0.3592654928832986,
+   -0.22740790939134445
+  ],
+  "gap_naive_minus_trace_ci95": [
+   -6.548502593793952e-09,
+   7.180176022202535e-12
+  ],
+  "verdict": "TRACE < EWC \u2014 recency gating underperforms importance weighting"
+ },
+ "lowdata": {
+  "mean_retention": {
+   "naive": 0.0013612307487210263,
+   "trace": 0.004960557070947286,
+   "ewc": 0.42487046791878136
+  },
+  "gap_trace_minus_ewc_ci95": [
+   -0.47370216318681,
+   -0.3595235092053809
+  ],
+  "gap_naive_minus_trace_ci95": [
+   -0.005527736486227355,
+   -0.0018623231353399289
+  ],
+  "verdict": "TRACE < EWC \u2014 recency gating underperforms importance weighting; trace > naive (recency gating does add some protection in this regime)"
+ }
+}
