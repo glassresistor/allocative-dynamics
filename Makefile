@@ -28,5 +28,21 @@ clean:
 	rm -f combined.html poster_maps.html MAPs_poster_preview-1.png
 	@echo "removed build intermediates"
 
+PYTHON ?= python3
+
+.PHONY: verify check-lean check-sims install-hooks
+
+verify:		## full regression gate: Lean proofs + cheap deterministic sims; drift shows in git status
+	@bash scripts/verify.sh $(VERIFY_FLAGS)
+
+check-lean:	## Lean proof build only (lake build in formal/)
+	@bash scripts/verify.sh --no-sims
+
+check-sims:	## cheap deterministic sims + regression diff gate only (~10 s)
+	@bash scripts/verify.sh --no-lean
+
+install-hooks:	## install the pre-push hook that blocks pushes failing verification
+	@mkdir -p .git/hooks && cp scripts/git_hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push && echo "pre-push hook installed"
+
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'

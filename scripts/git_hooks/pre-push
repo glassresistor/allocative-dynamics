@@ -1,0 +1,9 @@
+#!/bin/sh
+# pre-push: block pushes that fail the verification gate (Lean proofs + cheap sims).
+# Install with: make install-hooks
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+bash "$REPO_ROOT/scripts/verify.sh" || {
+  echo ""
+  echo "pre-push ABORTED: verification failed — fix the regressions listed above before pushing." >&2
+  exit 1
+}

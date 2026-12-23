@@ -168,6 +168,8 @@ archive/                               ← local-only scratch space (gitignored)
 | Retention sweep across consolidation strengths | `python3 scad_life/experiments/gen_retention_sweep.py` | 60–90 s | `results/lifecycle/retention_sweep/` |
 | Theorem verification & applied models (Lean-free) | `python3 formal/<script>.py` | varies | Lean checks in place; model figures → `results/models/` |
 
+**Verification workflow.** `make verify` (or `bash scripts/verify.sh`) is the regression gate: it builds the Lean proofs (`lake build` in `formal/` — every theorem must still compile), then re-runs every cheap deterministic simulation **in place** (digital twin, U6 discriminator harness, symbolic verification, stage B learning arms; ~10 s total). Because those scripts reproduce committed artifacts byte-for-byte when nothing has regressed, the gate finishes by diffing the working tree against HEAD: any numerical drift shows up immediately as modified files in `git status` / CI logs. Data drift (`*.csv|json|md`) **fails** the gate; plot-rendering-only differences are a warning (matplotlib version noise). The same gate runs on every push/PR via [`.github/workflows/ci.yml`](.github/workflows/ci.yml), and `make install-hooks` adds a local pre-push hook that blocks pushes when it fails.
+
 *The particle-brain Rust/Vulkan simulator and its experiment records live in a companion workspace, not this repo — it is referenced here only as early pathfinder work.*
 
 ---
