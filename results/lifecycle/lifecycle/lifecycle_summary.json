@@ -1,0 +1,39 @@
+{
+  "phase_a": {
+    "survivors": 400,
+    "roots": 2
+  },
+  "arms": [
+    {
+      "tag": "lifecycle",
+      "success_rate": 0.5,
+      "mean_distance": 3.3827632377166097,
+      "saturation_mean": 1.0
+    },
+    {
+      "tag": "sim_trained",
+      "success_rate": 0.3333333333333333,
+      "mean_distance": 3.553201093306194,
+      "saturation_mean": 1.0
+    },
+    {
+      "tag": "random_init",
+      "success_rate": 0.6666666666666666,
+      "mean_distance": 2.3783464773475087,
+      "saturation_mean": 1.0
+    }
+  ],
+  "larva_retention_per_neuron": [
+    0.9286,
+    0.9822,
+    0.9736,
+    0.9569,
+    0.9914,
+    0.975,
+    0.9278,
+    0.9856
+  ],
+  "larva_retention_mean": 0.9651213015345976,
+  "sim_trained_overlap_with_start": 0.9992737030217742,
+  "random_init_overlap_with_start": 0.9988130743119147
+}

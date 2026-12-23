@@ -1,0 +1,134 @@
+{
+  "nested": {
+    "success_rate": 0.8333333333333334,
+    "mean_final_distance": 2.426887331459376,
+    "median_speed": 0.22461374803988773,
+    "w3_saturation_mean": 0.49852864583333334,
+    "w3_strain_error_mean": 0.12631768264602197,
+    "early_success_rate": 0.8333333333333334,
+    "late_success_rate": 0.8333333333333334,
+    "distance_improvement": 0.99
+  },
+  "flat": {
+    "success_rate": 0.08333333333333333,
+    "mean_final_distance": 8.878329517814398,
+    "median_speed": 0.09381510628532372,
+    "w3_saturation_mean": 0.0010026041666666666,
+    "w3_strain_error_mean": 0.04776503796856149,
+    "early_success_rate": 0.08333333333333333,
+    "late_success_rate": 0.08333333333333333,
+    "distance_improvement": 0.85
+  },
+  "alpha_by_level": [
+    {
+      "level": 1,
+      "unit": 0,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 3.0416666666666665,
+      "alpha": 3.0416666666666665
+    },
+    {
+      "level": 1,
+      "unit": 1,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 1.0416666666666667,
+      "alpha": 1.0416666666666667
+    },
+    {
+      "level": 1,
+      "unit": 2,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 1.0416666666666667,
+      "alpha": 1.0416666666666667
+    },
+    {
+      "level": 1,
+      "unit": 3,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 1.0416666666666667,
+      "alpha": 1.0416666666666667
+    },
+    {
+      "level": 1,
+      "unit": 4,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 1.125,
+      "alpha": 1.125
+    },
+    {
+      "level": 1,
+      "unit": 5,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 1.1666666666666667,
+      "alpha": 1.1666666666666667
+    },
+    {
+      "level": 1,
+      "unit": 6,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 1.0833333333333333,
+      "alpha": 1.0833333333333333
+    },
+    {
+      "level": 1,
+      "unit": 7,
+      "tau_loop_design": 1.0,
+      "tau_env_measured": 2.75,
+      "alpha": 2.75
+    },
+    {
+      "level": 2,
+      "unit": 0,
+      "tau_loop_design": 2.0,
+      "tau_env_measured": 2.375,
+      "alpha": 1.1875
+    },
+    {
+      "level": 2,
+      "unit": 1,
+      "tau_loop_design": 2.0,
+      "tau_env_measured": 1.375,
+      "alpha": 0.6875
+    },
+    {
+      "level": 2,
+      "unit": 2,
+      "tau_loop_design": 2.0,
+      "tau_env_measured": 1.3333333333333333,
+      "alpha": 0.6666666666666666
+    },
+    {
+      "level": 2,
+      "unit": 3,
+      "tau_loop_design": 2.0,
+      "tau_env_measured": 2.2916666666666665,
+      "alpha": 1.1458333333333333
+    },
+    {
+      "level": 3,
+      "unit": 0,
+      "tau_loop_design": 4.0,
+      "tau_env_measured": 8.708333333333334,
+      "alpha": 2.1770833333333335
+    },
+    {
+      "level": 3,
+      "unit": 1,
+      "tau_loop_design": 4.0,
+      "tau_env_measured": 8.708333333333334,
+      "alpha": 2.1770833333333335
+    }
+  ],
+  "p3_m_ratios": [
+    {
+      "pair": "L1->L2",
+      "design_ratio": 2.0,
+      "measured_median_ratio": 1.6603773584905661
+    },
+    {
+      "pair": "L2->L3",
+      "design_ratio": 2.0,
+      "measured_median_ratio": 4.750000000000001
+    }
+  ]
+}

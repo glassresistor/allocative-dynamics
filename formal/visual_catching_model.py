@@ -37,8 +37,14 @@ Every tau_loop is a named physiological anchor; every kappa is a clearly-labeled
 order-of-magnitude ASSUMPTION (the anisotropy of the intercept landscape) with a
 stated measurement method. Deterministic. Run:
    python3 formal/visual_catching_model.py
-Writes: visual_catching_model.png, visual_catching_results.json, visual_catching_results.md
+Writes: , visual_catching_results.json, visual_catching_results.md
 """
+
+# --- results location (repo-root-relative, created on demand) -------------------
+import os as _os
+OUT_DIR = str(_os.path.join(str(_os.path.dirname(_os.path.abspath(__file__))), "..", "results", "models"))
+_os.makedirs(OUT_DIR, exist_ok=True)
+
 import json, math
 import numpy as np
 from matplotlib import pyplot as plt
@@ -266,17 +272,17 @@ ax[2].set_title("(C) developmental: both walls crossed ~2-7y")
 ax[2].legend(fontsize=8); ax[2].set_ylim(0, 55)
 
 fig.tight_layout(rect=[0,0,1,0.94])
-fig.savefig("visual_catching_model.png", dpi=120)
+fig.savefig(_os.path.join(OUT_DIR, "visual_catching_model.png"), dpi=120)
 print("\nwrote visual_catching_model.png")
 
 # ---------------------------------------------------------------------------
-with open("visual_catching_results.json", "w") as f:
+with open(_os.path.join(OUT_DIR, "visual_catching_results.json"), "w") as f:
     json.dump(RESULTS, f, indent=2)
 
 md = ["# Human Visual-Motor Model: Ball Catching from the Variable-k / Variable-κ Walls",
       "",
       f"Params: λ={LAM}, ε_floor={EPS_FLOOR}. Deterministic.",
-      "Reproduce: `python3 formal/visual_catching_model.py`. Figure: `visual_catching_model.png`.",
+      "Reproduce: `python3 formal/visual_catching_model.py`. Figure: `results/models/visual_catching_model.png`.",
       "",
       "## A. Participation (loop-stops wall): α_n = T_ball/τ_loop,n",
       "| level | τ_loop (ms) | anchor |",
@@ -340,7 +346,7 @@ md += ["   For an adult with mature hardware, the *motor-skill* part is minutes 
        "- The developmental crossover uses labeled myelination/experience assumptions; it reproduces the",
        "   observed window but is an illustration, not a precise age prediction.",
       ]
-with open("visual_catching_results.md", "w") as f:
+with open(_os.path.join(OUT_DIR, "visual_catching_results.md"), "w") as f:
     f.write("\n".join(md) + "\n")
 print("wrote visual_catching_results.json and visual_catching_results.md")
 

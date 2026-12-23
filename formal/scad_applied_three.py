@@ -19,8 +19,14 @@ Plus SCAD+ info rate R(alpha,kappa): the tighter alpha is, the less online rescu
 the more the task must be PURE PREDICTION, and the slower it is to learn.
 
 Deterministic. Run:  python3 formal/scad_applied_three.py
-Writes: scad_applied_three.png, scad_applied_three.json, scad_applied_three.md
+Writes: , scad_applied_three.json, scad_applied_three.md
 """
+
+# --- results location (repo-root-relative, created on demand) -------------------
+import os as _os
+OUT_DIR = str(_os.path.join(str(_os.path.dirname(_os.path.abspath(__file__))), "..", "results", "models"))
+_os.makedirs(OUT_DIR, exist_ok=True)
+
 import json, math
 import numpy as np
 from matplotlib import pyplot as plt
@@ -289,17 +295,17 @@ ax[1,1].set_xlabel("alpha (budget)"); ax[1,1].set_ylabel("SCAD+ rate R")
 ax[1,1].set_title("(4) lower alpha -> lower rate -> less online rescue -> slower learning")
 
 fig.tight_layout(rect=[0,0,1,0.96])
-fig.savefig("scad_applied_three.png", dpi=120)
+fig.savefig(_os.path.join(OUT_DIR, "scad_applied_three.png"), dpi=120)
 print("\nwrote scad_applied_three.png")
 
 # ===========================================================================
-with open("scad_applied_three.json", "w") as f:
+with open(_os.path.join(OUT_DIR, "scad_applied_three.json"), "w") as f:
     json.dump(RESULTS, f, indent=2)
 
 md = ["# SCAD Applied Blindly: Eating / Whale Swim+Breathe / Bow & Arrow",
       "",
       f"Params: eps_floor={EPS_FLOOR}. Forward predictions; learning curve held out as a test.",
-      "Reproduce: `python3 formal/scad_applied_three.py`. Figure: `scad_applied_three.png`.",
+      "Reproduce: `python3 formal/scad_applied_three.py`. Figure: `results/models/scad_applied_three.png`.",
       "",
       "## Cross-task tightness ranking (the clean SCAD+ result)",
       "| task | alpha (budget) | kappa_crit (wall) | R (nats/cyc) |",
@@ -366,7 +372,7 @@ md += ["",
        "  informative output that identifies a missing parameter (precociality) or a missing wall type (timing-gate W4).",
        "- Nothing here claims consciousness. It locates where each skill can exist in parameter space and what gates it.",
       ]
-with open("scad_applied_three.md", "w") as f:
+with open(_os.path.join(OUT_DIR, "scad_applied_three.md"), "w") as f:
     f.write("\n".join(md) + "\n")
 print("wrote scad_applied_three.json and scad_applied_three.md")
 

@@ -1,0 +1,41 @@
+{
+ "params": {
+  "eps_floor": 0.1
+ },
+ "tasks": {
+  "larval_foraging": {
+   "alpha": 40.0,
+   "kappa_crit": 34.75315212699188,
+   "kappa_eff_assumed": 3.0,
+   "R_at_wall": 0.029966941167428495,
+   "R_trained": 0.11627684114010538
+  },
+  "nectar_handling": {
+   "alpha": 30.0,
+   "kappa_crit": 26.070459797802325,
+   "kappa_eff_assumed": 8.0,
+   "R_at_wall": 0.03760025452975463,
+   "R_trained": 0.08158718719078759
+  },
+  "eclosion_gate": {
+   "alpha": 5.0,
+   "kappa_crit": 4.419427727623911,
+   "kappa_eff_assumed": 4.0,
+   "R_at_wall": 0.10111763437639378,
+   "R_trained": 0.1050309434617451
+  },
+  "migration_timing": {
+   "alpha": 36.0,
+   "kappa_crit": 31.279862086439145,
+   "kappa_eff_assumed": 2.0,
+   "R_at_wall": 0.03261632088313085,
+   "R_trained": 0.12439892720090481
+  }
+ },
+ "metamorphosis": {
+  "T_pupa_days": 14.0,
+  "surv_labile": 6.103515625000003e-05,
+  "surv_consolidated": 0.5,
+  "t_half_needed_for_50_pct": 14.0
+ }
+}

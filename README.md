@@ -8,6 +8,8 @@
 
 $$\text{Allocative Dynamics} = \underset{\mathbf{p}}{\operatorname{argmax}} \; F_{\text{complete}}(\mathbf{p}) \quad \text{where } \mathbf{p} = \{p_B, p_A, p_C\}$$
 
+**Contents:** [1 Priors](#1-priors--the-established-ground-these-ideas-stand-on) · [2 Hypotheses](#2-hypotheses--what-is-new-here-labeled-testable-status-marked) · [3 Clear results](#3-the-clear-results--formal-core--verified-mechanism) · [4 Early work](#4-early-work-particle-brain-pathfinder) · [5 Meaning](#5-meaning--what-the-clear-results-imply) · [6 Documents by audience](#6-documents-by-audience) · [7 Formal core](#7-the-formal-core-lean) · [8 Repository layout & how to run](#8-repository-layout--how-to-run) · [9 Epistemic stance](#9-epistemic-stance-stated-once-applied-everywhere)
+
 ---
 
 ## 1. Priors — the established ground these ideas stand on
@@ -110,6 +112,8 @@ But as a source of load-bearing evidence it **did not bear much fruit**: the sub
 | [`docs/24_scad_applied_cognitive.md`](docs/24_scad_applied_cognitive.md) | Scope testers | The general-vs-motor test: SCAD applied blind to learning to read and conversation juggling — verdict on whether the walls travel without a body (W3 A-hybrid; W1/W2 ranking holds) |
 | [`docs/25_jepa_prh_alignment.md`](docs/25_jepa_prh_alignment.md) | Literature-facing readers | JEPA/PRH alignment pass + meta-analysis protocol (prediction registry, verdict rules, freeze rule); additive addenda to docs 03/11/12/21; DINOv2 exploration pointer (`dinov2_exploration/`) |
 | [`docs/29_vs_reservoir_computing.md`](docs/29_vs_reservoir_computing.md) | Reviewers / literature-facing readers | Meta-analysis: is SCAD "just reservoir computing"? Side-by-side table, honest concessions, four discriminating claims (D1–D4), RC citations to engage, and three falsifiable discriminators reusing docs 04/17 machinery |
+| [`docs/31_peirce_pattee_biosemiotics.md`](docs/31_peirce_pattee_biosemiotics.md) | Literature-facing / biosemiotics readers | Peirce's triads, Pattee's epistemic cut, Hoffmeyer & Emmeche's code-duality mapped onto SCAD claim by claim; $M^*$ as local closure of semiosis; new falsifiable prediction P-SEM-1 (polysemy ↔ $\kappa_{\text{eff}}$, W2-before-W1 failure) |
+| [`docs/32_honest_summary.md`](docs/32_honest_summary.md) | First-time readers (any level) | The honest one-pager: goals, declared priors and hopes, references-as-curiosity-not-endorsement, and two entry framings — the curious pitch and the calm skeptic's version |
 | [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required |
 | [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / Strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
 | [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
@@ -130,20 +134,39 @@ Sources: [`formal/`](formal/) (Lean + symbolic verification scripts).
 
 ---
 
-## 8. Repository layout
+## 8. Repository layout & how to run
 
 ```
 README.md                              ← you are here (priors → hypotheses → clear results → meaning)
-docs/01–12                             ← the corpus, by audience and depth
-formal/                                ← Lean 4 sources + symbolic verification (the proofs)
+docs/01–32                             ← the corpus, numbered by depth and audience (index in §6; numbering is historical — gaps were never reused)
+formal/                                ← Lean 4 sources + symbolic verification scripts (the proofs) & applied-model code
+scad_life/                             ← simulation package: nested allocative units (world_pupa, body_sim, nsn, plant, transfer, metamorphosis, metrics)
+  └── experiments/                     ← stage runners: run_stage_a/b/c.py, run_lifecycle.py, gen_retention_sweep.py
+results/                               ← every generated artifact, grouped by experiment (each lifecycle stage ships a REPORT.md)
+  ├── lifecycle/{stage_a,stage_b,stage_c,lifecycle}/
+  └── models/                          ← applied-model outputs: visual catching, walking, butterfly memory, cross-taxa,
+                                           voltinism, SCAD+ info-rate, three-task & cognitive applications, s1–s4 hierarchy
 somatic-coupling-research-paper.md     ← the full 95 KB research paper (source of truth)
 build.sh / Makefile / watch_build.py   ← one-command autobuild (+ continuous watch mode)
 build_pdf.py                           ← compiles the volume → Allocative_Dynamics_theory.pdf
 build_poster.py                        ← generates the MAPs poster PDF
-digital_maps.py                        ← runnable digital twin of the cell's loop (→ PNG)
+digital_maps.py                        ← runnable digital twin of the cell's loop (→ PNG at repo root; Makefile `twin` target)
 Allocative_Dynamics_theory.pdf         ← compiled shareable volume (README + docs 01–13, 15, 16; doc 14 is personal interview prep and intentionally not compiled)
 Allocative_Dynamics_MAPs_poster.pdf    ← single-page A3 poster: the MAPs process at both scales
+archive/                               ← local-only scratch space (gitignored): superseded working docs, old screenshots,
+                                           build logs, backups — kept for history, never part of the corpus
 ```
+
+**Running the simulations** (all from repo root; deterministic seeds unless noted):
+
+| What it is | Command | Runtime | Output |
+| :--- | :--- | :--- | :--- |
+| Stage A — pupal world under scarcity vs control | `python3 scad_life/experiments/run_stage_a.py` | ~30 s | `results/lifecycle/stage_a/` |
+| Stage B — simulated body + NSN learning arms | `python3 scad_life/experiments/run_stage_b.py` | ~4 s | `results/lifecycle/stage_b/` |
+| Stage C — birth into robotic body / basin porting | `python3 scad_life/experiments/run_stage_c.py` | ~25 s | `results/lifecycle/stage_c/` |
+| Full life cycle (metamorphosis arms) | `python3 scad_life/experiments/run_lifecycle.py` | ~24 s | `results/lifecycle/lifecycle/` |
+| Retention sweep across consolidation strengths | `python3 scad_life/experiments/gen_retention_sweep.py` | 60–90 s | `results/lifecycle/retention_sweep/` |
+| Theorem verification & applied models (Lean-free) | `python3 formal/<script>.py` | varies | Lean checks in place; model figures → `results/models/` |
 
 *The particle-brain Rust/Vulkan simulator and its experiment records live in a companion workspace, not this repo — it is referenced here only as early pathfinder work.*
 

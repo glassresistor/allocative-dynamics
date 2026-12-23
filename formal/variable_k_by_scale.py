@@ -34,8 +34,14 @@ measures what breaks. Two independent results:
       invariance; you additionally need kappa uniformly bounded across levels.
 
 Deterministic (default_rng(42)). Run:  python3 formal/variable_k_by_scale.py
-Writes: variable_k_by_scale.png (four panels).
+Writes:  (four panels).
 """
+
+# --- results location (repo-root-relative, created on demand) -------------------
+import os as _os
+OUT_DIR = str(_os.path.join(str(_os.path.dirname(_os.path.abspath(__file__))), "..", "results", "models"))
+_os.makedirs(OUT_DIR, exist_ok=True)
+
 import numpy as np
 from matplotlib import pyplot as plt
 
@@ -293,7 +299,7 @@ ax[1,1].set_title("(d) adaptation time $\\to\\infty$ at $\\kappa_{{crit}}$")
 ax[1,1].set_xlabel('$\\kappa_n$'); ax[1,1].set_ylabel('T_adapt (env-cycles, log)')
 
 fig.tight_layout(rect=[0,0,1,0.97])
-out = "variable_k_by_scale.png"
+out = _os.path.join(OUT_DIR, "variable_k_by_scale.png")
 fig.savefig(out, dpi=120)
 print(f"\nwrote {out}")
 

@@ -1,0 +1,57 @@
+{
+ "params": {
+  "t_half_sub_days": 14.0
+ },
+ "taxa": {
+  "butterfly": {
+   "larval_foraging": 40.0,
+   "adult_nectar": 30.0,
+   "eclosion_gate": 5.0,
+   "T_pupa_days": 14.0,
+   "notes": "doc 26 anchors; adult nectar learning documented",
+   "predicted_retention_H_fixed": 0.5
+  },
+  "beetle": {
+   "larval_foraging": 35.0,
+   "adult_nectar": null,
+   "eclosion_gate": 4.5,
+   "T_pupa_days": 15.0,
+   "notes": "no nectar task: adults feed on solids/yeast; foraging + oviposition-site learning instead (assumption). Pupal period ~2-3 wk lab at 27 C.",
+   "predicted_retention_H_fixed": 0.47584757650530984
+  },
+  "moth": {
+   "larval_foraging": 40.0,
+   "adult_nectar": 25.0,
+   "eclosion_gate": 5.0,
+   "T_pupa_days": 12.0,
+   "notes": "Manduca pupa ~10-14 d lab; adult nectar-feeding documented.",
+   "predicted_retention_H_fixed": 0.5520447568369062
+  }
+ },
+ "posthoc": [
+  [
+   "L5-trained odor aversion recalled by adult moths (~77% avoidance)",
+   "RETAINED",
+   "P2: associative memory on persistent anlagen survives pupa",
+   "CONFIRMED"
+  ],
+  [
+   "Adult constancy score ~80% for L5-trained individuals",
+   "HIGH CONSTANCY",
+   "trace maps onto adult-accessible circuitry (N6 tag overlap)",
+   "CONSISTENT"
+  ],
+  [
+   "L3-trained aversion present at L5 but ABSENT in adults",
+   "LOST AT ECOLOSION",
+   "G_circuit gate: recall circuits not yet available at training time",
+   "CONFIRMED"
+  ],
+  [
+   "No effect of odorants on naive pupae / washing trained pupae",
+   "NO CHEMICAL LEGACY",
+   "mechanism is neural persistence, not carryover chemicals",
+   "RULES OUT ALTERNATIVE"
+  ]
+ ]
+}

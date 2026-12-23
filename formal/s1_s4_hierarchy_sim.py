@@ -23,8 +23,14 @@ If a panel disagrees with its closed form, the analytic identity is misapplied.
       and the wall recedes (direct in-silico test of relief mechanism 1).
 
 Deterministic (default_rng(42)). Run:  python3 formal/s1_s4_hierarchy_sim.py
-Writes: s1_s4_hierarchy_sim.png, s1_s4_results.json, s1_s4_results.md
+Writes: , s1_s4_results.json, s1_s4_results.md
 """
+
+# --- results location (repo-root-relative, created on demand) -------------------
+import os as _os
+OUT_DIR = str(_os.path.join(str(_os.path.dirname(_os.path.abspath(__file__))), "..", "results", "models"))
+_os.makedirs(OUT_DIR, exist_ok=True)
+
 import json, math
 import numpy as np
 from matplotlib import pyplot as plt
@@ -236,19 +242,19 @@ ax[1,1].set_xlabel("gain-normalization strength g (0=none/raw, 1=fully compresse
 ax[1,1].set_ylabel("residual error")
 
 fig.tight_layout(rect=[0,0,1,0.97])
-fig.savefig("s1_s4_hierarchy_sim.png", dpi=120)
+fig.savefig(_os.path.join(OUT_DIR, "s1_s4_hierarchy_sim.png"), dpi=120)
 print(f"\nwrote s1_s4_hierarchy_sim.png")
 
 # ---------------------------------------------------------------------------
 # Save results (JSON + markdown)
 # ---------------------------------------------------------------------------
-with open("s1_s4_results.json", "w") as f:
+with open(_os.path.join(OUT_DIR, "s1_s4_results.json"), "w") as f:
     json.dump(RESULTS, f, indent=2)
 
 md = ["# S1-S4 Simulation Results — variable-k / variable-κ walls",
       "",
       f"Params: λ={LAM}, α₀={A0}, ε_floor={EPS_FLOOR}. Deterministic (seed 42).",
-      f"Reproduce: `python3 formal/s1_s4_hierarchy_sim.py`. Figure: `s1_s4_hierarchy_sim.png`.",
+      f"Reproduce: `python3 formal/s1_s4_hierarchy_sim.py`. Figure: `results/models/s1_s4_hierarchy_sim.png`.",
       "",
       "## S1 — critical depth (real tracking dynamics)",
       "| m | n_crit closed-form | n_diverge measured (>10× baseline) | agree within width? |",]
@@ -275,7 +281,7 @@ md += ["",
        f"residual≤ε_floor = **{g_needed:.3f}** (κ_eff={effective_kappa(raw_kappa,g_needed):.2f}<κ_crit={kc:.2f})",
        "- PASS: bounding effective κ below κ_crit recedes the wall (relief mechanism 1, in silico)",
       ]
-with open("s1_s4_results.md", "w") as f:
+with open(_os.path.join(OUT_DIR, "s1_s4_results.md"), "w") as f:
     f.write("\n".join(md) + "\n")
 print("wrote s1_s4_results.json and s1_s4_results.md")
 

@@ -22,8 +22,14 @@ Three walls for walking (docs 17/18 had two; walking needs a third):
                             (eyes/hands were present at birth; load-bearing legs are not).
 
 Deterministic. Run:  python3 formal/walking_model.py
-Writes: walking_model.png, walking_results.json, walking_results.md
+Writes: , walking_results.json, walking_results.md
 """
+
+# --- results location (repo-root-relative, created on demand) -------------------
+import os as _os
+OUT_DIR = str(_os.path.join(str(_os.path.dirname(_os.path.abspath(__file__))), "..", "results", "models"))
+_os.makedirs(OUT_DIR, exist_ok=True)
+
 import json, math
 import numpy as np
 from matplotlib import pyplot as plt
@@ -225,17 +231,17 @@ ax[2].set_xlabel("time post-injury (log) "); ax[2].set_ylabel("walking ability")
 ax[2].set_title("(3) trauma->walking: classify by which wall broke"); ax[2].legend(fontsize=7)
 
 fig.tight_layout(rect=[0,0,1,0.94])
-fig.savefig("walking_model.png", dpi=120)
+fig.savefig(_os.path.join(OUT_DIR, "walking_model.png"), dpi=120)
 print("\nwrote walking_model.png")
 
 # ---------------------------------------------------------------------------
-with open("walking_results.json", "w") as f:
+with open(_os.path.join(OUT_DIR, "walking_results.json"), "w") as f:
     json.dump(RESULTS, f, indent=2)
 
 md = ["# Walking from the Variable-k / Variable-\u03ba Walls — a forward prediction",
       "",
       f"Params: \u03bb={LAM}, \u03b5_floor={EPS_FLOOR}. Deterministic. Held-out reality check at the end.",
-      "Reproduce: `python3 formal/walking_model.py`. Figure: `walking_model.png`.",
+      "Reproduce: `python3 formal/walking_model.py`. Figure: `results/models/walking_model.png`.",
       "",
       "## 1. Why walking is a harder convergence problem than catching",
       f"- BALANCE fast loop: \u03b1_fast = \u03c4_env/\u03c4_loop = {TAU_ENV_BAL:.0f}/{TAU_FAST_BAL:.0f}"
@@ -308,7 +314,7 @@ md = ["# Walking from the Variable-k / Variable-\u03ba Walls — a forward predi
       "  trauma wall-classification.",
       "- Nothing here claims consciousness. It locates where walking can exist in parameter space and what breaks it.",
       ]
-with open("walking_results.md", "w") as f:
+with open(_os.path.join(OUT_DIR, "walking_results.md"), "w") as f:
     f.write("\n".join(md) + "\n")
 print("wrote walking_results.json and walking_results.md")
 

@@ -23,8 +23,14 @@ noiseless estimate) R(alpha,kappa) -> (1/2) ln(1 + rho_env^2 SNR_y) = Delta I.
 So SCAD+ is U5 generalized to finite budget + conditioning; U5 is its ideal corner.
 
 Deterministic (default_rng(42)). Run:  python3 formal/scad_plus_info.py
-Writes: scad_plus_info.png, scad_plus_results.json, scad_plus_results.md
+Writes: , scad_plus_results.json, scad_plus_results.md
 """
+
+# --- results location (repo-root-relative, created on demand) -------------------
+import os as _os
+OUT_DIR = str(_os.path.join(str(_os.path.dirname(_os.path.abspath(__file__))), "..", "results", "models"))
+_os.makedirs(OUT_DIR, exist_ok=True)
+
 import json, math
 import numpy as np
 from matplotlib import pyplot as plt
@@ -214,17 +220,17 @@ ax[2].set_title("(3) nesting preserves R iff $\\alpha$ invariant & $\\kappa$ bou
 ax[2].legend(fontsize=8)
 
 fig.tight_layout(rect=[0,0,1,0.94])
-fig.savefig("scad_plus_info.png", dpi=120)
+fig.savefig(_os.path.join(OUT_DIR, "scad_plus_info.png"), dpi=120)
 print("\nwrote scad_plus_info.png")
 
 # ---------------------------------------------------------------------------
-with open("scad_plus_results.json", "w") as f:
+with open(_os.path.join(OUT_DIR, "scad_plus_results.json"), "w") as f:
     json.dump(RESULTS, f, indent=2)
 
 md = ["# SCAD+ Information-Theoretic Results",
       "",
       f"Params: \\u03bb={LAM}. Deterministic (seed 42). Generalizes the proven U5 bonus.",
-      "Reproduce: `python3 formal/scad_plus_info.py`. Figure: `scad_plus_info.png`.",
+      "Reproduce: `python3 formal/scad_plus_info.py`. Figure: `results/models/scad_plus_info.png`.",
       "",
       f"## C1 — recovers U5 in the ideal limit",
       f"- U5 (proven) = **{u5:.6f}** nats/cycle; SCAD+ R(alpha=60,kappa=1,noiseless) = **{R_lim:.6f}**",
@@ -245,7 +251,7 @@ md = ["# SCAD+ Information-Theoretic Results",
       f"- alpha invariant but kappa grows: R decays with depth -> the quality wall appears as information loss.",
       "- Nesting preserves the sustainable rate iff alpha is invariant AND kappa bounded (info statement of U3/U3').",
       ]
-with open("scad_plus_results.md", "w") as f:
+with open(_os.path.join(OUT_DIR, "scad_plus_results.md"), "w") as f:
     f.write("\n".join(md) + "\n")
 print("wrote scad_plus_results.json and scad_plus_results.md")
 

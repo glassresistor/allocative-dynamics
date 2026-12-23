@@ -92,12 +92,15 @@ A single neuron is therefore **already a complete intelligent unit with its own 
 - **Hand-eye coordination** is $\kappa$-reduction, not speed: catching is gated by the quality wall, and there is a predicted max catchable throw speed (docs 18).
 - **Walking** needs a third, plant-hardware wall; balance is a tighter wall than catching; relearning after model damage should be ~an order of magnitude faster than developmental learning (docs 19).
 - **Consolidation/sleep:** the need for offline consolidation scales with pathway overlap — large animals sleep to serialize shared-weight interference; cells/plants don't because there's nothing to serialize (N6, docs 12).
+- **Interpretive ambiguity ↔ conditioning (P-SEM-1, from biosemiotics):** task-level polysemy $A$ (variance of a policy's scored outcome across context permutations preserving physical structure) should correlate with measured $\kappa_{\text{eff}}$, and high-polysemy tasks should fail at the **quality wall W2 before the timing wall W1** — code-duality is absorbed by conditioning, not budget. Falsified if high-$A$ tasks bind at W1 with in-range $\kappa_{\text{eff}}$. Derivation and operationalization: docs 31.
 
 ---
 
 ## 6. Epistemic boundary (stated once, applied everywhere)
 
 The self-map fixed point and its basin are **structural** claims about *where a persistent self can exist in parameter space* and *how robustly*. They do not establish that anything is conscious: the system is one computation with no causal mind/body split. Positive results are necessary evidence for the dynamics; the vector-space clause blocks any scalar reduction of drive or consciousness. SCAD licenses a precise account of **why nested allocators scale and flat ones don't**, and falsifiable measurements of where each fails — not a statement about experience.
+
+**One caveat, stated against reification (docs 31):** $M^*$ is a *local closure* of semiosis — a stable truncation valid within budget $\alpha$ — not an absolute interpreter. Interpretation does not terminate at any level; it is relocated between levels (P2), and scale invariance ($\alpha_n=\alpha_0$, U3.1) makes that regress uniformly stable rather than vicious. The same applies to Pattee's epistemic cut: SCAD bridges it *across scales*, not by dissolving it.
 
 **The extension.** The same two walls, recast as *information-rate* constraints with $\alpha$ as channel budget and $\kappa$ as conditioning, become the information-science theory **SCAD+** (docs 21), whose architecture class is **Nested Self-Modeling Networks (NSN)** — *information-preserving nesting of self-modeling units*. That is where the constructive implications for neural systems live.
 

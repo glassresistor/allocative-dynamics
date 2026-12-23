@@ -1,0 +1,30 @@
+{
+  "scarcity": {
+    "final_population": 400,
+    "divisions": 210,
+    "deaths": 28,
+    "mean_L_final": 7.319730923097718,
+    "policy_var_start": 9.244463733058732e-33,
+    "policy_var_end": 0.11045364531545825,
+    "differentiation_gain": null,
+    "alpha_mean_end": 0.13063170168608426,
+    "alpha_min_end": 0.029411764705882353,
+    "frozen_cells_end": 400,
+    "tau_exp_median_end": 4.0,
+    "lineage_roots_with_divisions": 11
+  },
+  "control": {
+    "final_population": 392,
+    "divisions": 209,
+    "deaths": 33,
+    "mean_L_final": 6.689609788511811,
+    "policy_var_start": 9.244463733058732e-33,
+    "policy_var_end": 0.1348024209618523,
+    "differentiation_gain": null,
+    "alpha_mean_end": 0.1977825582319131,
+    "alpha_min_end": 0.11764705882352941,
+    "frozen_cells_end": 392,
+    "tau_exp_median_end": 5.0,
+    "lineage_roots_with_divisions": 12
+  }
+}

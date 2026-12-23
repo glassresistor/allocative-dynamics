@@ -1,0 +1,27 @@
+{
+ "params": {
+  "t_half_sub_days": 14.0,
+  "circuit_onset_day": 18.0,
+  "ramp_width_day": 4.0
+ },
+ "scenarios": {
+  "tropical_multivoltine": {
+   "T_window_days": 8.0,
+   "H_fixed_retention": 0.6729500963161781,
+   "H_matched_retention": 0.5,
+   "note": "no diapause; fast development (weeks-scale generations)"
+  },
+  "bivoltine_summer_gen": {
+   "T_window_days": 14.0,
+   "H_fixed_retention": 0.5,
+   "H_matched_retention": 0.5,
+   "note": "temperate butterfly, summer generation: pupa ~2 weeks"
+  },
+  "univoltine_overwintering": {
+   "T_window_days": 164.0,
+   "H_fixed_retention": 0.00029761075542101444,
+   "H_matched_retention": 0.5,
+   "note": "pupa + winter diapause (~5 months); e.g. overwintering prepupae"
+  }
+ }
+}

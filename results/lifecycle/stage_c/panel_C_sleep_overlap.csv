@@ -1,0 +1,5 @@
+condition,mode,success_rate,mean_distance,overlap_final
+high_overlap,online,0.667,2.4,0.9942
+high_overlap,sleep25,0.5,3.18,0.9999
+low_overlap,online,0.333,3.31,nan
+low_overlap,sleep25,0.5,2.94,nan
