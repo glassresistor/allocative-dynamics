@@ -44,5 +44,8 @@ check-sims:	## cheap deterministic sims + regression diff gate only (~10 s)
 install-hooks:	## install the pre-push hook that blocks pushes failing verification
 	@mkdir -p .git/hooks && cp scripts/git_hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push && echo "pre-push hook installed"
 
+site:		## build the static GitHub Pages site into _site/ (HTML docs + PDF downloads)
+	$(PY) scripts/build_site.py
+
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
