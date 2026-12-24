@@ -38,6 +38,31 @@ def corpus_docs():
     return pages
 
 
+_ID_COUNTS = {}
+
+def _slug(text):
+    """GitHub-style heading slug: lowercase, keep alnum/-/_, spaces -> hyphens."""
+    text = re.sub(r"<[^>]+>", "", text)          # strip inline html (code/math spans)
+    text = re.sub(r"&amp;|&#x27;|&#39;|&quot;", " ", text)
+    slug = re.sub(r"[^a-z0-9\u4e00-\u9fff _-]", "", text.lower().replace("_", "-"))
+    slug = re.sub(r"[ -]+", "-", slug).strip("-")
+    key = (slug, id(_ID_COUNTS))                  # never collide across pages
+    n = _ID_COUNTS.get(key, 0)
+    _ID_COUNTS[key] = n + 1
+    return f"{slug}-{n}" if n else slug
+
+HEADING_RE = re.compile(r"<h([1-6])([^>]*)>(.*?)</h\1>", flags=re.S)
+
+def add_heading_ids(body_html):
+    """Give every heading an id so in-page anchor links (#...) resolve."""
+    def repl(m):
+        attrs, inner = m.group(2), m.group(3)
+        if "id=" in attrs:
+            return m.group(0)
+        return f'<h{m.group(1)}{attrs} id="{_slug(inner)}">{inner}</h{m.group(1)}>'
+    return HEADING_RE.sub(repl, body_html)
+
+
 def rewrite_links(body_html, md_path, page_dir):
     """Rewrite anchors in converted HTML.
 
@@ -159,7 +184,8 @@ def main():
     for i, (out_rel, src_md) in enumerate(pages):
         text = open(src_md, encoding="utf-8").read().strip()
         title = first_h1(text, os.path.splitext(os.path.basename(src_md))[0])
-        body = convert_file(text)
+        _ID_COUNTS.clear()
+        body = add_heading_ids(convert_file(text))
 
         page_dir = os.path.dirname(out_rel)          # "" for index.html, else "docs"
         in_docs = bool(page_dir)
