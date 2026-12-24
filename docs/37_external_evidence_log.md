@@ -32,6 +32,7 @@
 **Executed open test for Entry 2 (Dec 2026):** `formal/scad_connectome_trace_test.py` — pre-registered model-scale tests of the docs/09 trace rule on connectome-calibrated heterogeneous lattices, pooling fraction spanning the published compression range (0.09–0.16) plus out-of-range controls (0.0, 0.5); verdicts frozen in-script before running; outputs `results/models/connectome_trace_test.{json,png}`.
 - **T1 propagation fidelity: PASS** — peak travel stays at r = β/(1+κ) ≈ +1.0 site/substep within tolerance across every pooling level, with monotone mass decay: the damped-traveling-pulse rule is robust to connectome-level wiring heterogeneity *at model scale*. This upgrades the docs/09 external-support flag above from qualitative to executed model-class evidence.
 - **T2 regularity→localization: INCONCLUSIVE as instrumented** — Spearman ρ = +0.000 because the localization metric saturated at 1.000±0.000 across the entire pooling grid (zero variance; ceiling effect), not because discrimination failed against P2. Re-instrumentation required before T2 can carry weight: finer path-band tolerance, heterogeneous lattice ensembles, or credit-width measurement instead of mass containment.
+- **Re-instrumentation executed same day (v3/v4):** the saturated containment metric was replaced by a two-phase retargeting measure (stale-trace gate firing beyond GOAL_B + travel band) with an explicit effect-size guard after the first re-run's frozen rule fired on noise-level ordering — iteration log in the script header. Outcome: T2 INCONCLUSIVE-no-signal at every pooling level and decay rate tested, while docs/09's fading claim is supported a fortiori (S ≤ 3e-4 ≪ 0.02 bar). See Entry 4 and docs/38; both runs' outputs are preserved in git history.
 - **T3:** directional agreement noted in-script only; no numeric mapping (as pre-registered).
 
 ## Entry 3 — R³-Bench + spectral capacity → allocation-dominates-realization & κ-proxy status
@@ -49,6 +50,24 @@
 
 **Executed open test for Entry 3 (Dec 2026):** LoRA-rank sweep r ∈ {1,2,4,8} × seeds {0,1,2} on MNIST split into five sequential class-pair tasks; per-task factorized head adapters trained multi-epoch (~400 steps), earlier adapters frozen; drop-based CI forgetting vs (mean effective rank, spectral energy, consecutive-subspace overlap). Protocol notes: test-set mirrors were rate-limited in this sandbox, so evaluation uses a deterministic within-pair holdout of the train split (stated in outputs); model is an MLP with head-only LoRA-style adapters — not deep-transformer LoRA. Results: capacity predictors beat geometry predictor (0.68/0.54 vs 0.35); diagnostic separates interference (cumulative-application collapse at rank≥2) from capacity limits (rank-1 bimodal task failures). Verdict upgraded from INCONCLUSIVE to DIRECTIONAL SUPPORT; SPAR-style demand-aware scheduling and deep-model confirmation remain untested. *Effect-size caveat:* the drop-based forgetting metric has a small dynamic range here (~1–3% accuracy), so r=+0.68 rests on 12 points — treat it as directional only; the stronger evidence is qualitative (left panel of `lora_rank_sweep.png`): cumulative-application collapse at rank≥2 vs bimodal per-task failures at rank-1, plus rank-1 runs showing *negative* drop-forgetting (positive transfer across tasks).
 
+**Addendum (Dec 2026, docs/39):** the cross-domain κ-proxy pipeline over Domain A published numbers + this entry's executed sweep returns V1 allocation-dominance SUPPORTED (A: 80.4% allocation share; B: capacity-vs-geometry Δr = +0.339), V2 closed-loop PARTIAL-PENDING (B arm unexecuted), V3 threshold alignment INCONCLUSIVE-by-access (no LLM API in sandbox; ρ-grid curves not in parsed text). Blocked items recorded in docs/39 §4.
+
+---
+
+## Entry 4 — Connectome-calibrated trace propagation → docs/09 mechanics & fading claim
+**Source:** same Sci Rep 2026 connectome paper as Entry 2, re-used here for its structural statistics (compression 9–16%, NLL M2/M0) rather than its E-prop result. Executed test: `formal/scad_connectome_trace_test.py` → `results/models/connectome_trace_test.{json,png}`; write-up docs/38.
+
+| SCAD claim | Verdict | Key number |
+| :--- | :--: | :--- |
+| docs/09 wave mechanics robust to connectome-calibrated wiring heterogeneity | **PASS** | +1.000 site/substep median advance at all pooling levels incl. published 9–16% range (32 seeds/cell) |
+| docs/09 "old tag has already faded" under retargeting | **SUPPORTED a fortiori** | stale-trace gate firing S ≤ 3e-4 in every cell, even at κ̄=0.05 — two orders below the 0.02 misallocation bar |
+| Wiring regularity modulates path credit at twin-class decay rates | **INCONCLUSIVE-no-signal** | ordering of S across pooling levels flips sign between decay levels (ρ=+1.0 vs −0.4) at noise magnitudes; v3 rule's missing magnitude guard caught and fixed pre-publication (v4 log in script header) |
+| E-prop 2.74× efficiency advantage consistent with local-credit theory | **DIRECTIONAL (qualitative)** | no numeric mapping between pass counts and lattice substeps claimed |
+
+**No corpus edit applied.** docs/37 Entry 2's "candidate κ-analog" language for idiosyncratic wiring is *not* promoted: heterogeneity at published compression levels yields no measurable credit misallocation at twin-class decay; the question stays open pending wet-lab β/κ (docs/30 ask).
+
+---
+
 ## Cross-entry observations
 1. **Two independent domains now support the α/loop-time structure** (galactose biology; R³-Bench budget pressure), while the κ-side remains untested externally in both — consistent with docs/17's asymmetry between the walls.
 2. **Cost-inside-the-loop appears twice** (connectome J = I−λE; F_complete definition) — strengthens treating benefit-minus-cost scoring as structural rather than cosmetic.
@@ -62,3 +81,5 @@
 | `scad_data_search/analysis2/{r3bench,spectral}.html` | 3 |
 | `formal/scad_kappa_proxy_alignment_v2.py`, `results/models/kappa_proxy_alignment.{json,png}` | 3 (linear toy, negative result retained for provenance) |
 | `formal/scad_lora_rank_sweep.py` + `scad_lora_rank_diag.py`, `results/models/lora_rank_sweep.{json,png}`, `scad_data_search/analysis2/mnist_cache/` | 3 (executed open test: MNIST CI rank sweep + interference diagnostic) |
+| `formal/scad_connectome_trace_test.py`, `results/models/connectome_trace_test.{json,png}` | 4 (connectome-calibrated trace propagation; docs/38) |
+| `formal/scad_cross_domain_kappa_pipeline.py`, `results/models/cross_domain_kappa_alignment.{json,png}` | 3 addendum + new (cross-domain κ-proxy pipeline; docs/39) |

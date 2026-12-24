@@ -167,6 +167,8 @@ But as load-bearing evidence it **did not bear much fruit**: physics-dominated n
 | [`docs/35_scad_data_opportunities.md`](docs/35_scad_data_opportunities.md) | Applied / data-facing | Deep-search sweep: nine verified anchors re-analyzable against SCAD with no new wet-lab work; top-3 shortlist |
 | [`docs/36_scad_galactose_alpha_analysis.md`](docs/36_scad_galactose_alpha_analysis.md) | Falsification-minded readers | Analysis #1 executed: $\alpha>1$ condition reproduced from Nguyen-Huu et al. 2015 S1 data — perfect CV separation at the threshold |
 | [`docs/37_external_evidence_log.md`](docs/37_external_evidence_log.md) | Reviewers / falsification-minded | **Living ledger** of every external-data verdict, with per-claim status and corpus edits applied |
+| [`docs/38_scad_connectome_trace_test.md`](docs/38_scad_connectome_trace_test.md) | Falsification-minded / mechanism readers | Shortlist item 2 executed: docs/09 wave mechanics robust across connectome-calibrated heterogeneity (PASS, +1 site/substep at published compression range); "old tag has already faded" supported a fortiori; regularity modulation of path credit unmeasurable at twin-class decay |
+| [`docs/39_cross_domain_kappa_pipeline.md`](docs/39_cross_domain_kappa_pipeline.md) | Reviewers / SCAD+ readers | Shortlist item 3 executed as far as sandbox access allows: allocation-dominance SUPPORTED in both domains (80.4% published share; capacity-vs-geometry Δr = +0.34); closed-loop PARTIAL-PENDING; threshold alignment INCONCLUSIVE-by-access with blocked items recorded |
 | [`docs/25_jepa_prh_alignment.md`](docs/25_jepa_prh_alignment.md) | Literature-facing readers | JEPA/PRH alignment + meta-analysis protocol (prediction registry, verdict rules, freeze rule) |
 
 ### Orientation & narrative

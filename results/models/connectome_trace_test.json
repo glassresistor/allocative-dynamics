@@ -17,64 +17,156 @@
  "regime": {
   "beta": 0.7,
   "kappa": 0.25,
-  "r_analytic": 0.5599999999999999,
+  "envelope_decay_ratio": 0.5599999999999999,
   "memory_window_beta_over_kappa": 2.8
  },
- "grid": [
-  {
-   "pooling": 0.0,
-   "published": false,
-   "speed_mean": 1.0,
-   "speed_std": 0.0,
-   "loc_mean": 1.0,
-   "loc_std": 0.0,
-   "mass_monotone": true
-  },
-  {
-   "pooling": 0.09,
-   "published": true,
-   "speed_mean": 1.0,
-   "speed_std": 0.0,
-   "loc_mean": 1.0,
-   "loc_std": 0.0,
-   "mass_monotone": true
-  },
-  {
-   "pooling": 0.16,
-   "published": true,
-   "speed_mean": 1.0,
-   "speed_std": 0.0,
-   "loc_mean": 1.0,
-   "loc_std": 0.0,
-   "mass_monotone": true
-  },
-  {
-   "pooling": 0.5,
-   "published": false,
-   "speed_mean": 1.0,
-   "speed_std": 0.0,
-   "loc_mean": 1.0,
-   "loc_std": 0.0,
-   "mass_monotone": true
-  }
- ],
  "T1_propagation_fidelity": {
-  "passed": true,
+  "grid": [
+   {
+    "pooling": 0.0,
+    "published": false,
+    "advance_mean": 1.0,
+    "speed_std": 0.0,
+    "mass_monotone": true
+   },
+   {
+    "pooling": 0.09,
+    "published": true,
+    "advance_mean": 1.0,
+    "speed_std": 0.0,
+    "mass_monotone": true
+   },
+   {
+    "pooling": 0.16,
+    "published": true,
+    "advance_mean": 1.0,
+    "speed_std": 0.0,
+    "mass_monotone": true
+   },
+   {
+    "pooling": 0.5,
+    "published": false,
+    "advance_mean": 1.0,
+    "speed_std": 0.0,
+    "mass_monotone": true
+   }
+  ],
   "expected_advance": 1.0,
   "speed_tol": 0.15,
-  "envelope_decay_ratio": 0.5599999999999999,
-  "note": "docs/09 \u00a72: peak advances one site/substep; r sets envelope decay"
+  "passed": true
  },
- "T2_localization": {
-  "spearman_rho": 0.0,
-  "verdict": "INCONCLUSIVE",
-  "mean_spread": 0.0,
-  "note": "verdict thresholds frozen in header; no small-sample p-value computed"
+ "T2_path_credit": {
+  "grid": [
+   {
+    "kappa_mean": 0.05,
+    "twin_control": false,
+    "by_pooling": {
+     "0.0": {
+      "mean": 0.00018125920229953243,
+      "std": 0.0003723576204564447
+     },
+     "0.09": {
+      "mean": 0.0001967864036591558,
+      "std": 0.0003105201854904459
+     },
+     "0.16": {
+      "mean": 0.0002534741241230913,
+      "std": 0.00042561642652475705
+     },
+     "0.5": {
+      "mean": 0.00027408983215942046,
+      "std": 0.0004255947065289855
+     }
+    },
+    "rho_within_level": 1.0
+   },
+   {
+    "kappa_mean": 0.1,
+    "twin_control": false,
+    "by_pooling": {
+     "0.0": {
+      "mean": 0.00025451482183488195,
+      "std": 0.00036715977409730534
+     },
+     "0.09": {
+      "mean": 0.00016310119932844646,
+      "std": 0.0004174999988606613
+     },
+     "0.16": {
+      "mean": 0.00024397567463183516,
+      "std": 0.00044619198976927264
+     },
+     "0.5": {
+      "mean": 0.00022011503465973773,
+      "std": 0.00032108489334283825
+     }
+    },
+    "rho_within_level": -0.4
+   },
+   {
+    "kappa_mean": 0.25,
+    "twin_control": true,
+    "by_pooling": {
+     "0.0": {
+      "mean": 0.0003033319160009128,
+      "std": 0.00035351983738660033
+     },
+     "0.09": {
+      "mean": 0.00020216050911925403,
+      "std": 0.0003146625802746477
+     },
+     "0.16": {
+      "mean": 0.00029834494504024005,
+      "std": 0.00041758900790269765
+     },
+     "0.5": {
+      "mean": 0.00027299763120784443,
+      "std": 0.00038011301898923213
+     }
+    },
+    "rho_within_level": -0.4
+   }
+  ],
+  "verdict": "INCONCLUSIVE-no-signal",
+  "s_low_secondary": 0.02,
+  "published_pooling": 0.16,
+  "design": "v3 regime study: pooling x mean-decay; persistent M per digital_maps.py",
+  "max_slow_S": 0.00027408983215942046,
+  "s_min_effect": 0.01,
+  "mechanism_note": "stale-trace firing S < 1e-3 in every cell tested (incl. slow-decay kappa_bar=0.05): docs/09 \"old tag has already faded\" holds a fortiori in model class; regularity modulation unmeasurable at twin-class decay",
+  "note": "verdict rule frozen in docstring v3; iterations logged"
+ },
+ "T2b_regime_check": {
+  "kappa_map": [
+   {
+    "kappa_mean": 0.05,
+    "s0": 0.00018125920229953243,
+    "spub": 0.0002534741241230913
+   },
+   {
+    "kappa_mean": 0.1,
+    "s0": 0.00025451482183488195,
+    "spub": 0.00024397567463183516
+   },
+   {
+    "kappa_mean": 0.25,
+    "s0": 0.0003033319160009128,
+    "spub": 0.00029834494504024005
+   }
+  ],
+  "twin_regime": [
+   0.7,
+   0.25
+  ],
+  "twin_in_low_region": true,
+  "pooling_for_sweep": 0.16,
+  "note": "low region = S <= 0.02 (secondary bar)"
  },
  "T3_eprop_consistency": {
   "efficiency_ratio": 2.736559139784946,
   "qualitative_only": true,
-  "note": "directional check only; no numeric mapping between pass counts and lattice substeps"
+  "energy_proxy_final": 0.4,
+  "note": "directional check only; pass counts are not lattice substeps"
  },
- "scope": "Model-class simulation parameterized by published summary statistics. NOT an analysis of the FlyWire connectome itself (raw data out of sandbox scope). T3 is qualitative."
+ "scope": "Model-class simulation parameterized by published summary statistics. NOT an analysis of the FlyWire connectome itself (raw data out of sandbox scope). Per-site coupling distributions are not reported in the source paper; (s, jitter) mapping is a stated calibration assumption."
 }

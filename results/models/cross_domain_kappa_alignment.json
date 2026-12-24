@@ -1,0 +1,67 @@
+{
+ "sources": {
+  "domain_a": "arXiv:2608.16033v2 R\u00b3-Bench (parsed r3bench.html); published numbers only",
+  "domain_b": "results/models/lora_rank_sweep.json (executed docs/37 Entry 3 test)"
+ },
+ "domain_a": {
+  "realization_ratio": 0.7882037533512064,
+  "allocation_share": 0.804,
+  "context_share": 0.196,
+  "competence_inversion_problems": 1.12,
+  "competence_inversion_rel": -0.251685393258427,
+  "closed_loop_gains": {
+   "static_gate": 0.22999999999999998,
+   "ucb": 0.6000000000000001,
+   "ucb_recovery_frac": 0.525
+  },
+  "pressure_grid": [
+   0.05,
+   0.1,
+   0.2,
+   0.4,
+   0.8
+  ]
+ },
+ "domain_b": {
+  "correlations": {
+   "r_eff_rank": 0.6839639131790921,
+   "r_energy": 0.5376550429340587,
+   "r_overlap": 0.34545675567819006
+  },
+  "cap_vs_geo_delta": 0.33850715750090205,
+  "energy_vs_geo_delta": 0.19219828725586868,
+  "per_rank": {
+   "1": {
+    "realization_mean": 0.7839060523236792,
+    "run_std": 0.159340150597598,
+    "n_runs": 3
+   },
+   "2": {
+    "realization_mean": 0.49285525480906167,
+    "run_std": 0.003440630790315176,
+    "n_runs": 3
+   },
+   "4": {
+    "realization_mean": 0.49223731756210326,
+    "run_std": 0.004012672968871182,
+    "n_runs": 3
+   },
+   "8": {
+    "realization_mean": 0.49372203946113585,
+    "run_std": 0.0030092841271463053,
+    "n_runs": 3
+   }
+  }
+ },
+ "verdicts": {
+  "V1_allocation_dominance": "SUPPORTED",
+  "V2_closed_loop": "PARTIAL-PENDING",
+  "V3_threshold_alignment": "INCONCLUSIVE-by-access",
+  "blocked_items": [
+   "Live R\u00b3-Bench re-runs through our kappa-proxy pipeline require LLM API access \u2014 none available in this sandbox (verified: no keys/tokens in env, no local inference server).",
+   "Full rho-grid response curves live in the paper figures/tables; parsed text carries only the rho=0.8 nine-cell means and the grid definition.",
+   "Domain B adaptive-rank scheduling arm (SPAR-style demand-aware allocation) was never executed here \u2014 recorded as pending, not claimed."
+  ]
+ },
+ "scope": "Domain A as-published (no re-execution); Domain B executed with docs/37 Entry 3 effect-size caveats. No endorsement beyond cited numbers."
+}
