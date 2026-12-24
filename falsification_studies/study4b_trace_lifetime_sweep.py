@@ -76,13 +76,13 @@ for beta, kappa in CONFIGS:
     diffs = np.array([per_seed["trace"][i] - per_seed["naive"][i] for i in range(SEEDS)])
     boots = [float(np.mean([diffs[brng.integers(0, SEEDS)] for _ in range(SEEDS)])) for _ in range(2000)]
     lo, hi = float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
-    adv = float(-np.mean(diffs))   # trace advantage over naive (positive = better)
+    adv = float(np.mean(diffs))   # diffs = trace − naive; positive = gating helps
     if lo <= 0 <= hi:
-        verdict = "no significant protection from gating"
-    elif adv >= PROTECTION_MARGIN and np.mean(diffs) < 0:
+        verdict = "no significant difference from naive"
+    elif adv >= PROTECTION_MARGIN:
         verdict = f"PROTECTED — gating beats naive by +{adv:.3f} ≥ margin (regime matters!)"
-    elif np.mean(diffs) < 0:
-        verdict = f"significant but negligible (+{adv:.4f} < {PROTECTION_MARGIN})"
+    elif adv > 0:
+        verdict = f"significant but practically negligible (+{adv:.4f} < {PROTECTION_MARGIN}) — no meaningful protection from this gating form"
     else:
         verdict = "naive ≥ trace at these parameters"
     results[f"β={beta}_κ={kappa}"] = dict(beta=beta, kappa=kappa, mean_retention=means,

@@ -20,6 +20,6 @@
    ]
   },
   "verdict_main": "NARROWED AGAINST trace gating \u2014 diagonal-Fisher importance still dominates",
-  "verdict_vs_naive": "topology does NOT beat naive either \u2014 drop computational-novelty language for good"
+  "verdict_vs_naive": "statistically detectable but PRACTICALLY NEGLIGIBLE: trace beats naive by only +0.0047 (< 0.05 margin) \u2014 no meaningful protection from this gating form"
  }
 }

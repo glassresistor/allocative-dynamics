@@ -1,0 +1,62 @@
+{
+ "\u03b2=0.95_\u03ba=0.12": {
+  "beta": 0.95,
+  "kappa": 0.12,
+  "mean_retention": {
+   "naive": 0.002302066763729798,
+   "trace": 0.007037969898690586,
+   "ewc": 0.4165093132061966
+  },
+  "trace_minus_naive_ci95": [
+   0.004469983833733802,
+   0.004982737095215283
+  ],
+  "advantage": 0.00473590313496079,
+  "verdict": "significant but practically negligible (+0.0047 < 0.05) \u2014 no meaningful protection from this gating form"
+ },
+ "\u03b2=0.95_\u03ba=0.3": {
+  "beta": 0.95,
+  "kappa": 0.3,
+  "mean_retention": {
+   "naive": 0.002302066763729798,
+   "trace": 0.003211126969017331,
+   "ewc": 0.4165093132061966
+  },
+  "trace_minus_naive_ci95": [
+   0.0008570563741360302,
+   0.0009607892461611092
+  ],
+  "advantage": 0.0009090602052875341,
+  "verdict": "significant but practically negligible (+0.0009 < 0.05) \u2014 no meaningful protection from this gating form"
+ },
+ "\u03b2=0.85_\u03ba=0.4": {
+  "beta": 0.85,
+  "kappa": 0.4,
+  "mean_retention": {
+   "naive": 0.002302066763729798,
+   "trace": 0.003223801550772978,
+   "ewc": 0.4165093132061966
+  },
+  "trace_minus_naive_ci95": [
+   0.0008690089996298499,
+   0.0009735863032514807
+  ],
+  "advantage": 0.0009217347870431807,
+  "verdict": "significant but practically negligible (+0.0009 < 0.05) \u2014 no meaningful protection from this gating form"
+ },
+ "\u03b2=0.7_\u03ba=0.6": {
+  "beta": 0.7,
+  "kappa": 0.6,
+  "mean_retention": {
+   "naive": 0.002302066763729798,
+   "trace": 0.0030762764971782736,
+   "ewc": 0.4165093132061966
+  },
+  "trace_minus_naive_ci95": [
+   0.0007305472658111813,
+   0.0008146416954833224
+  ],
+  "advantage": 0.0007742097334484765,
+  "verdict": "significant but practically negligible (+0.0008 < 0.05) \u2014 no meaningful protection from this gating form"
+ }
+}
