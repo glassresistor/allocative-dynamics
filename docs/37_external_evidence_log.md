@@ -29,6 +29,11 @@
 
 **No corpus edit applied yet** — Entry 2 supports P2 regularity language and the cost-inside-the-loop framing but adds no new theorem-grade number; flagged for docs/09 (trace propagation) as external support at next revision pass.
 
+**Executed open test for Entry 2 (Dec 2026):** `formal/scad_connectome_trace_test.py` — pre-registered model-scale tests of the docs/09 trace rule on connectome-calibrated heterogeneous lattices, pooling fraction spanning the published compression range (0.09–0.16) plus out-of-range controls (0.0, 0.5); verdicts frozen in-script before running; outputs `results/models/connectome_trace_test.{json,png}`.
+- **T1 propagation fidelity: PASS** — peak travel stays at r = β/(1+κ) ≈ +1.0 site/substep within tolerance across every pooling level, with monotone mass decay: the damped-traveling-pulse rule is robust to connectome-level wiring heterogeneity *at model scale*. This upgrades the docs/09 external-support flag above from qualitative to executed model-class evidence.
+- **T2 regularity→localization: INCONCLUSIVE as instrumented** — Spearman ρ = +0.000 because the localization metric saturated at 1.000±0.000 across the entire pooling grid (zero variance; ceiling effect), not because discrimination failed against P2. Re-instrumentation required before T2 can carry weight: finer path-band tolerance, heterogeneous lattice ensembles, or credit-width measurement instead of mass containment.
+- **T3:** directional agreement noted in-script only; no numeric mapping (as pre-registered).
+
 ## Entry 3 — R³-Bench + spectral capacity → allocation-dominates-realization & κ-proxy status
 **Sources:** arXiv:2608.16033v2 (R³-Bench), arXiv:2612.36720v1 (spectral capacity); HTML parsed (`scad_data_search/analysis2/r3bench.html`, `spectral.html`). Toy check: `formal/scad_kappa_proxy_alignment_v2.py` → `results/models/kappa_proxy_alignment.{json,png}`.
 
