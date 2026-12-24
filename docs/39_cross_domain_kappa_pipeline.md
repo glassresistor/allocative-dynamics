@@ -38,7 +38,7 @@ The committed sweep shows the capacity-wall fingerprint directly: **rank 1 = 0.7
 | V3 failure-threshold alignment on a common α axis | **INCONCLUSIVE-by-access** | Blocked items below |
 
 **Blocked items (recorded, not reinterpreted):**
-1. Live R³-Bench re-runs through our κ-proxy pipeline need LLM API access — absent in this sandbox.
+1. Live R³-Bench re-runs through our κ-proxy pipeline need LLM API access — absent in this sandbox. **Unblock path shipped (Dec 2026):** `r3bench_local/` (RUNBOOK.md + protocol/driver/analyzer) runs the contest structure against any OpenAI-compatible endpoint on local hardware; awaiting execution on user's RX 7900 XTX. Analysis-path smoke-tested with synthetic trajectories (`make_fake_trajectories.py`) — plumbing proven, no evidence value.
 2. Full ρ-grid response curves live in the paper's figures/tables; parsed text carries only grid definition + ρ=0.8 nine-cell means, so no α-response curve can be reconstructed from committed artifacts.
 3. Domain B demand-aware scheduling (SPAR-style) unexecuted — would need a torch run on the MNIST cache (present locally, regenerable via `fetch_mnist_patient.py`).
 

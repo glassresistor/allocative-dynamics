@@ -16,6 +16,9 @@ dinov2_exploration/downloads/
 # --- Raw MNIST idx cache for the LoRA-rank sweep (45 MB, regenerable via scad_data_search/analysis2/fetch_mnist_patient.py; scripts/results are tracked, only the binary cache is ignored) ---
 scad_data_search/analysis2/mnist_cache/
 
+# --- Runtime trajectory logs from the local R³-Bench reimplementation (regenerable by re-running run_r3bench.py; analyzer outputs in results/models/ ARE committed when real runs happen) ---
+r3bench_local/trajectories*.jsonl
+
 # --- Unrelated sandbox projects & toolchains (not part of this repo; rules are root-anchored so nested same-name dirs stay trackable) ---
 .cache/
 .nagacheck/
