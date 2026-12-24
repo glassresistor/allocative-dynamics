@@ -1,0 +1,17 @@
+=== STEP 1: eigendecomposition of C ===
+C*u == lambda*u with residual [[0], [0], [0]]
+C*u == lambda*u with residual [[0], [0], [0]]
+C*u == lambda*u with residual [[0], [0], [0]]
+
+=== STEP 2: Schur condition on the open branch equals inequality (14) ===
+Schur numerator after cancel: 3*(p**2 - 2*p*q - 2*p*r + 2*p + q**2 - 2*q*r + 2*q + r**2 + 2*r - 3)
+numerator / (LHS_14 - 3) simplifies to: 3 -> exact equivalence up to constant factor 3
+
+=== STEP 3: boundary cases (exact rational spot checks) ===
+eigenvalues of M(p=q=r=1): [0, 4]
+M(p=0,q=r=3/2): [3/2 - 3*sqrt(3)/2, 0, 1, 3/2 + 3*sqrt(3)/2] -> min eigenvalue < 0? True
+M(p=2,q=r=-1): [5/4 - sqrt(97)/4, 0, 3/2, 5/4 + sqrt(97)/4] -> not PSD (inequality (14) violated), consistent
+
+=== SUMMARY ===
+Lemma 7 certified symbolically on the open branch: M >= 0 <=> (13) & (14),
+with exact rational arithmetic; boundary cases s in {0,3} follow from the same eigendecomposition.

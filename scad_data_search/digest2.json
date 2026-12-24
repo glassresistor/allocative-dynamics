@@ -1,0 +1,1157 @@
+[
+ {
+  "tag": "bee_energy_ds",
+  "construct": "F_complete: measured energetic cost of learning/foraging in bees & ants",
+  "source": "epmc",
+  "query": "(TITLE:(honeybee OR bee OR ant) AND (ABSTRACT:\"energetic\" OR ABSTRACT:\"energy budget\" OR ABSTRACT:\"metabolic cost\") AND (ABSTRACT:learning OR ABSTRACT:navigation OR ABSTRACT:foraging))",
+  "results": [
+   {
+    "title": "Good Fences Make Good Neighbors: Adjacent Honey Bee Colonies Locally Partition Their Foraging Across Landscapes.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1002/ece3.71401",
+    "pmid": "40386490"
+   },
+   {
+    "title": "Honeybee pollen but not nectar foraging greatly reduced by neonicotinoids: Insights from AI and simulation",
+    "year": "2024",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   },
+   {
+    "title": "Divergent Circadian Foraging Strategies in Response to Diurnal Predation Versus Persistent Rain in Asian Weaver Ant, &lt;i&gt;Oecophylla smaragdina&lt;/i&gt;, Suggest Possible Energetic Trade-offs.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1177/07487304241233778",
+    "pmid": "38459718"
+   },
+   {
+    "title": "Energetic costs of raising brood in honey bee colonies are high, but heater bees are cheap.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.jinsphys.2024.104613",
+    "pmid": "38185376"
+   },
+   {
+    "title": "Impacts of neonicotinoid insecticides on bumble bee energy metabolism are revealed under nectar starvation.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.scitotenv.2023.169388",
+    "pmid": "38104805"
+   },
+   {
+    "title": "A mixed model of heat exchange in stationary honeybee foragers.",
+    "year": "2023",
+    "src": "",
+    "doi": "10.1038/s41598-023-31320-5",
+    "pmid": "36944672"
+   },
+   {
+    "title": "Bumble bee colony health and performance vary widely across the urban ecosystem.",
+    "year": "2022",
+    "src": "",
+    "doi": "10.1111/1365-2656.13797",
+    "pmid": "36002939"
+   },
+   {
+    "title": "Body size allometry impacts flight-related morphology and metabolic rates in the solitary bee Megachile rotundata.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1016/j.jinsphys.2021.104275",
+    "pmid": "34217739"
+   },
+   {
+    "title": "Energetic efficiency of foraging mediates bee niche partitioning.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1002/ecy.3285",
+    "pmid": "33462847"
+   },
+   {
+    "title": "Drinking made easier: honey bee tongues dip faster into warmer and/or less viscous artificial nectar.",
+    "year": "2020",
+    "src": "",
+    "doi": "10.1242/jeb.229799",
+    "pmid": "32737214"
+   },
+   {
+    "title": "Valence of social information is encoded in different subpopulations of mushroom body Kenyon cells in the honeybee brain.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1098/rspb.2019.0901",
+    "pmid": "31506059"
+   },
+   {
+    "title": "Biogenic amines and activity levels alter the neural energetic response to aggressive social cues in the honey bee Apis mellifera.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1002/jnr.24443",
+    "pmid": "31090236"
+   }
+  ]
+ },
+ {
+  "tag": "insect_cog_energetics",
+  "construct": "F_complete tradeoff theory applied to invertebrates",
+  "source": "epmc",
+  "query": "(TITLE:\"cognitive energetics\" OR TITLE:\"metabolic cost of learning\" OR (ABSTRACT:\"cognitive energetics\" AND ABSTRACT:animal))",
+  "results": [
+   {
+    "title": "The cognitive energetics of sustained attention: Ability, desire, or both?",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1037/xlm0001654",
+    "pmid": "42560880"
+   },
+   {
+    "title": "To reappraise or not to reappraise? Emotion regulation choice and cognitive energetics.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1037/emo0000498",
+    "pmid": "30234328"
+   },
+   {
+    "title": "The motivational dynamics of retrieval-induced forgetting: a test of cognitive energetics theory.",
+    "year": "2013",
+    "src": "",
+    "doi": "10.1177/0146167213499237",
+    "pmid": "23928398"
+   },
+   {
+    "title": "To Reappraise or Not to Reappraise? Emotion Regulation Choice and Cognitive Energetics",
+    "year": "2018",
+    "src": "",
+    "doi": "10.31234/osf.io/j4ak5",
+    "pmid": ""
+   }
+  ]
+ },
+ {
+  "tag": "bee_reversal",
+  "construct": "N3/N6: reversal & extinction learning curves in bees/flies (decay structure)",
+  "source": "epmc",
+  "query": "(TITLE:(honeybee OR Drosophila OR fly) AND (TITLE:reversal OR TITLE:extinction OR TITLE:\"learning set\"))",
+  "results": [
+   {
+    "title": "Phenotypic plasticity as a function of genetic polymorphism: thermal dominance reversal in Drosophila species with contrasting melanism.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1093/evolut/qpaf225",
+    "pmid": "41190529"
+   },
+   {
+    "title": "Big bats fly towards extinction with hunters in pursuit.",
+    "year": "2023",
+    "src": "",
+    "doi": "10.1038/d41586-023-00563-7",
+    "pmid": "36869108"
+   },
+   {
+    "title": "A Mechanistic Model for Reward Prediction and Extinction Learning in the Fruit Fly.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1523/eneuro.0549-20.2021",
+    "pmid": "33785523"
+   },
+   {
+    "title": "Clock neurons gate memory extinction in Drosophila.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1016/j.cub.2021.01.008",
+    "pmid": "33545046"
+   },
+   {
+    "title": "Dopaminergic mechanism underlying reward-encoding of punishment omission during reversal learning in Drosophila.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1038/s41467-021-21388-w",
+    "pmid": "33602917"
+   },
+   {
+    "title": "Drosophila Ortholog of Mammalian Immediate-Early Gene Npas4 is Specifically Responsive to Reversal Learning.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1007/s12264-020-00566-8",
+    "pmid": "32856235"
+   },
+   {
+    "title": "Evaluation of the Antibacterial Activity and Efflux Pump Reversal of Thymol and Carvacrol against Staphylococcus aureus and Their Toxicity in Drosophila melanogaster.",
+    "year": "2020",
+    "src": "",
+    "doi": "10.3390/molecules25092103",
+    "pmid": "32365898"
+   },
+   {
+    "title": "Interplay between Cocaine, Drug Removal, and Methylphenidate Reversal on Phospholipid Alterations in Drosophila Brain Determined by Imaging Mass Spectrometry.",
+    "year": "2020",
+    "src": "",
+    "doi": "10.1021/acschemneuro.0c00014",
+    "pmid": "32045198"
+   },
+   {
+    "title": "A behavioral paradigm to study the persistence of reward memory extinction in Drosophila.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1016/j.jgg.2019.11.001",
+    "pmid": "31982334"
+   },
+   {
+    "title": "TwoLumps Ascending Neurons Mediate Touch-Evoked Reversal of Walking Direction in Drosophila.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1016/j.cub.2019.11.004",
+    "pmid": "31813606"
+   },
+   {
+    "title": "Reversal learning in Drosophila larvae.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1101/lm.049510.119",
+    "pmid": "31615854"
+   },
+   {
+    "title": "Conservation of social effects (\u03a8) between two species of Drosophila despite reversal of sexual dimorphism.",
+    "year": "2017",
+    "src": "",
+    "doi": "10.1002/ece3.3523",
+    "pmid": "29238534"
+   }
+  ]
+ },
+ {
+  "tag": "engram_dataset",
+  "construct": "W3/N6 substrate: engram/mushroom-body data with public availability",
+  "source": "epmc",
+  "query": "(ABSTRACT:\"mushroom body\" AND ABSTRACT:(memory OR engram) AND (ABSTRACT:dataset OR ABSTRACT:transcriptom* OR ABSTRACT:\"connectome\"))",
+  "results": [
+   {
+    "title": "The Drosophila SWI/SNF complex subunit Bap60 is required for training-induced gene transcription during long-term memory formation.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1093/genetics/iyag207",
+    "pmid": "42557885"
+   },
+   {
+    "title": "A memory transcriptome time course reveals essential long-term memory transcription factors.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1038/s41467-025-64379-x",
+    "pmid": "41162381"
+   },
+   {
+    "title": "Axonal RNA localization is essential for long-term memory.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1038/s41467-025-57651-7",
+    "pmid": "40089499"
+   },
+   {
+    "title": "Modulation of RNA processing genes during sleep-dependent memory.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.7554/elife.89023",
+    "pmid": "39642051"
+   },
+   {
+    "title": "BPAP induces autism-like behavior by affecting the expression of neurodevelopmental genes in Drosophila melanogaster.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.ecoenv.2024.117405",
+    "pmid": "39603224"
+   },
+   {
+    "title": "Dopamine-mediated interactions between short- and long-term memory dynamics.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1038/s41586-024-07819-w",
+    "pmid": "39038490"
+   },
+   {
+    "title": "Modeling neurodegenerative and neurodevelopmental disorders in the &lt;i&gt;Drosophila&lt;/i&gt; mushroom body.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1101/lm.053816.123",
+    "pmid": "38876485"
+   },
+   {
+    "title": "What do the mushroom bodies do for the insect brain? Twenty-five years of progress.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1101/lm.053827.123",
+    "pmid": "38862175"
+   },
+   {
+    "title": "Future avenues in &lt;i&gt;Drosophila&lt;/i&gt; mushroom body research.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1101/lm.053863.123",
+    "pmid": "38862172"
+   },
+   {
+    "title": "Single-cell transcriptomics reveals the brain evolution of web-building spiders.",
+    "year": "2023",
+    "src": "",
+    "doi": "10.1038/s41559-023-02238-y",
+    "pmid": "37919396"
+   },
+   {
+    "title": "Rewarding Capacity of Optogenetically Activating a Giant GABAergic Central-Brain Interneuron in Larval Drosophila.",
+    "year": "2023",
+    "src": "",
+    "doi": "10.1523/jneurosci.2310-22.2023",
+    "pmid": "37734947"
+   },
+   {
+    "title": "Learning and memory using Drosophila melanogaster: a focus on advances made in the fifth decade of research.",
+    "year": "2023",
+    "src": "",
+    "doi": "10.1093/genetics/iyad085",
+    "pmid": "37212449"
+   }
+  ]
+ },
+ {
+  "tag": "flywire_connectome",
+  "construct": "N2/P2 nesting: full connectome resources usable as coupling structure",
+  "source": "epmc",
+  "query": "(TITLE:FlyWire OR TITLE:connectome) AND (TITLE:Drosophila OR TITLE:insect)",
+  "results": [
+   {
+    "title": "Hierarchical community structure of the adult &lt;i&gt;Drosophila&lt;/i&gt; connectome reveals conserved circuit archetypes.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1126/sciadv.aef8956",
+    "pmid": "43197826"
+   },
+   {
+    "title": "Connectome analysis reveals brain-wide visual processing in &lt;i&gt;Drosophila&lt;/i&gt;.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.isci.2026.118057",
+    "pmid": "43022429"
+   },
+   {
+    "title": "Synaptic connectome of a neurosecretory network in the &lt;i&gt;Drosophila&lt;/i&gt; brain.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.7554/elife.102684",
+    "pmid": "42862624"
+   },
+   {
+    "title": "The complete gustatory connectome of adult Drosophila reveals how taste guides feeding, foraging, and social behavior.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.cell.2026.08.016",
+    "pmid": "42691996"
+   },
+   {
+    "title": "Sexual dimorphism in the complete Drosophila male central nervous system connectome.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.cell.2026.08.015",
+    "pmid": "42691995"
+   },
+   {
+    "title": "Organization of circuits linking descending input to motor output in the &lt;i&gt;Drosophila&lt;/i&gt; Male Adult Nerve Cord connectome.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.7554/elife.96084",
+    "pmid": "42474298"
+   },
+   {
+    "title": "A comprehensive mechanosensory connectome reveals a somatotopically organized neural circuit architecture controlling stimulus-aimed grooming of the &lt;i&gt;Drosophila&lt;/i&gt; head.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.7554/elife.108044",
+    "pmid": "42253234"
+   },
+   {
+    "title": "Energy-efficient information processing and eligibility-trace plasticity in the Drosophila optic lobe connectome.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41598-026-52140-3",
+    "pmid": "42156870"
+   },
+   {
+    "title": "The Drosophila connectome reveals axo-axonic synapses on descending neurons.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.isci.2026.115624",
+    "pmid": "42063566"
+   },
+   {
+    "title": "A complex network-based approach to detect and investigate connectome motifs in the larval Drosophila.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1016/j.compbiomed.2025.110135",
+    "pmid": "40286495"
+   },
+   {
+    "title": "The &lt;i&gt;Drosophila&lt;/i&gt; Connectome as a Computational Reservoir for Time-Series Prediction.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.3390/biomimetics10050341",
+    "pmid": "40422171"
+   },
+   {
+    "title": "Functional imaging and connectome analyses reveal organizing principles of taste circuits in Drosophila.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1016/j.cub.2025.04.035",
+    "pmid": "40334663"
+   }
+  ]
+ },
+ {
+  "tag": "manyfishes",
+  "construct": "marine cognition landscape anchor + data collaboration",
+  "source": "epmc",
+  "query": "(TITLE:ManyFishes OR (ABSTRACT:\"comparative cognition\" AND ABSTRACT:fish))",
+  "results": [
+   {
+    "title": "Differential captivity and experiential conditions and its impact on the behaviour and cognition of Picasso triggerfish (Rhinecanthus aculeatus).",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10071-026-02057-1",
+    "pmid": "41831060"
+   },
+   {
+    "title": "ManyFishes: a big team science collaboration on fish comparative cognition.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1007/s10071-025-02031-3",
+    "pmid": "41402530"
+   },
+   {
+    "title": "Why Humans Prefer Phylogenetically Closer Species: An Evolutionary, Neurocognitive, and Cultural Synthesis.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.3390/biology14101438",
+    "pmid": "41154842"
+   },
+   {
+    "title": "GoFish: a foray into open-source, aquatic behavioral automation.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1111/jfb.15937",
+    "pmid": "39313915"
+   },
+   {
+    "title": "Automated Operant Conditioning Devices for Fish. Do They Work?",
+    "year": "2021",
+    "src": "",
+    "doi": "10.3390/ani11051397",
+    "pmid": "34068933"
+   },
+   {
+    "title": "Why Humans Prefer Phylogenetically Closer Species: An Evolutionary, Neurocognitive, and Cultural Synthesis",
+    "year": "2025",
+    "src": "",
+    "doi": "10.20944/preprints202508.2147.v1",
+    "pmid": ""
+   },
+   {
+    "title": "Punishment is sensitive to outside options in humans but not cleaner fish (Labroides dimidiatus)",
+    "year": "2023",
+    "src": "",
+    "doi": "10.31234/osf.io/rxk64",
+    "pmid": ""
+   }
+  ]
+ },
+ {
+  "tag": "cephalo_learn",
+  "construct": "alpha regimes in molluscs: cephalopod learning experiments",
+  "source": "epmc",
+  "query": "(TITLE:(octopus OR cephalopod OR cuttlefish OR squid) AND (TITLE:learning OR TITLE:memory OR TITLE:cognition))",
+  "results": [
+   {
+    "title": "4D-Printed Octopus-Inspired Microneedle Patch With Spatially Programmed Shape-Memory Responses for Robust Tissue Adhesion and Active Withdrawal.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1002/advs.79158",
+    "pmid": "43145024"
+   },
+   {
+    "title": "Novel insights into BPS-induced neurodevelopmental toxicity in the octopus: Excitation/inhibition imbalance associated with GRM5 dysregulation potentially impairs learning and memory function of Amphioctopus fangsiao.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.jhazmat.2026.144253",
+    "pmid": "43063749"
+   },
+   {
+    "title": "Deep learning-assisted digital interpretation of an anthocyanin-based colorimetric pH indicator for spoilage identification of packaged raw squid.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10068-026-02287-6",
+    "pmid": "42985233"
+   },
+   {
+    "title": "Explainable Machine Learning Enables Quality Prediction and Moderate Drying Optimization of Dried Squid Fillets.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1111/1750-3841.71486",
+    "pmid": "42786985"
+   },
+   {
+    "title": "The oldest sepioid cephalopod from the Cretaceous discovered by Digital fossil-mining with zero-shot learning AI.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s42003-026-09519-9",
+    "pmid": "41545472"
+   },
+   {
+    "title": "Episodic-like memory in a simulation of cuttlefish behavior.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1038/s41598-025-31950-x",
+    "pmid": "41390793"
+   },
+   {
+    "title": "An analytical and machine learning approach for total mercury and methylmercury determination in squid: enhancing food safety testing and traceability monitoring systems.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1016/j.foodchem.2025.146766",
+    "pmid": "41130012"
+   },
+   {
+    "title": "The Persistence of Memory: Behavioral Analysis and Arm Usage of a Nine-Armed &lt;i&gt;Octopus vulgaris&lt;/i&gt;.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.3390/ani15071034",
+    "pmid": "40218427"
+   },
+   {
+    "title": "Prediction of the Relative Resource Abundance of the Argentine Shortfin Squid Illex argentinus in the High Sea in the Southwest Atlantic Based on a Deep Learning Model.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.3390/ani14213106",
+    "pmid": "39518829"
+   },
+   {
+    "title": "Oxygen loss compromises growth and cognition of cuttlefish newborns.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1098/rspb.2024.1291",
+    "pmid": "39437841"
+   },
+   {
+    "title": "Husbandry and methodology for assessing learning and memory in the juvenile life stage of octopus.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.mex.2024.102657",
+    "pmid": "38545377"
+   },
+   {
+    "title": "The switching and learning behavior of an octopus cell implemented on FPGA.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.3934/mbe.2024254",
+    "pmid": "38872557"
+   }
+  ]
+ },
+ {
+  "tag": "cleaner_fish_cog",
+  "construct": "marine social cognition with published behavioral data",
+  "source": "epmc",
+  "query": "(ABSTRACT:\"cleaner fish\" OR ABSTRACT:\"cleaner wrasse\") AND (ABSTRACT:recognition OR ABSTRACT:learning OR ABSTRACT:cognition)",
+  "results": [
+   {
+    "title": "Semi-automated detection of cleaning interactions using supervised machine learning.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41598-026-56200-6",
+    "pmid": "42230992"
+   },
+   {
+    "title": "Evidence for mirror self-recognition in beluga whales (Delphinapterus leucas).",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1371/journal.pone.0348287",
+    "pmid": "42160274"
+   },
+   {
+    "title": "Ephemeral reward task: Why is it so difficult for pigeons to learn it?",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1037/xan0000397",
+    "pmid": "40587296"
+   },
+   {
+    "title": "The influence of sleep disruption on learning and memory in fish.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1111/jsr.70005",
+    "pmid": "40104880"
+   },
+   {
+    "title": "Rapid self-recognition ability in the cleaner fish.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1038/s41598-025-25837-0",
+    "pmid": "41290897"
+   },
+   {
+    "title": "On the mirror test and the evolutionary origin of self-awareness in vertebrates.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1098/rstb.2024.0312",
+    "pmid": "41229299"
+   },
+   {
+    "title": "Alteration of cleaner wrasse cognition and brain morphology under marine heatwaves",
+    "year": "2025",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   },
+   {
+    "title": "From learning to reversal learning: How non-cleaner fish tackle the biological market task.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1007/s10071-025-01983-w",
+    "pmid": "40705148"
+   },
+   {
+    "title": "Client reef fish prefer more blue-saturated cleaner wrasses Labroides dimidiatus.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1242/jeb.249694",
+    "pmid": "40013352"
+   },
+   {
+    "title": "Learning competence of the temperate facultative cleaner wrasse Thalassoma pavo (Labridae).",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1111/jfb.15915",
+    "pmid": "39192750"
+   },
+   {
+    "title": "Neural mechanisms of mutualistic fish cleaning behaviour: a study in the wild.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1098/rsbl.2024.0339",
+    "pmid": "39406338"
+   },
+   {
+    "title": "Cleaner fish with mirror self-recognition capacity precisely realize their body size based on their mental image.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1038/s41598-024-70138-7",
+    "pmid": "39261520"
+   }
+  ]
+ },
+ {
+  "tag": "proteome_growth_law",
+  "construct": "core SCAD object at cell scale: proteome allocation / growth laws",
+  "source": "epmc",
+  "query": "(TITLE:\"proteome allocation\" OR TITLE:\"growth law\" OR (ABSTRACT:\"resource allocation\" AND ABSTRACT:bacteria))",
+  "results": [
+   {
+    "title": "Spatial heterogeneity of electron donating capacity: A regulatory indicator for Arsenic bio-oxidation under hydrodynamic flow.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.watres.2026.127043",
+    "pmid": "42828929"
+   },
+   {
+    "title": "Stress-driven metabolic reprogramming in lactic acid bacteria: survival-function trade-offs and biotechnological performance.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s11274-026-05454-3",
+    "pmid": "43165118"
+   },
+   {
+    "title": "Genomic traits predict proteome allocation in natural bacterial communities.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41467-026-80035-4",
+    "pmid": "43155062"
+   },
+   {
+    "title": "The driving role of proteins in enhancing lactate and propionate production during food waste fermentation: metabolic constraints and kinetic modeling.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.jenvman.2026.131291",
+    "pmid": "42976547"
+   },
+   {
+    "title": "Impact of plant sex on endophytic microbial diversity and community assembly in dioecious species.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1128/spectrum.00976-26",
+    "pmid": "42770729"
+   },
+   {
+    "title": "Bridging energy and proteome allocation models allows prediction of the resource cost of traits across environments.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1371/journal.pbio.3003995",
+    "pmid": "42868148"
+   },
+   {
+    "title": "Implications of proteome allocation constraints for understanding interbacterial antagonism.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1099/mic.0.001764",
+    "pmid": "42696377"
+   },
+   {
+    "title": "Defend or divert: Reactive oxygen species signaling drives opposite EPS strategies in marine bacteria under nanoplastic stress.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.jhazmat.2026.143365",
+    "pmid": "42641514"
+   },
+   {
+    "title": "Membrane and proteome allocation constraints in Escherichia coli models during overflow metabolism.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.bpj.2026.01.028",
+    "pmid": "41580894"
+   },
+   {
+    "title": "Exogenous quorum sensing signal enhances central energy metabolism to fuel biofilm formation and denitrification on microplastics.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.jhazmat.2026.142627",
+    "pmid": "42284781"
+   },
+   {
+    "title": "The Evaporation-Driven Growth Law of Porous Salt Structures.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1021/acs.langmuir.6c02211",
+    "pmid": "42430557"
+   },
+   {
+    "title": "mSphere of Influence: The bacterial growth law-revisiting the old to discover the new.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1128/msphere.00046-26",
+    "pmid": "42365505"
+   }
+  ]
+ },
+ {
+  "tag": "single_cell_diauxic",
+  "construct": "alpha/tau_env single-cell: metabolic state transitions with time-resolved data",
+  "source": "epmc",
+  "query": "(ABSTRACT:(diauxic OR \"carbon source shift\" OR \"metabolic transition\") AND (ABSTRACT:\"single cell\" OR ABSTRACT:single-cell) AND (ABSTRACT:transcriptom* OR ABSTRACT:\"time-lapse\" OR ABSTRACT:dynamics))",
+  "results": [
+   {
+    "title": "Switching the yeast metabolism via manipulation of sugar phosphorylation.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1016/j.ymben.2025.02.008",
+    "pmid": "39988025"
+   },
+   {
+    "title": "Cardiomyocyte Foxp1-Specific Deletion Promotes Post-injury Heart Regeneration via Targeting Usp20-HIF1\u0251-Hand1 Signaling Pathway.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1002/advs.202412124",
+    "pmid": "39899693"
+   },
+   {
+    "title": "Navigating Environmental Transitions: the Role of Phenotypic Variation in Bacterial Responses.",
+    "year": "2022",
+    "src": "",
+    "doi": "10.1128/mbio.02212-22",
+    "pmid": "36259726"
+   },
+   {
+    "title": "Arginine-Rich Small Proteins with a Domain of Unknown Function, DUF1127, Play a Role in Phosphate and Carbon Metabolism of Agrobacterium tumefaciens.",
+    "year": "2020",
+    "src": "",
+    "doi": "10.1128/jb.00309-20",
+    "pmid": "33093235"
+   },
+   {
+    "title": "Direct Observation of the Dynamics of Single-Cell Metabolic Activity during Microbial Diauxic Growth.",
+    "year": "2020",
+    "src": "",
+    "doi": "10.1128/mbio.01519-19",
+    "pmid": "32127448"
+   },
+   {
+    "title": "Emergent Subpopulation Behavior Uncovered with a Community Dynamic Metabolic Model of &lt;i&gt;Escherichia coli&lt;/i&gt; Diauxic Growth.",
+    "year": "2019",
+    "src": "",
+    "doi": "10.1128/msystems.00230-18",
+    "pmid": "30944873"
+   },
+   {
+    "title": "Automated transition analysis of activated gene regulation during diauxic nutrient shift in Escherichia coli and adipocyte differentiation in mouse cells.",
+    "year": "2018",
+    "src": "",
+    "doi": "10.1186/s12859-018-2072-y",
+    "pmid": "29745848"
+   },
+   {
+    "title": "Quantification of oxidative stress phenotypes based on high-throughput growth profiling of protein kinase and phosphatase knockouts.",
+    "year": "2016",
+    "src": "",
+    "doi": "10.1093/femsyr/fov101",
+    "pmid": "26564984"
+   },
+   {
+    "title": "Timing and Variability of Galactose Metabolic Gene Activation Depend on the Rate of Environmental Change.",
+    "year": "2015",
+    "src": "",
+    "doi": "10.1371/journal.pcbi.1004399",
+    "pmid": "26200924"
+   },
+   {
+    "title": "Single-cell dynamics reveals sustained growth during diauxic shifts.",
+    "year": "2013",
+    "src": "",
+    "doi": "10.1371/journal.pone.0061686",
+    "pmid": "23637881"
+   },
+   {
+    "title": "Integrating metabolic, transcriptional regulatory and signal transduction models in Escherichia coli.",
+    "year": "2008",
+    "src": "",
+    "doi": "10.1093/bioinformatics/btn352",
+    "pmid": "18621757"
+   },
+   {
+    "title": "Selection of yeast cells with a higher plasmid copy number in a Saccharomyces cerevisiae autoselection system.",
+    "year": "1996",
+    "src": "",
+    "doi": "10.1002/(sici)1097-0061(19960315)12:3%3c199::aid-yea895%3e3.0.co;2-u",
+    "pmid": "8904331"
+   }
+  ]
+ },
+ {
+  "tag": "mt_cognition",
+  "construct": "W3 substrate link: microtubules and cognition/memory experiments",
+  "source": "epmc",
+  "query": "(TITLE:microtubule* AND (TITLE:memory OR TITLE:cognition OR TITLE:learning OR TITLE:\"neural\"))",
+  "results": [
+   {
+    "title": "Microtubules and nuclear pores position centromeres and genes in neural stem cells.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1083/jcb.202512057",
+    "pmid": "42873928"
+   },
+   {
+    "title": "Microtubule binding protein Togaram1 is required for proper development of mammalian forebrain and neural primary cilia.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.ydbio.2026.05.011",
+    "pmid": "42225241"
+   },
+   {
+    "title": "Low kinetochore-microtubule occupancy leaves a mitotic memory by delaying checkpoint silencing.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41467-026-76654-6",
+    "pmid": "42711350"
+   },
+   {
+    "title": "Neuronal Microtubules and Radiofrequency Waves: The Quantum Core of Human Consciousness, Memory, and Pathway to Memory Enhancement/Recovery.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/ijms27136090",
+    "pmid": "42450355"
+   },
+   {
+    "title": "Sirtuin 2 Regulates Dorsal Hippocampal Actin Polymerization and Microtubule Acetylation-Dependent EB3 Activation to Modulate Opioid Withdrawal-Induced Aversive Memory and Associative Learning.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.biopsych.2026.06.001",
+    "pmid": "42285195"
+   },
+   {
+    "title": "Herpes simplex virus-1 infection alters microtubule-associated protein Tau splicing and promotes Tau pathology in neural models of Alzheimer's disease.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1111/bpa.70006",
+    "pmid": "40143446"
+   },
+   {
+    "title": "Interaction of G\u03b1i2 with EB1 controls microtubule dynamics and Rac1 activity in Xenopus neural crest cell migration.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1242/dev.204235",
+    "pmid": "40136014"
+   },
+   {
+    "title": "RNA helicase MOV10 suppresses fear memory and dendritic arborization and regulates microtubule dynamics in hippocampal neurons.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1186/s12915-025-02138-6",
+    "pmid": "39915816"
+   },
+   {
+    "title": "Hedgehog signaling controls astral microtubules and mitotic spindle orientation in neural progenitors and iPSCs.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.3389/fcell.2025.1582924",
+    "pmid": "40546321"
+   },
+   {
+    "title": "The microtubule-dynamin binding inhibitor peptide PHDP5 rescues spatial learning and memory deficits in Alzheimer's disease model mice.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.brainres.2024.148987",
+    "pmid": "38718851"
+   },
+   {
+    "title": "Bound ion effects: Using machine learning method to study the kinesin Ncd's binding with microtubule.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.bpj.2023.12.024",
+    "pmid": "38160255"
+   },
+   {
+    "title": "Identification of microtubule-associated biomarker using machine learning methods in osteonecrosis of the femoral head and osteosarcoma.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1016/j.heliyon.2024.e31853",
+    "pmid": "38868049"
+   }
+  ]
+ },
+ {
+  "tag": "test_time_compute",
+  "construct": "F_complete argmax at inference: test-time compute allocation benchmarks",
+  "source": "arxiv",
+  "query": "all:\"test-time compute\" AND all:(allocation OR budget)",
+  "results": [
+   {
+    "title": "Grounding Radiology Reports through Test-Time Latent Adaptation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.33887v1"
+   },
+   {
+    "title": "DNPMorph: Direct Noise-Path Optimization for Smooth and Consistent Diffusion Morphing",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.33102v1"
+   },
+   {
+    "title": "Where to Recompute: Learning Recoverability for Compute-Efficient LLM Reasoning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.30824v2"
+   },
+   {
+    "title": "EviScale: Dynamic Visual Refocusing for Test-Time Scaling in Multimodal Reasoning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.30102v1"
+   },
+   {
+    "title": "Probability-Guided Reasoning: A New Elastic Test-Time Reasoning Paradigm",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.29759v1"
+   },
+   {
+    "title": "Inter-Trajectory Dependence Limits Answer Coverage in Local dLLM Repair",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.28808v2"
+   },
+   {
+    "title": "Circuit: Counterfactual Influence Routing for Budgeted Language-Model Reasoning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.21581v1"
+   },
+   {
+    "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.11710v1"
+   },
+   {
+    "title": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.02941v1"
+   },
+   {
+    "title": "Scaling Proactive Compute: When Agents Anticipate the Task",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.00191v1"
+   }
+  ]
+ },
+ {
+  "tag": "green_ai_energy",
+  "construct": "cost/energy accounting in continual & lifelong learning (N6 interference analogs)",
+  "source": "arxiv",
+  "query": "all:\"continual learning\" AND all:energy",
+  "results": [
+   {
+    "title": "Rethinking Directional Constraints in Continual Learning through Spectral Capacity",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.36720v1"
+   },
+   {
+    "title": "Efficient-Coding-Inspired Regularization Improves Domain-Incremental Learning in Small Networks",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.32833v1"
+   },
+   {
+    "title": "Reinforced Neural Processes: Learning Memory Policies for Efficient Sequential Prediction",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.23780v1"
+   },
+   {
+    "title": "Optimizer State as Implicit Protection Against Catastrophic Forgetting",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.16785v1"
+   },
+   {
+    "title": "High-Throughput Elastic and Thermodynamic Property Prediction for Binary Alloys via Machine-Learned Moment Tensor Potentials Trained on the AFLOW Database",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.06655v1"
+   },
+   {
+    "title": "Generalized Residual Closure: A Unified Theory of Continual Learning and Recursive Self-Improvement",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.04596v1"
+   },
+   {
+    "title": "HEAR, SEE, SPIKE ONCE: Highly Efficient NeuroAI Temporal Neural Networks for Low-Precision Multimodal Audio-Visual Classification and Online Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.31884v1"
+   },
+   {
+    "title": "Hypnos: A Dual-Phase End-to-End Platform for Scalable Continual Learning at the Edge",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.24637v3"
+   },
+   {
+    "title": "Maximizing Capacity Utilization of LoRA Adapters for Mitigating the Learning-Forgetting Trade-off",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.17191v1"
+   },
+   {
+    "title": "BISECT: Bilevel Spectral Decomposition for Low-Rank Continual Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.03574v1"
+   }
+  ]
+ },
+ {
+  "tag": "meta_rl_resource",
+  "construct": "resource-rational meta-RL / compute-constrained agents",
+  "source": "arxiv",
+  "query": "(all:\"meta-reinforcement\" OR all:\"compute budget\") AND all:(allocation OR rational)",
+  "results": [
+   {
+    "title": "The Value of Training Data Is Not Static: Optimization-Aware Adaptive Selection for Multimodal Instruction Tuning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.34209v1"
+   },
+   {
+    "title": "Fast Reward Evaluation in Reinforcement Learning via Simulation Optimization",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.29901v1"
+   },
+   {
+    "title": "TTS-Route: Query-Adaptive Test-Time Scaling Graphs on the Fly",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.29495v1"
+   },
+   {
+    "title": "Hartigan-EM: One-Sample Profiled Updates for Expectation-Maximization",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.28302v1"
+   },
+   {
+    "title": "Online Model Splitting and Layer Migration for Split Federated Learning in Wireless Networks",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.27874v1"
+   },
+   {
+    "title": "Visual Reasoning in Foundation Models: A Unified Decision-Theoretic Framework, Empirical Analysis, and Research Roadmap",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.20089v1"
+   },
+   {
+    "title": "Visual Expert Skipping for MoE-MLLMs via K-Armed Bandit based Expert Estimation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.12864v1"
+   },
+   {
+    "title": "Precision As You Need: A Stochastic-Computing Mixture-of-Precision Neural Network Accelerator",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.12358v1"
+   },
+   {
+    "title": "TASC: Sparse Attention for Video Diffusion with User-Specified Speedup Targets",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.09221v1"
+   },
+   {
+    "title": "MosaicAttention: Dual-Pooled Sparse Attention for Accelerating Multi-View 3D Geometry Transformers",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.05940v1"
+   }
+  ]
+ }
+]

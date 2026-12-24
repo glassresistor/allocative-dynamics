@@ -37,7 +37,7 @@ The key move of the theory: these are **not three competing candidates** with cr
 $$\boxed{\;\mathcal{U} \;=\; \operatorname{Eval}\circ\operatorname{Sample}\circ\operatorname{Integrate}\;}$$
 run on a microtubule lattice. **Integrate** carries a signal across the lattice ($p_B$); **Sample** generates one candidate response by a single noisy tunneling/stochastic event ($p_A$ — *sampling, not Grover computation*; this respects the Tegmark decoherence bounds for warm tissue); **Eval** grades the candidate retrospectively against its outcome on a body that pushes back ($p_B$ again). The loop time is
 $$\tau_{\text{loop}} = \frac{2L}{v} + t_{\text{sample}},$$
-and the regime parameter $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$ counts how many integration cycles complete before the environment changes. **$\alpha>1$ is the condition for a functional loop.**
+and the regime parameter $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$ counts how many integration cycles complete before the environment changes. **$\alpha>1$ is the condition for a functional loop.** *(External quantitative reproduction, Dec 2026: in Nguyen-Huu et al.'s galactose-depletion dataset (PLoS Comput Biol 2015, S1 data re-analyzed in docs/36), induction-time CV separates perfectly at $\alpha=1$ — every condition with $\alpha<1$ has CV ≥ 0.120, every $\alpha≥1$ has ≤ 0.088; threshold location sensitive to $\tau_{\text{loop}}$ within ×2.)*
 
 Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes the diffusion wall by ~$10^4$ in maximum viable size — which is why a *neuron* (~10 µm, already a complete allocator) can be nested into an organ without its tracking quality washing out.
 

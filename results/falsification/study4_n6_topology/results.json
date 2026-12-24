@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "mean_retention": {
+   "naive": 0.002343801871067948,
+   "trace": 0.007018929435838472,
+   "ewc": 0.4165201201140366
+  },
+  "gap_trace_minus_ewc": {
+   "mean": -0.4095011906781982,
+   "ci95": [
+    -0.42613415992036074,
+    -0.3945530275132431
+   ]
+  },
+  "gap_naive_minus_trace": {
+   "mean": -0.004675127564770523,
+   "ci95": [
+    -0.004941582366915593,
+    -0.004421298712877459
+   ]
+  },
+  "verdict_main": "NARROWED AGAINST trace gating \u2014 diagonal-Fisher importance still dominates",
+  "verdict_vs_naive": "topology does NOT beat naive either \u2014 drop computational-novelty language for good"
+ }
+}

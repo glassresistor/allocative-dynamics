@@ -13,6 +13,9 @@ _site/
 # --- Large fetched assets for the DINOv2 probe (regenerable via dinov2_exploration/downloads/fetch_assets.py) ---
 dinov2_exploration/downloads/
 
+# --- Raw MNIST idx cache for the LoRA-rank sweep (45 MB, regenerable via scad_data_search/analysis2/fetch_mnist_patient.py; scripts/results are tracked, only the binary cache is ignored) ---
+scad_data_search/analysis2/mnist_cache/
+
 # --- Unrelated sandbox projects & toolchains (not part of this repo; rules are root-anchored so nested same-name dirs stay trackable) ---
 .cache/
 .nagacheck/

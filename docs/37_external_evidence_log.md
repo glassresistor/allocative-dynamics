@@ -1,0 +1,59 @@
+# External Evidence Log — Living Ledger of Data-Opportunity Verdicts
+
+*Consolidates every external-dataset re-analysis run against SCAD claims, with the verdict per claim and the corpus edits applied or proposed. Entries are added as analyses execute; nothing here is endorsement (docs/32 stance). Companion docs: 35 (opportunity sweep), 36 (galactose α-calibration).*
+
+---
+
+## Entry 1 — Galactose depletion dataset → α-condition of the functional loop
+**Source:** Nguyen-Huu, Gupta, Ma et al., PLoS Comput Biol 2015 (doi:10.1371/journal.pcbi.1004399), S1 Dataset re-analyzed (`formal/scad_galactose_alpha_analysis.py`, `results/models/galactose_alpha.{json,png}`). Full write-up: **docs/36**.
+
+| SCAD claim | Verdict | Key number |
+| :--- | :--: | :--- |
+| α > 1 is the condition for a functional loop (docs/20 §1) | **SUPPORTED** | CV(t_ind): α<1 → ≥0.120; α≥1 → ≤0.088, zero overlap across 10 conditions; τ_loop≈3h validated intrinsic |
+| U3′ second wall (κ/misadjustment) visible at slow depletion | INCONCLUSIVE | CV keeps falling to T_dep=8h; range too narrow / κ untested here |
+| Zero non-inducers: phenotype is timing, not presence/absence | **SUPPORTED** | 0/473 induced-cell failures across all conditions |
+
+**Corpus edits applied:** docs/20 §1 (α-condition evidence note); docs/17 two-walls paragraph (evidence-status update).
+
+## Entry 2 — Drosophila optic-lobe connectome → F_complete structure & P2 regularity
+**Source:** *"Energy-efficient information processing and eligibility-trace plasticity in the Drosophila optic lobe connectome,"* Sci Rep 2026 (doi:10.1038/s41598-026-52140-3), open access; full text parsed (`scad_data_search/analysis2/connectome.html`).
+
+**Extracted quantitative content:** MDL description-length compression by cell-type symmetries ≈ 9% (typed dataset) / 16% (mapped core); held-out Poisson NLL: type-SBM M2 = 0.0742±0.0003 vs independent-edge M0 = 0.1318 bits/dyad; retinotopic model M3 beats coordinate-shuffled null (0.416±0.041 vs 0.527±0.037) but unregularized M3 loses to M2 on held-out dyads → spatial structure real, not yet parsimoniously parameterizable. Decoder MI bound I_lb = 0.408±0.050 bits; label- and connectivity-shuffled nulls collapse it to 0. Energy regime: real wiring total energy ≈ **0.80×** the connectivity null at equal-or-better information, higher bits-per-energy across cost-weight sweeps. Plasticity objective **J = I_lb − λE_tot with the cost term inside the learning signal** L_i(t) = ∂I/∂x − λ∂E/x; E-prop (eligibility-trace propagation) reaches its best objective in ~186 forward passes while driving the energy proxy to ~0.40 of initial, vs REINFORCE ~509 passes staying near initial energy.
+
+| SCAD claim | Verdict | Mapping |
+| :--- | :--: | :--- |
+| F_complete = benefit−cost scored *inside* the update loop (docs/20 §1; docs/04 corollary) | **SUPPORTED (structural)** | Their J is exactly argmax(benefit−cost) with gradient split into info/cost terms; E-prop's 3× sample-efficiency advantage under noisy feedback ≈ SCAD's Eval/Sample loop claim, weak form |
+| P2 nesting regularity: parent structure = child average + inter-child correction (docs/20 P2) | **PARTIAL** | Type-symmetry compression quantifies the "average" part (9–16%); residual idiosyncratic wiring is an empirical coupling-heterogeneity proxy — a candidate κ-analog, not yet tied to outcomes |
+| Naive parameterizations fail unless pooled/regularized (docs/07 scaling-failure family) | **SUPPORTED** | M3 overfits without regularization; real coordinates beat shuffled null only when structured — same failure mode SCAD+ predicts for unstructured architectures |
+| Observed wiring sits near the energy-information frontier below matched nulls | **SUPPORTED (weak)** | 0.80× energy at equal-or-better information; authors explicitly disclaim optimality claims, so this is "better than null," not "at argmax" |
+
+**No corpus edit applied yet** — Entry 2 supports P2 regularity language and the cost-inside-the-loop framing but adds no new theorem-grade number; flagged for docs/09 (trace propagation) as external support at next revision pass.
+
+## Entry 3 — R³-Bench + spectral capacity → allocation-dominates-realization & κ-proxy status
+**Sources:** arXiv:2608.16033v2 (R³-Bench), arXiv:2612.36720v1 (spectral capacity); HTML parsed (`scad_data_search/analysis2/r3bench.html`, `spectral.html`). Toy check: `formal/scad_kappa_proxy_alignment_v2.py` → `results/models/kappa_proxy_alignment.{json,png}`.
+
+**Extracted quantitative content — R³-Bench:** autonomous six-problem contests score 2.94/6 vs held-out knapsack oracle 3.73/6 (+0.79 gap; oracle wins 62/72 cells); four-level decomposition attributes **80.4% of the 0.78-problem gap to in-suite allocation**, 19.6% to context overhead; static verification gates lift a nine-cell mean 3.21→3.44, adaptive UCB (1,350 trials) → 3.81, beating baseline in all 9 cells and recovering 52.5% of the gap without retraining.
+**Spectral capacity:** separation- and sharing-oriented CL methods both produce lower-energy, more concentrated update spectra; matching only the spectrum (directions free) matches or beats directional constraints; controlling spectral energy/effective rank via LoRA-rank schedules substantially improves CL; App. B: heterogeneous interference can *reverse* decay — "more previous tasks need not imply greater interference." The paper contains **zero** condition-number measurements.
+
+| SCAD claim | Verdict | Mapping |
+| :--- | :--: | :--- |
+| Competence ≠ realization under budget; walls are allocation/quality phenomena (docs/21 R(α,κ)) | **SUPPORTED** | 80.4% of the gap is allocation, not capability — a direct empirical instance of SCAD+'s framing |
+| Closed-loop reallocation beats open-loop gating (𝓤 = Eval∘SampleIntegrate requirement) | **SUPPORTED** | Adaptive UCB > static gates across all nine cells; recovery without retraining ≈ retrospective grading against outcomes |
+| Update-spectrum geometry is the operative κ-proxy in CL | **DIRECTIONAL SUPPORT at toy scale** (see executed test) | Published work shows spectra carry constraints but measures no condition numbers. Executed Dec 2026 on real MNIST class-incremental data (`formal/scad_lora_rank_sweep.py` + `scad_lora_rank_diag.py`): per-task training converges at rank≥2 (loss 0.02–0.11) while *cumulative* adapter application collapses to chance — interference, not underfitting; forgetting correlates with update spectral capacity/effective rank **r = +0.68** and energy r = +0.54, versus subspace-overlap geometry only r = +0.35. Lowest tested rank generalizes perfectly when tasks succeed but suffers complete per-task failures (capacity wall). Earlier linear-scale attempt failed to reproduce (kept for provenance) because it lacked factorized/multi-epoch dynamics |
+| U3′ necessary-not-sufficient flavor: capacity decay not automatic in κ_n | **SUPPORTED (flavor)** | "More previous tasks need not imply greater interference" matches the two-walls caution that invariance is neither sufficient nor a single threshold |
+
+**Executed open test for Entry 3 (Dec 2026):** LoRA-rank sweep r ∈ {1,2,4,8} × seeds {0,1,2} on MNIST split into five sequential class-pair tasks; per-task factorized head adapters trained multi-epoch (~400 steps), earlier adapters frozen; drop-based CI forgetting vs (mean effective rank, spectral energy, consecutive-subspace overlap). Protocol notes: test-set mirrors were rate-limited in this sandbox, so evaluation uses a deterministic within-pair holdout of the train split (stated in outputs); model is an MLP with head-only LoRA-style adapters — not deep-transformer LoRA. Results: capacity predictors beat geometry predictor (0.68/0.54 vs 0.35); diagnostic separates interference (cumulative-application collapse at rank≥2) from capacity limits (rank-1 bimodal task failures). Verdict upgraded from INCONCLUSIVE to DIRECTIONAL SUPPORT; SPAR-style demand-aware scheduling and deep-model confirmation remain untested. *Effect-size caveat:* the drop-based forgetting metric has a small dynamic range here (~1–3% accuracy), so r=+0.68 rests on 12 points — treat it as directional only; the stronger evidence is qualitative (left panel of `lora_rank_sweep.png`): cumulative-application collapse at rank≥2 vs bimodal per-task failures at rank-1, plus rank-1 runs showing *negative* drop-forgetting (positive transfer across tasks).
+
+## Cross-entry observations
+1. **Two independent domains now support the α/loop-time structure** (galactose biology; R³-Bench budget pressure), while the κ-side remains untested externally in both — consistent with docs/17's asymmetry between the walls.
+2. **Cost-inside-the-loop appears twice** (connectome J = I−λE; F_complete definition) — strengthens treating benefit-minus-cost scoring as structural rather than cosmetic.
+3. **Honesty ledger:** every verdict above carries its failure mode or scope limit inline; no entry claims validation beyond what the data shows.
+
+## Artifacts index
+| File | Entry |
+| :--- | :--: |
+| `formal/scad_galactose_alpha_analysis.py`, `results/models/galactose_alpha.{json,png}` | 1 |
+| `scad_data_search/analysis2/connectome.html` (parsed text in extraction log) | 2 |
+| `scad_data_search/analysis2/{r3bench,spectral}.html` | 3 |
+| `formal/scad_kappa_proxy_alignment_v2.py`, `results/models/kappa_proxy_alignment.{json,png}` | 3 (linear toy, negative result retained for provenance) |
+| `formal/scad_lora_rank_sweep.py` + `scad_lora_rank_diag.py`, `results/models/lora_rank_sweep.{json,png}`, `scad_data_search/analysis2/mnist_cache/` | 3 (executed open test: MNIST CI rank sweep + interference diagnostic) |

@@ -1,0 +1,1521 @@
+[
+ {
+  "tag": "insect_mem_energy",
+  "construct": "F_complete tradeoffs: measured energy cost of learning/navigation in insects",
+  "source": "epmc",
+  "query": "(honeybee OR Drosophila OR \"desert ant\" OR Cataglyphis) AND (memory OR learning OR navigation) AND (energy OR metabolic OR caloric)",
+  "results": [
+   {
+    "title": "From bench to farm: leveraging &lt;i&gt;Drosophila&lt;/i&gt; as a model insect for agricultural pest management.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/19336934.2026.2749209",
+    "pmid": "42902760"
+   },
+   {
+    "title": "PINK1\u2011mediated mitophagy: A therapeutic target for tumor drug resistance (Review).",
+    "year": "2027",
+    "src": "",
+    "doi": "10.3892/ijmm.2026.6077",
+    "pmid": "43170151"
+   },
+   {
+    "title": "CRISPR-Cas in translational research: From molecular mechanisms to therapeutic applications\u00a0in human disease (Review).",
+    "year": "2027",
+    "src": "",
+    "doi": "10.3892/ijmm.2026.6061",
+    "pmid": "43102055"
+   },
+   {
+    "title": "Protein damage and repair in aging: Mechanisms, homeostasis and disease.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.arr.2026.103400",
+    "pmid": "42849757"
+   },
+   {
+    "title": "Lipid flip-flop in biological membranes: through the lens of TMEM16F.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1152/physrev.00046.2025",
+    "pmid": "42721955"
+   },
+   {
+    "title": "Machine learning-guided spectral fingerprinting reveals Parkinson's disease-associated biochemical changes in Drosophila melanogaster.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.saa.2026.128563",
+    "pmid": "42585923"
+   },
+   {
+    "title": "Dietary EGCG reshapes metabolic-epigenetic interplay to induce transgenerational host defense.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.jare.2026.04.028",
+    "pmid": "42009104"
+   },
+   {
+    "title": "Binary wavefront correction for deep tissue imaging using an epi-detected SHG guidestar.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1117/1.jbo.31.12.126503",
+    "pmid": "43225909"
+   },
+   {
+    "title": "Niemann-Pick type C disease: a window into shared mechanisms of lipid and endosomal-lysosomal dysfunction in neurodegenerative disorders.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1186/s13024-026-01027-y",
+    "pmid": "43224474"
+   },
+   {
+    "title": "Effects of Traffic\u2010Derived Particulate Air Pollution on the Health of Insect Pollinators With a Special Focus on Bees",
+    "year": "2026",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   },
+   {
+    "title": "Mechanical control of tissue growth during limb regeneration.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41467-026-80154-y",
+    "pmid": "43216902"
+   },
+   {
+    "title": "Mitochondrial dysfunction in human diseases: from mechanisms to therapies.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1186/s43556-026-00686-z",
+    "pmid": "43210356"
+   },
+   {
+    "title": "Decoding Retinoblastoma Through Multi-Omics Integration: From Molecular Pathways to Targeted Therapeutics.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1167/iovs.67.14.32",
+    "pmid": "43210203"
+   },
+   {
+    "title": "Carbon dots from charcoal drugs: A bridge between Chinese herbal and advanced nanotheranostics",
+    "year": "2026",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   },
+   {
+    "title": "Microbial regulation of host reproductive life histories.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1080/19490976.2026.2777025",
+    "pmid": "43200223"
+   }
+  ]
+ },
+ {
+  "tag": "cog_energetics",
+  "construct": "F_complete tradeoffs: cognitive energetics program broadly",
+  "source": "epmc",
+  "query": "\"cognitive energetics\" OR \"metabolic cost of cognition\"",
+  "results": [
+   {
+    "title": "The cognitive energetics of sustained attention: Ability, desire, or both?",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1037/xlm0001654",
+    "pmid": "42560880"
+   },
+   {
+    "title": "Cognitive and existential-motivational pathways from empathy to prosocial behavior: a parallel mediation study in a Chinese university sample.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3389/fpsyg.2026.1912571",
+    "pmid": "42827914"
+   },
+   {
+    "title": "Can aerobic exercise really improve factors related to decision-making capacity in aging? What has been measured, what has been assumed, and what needs to change.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3389/fspor.2026.1905912",
+    "pmid": "42719275"
+   },
+   {
+    "title": "A caffeine and theacrine combination improves cognitive performance in tactical personnel under physically fatiguing conditions.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1080/15502783.2025.2536146",
+    "pmid": "40693646"
+   },
+   {
+    "title": "The Role of Cognitive Effort in Emotion Regulation.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1007/s42761-025-00324-x",
+    "pmid": "41185773"
+   },
+   {
+    "title": "Depletion Effects Reduce the Preference for Distraction (but Not Reappraisal) During Emotion Regulation.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1002/pchj.70021",
+    "pmid": "40467342"
+   },
+   {
+    "title": "Committing to emotion regulation: Factors impacting the choice to implement a reappraisal after its generation.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1037/emo0001455",
+    "pmid": "39621400"
+   },
+   {
+    "title": "How do people use reappraisal? An investigation of selection frequency and affective outcomes of reappraisal tactics.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.1037/emo0001259",
+    "pmid": "37707484"
+   },
+   {
+    "title": "Prospects of cognitive-motor entrainment: an interdisciplinary review.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.3389/fcogn.2024.1354116",
+    "pmid": "42339417"
+   },
+   {
+    "title": "Divergent effects of listening demands and evaluative threat on listening effort in online and laboratory settings.",
+    "year": "2024",
+    "src": "",
+    "doi": "10.3389/fpsyg.2024.1171873",
+    "pmid": "38333064"
+   },
+   {
+    "title": "Effects of auditory white noise stimulation on sustained attention and response time variability.",
+    "year": "2023",
+    "src": "",
+    "doi": "10.3389/fpsyg.2023.1301771",
+    "pmid": "38144987"
+   },
+   {
+    "title": "Quantifying the Effects of Motivation on Listening Effort: A Systematic Review and Meta-Analysis.",
+    "year": "2022",
+    "src": "",
+    "doi": "10.1177/23312165211059982",
+    "pmid": "35077257"
+   },
+   {
+    "title": "Financial reward has differential effects on behavioural and self-report measures of listening effort.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.1080/14992027.2021.1884907",
+    "pmid": "33630718"
+   },
+   {
+    "title": "Deriving Mental Energy From Task Completion.",
+    "year": "2021",
+    "src": "",
+    "doi": "10.3389/fpsyg.2021.717414",
+    "pmid": "34489821"
+   },
+   {
+    "title": "Cognitive-Motor Dual Task Interference Effects on Declarative Memory: A Theory-Based Review.",
+    "year": "2020",
+    "src": "",
+    "doi": "10.3389/fpsyg.2020.01015",
+    "pmid": "32670130"
+   }
+  ]
+ },
+ {
+  "tag": "bee_reversal_ds",
+  "construct": "N3/N6 traces: reversal/extinction learning datasets in bees (decay & interference structure)",
+  "source": "epmc",
+  "query": "(honeybee OR Apis) AND (reversal OR extinction OR \"learning set\") AND (memory OR learning)",
+  "results": [
+   {
+    "title": "Tackling pharmaceutical pollution under the One Health framework.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.xinn.2026.101507",
+    "pmid": "43189755"
+   },
+   {
+    "title": "DeepChem-DEL: An Open-Source Framework for Reproducible DEL Modeling and Benchmarking.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1021/acs.jcim.6c02673",
+    "pmid": "43124706"
+   },
+   {
+    "title": "A neural circuit mediating altitude control in Drosophila.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.cub.2026.10.049",
+    "pmid": "43025421"
+   },
+   {
+    "title": "Integrating mathematical modelling and artificial intelligence to combat emerging viral syndemics: A systematic review.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.nmni.2026.101843",
+    "pmid": "42840247"
+   },
+   {
+    "title": "Hydrodynamically decoupled nanoprecipitation (HDNP): A multi-stage strategy for supersaturation, controlled delayed nucleation, and stabilization of low LogP poorly-water soluble drugs.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.ijpx.2026.100656",
+    "pmid": "42763499"
+   },
+   {
+    "title": "Interpol review of forensic drug chemistry, 2022-2025.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.fsisyn.2026.100701",
+    "pmid": "42633410"
+   },
+   {
+    "title": "Overcoming the blood\u2012brain barrier: nanomedicine strategies for targeted delivery and multimodal therapy in Alzheimer's disease.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1080/10717544.2026.2645830",
+    "pmid": "41863079"
+   },
+   {
+    "title": "Neonicotinoids and Mental Health: Mechanistic, Preclinical and Epidemiological Evidence for a Transdiagnostic Neurodevelopmental Risk.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/toxics14111026",
+    "pmid": "43083636"
+   },
+   {
+    "title": "Plastic shifts in web architecture alter signal physics and influence collective behavior and ecological prevalence.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.isci.2026.118081",
+    "pmid": "43034618"
+   },
+   {
+    "title": "Harnessing Neuroendocrine and Circadian Clocks in Beneficial Insects for Agricultural Chrono-Management.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1021/acs.jafc.6c12791",
+    "pmid": "42980402"
+   },
+   {
+    "title": "One Biosecurity is essential to implement One Health.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1093/biosci/biaf110",
+    "pmid": "42936373"
+   },
+   {
+    "title": "Large Language Models' Simulation of Patient Comprehension of Discharge Summaries: Multimodel Evaluation Study.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.2196/89003",
+    "pmid": "42912964"
+   },
+   {
+    "title": "Abstracts from the 3rd International BeSafeBeeHoney Conference - BeeForward: building a safe European value chain in beekeeping products.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1186/s12919-026-00404-1",
+    "pmid": "42907891"
+   },
+   {
+    "title": "Omics data discovery agents: Agent-supported retrieval, reanalysis, and synthesis of published omics data.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1371/journal.pcbi.1014822",
+    "pmid": "42837398"
+   },
+   {
+    "title": "The Future of Native Bees in Australia Under Environmental and Anthropogenic Change.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1002/ece3.74363",
+    "pmid": "42813202"
+   }
+  ]
+ },
+ {
+  "tag": "fly_mb_trace",
+  "construct": "N3/N6/W3 substrate: mushroom-body memory trace data with public availability",
+  "source": "epmc",
+  "query": "(Drosophila OR fly) AND (\"mushroom body\" OR olfactory) AND (memory trace OR engram) AND (dataset OR transcriptom* OR imaging)",
+  "results": [
+   {
+    "title": "Automatic insect identification, counting, and monitoring techniques: a review.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/ps.71365",
+    "pmid": "42860703"
+   },
+   {
+    "title": "The neuroglial doctrine: Glia as force multipliers of neural circuit computation.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.conb.2026.103294",
+    "pmid": "43211378"
+   },
+   {
+    "title": "Dense synapse-resolution connectomes: From fruit fly to zebrafish and mouse.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1126/sciadv.aeg8814",
+    "pmid": "43197841"
+   },
+   {
+    "title": "Disjointed aging-associated transcriptomic changes and local cell-type fraction shifts across mammals and invertebrates",
+    "year": "2026",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   },
+   {
+    "title": "Memory formation requires Rab3-mediated presynaptic depression.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41467-026-79886-8",
+    "pmid": "43187625"
+   },
+   {
+    "title": "Mitochondrial COX6A1 Mediates Social Isolation-Induced Neuronal Glucose Metabolic Dysfunction.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1002/advs.79243",
+    "pmid": "43181678"
+   },
+   {
+    "title": "Habitat structure and social behaviour: the development of social phenotypes in the desert locust.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1098/rspb.2026.0757",
+    "pmid": "43154554"
+   },
+   {
+    "title": "Genome-Wide Mapping Reveals Polygenic Basis Underlying Natural Brain Laterality Polymorphism in Drosophila.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1111/dgd.70085",
+    "pmid": "43127888"
+   },
+   {
+    "title": "Reframing depression through astrocyte-mediated synaptic plasticity: molecular mechanisms and therapeutic perspectives.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.pnpbp.2026.112018",
+    "pmid": "43085715"
+   },
+   {
+    "title": "The complex contributions of glycosaminoglycans in Alzheimer's disease.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.matbio.2026.102071",
+    "pmid": "43064121"
+   },
+   {
+    "title": "An MRI template of the female C57Bl/6N mouse brain.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1080/07853890.2026.2753239",
+    "pmid": "43016054"
+   },
+   {
+    "title": "Microtubules and nuclear pores position centromeres and genes in neural stem cells.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1083/jcb.202512057",
+    "pmid": "42873928"
+   },
+   {
+    "title": "A split attractor design for rapidly writing a navigational goal.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41586-026-11144-9",
+    "pmid": "42844464"
+   },
+   {
+    "title": "Unraveling the potential of gasotransmitters as neurogenic and neuroprotective molecules: focus on Alzheimer's and Parkinson's diseases.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1080/13510002.2025.2592413",
+    "pmid": "41396689"
+   },
+   {
+    "title": "MIR-10 family microRNAs in long-term memory formation and annual rhythms \u041c\u0438\u043a\u0440\u043e\u0420\u041d\u041a \u0441\u0435\u043c\u0435\u0439\u0441\u0442\u0432\u0430 MIR-10 \u2013 \u0444\u043e\u0440\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0434\u043e\u043b\u0433\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e\u0439 \u043f\u0430\u043c\u044f\u0442\u0438 \u0438 \u0441\u0435\u0437\u043e\u043d\u043d\u044b\u0435 \u0440\u0438\u0442\u043c\u044b",
+    "year": "2026",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   }
+  ]
+ },
+ {
+  "tag": "fly_behavior_ds",
+  "construct": "alpha regimes: open behavioral time-series in insects",
+  "source": "epmc",
+  "query": "(Drosophila OR honeybee) AND (behavioral tracking OR \"time series\") AND (open data OR dataset OR public)",
+  "results": [
+   {
+    "title": "From bench to farm: leveraging &lt;i&gt;Drosophila&lt;/i&gt; as a model insect for agricultural pest management.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/19336934.2026.2749209",
+    "pmid": "42902760"
+   },
+   {
+    "title": "The Cxcl14 chemokine defines pioneer axon guidance and early circuit assembly in the inner ear.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1083/jcb.202604185",
+    "pmid": "43012745"
+   },
+   {
+    "title": "Density-dependent interference reduces territorial male success in bitterling.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1093/beheco/arag149",
+    "pmid": "43164018"
+   },
+   {
+    "title": "Seasonal variation in heteromorphic sperm size in &lt;i&gt;Littorina&lt;/i&gt; snails on the Swedish West Coast.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1093/beheco/arag148",
+    "pmid": "43157620"
+   },
+   {
+    "title": "Developmental elimination of electrical synapses by UNC-51/UNC-76-mediated vesicular transport.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1083/jcb.202602115",
+    "pmid": "42993056"
+   },
+   {
+    "title": "A Glial Interplay Regulates Junctional Architecture at the Blood-Brain Barrier of Drosophila.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/glia.70256",
+    "pmid": "42969196"
+   },
+   {
+    "title": "Bringing the Lab to the Field: Exploring Water-Borne Corticosterone as a Physiological Indicator in Captive and Wild Common Frog Larvae (Rana temporaria).",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/jez.70139",
+    "pmid": "42885206"
+   },
+   {
+    "title": "Protein damage and repair in aging: Mechanisms, homeostasis and disease.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.arr.2026.103400",
+    "pmid": "42849757"
+   },
+   {
+    "title": "Mating history shapes Wolbachia-induced cytoplasmic incompatibility and female fitness in an insect pest.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/ps.71265",
+    "pmid": "42678124"
+   },
+   {
+    "title": "Rotenone Induces Morphological Damage and Reduction in Catecholamine Levels in the Central Nervous System of the Ascidian Styela plicata.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/tox.70123",
+    "pmid": "42124447"
+   },
+   {
+    "title": "Experimental DNA hypomethylation suppresses queen aggression in a socially polymorphic ant. ",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1186/s12862-026-02628-3",
+    "pmid": "43228974"
+   },
+   {
+    "title": "Methodological advances in understanding essential tremor: Integrating neuroimaging, genetics, and environmental exposure assessment.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.5662/wjm.127036",
+    "pmid": "43214264"
+   },
+   {
+    "title": "The neuroglial doctrine: Glia as force multipliers of neural circuit computation.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.conb.2026.103294",
+    "pmid": "43211378"
+   },
+   {
+    "title": "Sexual dimorphisms in the hearing systems of Malaya genurostris mosquitoes",
+    "year": "2026",
+    "src": "",
+    "doi": "",
+    "pmid": ""
+   },
+   {
+    "title": "Mitochondrial dysfunction in human diseases: from mechanisms to therapies.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1186/s43556-026-00686-z",
+    "pmid": "43210356"
+   }
+  ]
+ },
+ {
+  "tag": "ceph_cog",
+  "construct": "alpha/N4 nesting: cephalopod learning & cognition experiments",
+  "source": "epmc",
+  "query": "(octopus OR cephalopod OR cuttlefish) AND (learning OR memory OR cognition OR behavioral flexibility)",
+  "results": [
+   {
+    "title": "Shrinking reefs, shrinking minds? Reef complexity and social rank shape damselfish cognition.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1093/beheco/arag147",
+    "pmid": "43169577"
+   },
+   {
+    "title": "Oral capsule administration of biomacromolecules that achieves bioavailability and pharmacokinetics comparable to subcutaneous injection in dogs - the BIONDD&lt;sup&gt;\u00ae&lt;/sup&gt; technology.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1007/s13346-026-02157-y",
+    "pmid": "42207426"
+   },
+   {
+    "title": "A framework for assessing distributive justice and fairness in energy systems.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41467-026-80113-7",
+    "pmid": "43223925"
+   },
+   {
+    "title": "Ecoflex-Based Ultrasoft Silicone Systems for Oral Healthcare: Structure-Property-Function Relationships and a Translational Roadmap.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/polym18233072",
+    "pmid": "43175715"
+   },
+   {
+    "title": "Exploring Exogenous Antigen-Mediated Immunotherapy: A Different Approach to Cancer Immune Treatment.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1002/advs.79090",
+    "pmid": "43145247"
+   },
+   {
+    "title": "Self-Adhesive Electrode Arrays Fabricated via Electric-Field-Assisted Growth for Human-Machine Interfaces.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1002/advs.78690",
+    "pmid": "43122733"
+   },
+   {
+    "title": "Conative inference as a mechanism of allostatic resilience: wanting to be and being to want.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3758/s13415-026-01485-3",
+    "pmid": "42601581"
+   },
+   {
+    "title": "Study on the repair effect of photothermal hydrogel with controllable adhesiveness regulated by melanin and magnesium ions on diabetic wounds.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.bioactmat.2026.07.032",
+    "pmid": "42541291"
+   },
+   {
+    "title": "The Sentinel Sleep Theory: Unweaving the biological function of REM sleep.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1016/j.sleepx.2026.100186",
+    "pmid": "42205252"
+   },
+   {
+    "title": "Hydration-Dependent Failure Resistance of Radular Teeth in the Neritid Gastropod &lt;i&gt;Vittina turrita&lt;/i&gt;.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/ani16233807",
+    "pmid": "43175846"
+   },
+   {
+    "title": "Biomimetic Cell Membrane-Engineered Covalent Organic Frameworks for Smart Drug Delivery: Design Principles, Engineering Strategies, and Translational Challenges.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/pharmaceutics18111445",
+    "pmid": "43093730"
+   },
+   {
+    "title": "From Signals to Decisions: Task-Oriented Wearable Sensing for Sports Performance and Athlete Health.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/s26227221",
+    "pmid": "43092698"
+   },
+   {
+    "title": "Probiotics in the Treatment of Infected Wounds: Current State and Delivery Technologies.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/antibiotics15111131",
+    "pmid": "43090169"
+   },
+   {
+    "title": "Pathological Microenvironment-Inspired Design of Adaptive Microneedle Platforms for Oral Mucosal Disease Therapy: A Narrative Review.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/bioengineering13111294",
+    "pmid": "43088019"
+   },
+   {
+    "title": "&lt;i&gt;Hox&lt;/i&gt; Gene Evolution in Spiralia: Genomic Dynamics, Collinearity Variation and Functional Plasticity.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/ani16223667",
+    "pmid": "43087631"
+   }
+  ]
+ },
+ {
+  "tag": "zebrafish_social",
+  "construct": "N2/P2 nesting analogs: social transmission datasets with open availability",
+  "source": "epmc",
+  "query": "(zebrafish OR \"cleaner wrasse\" OR coral reef fish) AND (social learning OR \"social transmission\" OR foraging) AND (dataset OR database OR public)",
+  "results": [
+   {
+    "title": "Shrinking reefs, shrinking minds? Reef complexity and social rank shape damselfish cognition.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1093/beheco/arag147",
+    "pmid": "43169577"
+   },
+   {
+    "title": "An ecosystem service value chain for sustainable environmental management.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1007/s13280-026-02430-x",
+    "pmid": "42429873"
+   },
+   {
+    "title": "Seaweed-Based Food Systems in the Circular Economy: Advances in Sustainable, Bioprocessing, Waste Valorization, and Digital Optimization Approaches.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/foods15234350",
+    "pmid": "43177634"
+   },
+   {
+    "title": "Mapping Research Themes and Emerging Frontiers of Environmental DNA in Aquatic Ecosystems: A Bibliometric Analysis and Literature Review.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/biology15232262",
+    "pmid": "43177449"
+   },
+   {
+    "title": "Rethinking Marine Protected Area Effectiveness: Ecological Recovery, Climate Resilience, and Adaptive Management.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/biology15232253",
+    "pmid": "43177440"
+   },
+   {
+    "title": "Resistance to environmental disturbances in a sex-changing coral reef fish.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1098/rspb.2026.1863",
+    "pmid": "43119765"
+   },
+   {
+    "title": "Humans could become the greatest driver of biosphere net gain in Earth history but are currently the second fastest driver of biosphere loss.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1098/rspb.2026.1941",
+    "pmid": "43119760"
+   },
+   {
+    "title": "Connecting With Nature: Nine Insights to Promote Application and Research in Life-Sciences Education.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1187/cbe.26-01-0007",
+    "pmid": "43112261"
+   },
+   {
+    "title": "Nearly half of reef-building corals face elevated relative risk of extinction.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1038/s41586-026-11263-3",
+    "pmid": "42880730"
+   },
+   {
+    "title": "Paul R. Ehrlich: Visionary pioneer and public scientist for nature and humanity.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1073/pnas.2635185123",
+    "pmid": "43050329"
+   },
+   {
+    "title": "Anemonefish prioritize mutualistic partner over social group during a marine heatwave.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1098/rsos.261623",
+    "pmid": "43012063"
+   },
+   {
+    "title": "Manta ray injury affects cleaner attraction, while cleaning behaviors reflect cleaner number.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1093/beheco/arag125",
+    "pmid": "42936319"
+   },
+   {
+    "title": "Impact of light pollution on fishes: Mechanisms and ecological consequences.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1111/jfb.70656",
+    "pmid": "42754408"
+   },
+   {
+    "title": "Social context shapes acoustic signalling in the territorial damselfish Stegastes fuscus.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1111/jfb.70651",
+    "pmid": "42740377"
+   },
+   {
+    "title": "Optimizing Stocking Density for Indoor-Cultured &lt;i&gt;Monopterus albus&lt;/i&gt; Fry: Insights from Cannibalism Dynamics, Oxidative and Antioxidative Response, and Transcriptome Profiling.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3390/antiox15111402",
+    "pmid": "43089021"
+   }
+  ]
+ },
+ {
+  "tag": "marine_cog_review",
+  "construct": "survey-level anchor for marine cognition data landscape",
+  "source": "epmc",
+  "query": "\"marine cognition\" OR \"fish cognition\" AND review",
+  "results": [
+   {
+    "title": "Leaning left: how turn bias and habitat complexity shape spatial cognition in a coral-reef fish.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10071-026-02116-7",
+    "pmid": "42878921"
+   },
+   {
+    "title": "Chronic boat noise exposure elevates boldness and anxiety-like behaviour, while impairing learning in juvenile cichlids Maylandia zebra.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10071-026-02093-x",
+    "pmid": "43040074"
+   },
+   {
+    "title": "HealthAge: evaluation of intrinsic capacity changes in humans, mice, and killifish to explore the biology of aging.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s11357-025-01718-2",
+    "pmid": "40518489"
+   },
+   {
+    "title": "Knockout in zebrafish suggests a role of BDNF in behavioural and cognitive plasticity.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1186/s12993-026-00335-z",
+    "pmid": "42178558"
+   },
+   {
+    "title": "Comparative spatial cognition in wild Tanganyikan cichlids: navigation performance varies with home range and shelter availability.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10071-026-02064-2",
+    "pmid": "41975013"
+   },
+   {
+    "title": "Exploring visual categorical learning in teleost fish Danio rerio and Xenotoca eiseni.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10071-025-02037-x",
+    "pmid": "41761003"
+   },
+   {
+    "title": "Simple life, simple minds? How habitat simplification in aquatic ecosystems shape fish cognition.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1007/s10071-025-02042-0",
+    "pmid": "41634218"
+   },
+   {
+    "title": "Toward evidence-based fish welfare regulation: policy lessons from Chile, Norway, and Scotland.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3389/fvets.2026.1972966",
+    "pmid": "42997332"
+   },
+   {
+    "title": "A potential role for BDNF in recognition behavior revealed through knockout in zebrafish.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.3389/fnbeh.2026.1710671",
+    "pmid": "42058996"
+   },
+   {
+    "title": "ManyFishes: a big team science collaboration on fish comparative cognition.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1007/s10071-025-02031-3",
+    "pmid": "41402530"
+   },
+   {
+    "title": "Body Size Awareness and Modular Self-Representation in Reedfish (&lt;i&gt;Erpetoichthys calabaricus&lt;/i&gt;): Near-Field Passability Judgments.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.3390/ani15223231",
+    "pmid": "41301941"
+   },
+   {
+    "title": "Rapid self-recognition ability in the cleaner fish.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1038/s41598-025-25837-0",
+    "pmid": "41290897"
+   },
+   {
+    "title": "Dietary Omega-3 Long-Chain Polyunsaturated Fatty Acids Can Enhance Ecologically Relevant Cognitive Traits in Juvenile Brown Trout.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1002/ece3.72340",
+    "pmid": "41112025"
+   },
+   {
+    "title": "River-sea thermal differential experienced by salmon post-smolts is not a proximal driver of marine survival.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1111/jfb.70134",
+    "pmid": "40628535"
+   },
+   {
+    "title": "A seasonal aggregation of juvenile scalloped hammerheads Sphyrna lewini along beaches of the Gold Coast, Australia.",
+    "year": "2025",
+    "src": "",
+    "doi": "10.1111/jfb.70118",
+    "pmid": "40530794"
+   }
+  ]
+ },
+ {
+  "tag": "proteome_alloc",
+  "construct": "core SCAD object: proteome/metabolic allocation tradeoffs (growth-law style argmax)",
+  "source": "epmc",
+  "query": "(\"proteome allocation\" OR \"resource allocation\") AND (bacteria OR yeast) AND (growth law OR tradeoff OR fitness)",
+  "results": [
+   {
+    "title": "Dynamic stringent-response engineering enables growth-production decoupling and spinosad overproduction in &lt;i&gt;Saccharopolyspora spinosa&lt;/i&gt;.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.11.010",
+    "pmid": "43214827"
+   },
+   {
+    "title": "Reconstruction and application of an enzyme- and thermodynamics-constrained genome-scale metabolic model of &lt;i&gt;Zymomonas mobilis&lt;/i&gt; based on multi-omics data integration.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.11.001",
+    "pmid": "43107218"
+   },
+   {
+    "title": "Integrated distal enzyme engineering and intrinsically disordered peptide fusion enable efficient (-)-Germacrene D biosynthesis in &lt;i&gt;Serratia&lt;/i&gt; &lt;i&gt;marcescens&lt;/i&gt;.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.10.008",
+    "pmid": "43065803"
+   },
+   {
+    "title": "Modular engineering of aromatic metabolism in &lt;i&gt;Corynebacterium glutamicum&lt;/i&gt; enables protocatechuic acid and gallic acid production.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.10.002",
+    "pmid": "43061058"
+   },
+   {
+    "title": "Harnessing synthetic microbial communities for desert vegetation restoration.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.08.013",
+    "pmid": "42824861"
+   },
+   {
+    "title": "Strategies and applications for alleviating carbon catabolite repression.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.08.005",
+    "pmid": "42662560"
+   },
+   {
+    "title": "Effects of a bio-based biostimulant and reduced NPK fertilizer on the growth, yield, and physiological health of sweet corn (&lt;i&gt;Zea mays&lt;/i&gt; L. var &lt;i&gt;Saccharata&lt;/i&gt;).",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.btre.2026.e00994",
+    "pmid": "43219685"
+   },
+   {
+    "title": "Modeling cholera transmission with temporary immunity: Bifurcation dynamics, optimal control, and cost-effectiveness analysis.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.idm.2026.11.004",
+    "pmid": "43140438"
+   },
+   {
+    "title": "Toward engineered microbial chassis for growth-production balancing.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.07.002",
+    "pmid": "42602676"
+   },
+   {
+    "title": "CodY constrains \u03b2-cypermethrin degradation by regulating physiological adaptation and soil ecological performance in &lt;i&gt;Bacillus cereus&lt;/i&gt; GW-01.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.06.009",
+    "pmid": "42542612"
+   },
+   {
+    "title": "Hydrogen sulfide combined with biomaterials for wound healing: a bibliometric analysis.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.4103/mgr.medgasres-d-26-00152",
+    "pmid": "42734447"
+   },
+   {
+    "title": "Highly efficient production of &lt;i&gt;\u03b2&lt;/i&gt;-caryophyllene in &lt;i&gt;Saccharomyces cerevisiae&lt;/i&gt; using a novel synthase from &lt;i&gt;Artemisia argyi&lt;/i&gt;.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.04.017",
+    "pmid": "42388219"
+   },
+   {
+    "title": "Low dietary fiber intake as a major risk factor for colorectal cancer: evidence from integrated multidatabase analyses.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1097/cej.0000000000001021",
+    "pmid": "42117383"
+   },
+   {
+    "title": "A MaWRKY72-Centred Regulatory Module Coordinates Plant Height and Fusarium Wilt Resistance in Banana.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1111/pbi.70810",
+    "pmid": "43212377"
+   },
+   {
+    "title": "Costs and Trends of Infection-Related Hospitalizations in the United States 2016 to 2023.",
+    "year": "2026",
+    "src": "",
+    "doi": "10.1093/ofid/ofag820",
+    "pmid": "43201819"
+   }
+  ]
+ },
+ {
+  "tag": "single_cell_metab",
+  "construct": "alpha/tau_env at cellular level: single-cell metabolic state transitions",
+  "source": "epmc",
+  "query": "(\"single cell\" OR single-cell) AND (metabolic state OR \"carbon source shift\" OR diauxic) AND (dataset OR time-lapse OR transcriptom*)",
+  "results": [
+   {
+    "title": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/21645698.2026.2773187",
+    "pmid": "43164340"
+   },
+   {
+    "title": "Integrative analysis of MYBPC3 expression and circulating cMyBP-C reveals diagnostic significance in acute myocardial infarction.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/20565623.2026.2702984",
+    "pmid": "43150676"
+   },
+   {
+    "title": "Engineering human biology &lt;i&gt;In vitro&lt;/i&gt;: a comparative assessment of biodesign, manufacturing and validation strategies for next-generation non-animal models and new approach methodologies.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1007/s44164-026-00164-4",
+    "pmid": "43105020"
+   },
+   {
+    "title": "Breast cancer cell motility speed measurement using in vitro assays: a systematic scoping review of current knowledge.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1007/s44164-026-00160-8",
+    "pmid": "43080406"
+   },
+   {
+    "title": "Animal protein supply, cognitive ageing and female-male dementia disparities: a global ecological analysis.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/20565623.2026.2757078",
+    "pmid": "42973038"
+   },
+   {
+    "title": "Isolation and characterization of rabbit intramuscular preadipocytes: Establishing a foundation for studies of intramuscular fat metabolism.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/10495398.2026.2740386",
+    "pmid": "42908313"
+   },
+   {
+    "title": "From bench to farm: leveraging &lt;i&gt;Drosophila&lt;/i&gt; as a model insect for agricultural pest management.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/19336934.2026.2749209",
+    "pmid": "42902760"
+   },
+   {
+    "title": "Pyruvate and succinate as fermentation-associated metabolites: insights into their effects on adipocyte differentiation and metabolism in an SGBS cell model.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.fochms.2026.100479",
+    "pmid": "43219578"
+   },
+   {
+    "title": "Dynamic stringent-response engineering enables growth-production decoupling and spinosad overproduction in &lt;i&gt;Saccharopolyspora spinosa&lt;/i&gt;.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.11.010",
+    "pmid": "43214827"
+   },
+   {
+    "title": "Disentangling pathways between internet-enabled device use and human health: A systematic evidence map of reviews.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.gloepi.2026.100302",
+    "pmid": "43195513"
+   },
+   {
+    "title": "Intranasal &lt;i&gt;Levilactobacillus brevis&lt;/i&gt; and &lt;i&gt;Ligilactobacillus salivarius&lt;/i&gt; differentially affect pulmonary bacterial burden and lung immune responses in murine &lt;i&gt;Pseudomonas aeruginosa&lt;/i&gt; pneumonia.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.crmicr.2026.100687",
+    "pmid": "43195406"
+   },
+   {
+    "title": "De novo biosynthesis of parkeol and dihydroparkeol in &lt;i&gt;Saccharomyces cerevisiae&lt;/i&gt; through enzyme and systems metabolic engineering.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.11.006",
+    "pmid": "43170000"
+   },
+   {
+    "title": "Neurovascular degeneration in diabetic retinopathy: a review of experimental models, diagnosis and therapeutic advances.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1007/s40200-026-02100-5",
+    "pmid": "43134679"
+   },
+   {
+    "title": "Reconstruction and application of an enzyme- and thermodynamics-constrained genome-scale metabolic model of &lt;i&gt;Zymomonas mobilis&lt;/i&gt; based on multi-omics data integration.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.synbio.2026.11.001",
+    "pmid": "43107218"
+   },
+   {
+    "title": "Microchanneled hydrogel platform delivering M2 macrophages enables functional muscle regeneration via inhibiting HMGB1-TLR2 signaling.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.bioactmat.2026.11.022",
+    "pmid": "43219509"
+   }
+  ]
+ },
+ {
+  "tag": "mt_memory",
+  "construct": "W3 substrate link: microtubule disruption and memory/learning experiments",
+  "source": "epmc",
+  "query": "(microtubule* OR tubulin) AND (memory OR learning OR cognition) AND (impairment OR disruption OR inhibitor OR taxol)",
+  "results": [
+   {
+    "title": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1080/21645698.2026.2773187",
+    "pmid": "43164340"
+   },
+   {
+    "title": "Neurovascular degeneration in diabetic retinopathy: a review of experimental models, diagnosis and therapeutic advances.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1007/s40200-026-02100-5",
+    "pmid": "43134679"
+   },
+   {
+    "title": "Mechanobiological responses and mechanically biomimetic nerve guidance conduits in nerve regeneration.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.bioactmat.2026.10.016",
+    "pmid": "43170014"
+   },
+   {
+    "title": "STING signaling in liver diseases and the therapeutic potential of nanodrug delivery systems.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.gendis.2026.102453",
+    "pmid": "43169282"
+   },
+   {
+    "title": "Liposomes in the clinic: Potential for treating Alzheimer's disease.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.bioactmat.2026.09.031",
+    "pmid": "43163900"
+   },
+   {
+    "title": "A temporally programmed hydrogel interface for cochlear implants suppresses inflammation and fibrosis.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.bioactmat.2026.10.007",
+    "pmid": "43107149"
+   },
+   {
+    "title": "Hydrogen sulfide in colorectal cancer: mechanisms, roles, and therapeutic potential.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.4103/mgr.medgasres-d-26-00117",
+    "pmid": "43061995"
+   },
+   {
+    "title": "The NEIL DNA glycosylase family: Molecular mechanisms, disease relevance, and therapeutic potential.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.gendis.2026.102164",
+    "pmid": "43041594"
+   },
+   {
+    "title": "Spatially confined chemokine presentation via CXCL12-anchored outer membrane vesicles reprograms tumor-immune interactions in postoperative glioblastoma.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.mtbio.2026.103921",
+    "pmid": "43195442"
+   },
+   {
+    "title": "Neuropathology in Fetal Growth Restricted Pigs During Late Gestation and the Early Neonatal Period.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/glia.70307",
+    "pmid": "43190494"
+   },
+   {
+    "title": "CD4+ T lymphopenia and recurrent infections caused by heterozygous hypomorphic ZBTB7B mutations.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.70962/jhi.20260233",
+    "pmid": "43184077"
+   },
+   {
+    "title": "PINK1\u2011mediated mitophagy: A therapeutic target for tumor drug resistance (Review).",
+    "year": "2027",
+    "src": "",
+    "doi": "10.3892/ijmm.2026.6077",
+    "pmid": "43170151"
+   },
+   {
+    "title": "Investigating bone metastases: imaging and analytics perspectives.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.jbo.2026.100816",
+    "pmid": "43168984"
+   },
+   {
+    "title": "ZeXieYin formula attenuates trimethylamine N-oxide- induced atherosclerosis and cognitive impairment by regulating microglial-neuronal signaling and autophagy.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1016/j.jep.2026.122572",
+    "pmid": "42981748"
+   },
+   {
+    "title": "Nanobiomechanics in Oncology: Atomic Force Microscopy for Cancer Mechanophenotyping Using Cellular Young's Modulus.",
+    "year": "2027",
+    "src": "",
+    "doi": "10.1002/snz2.70090",
+    "pmid": "42960010"
+   }
+  ]
+ },
+ {
+  "tag": "res_rational_ml",
+  "construct": "F_complete argmax under bounded resources: resource-rational / compute-allocation ML",
+  "source": "arxiv",
+  "query": "all:\"resource rational\" OR all:\"compute allocation\" AND all:reinforcement",
+  "results": [
+   {
+    "title": "Interactions between tree search and task simplification in planning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.31704v1"
+   },
+   {
+    "title": "Inference Scaling",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.27736v2"
+   },
+   {
+    "title": "FreeRoll: An Overlooked Free Lunch for Accelerating Flow Matching Reinforcement Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.22433v1"
+   },
+   {
+    "title": "MolGPAO: Molecular Generative Pre-trained Autoregressive Octrees with Seamless Speculative Decoding",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.33985v2"
+   },
+   {
+    "title": "An Analytical Model of Compute-limited Multistage Training Pipelines",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.13276v1"
+   },
+   {
+    "title": "Modeling individual and item differences in atypicality inferences with ACT-R",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.11416v1"
+   },
+   {
+    "title": "Integrating Simulation and Chain-of-thought Reasoning in Multimodal-Language Models For Physical Reasoning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2610.19441v1"
+   },
+   {
+    "title": "Looped Actor: Depth-Recurrent Reasoning Models for Reinforcement Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2609.37432v1"
+   },
+   {
+    "title": "Mathematics for and by human cognition: A resource-rational search for bottlenecks in problem-solving",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2609.34410v1"
+   },
+   {
+    "title": "EPIG-Tree: Compute-Optimal Branching for Gradient-Efficient Reinforcement Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2609.20004v1"
+   },
+   {
+    "title": "Learning When to Think: Adaptive Reasoning for Test-Time Compute Allocation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2608.20256v2"
+   },
+   {
+    "title": "$R^3$-Bench: LLMs Struggle with Resource-Rational Reasoning under Shared Budgets",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2608.16033v2"
+   }
+  ]
+ },
+ {
+  "tag": "continual_interf",
+  "construct": "N6 interference bounds analogs in continual learning benchmarks",
+  "source": "arxiv",
+  "query": "all:\"continual learning\" AND all:\"interference\" AND all:benchmark",
+  "results": [
+   {
+    "title": "Rethinking Directional Constraints in Continual Learning through Spectral Capacity",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.36720v1"
+   },
+   {
+    "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.32044v1"
+   },
+   {
+    "title": "Conceptual Plasticity for Online Domain-Incremental Vision Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.28597v1"
+   },
+   {
+    "title": "SP-LoRA: Functional Subspace Decomposition for Stable-Plastic LoRA-based Continual Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.26269v1"
+   },
+   {
+    "title": "Trust-Region Guided Selective Representation Transfer for Prompt-Based Continual Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.14792v1"
+   },
+   {
+    "title": "EWC-IA3: Adapter Geometry Determines Forgetting in Continual Parameter-Efficient Fine-Tuning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.04849v3"
+   },
+   {
+    "title": "From Class-Centric to Joint Class-Property Modeling in CLIP-Based Continual Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.36047v1"
+   },
+   {
+    "title": "Task-Agnostic Incremental Vision-Language Object Detection via Prompt Augmentation and Distribution-Aware Fusion",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.28291v1"
+   },
+   {
+    "title": "Modulating Merging Strengths via Joint Loss Estimation for LoRA-based Continual Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.04931v1"
+   },
+   {
+    "title": "Skill++: Towards Lifelong Agents via Routing-Aware Skill Refinement",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2611.00544v1"
+   },
+   {
+    "title": "CaLLM: Continual Adaptation of LLMs via Non-Parametric Adapter Routing",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2610.36994v2"
+   },
+   {
+    "title": "APRIL: Ambiguity-Aware Expert Routing for Respiratory Sound Domain-Incremental Learning",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2610.27942v1"
+   }
+  ]
+ },
+ {
+  "tag": "world_model_selfmodel",
+  "construct": "Theorem I self-model fixed points: world/self models in agents",
+  "source": "arxiv",
+  "query": "all:\"self-model\" OR (all:\"world model\" AND all:agent)",
+  "results": [
+   {
+    "title": "Learning a Spatial Memory Codec for Video World Models",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.36761v1"
+   },
+   {
+    "title": "Code as Memory: Succinct World Modeling for Long-Horizon Video Generation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.36366v1"
+   },
+   {
+    "title": "Quiet Multi-Agent Systems via Predictive World Modeling and Selective Communications",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.35942v1"
+   },
+   {
+    "title": "Scaling Reinforcement Learning in World Models for Generalist Embodied Agents",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.35592v1"
+   },
+   {
+    "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.35449v1"
+   },
+   {
+    "title": "Evaluating Direct and Latent Fallback Predictors in Budget-Constrained, Anticipatory Tool-Based Simulation Question Answering",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.35256v2"
+   },
+   {
+    "title": "From Imagining Questions to Imagining Tools: Building Executable World Models for Simulation Question Answering",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.35255v1"
+   },
+   {
+    "title": "Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.34667v1"
+   },
+   {
+    "title": "Hy World 3: Towards High-Resolution, Large-Scale, and Editable 3D Worlds Generation",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.34622v1"
+   },
+   {
+    "title": "Experience Prompting: In-context Adaptation to Object Physics in Video Models",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.34022v1"
+   },
+   {
+    "title": "Code2Anything: Agent Harness and World Model Co-Evolution",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.32888v1"
+   },
+   {
+    "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+    "year": "2026",
+    "src": "arXiv",
+    "doi": "",
+    "pmid": "2612.32781v1"
+   }
+  ]
+ }
+]
