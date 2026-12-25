@@ -5,6 +5,18 @@
 
 ---
 
+## Read this first: the whole theory in five sentences
+
+1. **A cell is a resource-allocation problem.** It must decide how to spend scarce energy, molecules, and attention among competing uses — grow, move, repair, reproduce — and it scores each decision against what actually happened.
+2. **That scoring loop is the basic unit of biological intelligence:** integrate a signal → sample one candidate response from noise → evaluate that candidate retrospectively against real outcomes (`Eval ∘ Sample ∘ Integrate`).
+3. **Bigger bodies are the same loop nested inside itself.** An organ is many cells running this loop; a brain is many organs doing the same — and each level's environment changes on exactly the timescale its own loop can track.
+4. **That proportionality is provable, not assumed:** because loop time grows linearly with size while environments grow quadratically slower per level, the ratio α ("how many cycles fit before the world moves") stays identical at every scale — so quality survives nesting.
+5. **Everything else in this document is bookkeeping** around those five claims: which are proven, which are postulates, which are open measurements, and what would falsify each.
+
+> **Symbol cheat-sheet (used throughout):** α = τ_env/τ_loop, the "cycles before the world changes" budget; κ = condition number of the error landscape (how anisotropic/hard-to-converge it is); L = system size; v = signal speed on the lattice; D = diffusion coefficient; t_sample = one stochastic sampling event's duration. The three allocation coordinates: p_B = classical lattice transport, p_A = local quantum *sampling* (one tunneling event — not computation), p_C = diffusion.
+
+---
+
 ## 0. Name and one-line definition
 
 **SCAD = Scaled Cellular Allocative Dynamics.**
@@ -23,6 +35,8 @@ The name has three load-bearing words:
 The central quantity of the theory (the term "Allocative Dynamics" names) is:
 
 $$\text{Allocative Dynamics} \;=\; \underset{\mathbf{p}}{\operatorname{argmax}}\; F_{\text{complete}}(\mathbf{p}) \qquad \text{where } \mathbf{p}=\{p_B, p_A, p_C\}.$$
+
+*In plain terms:* $F_{\text{complete}}(\mathbf{p})$ asks "given everything I could spend my resources on, which mix leaves me best off after costs?" The theory's answer: the optimal mix is found by running one composite loop that combines three physical transport mechanisms. $\mathbf{p}$ is not a list of options to choose between — it is the *relative weight* given to each mechanism at once:
 
 $F_{\text{complete}}$ is the complete fitness of an allocation policy $\mathbf{p}$ — benefit *minus* cost. The three coordinates are the three physical ways a system of size $L$ can integrate information faster than its environment changes:
 

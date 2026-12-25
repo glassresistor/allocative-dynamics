@@ -5,6 +5,17 @@
 
 ---
 
+## Plain-language orientation (read this first)
+
+**The argument, without jargon.** For a cell to learn from its own body it needs three things, none of which neural networks have natively:
+1. **A place where signals travel** — the microtubule lattice inside the cell is physical wiring along which information moves at speed v.
+2. **A memory of *which route was used*** — MAP proteins leave decaying eligibility tags on recently-used pathways, so credit from an outcome lands only on the path actually traversed (the traveling trace, docs/09).
+3. **Grading against what really happened** — not a target to match but a retrospective evaluation: did that candidate response work on a body with its own dynamics?
+
+Remove any one and you get something that moves but can't learn from its own body. This document walks through each thread, then states precisely why current NNs lack all three in native form (global backprop = no path memory; forward pass = no retrospective grading; fixed weights = no lattice substrate).
+
+---
+
 ## 0. The claim in one sentence
 
 **Cellular intelligence is not prediction; it is retrospective evaluation on a physical substrate with path-dependent memory.** Microtubules provide the lattice (the *where*), MAPs provide the eligibility trace (the *which pathway was used*), and the retrospective loop (`Sample → Apply → Observe → Evaluate → Update`) provides the *how*. Remove any one, and you get a system that can move but cannot learn from its own body. Current neural networks lack all three in their native form.

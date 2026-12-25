@@ -5,6 +5,18 @@
 
 ---
 
+## Plain-language orientation (read this before §1)
+
+**The question, concretely.** A single neuron (~10 µm) already tracks its environment well and keeps a memory of what it just did. Stack thousands of them and you get an organ — but does the *quality* of tracking survive? For diffusion-limited systems the answer is no: grow past ~45 µm and signaling can't keep up (that's roughly the size ceiling for single-celled organisms). Yet brains scale to meters with the same mechanism at every level. This document derives **why** — and then shows that today's neural networks fail at exactly this step, for mathematical rather than empirical reasons.
+
+**The answer in one paragraph.** The cell doesn't rely on diffusion alone; it runs a composite loop (integrate → sample one candidate → evaluate against the real outcome) whose time grows only *linearly* with size. When you nest such units — organ inside organism, k children per parent — both the loop time and the environment's timescale grow by the same factor kⁿ, so their ratio α = τ_env/τ_loop stays **identical at every level**. That cancellation (U3.1) is why quality survives nesting; it is necessary but not sufficient — two failure modes remain (variable ratios → a critical depth where the loop stops; unbounded conditioning κ → a quality wall), and both are quantified in docs 17.
+
+**Why flat networks fail, in one sentence.** Depth in a stack of heterogeneous projections preserves no quantity across layers: there is no α to cancel, no shared timescale, so adding depth adds capacity but not scope — and with no body whose dynamics the controller can't determine, the outputs are pattern-matching rather than generation.
+
+**Symbol map used below:** τ_loop = time for one integrate–sample–evaluate cycle (2L/v + t_sample); α = τ_env/τ_loop (control budget; α > 1 required); κ = condition number of the error landscape (convergence difficulty); L = size; v = lattice signal speed; D = diffusion coefficient; G(t) = control gap between intention and execution.
+
+---
+
 ## 0. The question in one line
 
 **A single neuron is already a complete intelligent unit** — it runs the composite operator on its own microtubule lattice, keeps an eligibility-trace memory of which pathways it used, evaluates *retrospectively* against the outcome, and maintains a self-model. It is not a passive component waiting to be wired into something smarter. The question this document asks is therefore sharper: **why does *nesting* many such already-intelligent neurons produce an organ with the *same quality* of intelligence, rather than just a bigger, noisier lump?** A diffusion-limited system that gets bigger hits a hard wall (its tracking quality goes to zero). Biological intelligence does not hit that wall — it scales from one neuron's ~10 µm cytoskeleton to a meter-scale brain with the *same* mechanism at every level. This document derives why, and then shows that current neural networks fail at exactly this step, for structural reasons that are mathematical, not empirical.

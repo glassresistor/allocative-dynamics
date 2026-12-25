@@ -5,6 +5,20 @@
 
 ---
 
+## Plain-language orientation (read this first)
+
+**The question this document exists for.** SCAD has so far been argued mainly against ML-side objections (does it reduce to reservoir computing? to JEPA?) and scaling objections. Biosemiotics asks a different kind of question: *is meaning irreducible to dynamics?* Can you explain "a sign means something" purely with physics plus computation?
+
+**SCAD's structural answer.** No mind/body split is needed: the system is one computation in which interpretation never terminates at any level — it is merely relocated between levels (peircean semiosis without a final interpreter). But three canonical frameworks sharpen *why* that answer is right, and two of them genuinely pressure the theory rather than just confirming it:
+
+- **Peirce:** every interpretant becomes itself a sign → interpretation has no built-in terminus. SCAD's scale invariance makes this regress uniformly stable instead of vicious.
+- **Pattee:** the epistemic cut (physics vs. meaning) must be maintained *internally* at every level by living systems. SCAD bridges it across scales rather than dissolving it — a constraint, not an escape.
+- **Hoffmeyer & Emmeche:** biological signs are polysemous and use-dependent (code duality). This yields the one new falsifiable prediction: task-level ambiguity should correlate with measured conditioning κ_eff, and high-polysemy tasks should fail at the *quality* wall before the *timing* wall.
+
+If you've never heard of these frameworks, the takeaway is just this: meaning-in-dynamics has a vocabulary older than ML, and SCAD's nesting gives it precise structural teeth — plus one measurement that could falsify it.
+
+---
+
 ## 0. Why these three, and why now
 
 SCAD has been argued almost entirely against ML-side objections (reservoir computing, JEPA/PRH — docs 25/29) and scaling objections (docs 07/17). The biosemiotics tradition raises a different class of question: *is meaning irreducible to dynamics?* SCAD's answer is structural — the system is one computation with no mind/body split (§6 of doc 20) — but the tradition supplies sharper vocabulary for why that answer is right, and two places where it genuinely bites. The three works below are the minimal canonical set:

@@ -18,6 +18,19 @@ The biological theory is **SCAD**. Its information-science/neural extension is p
 
 ---
 
+## Plain-language orientation (read this before §1)
+
+**The idea, without formulas.** Every level of a nested system has to estimate something that moves. Two things decide whether it can: how much time it gets before the target changes (the **budget α**), and how hard the estimation problem is given the shape of the error landscape (the **conditioning κ**). Combine them into one number — the **sustainable information rate R(α,κ)** — and two facts fall out:
+
+- If α < 1 the level completes *zero* cycles before the world moves: it's frozen while drifting, so R = 0. That's a hard threshold (the "loop-stops" wall), not a gradual fade.
+- R strictly decreases in κ: for any required rate there is a maximum tolerable conditioning. Push past it and the level can't converge fast enough (the "quality" wall).
+
+Nesting preserves quality across scales **iff α stays invariant AND κ stays bounded** — which is exactly docs 17's two walls, restated as information-rate constraints. The architecture spec (§2–§4) then just lists the five components that keep every factor of R non-zero: a real loop, an informative body (independent dynamics to evaluate against), path-dependent memory, goal-level self-reporting, and cost-aware step sizes.
+
+**Why this matters for AI.** A flat network has none of these by construction — no shared timescale across layers (so nothing is preserved as depth grows) and no body whose dynamics it can't determine (so its outputs are pattern-matching, not generation). An NSN nests the *unit* rather than stacking projections, inheriting scale-invariant quality instead of hand-building it per layer.
+
+---
+
 ## 1. The core quantity: sustainable per-level information rate $R(\alpha,\kappa)$
 
 Each level of a nested system tracks a target that (i) changes on a timescale giving it a **budget** $\alpha=\tau_{\text{env}}/\tau_{\text{loop}}$ cycles before the target moves, and (ii) presents an error landscape with **condition number** $\kappa$ (anisotropy: how much worse a timing error is than a lateral one). The level maintains an estimate $m$ of the true state $x$ by retrospective evaluation.

@@ -5,6 +5,21 @@
 
 ---
 
+## Plain-language orientation (read this if the formalism below is unfamiliar)
+
+**The question.** Where does *wanting* come from — what makes a system keep trying after it fails? Not "is consciousness real" (explicitly off-limits, §8) but: what structural conditions let persistence survive failure?
+
+**The answer in one paragraph.** A body has its own dynamics the controller cannot fully override. Every attempt to control it produces an unpredicted outcome; unpredictability forces updating; when those updates are attributed to a persistent self-model ("I am failing — I will keep trying"), drive follows. The gap between intention and execution can never close (§3.2 proves why not for finite systems) — and that permanent, measurable gap *is* the engine of motivation.
+
+**How this document earns it.** Three evidence tiers, deliberately separated:
+1. **Formal core (§4):** algebraically/Lean-proven results about nesting a composite unit inside itself (scale invariance α_n = α₀; self-model existence and stability). These are mathematics — they hold regardless of biology.
+2. **Verified mechanism (§5):** the microtubule-lattice + MAP-trace instantiation, checked in a small controlled simulation (`digital_maps.py`). Clean substrate, reproducible byte-for-byte.
+3. **Pathfinder work (§6):** an early 20,000-particle simulation that *motivated* the framing but was too noisy to bear weight. Its observations are carried forward as hypotheses with specified re-tests — explicitly not evidence.
+
+**Key symbols.** α = τ_env/τ_loop (how many control cycles fit before the environment moves; α > 1 required for a functional loop); κ = condition number of the error landscape (convergence difficulty); L = system size; G(t) = control gap, measured as 1 − |cos û·v̂|; η = learning rate; M* = the self-map's stable fixed point (the "persistent self" of Theorem I).
+
+---
+
 ## 1. Abstract
 
 We develop a structural theory of motivation and self-modeling in embodied systems. The load-bearing claims are formal and clean:
