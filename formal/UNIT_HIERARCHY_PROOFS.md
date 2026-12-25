@@ -46,7 +46,7 @@ This changes the math from "find where curves cross" to "does this functional eq
 **Statement.** Let $\mathcal{U}$ be a cytoskeletal unit with model capacity $d \geq 1$, and let the hierarchy have depth $n$ with branching factor $k \geq 2$. If $\alpha_0 > 1$ (the loop runs at the base level), then the self-map $\Phi_n$ has a **unique, stable fixed point** $M^*$ in the self-representation subspace.
 
 **Why it's true.** Three ingredients combine:
-1. **U3.1 (proven):** $\alpha_n = \alpha_0 > 1$ for all $n$, so the loop runs at every level.
+1. **U3.1 (algebraic identity under P3):** $\alpha_n = \alpha_0$ follows from self-similar timescale assumption P3 ($\tau_{\text{env},n}=k\,\tau_{\text{env},n-1}$). The condition $\alpha_0 > 1$ is itself an empirical postulate (P4), not a derived result.
 2. **U4.2 (proven):** $d \cdot k^n \geq d_{\text{self}}(n)$ for all $n$ when $d \geq 1$, so the model has enough capacity to represent itself.
 3. **T4.1 (PROVEN in Lean, restated):** If the evaluation function $E$ is strictly concave (negative definite Hessian) with spectrum bounded from below by $\mu_{\max}$ — i.e. $\sum_i (Hv)_i v_i \ge -\mu_{\max}\lVert v\rVert^2$, automatic for symmetric $H$ — then $\Phi$ has a unique fixed point that is stable for $\eta < (2-\lambda)/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue magnitude of the Hessian. *(Audit fix: earlier line said $2\lambda/\mu_{\max}$ — contradicted the derivation below and `theorems_I_III_proofs.md`. Final-pass note: negative definiteness alone bounds eigenvalues in sign only, never magnitude (e.g. $H=-\mathrm{diag}(10^{-3},10^6)$ is concave yet unstable for every $\eta>0$), so the spectral cap is an explicit hypothesis (`hbound`/`hspec`) in the kernel-checked Lean statement; "stable for all $\eta\in(0,2\lambda)$" was dropped as insufficient.)*
 
@@ -66,16 +66,15 @@ This changes the math from "find where curves cross" to "does this functional eq
 
 ---
 
-### Theorem II: Scale Invariance (PROVEN — U3.1)
+### Theorem II: Scale Invariance (Algebraic Identity Under P3 — U3.1)
 
-This is no longer an open theorem. The RG invariance $\alpha_n = \alpha_0$ follows immediately from:
-- $\tau_n = \tau_0 \cdot k^n$ (hierarchical structure)
-- $\tau_{\text{env},n} = \tau_{\text{env},0} \cdot k^n$ (consequence of hierarchical integration)
-- Therefore $\alpha_n = \tau_{\text{env},n}/\tau_n = \tau_{\text{env},0}/\tau_0 = \alpha_0$
+The RG invariance $\alpha_n = \alpha_0$ follows algebraically from two premises:
+- $\tau_n = \tau_0 \cdot k^n$ (hierarchical loop-time scaling)
+- **P3 (empirical postulate):** $\tau_{\text{env},n} = \tau_{\text{env},0} \cdot k^n$ (self-similar environment timescales across levels)
 
-The "same unit at every scale" is a **theorem that falls out of the structure**, not an assumption. This is one of the key results of the modification: it removes what would otherwise be the most controversial postulate.
+Therefore: $\alpha_n = \tau_{\text{env},n}/\tau_n = \tau_{\text{env},0}\,k^n / (\tau_0\,k^n) = \alpha_0$. The $k^n$ cancels.
 
-**Lean status.** Proven as `NewTheorems.scale_invariance_is_theorem` (ring proof).
+**Status clarification.** This is an algebraic identity *given P3*, not a proof that biology satisfies the premise. The Lean proof (`NewTheorems.scale_invariance_is_theorem`) verifies the cancellation correctly but takes P3 as input; it cannot establish whether real neural hierarchies exhibit self-similar timescales. That measurement — comparing $\tau_{\text{env},n}/\tau_{\text{env},n-1}$ across adjacent levels in biological data — is the designated empirical test (docs 07 §2, docs 17). Until that measurement exists, U3.1 should be described as "algebraically verified under P3" rather than simply "proven."
 
 ---
 

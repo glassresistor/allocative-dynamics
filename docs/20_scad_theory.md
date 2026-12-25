@@ -13,7 +13,9 @@
 4. **That proportionality is provable, not assumed:** because loop time grows linearly with size while environments grow quadratically slower per level, the ratio α ("how many cycles fit before the world moves") stays identical at every scale — so quality survives nesting.
 5. **Everything else in this document is bookkeeping** around those five claims: which are proven, which are postulates, which are open measurements, and what would falsify each.
 
-> **Symbol cheat-sheet (used throughout):** α = τ_env/τ_loop, the "cycles before the world changes" budget; κ = condition number of the error landscape (how anisotropic/hard-to-converge it is); L = system size; v = signal speed on the lattice; D = diffusion coefficient; t_sample = one stochastic sampling event's duration. The three allocation coordinates: p_B = classical lattice transport, p_A = local quantum *sampling* (one tunneling event — not computation), p_C = diffusion.
+> **Symbol cheat-sheet (used throughout):** α = τ_env/τ_loop, the "cycles before the world changes" budget; κ = condition number of the error landscape (how anisotropic/hard-to-converge it is); L = system size; v = signal speed on the lattice; D = diffusion coefficient; t_sample = one stochastic sampling event's duration.
+>
+> **Type definition — transport mechanism labels:** The symbols p_B, p_A, p_C below are *type tags* naming three physical transport mechanisms used as stages within the composite operator 𝒰. They are NOT coordinates in an optimization vector and should not be read as a meaningful equation argmax F(p). Specifically: p_B = classical lattice transport (signal propagation along microtubule wire); p_A = local stochastic sampling (one noisy event generating a candidate response — quantum tunneling is one physical realization but any noise source suffices); p_C = passive diffusion. These labels appear only in the table and operator description; they carry no algebraic role.
 
 ---
 
@@ -32,26 +34,24 @@ The name has three load-bearing words:
 
 ## 1. The core object: the Allocative Dynamics manifold
 
-The central quantity of the theory (the term "Allocative Dynamics" names) is:
+**Note on notation.** An earlier version of this document presented Allocative Dynamics as $$\text{Allocative Dynamics} = \underset{\mathbf{p}}{\operatorname{argmax}}\; F_{\text{complete}}(\mathbf{p})$$ with $\mathbf{p}=\{p_B, p_A, p_C\}$. That formulation was misleading: it suggested a well-defined optimization problem over three coordinates when no such objective function or coordinate space had been constructed. The symbols p_B, p_A, p_C are retained below only as **type tags** naming transport mechanisms within the composite operator 𝒰 — they carry no algebraic role and do not constitute an equation to optimize.
 
-$$\text{Allocative Dynamics} \;=\; \underset{\mathbf{p}}{\operatorname{argmax}}\; F_{\text{complete}}(\mathbf{p}) \qquad \text{where } \mathbf{p}=\{p_B, p_A, p_C\}.$$
+The actual content of this section is the composite loop itself: a cell integrates signals across its cytoskeleton, samples one candidate response from noise, evaluates that candidate retrospectively against what actually happened on a body that pushes back, and updates locally. The three transport mechanisms (lattice propagation, stochastic sampling, passive diffusion) are not competing alternatives with crossover points — they are **stages of one operator**, and every cell runs all three simultaneously:
 
-*In plain terms:* $F_{\text{complete}}(\mathbf{p})$ asks "given everything I could spend my resources on, which mix leaves me best off after costs?" The theory's answer: the optimal mix is found by running one composite loop that combines three physical transport mechanisms. $\mathbf{p}$ is not a list of options to choose between — it is the *relative weight* given to each mechanism at once:
-
-$F_{\text{complete}}$ is the complete fitness of an allocation policy $\mathbf{p}$ — benefit *minus* cost. The three coordinates are the three physical ways a system of size $L$ can integrate information faster than its environment changes:
-
-| Coordinate | Mechanism | Integration time $\tau_{\text{int}}(L)$ | Scaling |
+| Type tag | Mechanism role in 𝒰 | Integration time $\tau_{\text{int}}(L)$ | Scaling |
 |:---:|:---|:---|:---|
-| $p_C$ | Diffusion | $L^2/2D$ | quadratic (hits a wall) |
-| $p_B$ | Classical lattice (microtubule wire) | $L/v$ | linear |
-| $p_A$ | Local quantum sampling (one tunneling event) | $t_{\text{sample}}$ | constant in $L$ |
+| p_C | Passive diffusion (background transport floor) | $L^2/2D$ | quadratic (hits a wall) |
+| p_B | Classical lattice propagation (Integrate stage; also Eval readout path) | $L/v$ | linear |
+| p_A | Local stochastic sampling (Sample stage — one noisy event generating a candidate) | $t_{\text{sample}}$ | constant in $L$ |
 
 The key move of the theory: these are **not three competing candidates** with crossover points. They are **stages of one composite operator**, and a cell runs all three at once:
 
 $$\boxed{\;\mathcal{U} \;=\; \operatorname{Eval}\circ\operatorname{Sample}\circ\operatorname{Integrate}\;}$$
-run on a microtubule lattice. **Integrate** carries a signal across the lattice ($p_B$); **Sample** generates one candidate response by a single noisy tunneling/stochastic event ($p_A$ — *sampling, not Grover computation*; this respects the Tegmark decoherence bounds for warm tissue); **Eval** grades the candidate retrospectively against its outcome on a body that pushes back ($p_B$ again). The loop time is
+run on a microtubule lattice. **Integrate** carries a signal across the lattice (type tag p_B); **Sample** generates one candidate response by a single noisy stochastic event (type tag p_A — *sampling, not Grover computation*; quantum tunneling is one physical realization but any noise source satisfying Tegmark decoherence bounds for warm tissue suffices); **Eval** grades the candidate retrospectively against its outcome on a body that pushes back (p_B readout path again). The loop time is
 $$\tau_{\text{loop}} = \frac{2L}{v} + t_{\text{sample}},$$
-and the regime parameter $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$ counts how many integration cycles complete before the environment changes. **$\alpha>1$ is the condition for a functional loop** — and it has now been reproduced quantitatively from an external dataset (perfect CV separation at $\alpha=1$: [docs 36](36_scad_galactose_alpha_analysis.md)).
+and the regime parameter $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$ counts how many integration cycles complete before the environment changes.
+
+**α ≥ 1 is an assumption, not a theorem.** The theory *assumes* that at least one integrate–sample–evaluate cycle completes before the environment changes meaningfully. This is postulated as P4 and treated throughout as the necessary condition for any functional tracking loop — below α = 1 the level freezes while its target drifts, so there is nothing to track. The assumption has been tested against external data (galactose-depletion dataset: clean CV separation at the α = 1 threshold, [docs 36](36_scad_galactose_alpha_analysis.md)), but it remains an empirical premise about biology, not a derived result. For the mathematical consequences of varying α — including the critical-depth wall where α crosses below 1 and the rate hierarchy showing fitness increases with α while Fisher speed decreases — see docs 07 §2–3, docs 17 (variable-k analysis), and `formal/theorem_C_rate_hierarchy.py`.
 
 Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes the diffusion wall by ~$10^4$ in maximum viable size — which is why a *neuron* (~10 µm, already a complete allocator) can be nested into an organ without its tracking quality washing out.
 
@@ -73,16 +73,18 @@ Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes th
 
 | Result | Statement | Where |
 |:---|:---|:---|
-| **N4 / U3** — *scale invariance* | $\alpha_n=\alpha_0$ for all levels: the $k^n$ cancels between loop time and environment time. Tracking quality is scale-invariant with no free parameter. | Lean-proven (U3.1) + sympy |
+| **N4 / U3** — *scale invariance* | Under P3 (self-similar timescales), $\alpha_n=\alpha_0$ for all levels: the $k^n$ cancels between loop time and environment time. This is an algebraic identity given the premise, not a proof that biology satisfies it. The empirical content is entirely in P3. | Algebraically verified (U3.1) + sympy; **empirical status depends on P3** |
 | **U3′** — *the two walls* | Invariance is **necessary, not sufficient**: variable ratio → finite critical depth where $\alpha<1$ (loop stops); variable condition number $\kappa_n>\kappa_{\text{crit}}(\alpha_0,\varepsilon_{\text{floor}})$ → quality wall. | docs 17 (proven + simulated S1–S4) |
 | **Theorem I** — *self-model existence* | Under concavity, the self-map has a **unique, locally asymptotically stable** fixed point $M^*$ for $\eta<(2-\lambda)/\mu_{\max}$; speed-optimal rate $\rho^*=(1-\lambda)(\kappa-1)/(\kappa+1)$. A persistent self. | docs 07 §4; `formal/theorems_I_III_proofs.md` (proven) |
 | **Theorem III** — *basin + robustness* | Basin of $M^*$ is nonempty and open; local scale $2^d/\lvert\det J_\Phi\rvert$; the **Tension theorem**: tracking bias ↓ in $\eta$, misadjustment variance ↑ in $\eta$ ⇒ a robustness-weighted interior optimum $\eta^*$ (more noise → slower, more drift → faster). | docs 07 §5; `formal/theorems_I_III_proofs.md` (proven) |
 | **Theorem C** — *rate hierarchy* | Steady-state fitness $\bar f(\alpha)$ increases in $\alpha$; Fisher speed $v_F$ **decreases** in $\alpha$. The correct evolutionary rate is ceiling × timescale, not instantaneous rate. | `formal/theorem_C_rate_hierarchy.py` (proven) |
 | **U5** — *information bonus* | Retrospective evaluation adds $\Delta I=\tfrac12\ln(1+\rho^2\text{SNR})>0$ in correlated environments. | `formal/`; generalized in docs 21 (SCAD+) |
 | **N3** — *traveling eligibility trace* | MAPs on the lattice are a path-propagating, decaying eligibility trace $M_i\leftarrow\beta M_{i-1}-\kappa M_i$ that gates learning locally. | Verified in `digital_maps.py` |
-| **N6** — *online consolidation* | Path-gated plasticity bounds interference by tag overlap → no catastrophic forgetting, no model collapse, continuous consolidation; corollary: sleep scales with pathway overlap. | Verified (100% vs 30% retention) |
+| **N6** — *online consolidation* | Path-gated plasticity bounds interference by tag overlap → no catastrophic forgetting, no model collapse, continuous consolidation; corollary: sleep scales with pathway overlap. | Simulation-verified (`digital_maps.py`) |
 
-**The honest status line:** the *formal core* (scale invariance, self-model existence/stability, the two walls, rate hierarchy, information bonus) is **proven or verified**. The *biological instantiation* (that real neural hierarchies satisfy P3 and keep $\kappa$ bounded) is **the designated measurement**, not an assumption the algebra settles. N1 (drive-in-the-gap) and N2 (self-model amplifies drive) are **hypotheses** — N2's threshold was located in a minimal model (docs 16); closing it in the noisy large substrate remains open.
+> **Clarification on "verified" results (added after AI-assisted review):** The N6 retention result (100% vs 30%) was initially reported as evidence about biological plasticity. On closer inspection, this is trivially true by construction: when two learning tasks use literally disjoint paths through the network, there is zero parameter overlap and therefore zero interference — regardless of mechanism. This demonstrates that the eligibility-trace gating *works correctly* in simulation (untouched parameters are exactly unchanged), but it does not constitute evidence about real biological forgetting prevention. The meaningful open question is behavior under **partial** path overlap, which neither this simulation nor any current experiment has resolved. Similarly, N3's "verified" status means the ODE $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ produces traveling-wave solutions with desired properties in `digital_maps.py`; it does not verify that MAP proteins implement these dynamics in vivo.
+
+**The honest status line:** the *formal core* (scale-invariance algebra under P3, self-model existence/stability given concavity assumptions, the two walls, rate hierarchy, information bonus) is **mathematically established within stated premises**. The *biological instantiation* — whether real neural hierarchies satisfy P3 and keep $\kappa$ bounded, whether MAPs actually propagate eligibility traces as modeled, whether α ≥ 1 holds across biological scales — remains **the designated measurement**, not something the algebra settles. N1 (drive-in-the-gap) and N2 (self-model amplifies drive) are **hypotheses** — N2's threshold was located in a minimal model (docs 16); closing it in the noisy large substrate remains open.
 
 **The four walls (W1–W4) — shared vocabulary.** Across the applied docs (18/19/22/24), every task is read as gated by up to four walls:
 

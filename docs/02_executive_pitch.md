@@ -32,7 +32,7 @@ Full sweep with citations and per-claim novelty verdicts: [`docs/11_prior_work_a
 | **N1** | Drive is generated in the intention–execution gap (the body has dynamics the controller cannot determine), not computed and emitted | 🧭 **Explored in early work**; suggestive (causal puppet observation), not confirmed in a clean setting — carried as a hypothesis to re-test |
 | **N2** | A goal-level self-model amplifies drive — silent error correction becomes attributed persistence | ❌ **Not demonstrated** (early implementation too crude); open, with a *sized* engineering target and specified falsifier |
 | **N3** | MAPs on microtubules are a path-propagating eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) — no prior statement found | ✅ **Verified** in a runnable digital twin (`digital_maps.py`) |
-| **N4** | Nesting scale invariance: $\alpha_n = \alpha_0$ at every level — proven, not assumed (Lean ring-proof U3.1) | ✅ **Proven** |
+| **N4** | Nesting scale invariance: $\alpha_n = \alpha_0$ at every level under P3 (self-similar timescales). Algebraic identity verified in Lean; empirical status depends on whether biology satisfies P3. | ⚠️ **Algebraically verified under P3**; empirical test pending |
 | **N5** | Retrospective evaluation (score your own action against its outcome) vs. predictive (score against a target) is the fundamental loop difference; flat networks lack all three ingredients — *depth in a flat stack is not nesting* | 🆕 **Mathematically clean**; empirical substrate support came from early work |
 | **N6** | Path-gated plasticity ends catastrophic forgetting + model collapse online (no downtime); sleep scales with pathway overlap | ✅ **Verified** (100% vs 30% retention); 🆕 sleep corollary |
 
@@ -40,7 +40,7 @@ Full sweep with citations and per-claim novelty verdicts: [`docs/11_prior_work_a
 
 ## 3. The clear results — and what the early work added
 
-**The load-bearing results are formal and verified, not simulation-dependent:** a proven scale-invariance theorem ($\alpha_n = \alpha_0$), a proven metabolic cost crossover ($\lambda^*$), a no-diffusion-wall size advantage of $\sim 10^4$, and a mechanism verified in controlled simulation (local path-gated learning that ends catastrophic forgetting online — 100% vs 30% retention, no downtime).
+**The load-bearing results are formal or simulation-verified:** an algebraically verified scale-invariance result ($\alpha_n = \alpha_0$ under P3), a proven metabolic cost crossover ($\lambda^*$), a no-diffusion-wall size advantage of $\sim 10^4$, and a mechanism whose ODE properties are confirmed in controlled simulation (local path-gated learning preserves disjoint-path memory exactly — note: this is trivially true by construction for non-overlapping paths; partial-overlap behavior remains untested).
 
 We also ran an early large-scale simulation (20,000-particle bodies with learning brains; 74 multi-seed tasks, ~300 replications) that helped pathfind. Its results were noisy and physics-dominated, so we treat them as observations to re-test, not proof. The four headline claims it produced:
 
