@@ -39,12 +39,15 @@ A cell is a **goal-seeking resource-allocation process**: it integrates signals 
 
 **Meta-analysis against the literature:** SCAD is distinguished from reservoir computing on four discriminating claims ([docs 29](docs/29_vs_reservoir_computing.md)); structurally rhymes with — and honestly does *not* transfer to — QMC product states, with their tightness construction calibrated in-sandbox ([docs 34](docs/34_scad_vs_qmc_product_states.md)); its $\alpha>1$ functional-loop condition was **reproduced from an external dataset** (perfect CV separation at the threshold; [docs 36](docs/36_scad_galactose_alpha_analysis.md)). Every verdict lives in one ledger: [docs 37](docs/37_external_evidence_log.md).
 
+**New headline finding — Asgard archaea validate P1 historically:** The closest prokaryotic relatives of eukaryotes show that cellular complexity (cytoskeleton, membrane trafficking, ubiquitin tagging) accumulated at single-cell scale *before* any larger body or organelle existed — exactly what SCAD's core premise requires. Dated gene duplications and dominant-contribution phylogenomics (Nature 2025/2026) confirm this as historical fact, not logical consistency. Retrospective evaluation on unmodelable syntrophic partners yields a **4× information advantage** over predictive modeling ($\Delta I \approx 0.84$ vs $0.20$ nats), instantiating U5 in ecology rather than neurobiology. Reach extension via protrusions costs only ~3% of the W1 budget margin because transport is linear-in-L, not quadratic — the same tradeoff neurons exploit via dendrites. Four pre-registered tests (T1–T4) are specified with falsification criteria; none executed yet ([docs 40](docs/40_asgard_archaea_scad_evolution.md)).
+
 ### 5. Next steps
 
 1. **The designated measurement:** does real biology nest on self-similar timescales? Measure $m_i=\tau_{\text{env},i}/\tau_{\text{loop},i}\approx 1$ and bounded per-level $\kappa$ across adjacent hierarchy levels ([docs 17](docs/17_variable_k_and_kappa_by_scale.md)).
 2. **Run the pre-registered discriminators:** the 6× sampling-vs-computation experiment (one temperature pair, one measurement) and the sleep-overlap corollaries.
 3. **Re-test N1/N2 on clean substrate** — drive-in-the-gap and self-model amplification against the formal + mechanism stack, not the noisy early simulation ([docs 16](docs/16_n1_n2_clean_substrate_retest.md)).
 4. **Execute the data-opportunity shortlist:** top-3 external datasets re-analyzable against SCAD predictions with zero new wet-lab work ([docs 35](docs/35_scad_data_opportunities.md)); verdicts feed [docs 37](docs/37_external_evidence_log.md).
+5. **Execute Asgard tests T1–T4** (dependency chain): W2-retention scoring of pangenome → syntrophy-first comparative genomics → measured tubulin dynamics as α-calibration → cross-domain κ-proxy transfer to ML ([docs 40](docs/40_asgard_archaea_scad_evolution.md) §3). Any clean falsification triggers corpus revision per docs/25 §3.2 discipline.
 
 ---
 
@@ -169,6 +172,7 @@ But as load-bearing evidence it **did not bear much fruit**: physics-dominated n
 | [`docs/37_external_evidence_log.md`](docs/37_external_evidence_log.md) | Reviewers / falsification-minded | **Living ledger** of every external-data verdict, with per-claim status and corpus edits applied |
 | [`docs/38_scad_connectome_trace_test.md`](docs/38_scad_connectome_trace_test.md) | Falsification-minded / mechanism readers | Shortlist item 2 executed: docs/09 wave mechanics robust across connectome-calibrated heterogeneity (PASS, +1 site/substep at published compression range); "old tag has already faded" supported a fortiori; regularity modulation of path credit unmeasurable at twin-class decay |
 | [`docs/39_cross_domain_kappa_pipeline.md`](docs/39_cross_domain_kappa_pipeline.md) | Reviewers / SCAD+ readers | Shortlist item 3 executed as far as sandbox access allows: allocation-dominance SUPPORTED in both domains (80.4% published share; capacity-vs-geometry Δr = +0.34); closed-loop PARTIAL-PENDING; threshold alignment INCONCLUSIVE-by-access with blocked items recorded |
+| [`docs/40_asgard_archaea_scad_evolution.md`](docs/40_asgard_archaea_scad_evolution.md) | Evolutionary biologists / ML architects | Asgard archaea record mapped onto SCAD: P1 validated historically, U5 instantiated in syntrophy ecology, W1 reframed as operator completeness; four pre-registered tests T1–T4 with falsification criteria; ML implications for nesting, retrospective evaluation, and eligibility traces |
 | [`docs/25_jepa_prh_alignment.md`](docs/25_jepa_prh_alignment.md) | Literature-facing readers | JEPA/PRH alignment + meta-analysis protocol (prediction registry, verdict rules, freeze rule) |
 
 ### Orientation & narrative

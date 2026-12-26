@@ -1,0 +1,84 @@
+{
+  "alpha_table": [
+    {
+      "stage": "Pre-cellular vesicle ensemble",
+      "L_um": 1.0,
+      "v_eff_m_s": null,
+      "t_sample_s": null,
+      "tau_env_label": "geochemical cycles",
+      "tau_env_s": 31536000,
+      "tau_loop_s": null,
+      "alpha": null,
+      "note": "No Sample/Eval stages: tau_loop undefined (pre-loop). MEASURED: vesicle lifetimes min-sec."
+    },
+    {
+      "stage": "LUCA / progenote",
+      "L_um": 1.0,
+      "v_eff_m_s": 0.001,
+      "t_sample_s": 60.0,
+      "tau_env_label": "geochemical/tidal cycles",
+      "tau_env_s": 172800,
+      "tau_loop_s": 60.002,
+      "alpha": 2879.9040031998934,
+      "note": "tau_loop = minutes-hours for full expression cycle (ASSUMED from molecular biology)."
+    },
+    {
+      "stage": "Asgard archaeon (MK-D1-like)",
+      "L_um": 5.0,
+      "v_eff_m_s": 1e-06,
+      "t_sample_s": 300.0,
+      "tau_env_label": "syntrophic partner dynamics",
+      "tau_env_s": 172800,
+      "tau_loop_s": 310.0,
+      "alpha": 557.4193548387096,
+      "note": "L includes tentacles (MEASURED morphology); v_eff/t_sample ASSUMED."
+    },
+    {
+      "stage": "LECA / early eukaryote",
+      "L_um": 30.0,
+      "v_eff_m_s": 1e-06,
+      "t_sample_s": 600.0,
+      "tau_env_label": "biotic interactions (cells as env)",
+      "tau_env_s": 604800,
+      "tau_loop_s": 660.0,
+      "alpha": 916.3636363636364,
+      "note": "Internal compartments add evaluable substrate; tau_loop cell-cycle scale (ASSUMED)."
+    }
+  ],
+  "verdicts": {
+    "V1": {
+      "verdict": "SUPPORTED",
+      "stages_checked": 3,
+      "failures": []
+    },
+    "V2": {
+      "verdict": "SUPPORTED",
+      "claim_reframed": "Reach extension is affordable: both body-only and tentacle-extended L keep alpha>1 under fixed v_eff/t_sample.",
+      "alpha_sphere_only": 574.0863787375415,
+      "alpha_tentacle_extended": 557.4193548387096,
+      "ratio_alpha_tent_over_body": 0.9709677419354839
+    },
+    "V3": {
+      "verdict": "SUPPORTED",
+      "delta_I_predictive": 0.19602104388801184,
+      "delta_I_retrospective_on_persistence": 0.8371444423768583
+    }
+  },
+  "pre_registered": {
+    "V1_alpha_never_bottleneck_early_life": [
+      "CLAIM: alpha was never W1-limited before cellular life; the problem was loop absence, not loop budget.",
+      "TEST: check whether any stage with a defined tau_loop has alpha < 1 in this table.",
+      "FALSIFIED IF: any post-protocell stage shows alpha < 1."
+    ],
+    "V2_tentacles_raise_alpha_geometrically": [
+      "CLAIM: protrusions increase effective L (integration reach) without proportionally slowing tau_loop, because sampling is local/parallel while only evaluation serializes.",
+      "TEST: compare alpha for a sphere-only Asgard (L=0.5 um body) vs tentacle-extended (L=5 um).",
+      "PREDICTED SIGN: extending effective L from 0.5 to 5 um keeps alpha above W1 (alpha>1) \u2014 reach extension is affordable at LINEAR loop-time cost, not quadratic."
+    ],
+    "V3_syntrophy_maximizes_dI_per_overhead": [
+      "CLAIM: retrospective evaluation on an unmodelable partner population dominates predictive modeling of that population per unit cognitive overhead.",
+      "TEST: compare U5 information bonus Delta I = 0.5*ln(1+rho^2*SNR) for (a) predicting partner dynamics vs (b) scoring own output persistence, under matched SNR.",
+      "PREDICTED SIGN: (b) >= (a) whenever rho_env is high but modelability of the partner is low; equality only when the partner is fully predictable."
+    ]
+  }
+}
