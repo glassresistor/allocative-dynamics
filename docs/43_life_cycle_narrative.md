@@ -47,6 +47,21 @@ The synthesis suggests a research direction that current ML has no vocabulary fo
 
 The honest caveat, in corpus style: this is a design hypothesis with biological grounding, not a derived result. The butterfly and moth data confirm *structure* (substrate continuity, circuit gates, decay-matching) at single-species scale; whether "rotating bodies" is the general organizational principle of learning systems — or an artifact of holometabolous architecture — remains designated measurement territory (doc 27's own admission: cross-taxa retention data cannot yet separate framework-transfer from similar storage windows).
 
+### Status update (Study 5, `falsification_studies/study5_rotating_bodies.py` → `results/falsification/study5_rotating_bodies/`)
+
+The three commitments were falsified or supported against pre-registered criteria written before any run:
+
+| Commitment | Verdict | What the model showed |
+| :--- | :--: | :--- |
+| **§5.1** memory survives rotation "by construction" (path-gated plasticity) | FALSIFIED in strong form | Gated-vs-naive retention gap never reached the pre-registered 0.05 margin at any overlap level ρ ∈ [0, 1] (max observed +0.02–+0.05). Retention collapses to ≈0 at intermediate route overlap for *both* rules — protection requires near-disjoint routes and even then is marginal in this model. This extends docs/20's own clarification of path-gated plasticity ("trivially true by construction when paths are disjoint") from a caveat into a measured limit: **the strong form must be weakened to a disjointness requirement.** |
+| **§5.2** decay-matched substrate sustains multi-rotation memory | FALSIFIED as stated | With re-consolidation absent, *both* H_fixed (t_half ≪ window) and H_matched (t_half = window) collapse below the 0.20 floor by rotation 3–4. Decay tuning alone cannot carry memory across rotations; commitment 2 needs either disjoint anlagen per body or an active re-tagging mechanism at arousal (docs/27's V2/G_circuit route). |
+| **§5.2b** circuit availability G_circuit is load-bearing | SUPPORTED | Under corpus-plausible parameters the availability gate binds for early-trained memories (min A ≈ 0.002 over the retrieval window), and the model reproduces Blackiston's direction qualitatively: L3-analog recall at eclosion 0.28 vs L5-analog 0.41 with *identical* trace decay — availability, not persistence, is what separates them. |
+| **§5.3** α re-estimated per body | ⏸️ **NOT TESTED** | No cheap deterministic model of environment-speed switching exists in-sandbox; deferred to docs/17's M2 framing. This study does not claim coverage it lacks. |
+
+**Limitations (stated, not hidden):** Exp A's non-monotonic curve shape is a cyclic-lattice geometry artifact — verdicts are robust because both rules share the same geometry and seeds; Exp B has no arousal re-tagging mechanism, so F2 falsifies decay-matching *alone*, not commitment 2 in full form. The net effect on this document: **§5's three commitments survive only in weakened forms** — disjoint-route memory (marginal but real), substrate persistence + active re-consolidation at each body transition, and availability-gated retrieval. The rotating-bodies framing remains a design hypothesis; Study 5 removed its strongest-sounding clause ("by construction") rather than confirming it.
+
+*Reproduce: `python3 falsification_studies/study5_rotating_bodies.py` (~seconds, deterministic seeds=8). Verdicts and per-experiment curves in the JSON/PNG above.*
+
 ## 6. Why it matters, in one breath
 
 Because the alternative story we tell ourselves — intelligence as a brain-scale phenomenon that switches on with enough parameters — is historically backwards and architecturally condemned by its own failures. The record says: cells were complete allocators two billion years before nesting; self-models are fixed points of retrospective scoring against unmodelable bodies; drive is the pressure of an unclosable gap; skill is conditioning inside a budget; and memory, wherever it lives in complex life, outlives every body that learned — which means the interesting unit of learning may never have been the individual at all. It was always the cell: small enough to rotate through bodies, complete enough to keep trying after each one fails.

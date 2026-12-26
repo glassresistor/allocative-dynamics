@@ -1,0 +1,229 @@
+{
+  "generated": "2026-12-25T19:10:37",
+  "study": "rotating_bodies",
+  "params": {
+    "N_SITES": 40,
+    "SIGMA": 2.0,
+    "H_SUPPORT": 6,
+    "PROTECTION_MARGIN": 0.05,
+    "RETENTION_FLOOR": 0.2,
+    "SEEDS": 8,
+    "configs": {
+      "localized": [
+        0.7,
+        0.6
+      ],
+      "native": [
+        0.95,
+        0.12
+      ]
+    },
+    "W_WINDOW": 200
+  },
+  "expA_overlap_sweep": {
+    "localized": {
+      "0.0": {
+        "measured_overlap": 0.077,
+        "gated_retention_mean": 0.002,
+        "naive_retention_mean": 0.003,
+        "gap_mean": -0.001,
+        "gap_min_over_seeds": -0.003
+      },
+      "0.25": {
+        "measured_overlap": 0.308,
+        "gated_retention_mean": 0.268,
+        "naive_retention_mean": 0.249,
+        "gap_mean": 0.019,
+        "gap_min_over_seeds": 0.014
+      },
+      "0.5": {
+        "measured_overlap": 0.538,
+        "gated_retention_mean": 0.003,
+        "naive_retention_mean": 0.002,
+        "gap_mean": 0.0,
+        "gap_min_over_seeds": -0.005
+      },
+      "0.75": {
+        "measured_overlap": 0.769,
+        "gated_retention_mean": -0.003,
+        "naive_retention_mean": -0.002,
+        "gap_mean": -0.001,
+        "gap_min_over_seeds": -0.007
+      },
+      "1.0": {
+        "measured_overlap": 0.923,
+        "gated_retention_mean": 0.278,
+        "naive_retention_mean": 0.257,
+        "gap_mean": 0.021,
+        "gap_min_over_seeds": 0.015
+      }
+    },
+    "native": {
+      "0.0": {
+        "measured_overlap": 0.077,
+        "gated_retention_mean": -0.002,
+        "naive_retention_mean": 0.003,
+        "gap_mean": -0.005,
+        "gap_min_over_seeds": -0.021
+      },
+      "0.25": {
+        "measured_overlap": 0.308,
+        "gated_retention_mean": 0.296,
+        "naive_retention_mean": 0.249,
+        "gap_mean": 0.047,
+        "gap_min_over_seeds": 0.028
+      },
+      "0.5": {
+        "measured_overlap": 0.538,
+        "gated_retention_mean": 0.003,
+        "naive_retention_mean": 0.002,
+        "gap_mean": 0.001,
+        "gap_min_over_seeds": -0.023
+      },
+      "0.75": {
+        "measured_overlap": 0.769,
+        "gated_retention_mean": -0.009,
+        "naive_retention_mean": -0.002,
+        "gap_mean": -0.006,
+        "gap_min_over_seeds": -0.048
+      },
+      "1.0": {
+        "measured_overlap": 0.923,
+        "gated_retention_mean": 0.31,
+        "naive_retention_mean": 0.257,
+        "gap_mean": 0.053,
+        "gap_min_over_seeds": 0.029
+      }
+    }
+  },
+  "expB_multi_rotation_decay": {
+    "H_fixed": {
+      "t_half": 50.0,
+      "retention_by_rotation": [
+        1.0,
+        0.007,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "H_matched": {
+      "t_half": 200.0,
+      "retention_by_rotation": [
+        1.0,
+        0.089,
+        0.006,
+        0.0,
+        0.0,
+        0.001
+      ]
+    }
+  },
+  "expC_availability_gate": {
+    "curves": {
+      "L3-analog (early)": {
+        "t_train": 6.0,
+        "recall_at_eclosion_day18": 0.276,
+        "max_recall": 0.4
+      },
+      "L5-analog (late)": {
+        "t_train": 14.0,
+        "recall_at_eclosion_day18": 0.41,
+        "max_recall": 0.594
+      }
+    },
+    "A_at_12d": 0.047,
+    "tau_gate": 2.0,
+    "t_onset": 18.0,
+    "grid": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0,
+      14.5,
+      15.0,
+      15.5,
+      16.0,
+      16.5,
+      17.0,
+      17.5,
+      18.0,
+      18.5,
+      19.0,
+      19.5,
+      20.0,
+      20.5,
+      21.0,
+      21.5,
+      22.0,
+      22.5,
+      23.0,
+      23.5,
+      24.0,
+      24.5,
+      25.0,
+      25.5,
+      26.0,
+      26.5,
+      27.0,
+      27.5,
+      28.0,
+      28.5,
+      29.0,
+      29.5
+    ]
+  },
+  "verdicts": {
+    "R1_localized": {
+      "status": "FAIL",
+      "detail": "min gap over rho=0.25..0.75: -0.001 vs margin 0.05"
+    },
+    "R1_diag_localized": {
+      "status": "DIAGNOSTIC",
+      "detail": "gaps: [-0.001, 0.019, 0.0, -0.001, 0.021]"
+    },
+    "R1_diag_native": {
+      "status": "DIAGNOSTIC",
+      "detail": "gaps: [-0.005, 0.047, 0.001, -0.006, 0.053]"
+    },
+    "R2": {
+      "status": "FALSIFIED (F2)",
+      "detail": "H_fixed curve=[1.0, 0.007, 0.0, 0.0, 0.0, 0.0]; H_matched=[1.0, 0.089, 0.006, 0.0, 0.0, 0.001]"
+    },
+    "R3": {
+      "status": "PASS (gate load-bearing)",
+      "detail": "min A over retrieval window [6d,24d]=0.002 (<0.95 -> binds for early-trained memories); Blackiston direction reproduced: True; L3@18d=0.276, L5@18d=0.41"
+    }
+  },
+  "limitations": [
+    "Exp A non-monotonicity (retention collapses at rho=0.5-0.75 but recovers at rho=1.0) is a geometry artifact of the cyclic 40-site lattice with max-spacing clamp; treat curve shape as unreliable, verdicts (gap vs frozen margin) as robust since both rules share the same geometry.",
+    "Exp B has no re-tagging/re-consolidation mechanism (docs/27 V2's arousal-recapture); F2 therefore falsifies decay-matching ALONE across rotations, not commitment 2 in its full form.",
+    "Retention metric for Exp A is inner-product alignment vs the post-task-0 weight vector; naive and gated rules are compared under identical geometry and seeds."
+  ]
+}
