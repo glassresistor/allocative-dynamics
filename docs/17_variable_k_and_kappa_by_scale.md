@@ -69,6 +69,8 @@ Even a *constant* 5% per-level mismatch ($m_i=0.95$) kills the loop by depth 32;
 
 *Honesty note: these are sensitivity maps of assumed jitter models, not empirical calibration — the σ values carry no biological weighting until the designated measurement exists.* Reproduce: `python3 falsification_studies/study2_alpha_sensitivity.py` → verdicts and figures in `results/falsification/study2_alpha_sensitivity/REPORT.md`.
 
+> **Instrumentation update (Dec 2026).** Minimal timescale measurement infrastructure has been added to the particle-brain simulation as an internal proof-of-concept for P3 validation. The module (`particle-brain/src/timescales.rs`, committed in that sub-repo at `c2796f2`) provides per-brain EMA-smoothed τ_loop proxies via signal-rate tracking and neighbor-change-rate aggregation as τ_env indicators, with parent-child lineage logging through genome-copy events for m_i ratio computation. Current status: measurement infrastructure compiles and passes unit tests (12/12 lib); full functionality requires wiring lifecycle event returns + spatial neighbor population + output serialization, documented in the root repo's `P3_MEASUREMENT_PLAN.md`. This enables testing whether self-similar timescale structure emerges naturally from nested adaptive systems with genome-copy inheritance before committing to biological data collection. See also `OUTREACH_DRAFT.md` for researcher contacts targeting direct τ_env measurements at matched hierarchy levels.
+
 ---
 
 ## 2. Part 2 — Variable condition number: a quality wall even when $\alpha$ is invariant
