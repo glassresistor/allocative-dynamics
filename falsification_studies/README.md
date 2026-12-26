@@ -128,3 +128,25 @@ sufficiency side **for this crude instantiation only** — children were nearly 
 feedback uncalibrated, so there was little signal for any mechanism to exploit. Recorded as a Study
 8b candidate (differentiated children + tuned flat stack) before "FALSIFIED" can carry weight against
 the theory. Verdicts: `results/falsification/study8_nsn_vs_flat/REPORT.md`.
+
+---
+
+## Study 9 — `study9_n6_repair.py`: "Are traces a competitor to Fisher, or a complement?" (N6 repair attempt)
+
+**Claim under test:** Studies 1/4 falsified trace gating as standalone protection under dense
+overlap; Study 4b localized the failure to trace reach > task spacing and left event-gated
+stimulation untested. This study asks two things: does a finer (β, κ) × stim-mode grid contain a
+protected region (boundary existence), and can traces CARRY what Fisher lacks rather than compete
+with it (hybrid rules)?
+
+**Pre-registered verdict rules:** frozen in the script docstring before execution.
+
+**Result (executed): boundary EXISTS — but qualified, not clean.** 10/24 configs protect trace-vs-
+naive by ≥ margin, all at slow propagation (β ≤ 0.85), confirming Study 4b's mechanistic prediction
+that the boundary lives below native β=0.95. Two post-hoc addenda qualify it: (i) hybridA beats pure
+EWC in only 10/24 configs and loses in 14 — complementarity is regime-dependent, not general; (ii)
+a metric-artifact probe shows the protected region's near-perfect retention coexists with heavy
+underfitting of new tasks (final-task MSE ~0.12–0.19 vs naive ~0.0006), so "protection" there is
+partly plasticity suppression. Net: N6 gating is weak-but-real protection in a slow-trace regime,
+with an explicit learn/protect tradeoff — not the free lunch Study 4b's null left open.
+Verdicts + addenda: `results/falsification/study9_n6_repair/REPORT.md`.
