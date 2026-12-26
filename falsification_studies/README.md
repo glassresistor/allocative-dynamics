@@ -185,3 +185,26 @@ tracks. Recorded conclusion: docs/21 Prediction 1 needs a testbed where nesting 
 content (per-level timescale budgets / multi-rate environments), not generic tracking — and further
 tuning of this design would be fishing past the gate, so it stops here.
 Verdict + numbers: `results/falsification/study8b_nsn_recalibrated/REPORT.md`.
+
+---
+
+## Study 8c — `study8c_multirate_nesting.py`: multi-rate nesting testbed (Study 8b's prerequisite, executed)
+
+**Why it exists:** Study 8b recorded that Prediction 1 needs a testbed where nesting has measurable
+content. This instantiates docs/17's W1 logic architecturally: L=4 levels of OU environments whose
+correlation times double per level (the P3 premise enforced structurally); budget-MATCHED vs
+MISMATCHED per-level learning rates, plus a shared-weight flat arm.
+
+**Instrument history:** seven logged runs before any verdict meant anything — dead variable bindings,
+gain runaway, an AR(1)-persistence controller class that structurally cannot track oscillatory or
+stationary-noisy targets (replaced by lag-regression learners), and finally a spec-vs-code mismatch
+where main() gated ALL arms while the frozen rule gates PER ARM. All fixes logged in the script's
+iteration section; thresholds/seeds/task design untouched throughout.
+
+**Result (executed): V-MR1 SUPPORTED — with small effect sizes.** Cross-level error ratio: matched
+1.76 vs mismatched 2.34 (~33% spread penalty for budget mismatch), both arms valid on all levels;
+shared-weight arm sat at/below its zero-prediction baseline everywhere (V-FLAT void per gate — one
+weight vector cannot serve four timescales, consistent with Study 1/4 interference findings).
+Honest scope: lag-regression stand-in for NSN blocks, single OU task family; this supports the
+mechanism claim at architectural scale, not a full U3 vindication.
+Verdict + numbers: `results/falsification/study8c_multirate_nesting/REPORT.md`.

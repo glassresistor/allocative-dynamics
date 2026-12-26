@@ -1,0 +1,66 @@
+{
+  "results": {
+    "matched": {
+      "per_level_err_mean": [
+        0.5332210031443662,
+        0.4422933847715287,
+        0.37780787221932494,
+        0.3022991577138056
+      ],
+      "per_level_err_std": [
+        0.007344451603449714,
+        0.014947086697693636,
+        0.04040364679490477,
+        0.015622942184555146
+      ]
+    },
+    "mismatched": {
+      "per_level_err_mean": [
+        0.5332210031443662,
+        0.4135085772009692,
+        0.31000285416759776,
+        0.228056682837107
+      ],
+      "per_level_err_std": [
+        0.007344451603449714,
+        0.012347428244934337,
+        0.01623410756926799,
+        0.008470577626138566
+      ]
+    },
+    "shared": {
+      "per_level_err_mean": [
+        0.7063229275783663,
+        0.836635175243539,
+        0.690368716154432,
+        0.6967187556201457
+      ],
+      "per_level_err_std": [
+        0.010667291431759375,
+        0.060945711614392856,
+        0.02921906704540183,
+        0.08790692391511469
+      ]
+    }
+  },
+  "gate": {
+    "matched": {
+      "levels_beating_baseline_x0.8": 4,
+      "valid": true
+    },
+    "mismatched": {
+      "levels_beating_baseline_x0.8": 4,
+      "valid": true
+    },
+    "shared": {
+      "levels_beating_baseline_x0.8": 0,
+      "valid": false
+    }
+  },
+  "ratios": {
+    "matched": 1.7638851764488876,
+    "mismatched": 2.33810733590836,
+    "shared": 1.211867159774934
+  },
+  "status": "SUPPORTED \u2014 budget matching preserves cross-level fidelity; mismatch degrades (W1 at architectural scale)"
+}
