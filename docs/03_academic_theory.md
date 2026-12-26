@@ -167,7 +167,7 @@ Where JEPA is a corollary and not an identity: it lacks the **body** — no auto
 
 1. **The clean results are formal + small-scale.** Theorems A–E and U1–U7 are proven/verified; Theorems I & III are stated with proof directions, not fully proven. The mechanism (§5) is verified in a controlled 24-site simulation, not in a biological substrate.
 2. **Early work is pathfinder, not load-bearing.** Particle-brain results (§6) are noisy and underpowered; they motivate but do not establish the dynamical claims.
-3. **N1 and N2 are open.** Drive-in-the-gap and self-model amplification were only explored in early work; both need re-testing against the clean substrate before they can be claimed.
+3. **N1 and N2 remain hypotheses biologically.** Both were explored in early work, then re-tested on the clean substrate at model scale (all six pre-registered signatures pass — "threshold located in a minimal model", `docs/16`); neither is established as biology.
 4. **No consciousness claim.** The structural claims locate where a persistent self *can* exist in parameter space; they do not measure experience, and the vector-space clause blocks scalar reduction.
 
 ---
@@ -176,7 +176,7 @@ Where JEPA is a corollary and not an identity: it lacks the **body** — no auto
 
 **Completed this cycle:**
 - ✅ **Theorems I & III proven** — unique stable fixed point + basin nonempty/open + robustness-weighted speed optimum (`formal/theorems_I_III_proofs.md`, 8/8 checks).
-- ✅ **N1/N2 re-tested on the clean substrate** — all six beacon / trace / tug-of-war signatures pass; status “threshold located” in a minimal model (`docs/16`).
+- **N1/N2 re-tested on the clean substrate** (complete) — all six beacon / trace / tug-of-war signatures pass; status “threshold located” in a minimal model (`docs/16`); biological claim still open.
 
 **Active (in priority order):**
 1. **Measure the variable-$k$ critical depth** (docs 17, Part 1): fit per-level timescale ratios $m_i=s_i/r_i$ across a hierarchy; predict $m_i\approx1$. A sustained $m_i\lesssim0.8$ trend falsifies scale invariance and locates $n_{\text{crit}}=\ln\alpha_0/\ln(1/m)$. Simulation S1 first, then lab L1/L3.

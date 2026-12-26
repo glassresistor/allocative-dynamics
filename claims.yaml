@@ -11,16 +11,16 @@ hypotheses:
   - id: N1
     name: "Drive is *generated in the intention–execution gap* — pressure arising where the body has dynamics the controller cannot determine — not computed and emitted by a controller"
     extends_prior: "Drive theory → mechanism (gap generation, not homeostatic deficit)"
-    raw_status: "**Explored in early work**; suggestive (causal puppet observation), not confirmed cleanly — carried as a hypothesis to re-test"
+    raw_status: "**Explored in early work; threshold located at model scale** — causal puppet observation was suggestive, and the clean-substrate re-test passed all six pre-registered signatures ([docs 16](docs/16_n1_n2_clean_substrate_retest.md)); biological claim still open"
     glyph: "🧭"
     status_key: explored_not_confirmed
     source: "README.md §2"
   - id: N2
     name: "A *self-model* — representing the system as a persistent entity with needs that can fail — amplifies drive: silent error correction becomes attributed persistence"
     extends_prior: "Attention schema theory / Solms 2021 → falsifiable amplification mechanism"
-    raw_status: "**Not demonstrated** (early implementation too crude); open, with a specified falsifier ([docs 04](docs/04_ml_engineering.md), [docs 16](docs/16_n1_n2_clean_substrate_retest.md))"
-    glyph: "❌"
-    status_key: falsified_or_undemonstrated
+    raw_status: "**Threshold located at model scale** — early implementation too crude (❌ as originally claimed); per the pre-registered rule, the clean-substrate re-test moved it from \"falsified here\" to \"threshold located in a minimal model\" ([docs 16](docs/16_n1_n2_clean_substrate_retest.md), [docs 04](docs/04_ml_engineering.md)); biological claim still open"
+    glyph: "🧭"
+    status_key: explored_not_confirmed
     source: "README.md §2"
   - id: N3
     name: "*MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \\leftarrow \\beta M_{i-1} - \\kappa M_i$ — local, propagating, decaying memory that gates learning"

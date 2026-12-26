@@ -29,8 +29,8 @@ Full sweep with citations and per-claim novelty verdicts: [Part A of `docs/41_mi
 
 | # | Hypothesis (novel claim) | Status |
 | :---: | :--- | :--- |
-| **N1** | Drive is generated in the intention–execution gap (the body has dynamics the controller cannot determine), not computed and emitted | 🧭 **Explored in early work**; suggestive (causal puppet observation), not confirmed in a clean setting — carried as a hypothesis to re-test |
-| **N2** | A goal-level self-model amplifies drive — silent error correction becomes attributed persistence | ❌ **Not demonstrated** (early implementation too crude); open, with a *sized* engineering target and specified falsifier |
+| **N1** | Drive is generated in the intention–execution gap (the body has dynamics the controller cannot determine), not computed and emitted | 🧭 **Explored in early work; threshold located at model scale** — clean-substrate re-test passed all six pre-registered signatures ([docs/16](../docs/16_n1_n2_clean_substrate_retest.md)); biological claim still open |
+| **N2** | A goal-level self-model amplifies drive — silent error correction becomes attributed persistence | 🧭 **Threshold located at model scale** — early implementation too crude (❌ as originally claimed); per the pre-registered rule it moved to "threshold located in a minimal model" ([docs/16](../docs/16_n1_n2_clean_substrate_retest.md)); biological claim still open |
 | **N3** | MAPs on microtubules are a path-propagating eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) — no prior statement found | ✅ **Verified** in a runnable digital twin (`digital_maps.py`) |
 | **N4** | Nesting scale invariance: $\alpha_n = \alpha_0$ at every level under P3 (self-similar timescales). Algebraic identity verified in Lean; empirical status depends on whether biology satisfies P3. | ⚠️ **Algebraically verified under P3**; empirical test pending |
 | **N5** | Retrospective evaluation (score your own action against its outcome) vs. predictive (score against a target) is the fundamental loop difference; flat networks lack all three ingredients — *depth in a flat stack is not nesting* | 🆕 **Mathematically clean**; empirical substrate support came from early work |
@@ -46,9 +46,9 @@ We also ran an early large-scale simulation (20,000-particle bodies with learnin
 
 | Claim | Result | Strategic read |
 | :--- | :--- | :--- |
-| Novelty comes from the body's independence (H3 → N1) | ✅ **Confirmed causally** | You cannot buy generation by tightening control. Autonomy in the substrate is a *feature*, not friction to be eliminated. In AI terms: stochasticity and physical structure in your stack are generative assets. |
+| Novelty comes from the body's independence (H3 → N1) | 🧭 **Suggested in early work** — causal puppet observation; threshold located at model scale via [docs/16](../docs/16_n1_n2_clean_substrate_retest.md), not biologically confirmed | You cannot buy generation by tightening control. Autonomy in the substrate is a *feature*, not friction to be eliminated. In AI terms: stochasticity and physical structure in your stack are generative assets. |
 | Struggle drives exploration (H2 → N1) | ⚠️ **Inverted** — r = −0.793 | Systems explore when *succeeding*. Error is a confidence gauge, not an exploration trigger. **Don't design systems that panic-explore under high error; design them to commit under low error and stabilize under high error.** |
-| Self-model amplifies persistence (D1/D2 → N2) | ❌ **Not at this complexity** | Felt persistence requires a goal-level self-representation — we measured the floor below which it doesn't exist. This is now a *sized* engineering target, not a vague aspiration. |
+| Self-model amplifies persistence (early-work D1/D2) | ❌ **Not at this complexity** | Felt persistence requires a goal-level self-representation — we measured the floor below which it doesn't exist. This is now a *sized* engineering target, not a vague aspiration. |
 | Free energy organizes novelty (J1) | ❌ **Rejected** | Not every fashionable unifying theory survives contact with data. We demoted ours by our own pre-registered rule. That discipline is the moat. |
 
 **The early simulation also showed:** the system's internal state was a near-complete linear readout of its physical body (R² up to 0.996), it tracked the *law* of its physics rather than memorized trajectories, and its intention–execution gap had an irreducible floor no amount of control authority removed — all consistent with the structural theory, though from a noisy substrate.
