@@ -21,7 +21,7 @@
 | Motivation arises from internal states of need (drive theory, 100+ years; Solms 2021 revision ties drive to consciousness and free energy) | The phenomenon we model. The closest competing formalization builds on the predictive/free-energy camp — which is exactly what our experiments test against. |
 | Decoherence bounds rule out sustained quantum computation in warm tissue (Tegmark, *Phys. Rev. E* 2000) | Our claims respect this boundary: one noisy sampling event, never quantum magic. This is what keeps the theory defensible against the standard objection. |
 
-Full sweep with citations and per-claim novelty verdicts: [`docs/11_prior_work_and_refutations.md`](11_prior_work_and_refutations.md).
+Full sweep with citations and per-claim novelty verdicts: [Part A of `docs/41_misc_complaints.md`](41_misc_complaints.md) (former docs/11, consolidated).
 
 ---
 
@@ -95,4 +95,4 @@ The Allocative Dynamics framework replaces “what is intelligence?” with an o
 
 ---
 
-*Deeper: [03_academic_theory.md](03_academic_theory.md) (full results) · [04_ml_engineering.md](04_ml_engineering.md) (implementation blueprint) · [11_prior_work_and_refutations.md](11_prior_work_and_refutations.md) (prior work & novelty audit).*
+*Deeper: [03_academic_theory.md](03_academic_theory.md) (full results) · [04_ml_engineering.md](04_ml_engineering.md) (implementation blueprint) · [41_misc_complaints.md — Part A](41_misc_complaints.md) (prior work & novelty audit; former docs/11).*

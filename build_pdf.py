@@ -17,7 +17,7 @@ FILES = [
     ("docs/08_microtubules_maps_retrospective.md", "Microtubules, MAPs & the Retrospective Loop"),
     ("docs/09_trace_propagation.md", "The Traveling Trace: what β·Mᵢ₋₁ actually does"),
     ("docs/10_biological_story_and_digital_version.md", "The Cell's Loop, Told Twice: biology + a runnable digital twin"),
-    ("docs/11_prior_work_and_refutations.md", "Prior Work, Refutations & the Novelty Verdict"),
+    ("docs/41_misc_complaints.md", "Misc Complaints — Prior Work, Refutations & Comparisons (defensive material)"),
     ("docs/12_lattice_against_collapse_and_sleep.md", "The Lattice Against Collapse: no catastrophic forgetting, no model collapse, no sleep — and why"),
     ("docs/15_challenge_task_pilot.md", "The Challenge-Task Pilot — turning internal model into external fact"),
     ("docs/16_n1_n2_clean_substrate_retest.md", "N1 & N2 Re-Test on the Clean Mechanism Substrate (beacon / trace / tug-of-war)"),

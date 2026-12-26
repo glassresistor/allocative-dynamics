@@ -127,7 +127,7 @@ The design rule: **nest the *unit*, not the projection.** Every property biology
 
 ---
 
-## Addendum (2026-12-22): metric discipline for Prediction 1 + exploration pointer — additive (see [`docs/25`](25_jepa_prh_alignment.md))
+## Addendum (2026-12-22): metric discipline for Prediction 1 + exploration pointer — additive (see [Part D of `docs/41_misc_complaints.md`](41_misc_complaints.md); former docs/25)
 
 **Metric rule M-1 (functional probes only).** Plato's Key (Stanford Hazy Research, 2026-11-25) shows that mKNN — the Platonic Representation Hypothesis paper's own similarity metric — selects transfer layers at only ~2/3 the accuracy of *functional* selection: geometric similarity does not guarantee functional interchangeability. Prediction 1 ("NSN preserves rate vs depth") therefore must measure a **tracking/decoding-quality proxy**, never an embedding-similarity proxy; otherwise it reproduces the mKNN failure mode and its verdict is uninterpretable. This constrains how Prediction 1 will be scored in the registry (`dinov2_exploration/meta_registry.json`, rule M-1) — it does not change the prediction.
 

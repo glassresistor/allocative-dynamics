@@ -106,4 +106,4 @@ A single cell or a plant has no such bottleneck. Its memories live on separate r
 
 ---
 
-*Want more? → [02_executive_pitch.md](02_executive_pitch.md) (strategy view) · [03_academic_theory.md](03_academic_theory.md) (full theory + results) · [11_prior_work_and_refutations.md](11_prior_work_and_refutations.md) (what was already known vs. what's new).*
+*Want more? → [02_executive_pitch.md](02_executive_pitch.md) (strategy view) · [03_academic_theory.md](03_academic_theory.md) (full theory + results) · [41_misc_complaints.md — Part A](41_misc_complaints.md) (what was already known vs. what's new; former docs/11).*

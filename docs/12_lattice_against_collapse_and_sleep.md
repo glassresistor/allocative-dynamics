@@ -121,7 +121,7 @@ The only difference between the two columns is the eligibility gate. That single
 
 ---
 
-## Addendum (2026-12-22): positioning N6 against objective-level anti-collapse regularizers — additive (see [`docs/25`](25_jepa_prh_alignment.md))
+## Addendum (2026-12-22): positioning N6 against objective-level anti-collapse regularizers — additive (see [Part D of `docs/41_misc_complaints.md`](41_misc_complaints.md); former docs/25)
 
 The 2025–2026 JEPA literature introduced *objective-level* collapse control: LeJEPA/SIGReg (arXiv:2511.08544) matches embedding distributions to an isotropic Gaussian so predictive training cannot collapse by distribution matching; S²-JEPA (arXiv:2612.29447) shows sparsity cliffs are largely optimization cost, recoverable by pacing rather than capacity changes.
 

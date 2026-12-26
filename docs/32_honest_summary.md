@@ -96,6 +96,6 @@ Stated once here so no reader has to hunt for it:
 
 1. **`docs/01_public_story.md`** — the theory as a story, no math (~6 min).
 2. **`README.md` scoreboard** — every headline result with its status: proven / verified / open / falsified.
-3. **This document's §5B + `docs/29_vs_reservoir_computing.md`** — the skeptic's entry point and the honest "isn't this just X?" answer, concessions included.
+3. **This document's §5B + [Part B of `docs/41_misc_complaints.md`](41_misc_complaints.md)** (former docs/29) — the skeptic's entry point and the honest "isn't this just X?" answer, concessions included.
 
 Questions are welcome in the spirit they're asked: *which claim do you think is wrong, and what measurement would show it?* That question has an answer for every load-bearing claim in the corpus. That was the design goal from day one — a theory built to be broken specifically so that breaking it would teach us something.
