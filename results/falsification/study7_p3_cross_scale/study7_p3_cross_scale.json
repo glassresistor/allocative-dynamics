@@ -1,0 +1,60 @@
+{
+  "anchors": [
+    [
+      "L0",
+      "yeast single-cell metabolic loop (galactose depletion)",
+      10800,
+      28800,
+      "LIT loop (docs/36), LIT-ish env (PLoS Comput Biol 2015 depletion rates)"
+    ],
+    [
+      "L1",
+      "insect individual foraging trip / learning cycle",
+      7200,
+      86400,
+      "ASSUMED loop from trip-scale literature; LIT env order-of-magnitude"
+    ],
+    [
+      "L2",
+      "honeybee colony resource flow / decision-making",
+      259200,
+      2592000,
+      "ASSUMED loop from colony-decision literature; LIT env seasonality"
+    ],
+    [
+      "L1b",
+      "[sensitivity arm only] neural/dendritic integration -> circuit level",
+      0.5,
+      180,
+      "LIT loop (dendritic computation); ASSUMED env \u2014 excluded from central verdict"
+    ]
+  ],
+  "verdicts": {
+    "V-P3a_central_cancellation": {
+      "status": "INCONCLUSIVE-TOLERANCE-MAP",
+      "median_abs_log_m_measured_pairs": 0.843,
+      "m_values": [
+        4.5,
+        0.833
+      ],
+      "alpha_trajectory_from_L0": [
+        12.0,
+        10.0
+      ],
+      "mc_P_alpha_below_1_at_colony_level": 0.1905
+    },
+    "V-P3b_falsifier_check": {
+      "median_abs_log_m_gt_1": false,
+      "mc_P_W1_failure_central": 0.1905
+    },
+    "sensitivity_L1b_neural_arm": {
+      "P_alpha_below_1_with_assumed_neural_row": 0.231,
+      "note": "L1b env anchor is ASSUMED; arm reported for transparency only"
+    },
+    "tolerance_map_required_resolution": {
+      "1.00x_halfdecade": 0.185,
+      "0.50x_halfdecade": 0.0377,
+      "0.25x_halfdecade": 0.0003
+    }
+  }
+}

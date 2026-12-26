@@ -87,3 +87,44 @@ must be measurable); secondary censoring-aware readout is direction-consistent w
 post-hoc. Caveat recorded in REPORT.md: g=1 is maximal-overwrite semantics, not EWC-style importance
 weighting — Study 1's finding that diagonal-Fisher dominates traces under real interference stands.
 Verdicts and full tables: `results/falsification/study6_sleep_overlap/REPORT.md`.
+
+---
+
+## Study 7 — `study7_p3_cross_scale_ratios.py`: "Do published cross-scale timescales cancel?" (P3 anchor probe)
+
+**Claim under test (docs/20 P3):** nesting preserves tracking quality iff per-level env-timescale
+ratios match loop-time ratios (m_i = s_i/r_i ≈ 1). Never tested against data — only postulated.
+This study builds the first anchor table from published order-of-magnitude timescales spanning
+yeast single-cell → insect individual foraging → honeybee colony resource flow, with every entry
+flagged LIT/ASSUMED and half-decade log-normal uncertainty (corpus discipline).
+
+**Pre-registered verdict rules:** frozen in the script docstring before execution; one instrument
+defect (even-length median bug inflating |log m|) diagnosed and fixed before any claim — logged in
+the iteration section, thresholds untouched.
+
+**Result (executed):** INCONCLUSIVE-TOLERANCE-MAP. Chain falsifier did not fire (median |log m|
+= 0.84), but one pair shows a 4.5× mismatch on mixed-provenance anchors; the colony-level pair
+cancels well (m = 0.83). Tolerance map: W1 predictions need adjacent-level ratio resolution
+better than ~2× before they carry weight — docs/17's designated measurement now has a quantitative
+spec. Verdicts and anchor table: `results/falsification/study7_p3_cross_scale/REPORT.md`.
+
+---
+
+## Study 8 — `study8_nsn_vs_flat.py`: "Does nesting preserve rate?" (docs/21 Prediction 1, first instantiation)
+
+**Claim under test:** docs/21 §5 Prediction 1 — an NSN should hold tracking quality roughly flat
+with depth while a flat stack degrades; §6 calls this "the decisive test" and admits no NSN has
+ever been built-and-benchmarked. This study implements minimal linear toy controllers with the
+docs/21 §4 ingredients (local traces, retrospective gap-scoring, parent aggregation + correction)
+and ablates each ingredient.
+
+**Pre-registered verdict rules:** frozen in the script docstring; two instrument defects caught
+before any claim (flat children indexing; predictive-ablation branch described but unimplemented).
+
+**Result (executed): FALSIFIED per the frozen rule — with a major honest caveat.** NSN never beat
+flat at matched depth, and all three ablations landed within ~0.02 of full NSN. But both arms sat
+near the zero-prediction baseline (best NSN 0.65 vs baseline 0.64), so this falsifies Prediction 1's
+sufficiency side **for this crude instantiation only** — children were nearly identical and the state
+feedback uncalibrated, so there was little signal for any mechanism to exploit. Recorded as a Study
+8b candidate (differentiated children + tuned flat stack) before "FALSIFIED" can carry weight against
+the theory. Verdicts: `results/falsification/study8_nsn_vs_flat/REPORT.md`.
