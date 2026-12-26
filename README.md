@@ -2,9 +2,37 @@
 
 **What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a **Lean-verified algebraic core** (under stated empirical premises), instantiated as a hypothesized mechanism (microtubule lattice with MAP eligibility traces) whose ODE properties are confirmed in simulation, and yielding a structural diagnosis of why flat neural networks lack shared-timescale nesting. It also proposes an architecture class (NSN) that would not fail to scale for this reason.
 
-> **Notation note.** An earlier version displayed $$\text{Allocative Dynamics} = \underset{\mathbf{p}}{\operatorname{argmax}} F_{\text{complete}}(\mathbf{p}), \quad \mathbf{p}=\{p_B,p_A,p_C\}$$ This formulation has been retired: it suggested a well-defined optimization problem over three coordinates when no such objective or coordinate space was constructed. The symbols p_B, p_A, p_C persist only as type tags naming transport mechanisms within the composite operator 𝒰 (see docs 20 §1).
+> **Notation & status ownership.** One canonical symbol table, identifier-family pointers, and the retired argmax formulation live in [docs/42 — Notation & Status](docs/42_notation_and_status.md). Claim statuses are owned by a single ledger: [docs/37 — External Evidence Log](docs/37_external_evidence_log.md); no document redefines another's status.
 
 **Two names, two sides.** The biological theory is **SCAD — Scaled Cellular Allocative Dynamics**: one goal-seeking allocation manifold, nested from cell to organism, with quality preserved across scales (synthesis: [docs 20](docs/20_scad_theory.md)). Its information-science extension is **SCAD+ — the Neural Extension**, architecture class **Nested Self-Modeling Networks (NSN)**: the same scaling walls recast as constraints on an achievable *information rate* $R(\alpha,\kappa)$, plus the architecture that would not fail to scale (synthesis: [docs 21](docs/21_scad_plus_neural.md)).
+
+---
+
+## The theory in five minutes
+
+*(No math required. This is the whole argument in plain language; every claim below links to where it is proven or tested.)*
+
+**A cell isn't a machine being controlled from above — it's a small goal-seeking loop that keeps trying.** It integrates signals across its body, samples one candidate response out of noise, then looks *backwards* at what actually happened — the world pushed back, or didn't — and adjusts locally. Memory is cheap: recently-used pathways get tagged with decaying marks (eligibility traces), so learning lands where it just mattered and fades where it didn't. That loop has three ingredients flat neural networks lack: a body that resists, path-dependent memory, and evaluation against outcomes rather than predictions ([docs/07](docs/07_scaling_and_nn_failure.md)).
+
+**Why nesting works.** Organs are the same unit nested inside itself. If each level's environment changes on a timescale scaled by exactly the factor $k$ that scales its own loop time, those factors cancel — and every layer tracks with identical fidelity ($\alpha_n=\alpha_0$). Intelligence composes across levels instead of washing out; a single neuron is already "the full unit." The cancellation is a proven algebraic identity ([docs/20](docs/20_scad_theory.md), [docs/07](docs/07_scaling_and_nn_failure.md)) — **but only if biology satisfies that timescale condition.** Whether it does (postulate P3) is the designated empirical measurement, not something the proof settles ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)).
+
+**Why flat AI doesn't scale (per this theory).** A transformer's 50 layers are depth without nesting: no shared-timescale structure to cancel, no independent dynamics pushing back, no path memory, and learning scored against targets rather than consequences. "Deeper" in a flat stack is not the same axis as "bigger nest" ([docs/07](docs/07_scaling_and_nn_failure.md)).
+
+**The demo worth your time.** In one small deterministic simulation (`digital_maps.py`, ~10 s), learning task B on a separate pathway left task A at **100% retention vs 30%** for global updates — catastrophic forgetting solved online by local gating alone. It is the most concrete checkable claim in the corpus; run it yourself (§8 below).
+
+**Honest caveats, up front.** Scale-invariance assumes P3 (above). Drive-in-the-gap (N1) and self-model amplification (N2) are unconfirmed hypotheses from noisy early simulations (§4). Most pre-registered tests have not been executed yet — they are listed under Next steps below. Nothing here establishes consciousness (§9).
+
+---
+
+## How to read this corpus
+
+| You are… | Read in this order |
+| :--- | :--- |
+| **A skeptic (10 min)** | "The theory in five minutes" (above) → Part B of [docs/41](docs/41_misc_complaints.md) (*"isn't this just reservoir computing?"*) → the ledger ([docs/37](docs/37_external_evidence_log.md)) for what is proven vs assumed |
+| **A builder / implementer** | [docs/20](docs/20_scad_theory.md) (named theory) → [docs/09](docs/09_trace_propagation.md) + `digital_maps.py` (§8) → [docs/21](docs/21_scad_plus_neural.md) (NSN architecture spec) |
+| **A researcher** | [docs/03](docs/03_academic_theory.md) (full record incl. early work) → [docs/07](docs/07_scaling_and_nn_failure.md) (math) → Part A of [docs/41](docs/41_misc_complaints.md) (novelty audit & refutations ranked by threat) → the index in §6 for everything else |
+
+**Status discipline.** Every claim carries a glyph — ✅ proven / verified · 🧭 explored, not confirmed cleanly · ❌ falsified or not demonstrated as claimed · 🆕 mathematically clean, empirically untested (glyph definitions: [docs/42](docs/42_notation_and_status.md)) — and **every verdict lives in one ledger** ([docs/37](docs/37_external_evidence_log.md)). Reviewer-facing defensive material (prior-work sweeps, "isn't this just X?" comparisons) is consolidated in [docs/41 — Misc Complaints](docs/41_misc_complaints.md).
 
 ---
 
@@ -15,7 +43,7 @@
 This work is built by **one researcher with AI assistants**, in weeks rather than career-labs — no lab, no team, no grant cycle ([honest provenance & declared priors](docs/32_honest_summary.md)). The method:
 
 - **Local, controlled models over big noisy ones.** Claims are established where they can be verified cleanly: Lean 4 proofs (`formal/`), small deterministic simulations (the `digital_maps.py` twin; stage A/B/C lifecycle runs in `scad_life/`), and symbolic checks — all reproducible byte-for-byte by a regression gate (`make verify`).
-- **Curiosity-driven literature engagement.** Every cited tradition is treated as a probe, not an authority: references are read for *one specific structural rhyme* with a claim, mapped to a measurable quantity or cut (docs 11, 25, 31). Novelty is claimed only where a sweep found no prior statement — and each such claim ships with its test condition.
+- **Curiosity-driven literature engagement.** Every cited tradition is treated as a probe, not an authority: references are read for *one specific structural rhyme* with a claim, mapped to a measurable quantity or cut ([docs/41](docs/41_misc_complaints.md) Parts A & D; [docs 31](docs/31_peirce_pattee_biosemiotics.md)). Novelty is claimed only where a sweep found no prior statement — and each such claim ships with its test condition.
 - **Falsification first.** Falsifiers are written before any run (`falsification_studies/`); several claims have already been demoted or dropped by their own rules, without reinterpretation. External datasets (galactose-depletion, connectome, R³-Bench) are re-analyzed against pre-stated predictions instead of waiting for new wet-lab work ([docs 35](docs/35_scad_data_opportunities.md), [docs 37](docs/37_external_evidence_log.md)).
 
 ### 2. The core theory, in one paragraph
@@ -37,7 +65,7 @@ A cell is a **goal-seeking resource-allocation process**: it integrates signals 
 
 **Honest context:** an early large particle-brain simulation was a *pathfinder* — it motivated the framing and produced two inversions of expectation (drive concentrates where negotiation *succeeds*, $r=-0.793$; bodies with no independent dynamics are "metabolically alive, generatively dead") but is carried as hypotheses to re-test, not results (§4 below).
 
-**Meta-analysis against the literature:** SCAD is distinguished from reservoir computing on four discriminating claims ([docs 29](docs/29_vs_reservoir_computing.md)); structurally rhymes with — and honestly does *not* transfer to — QMC product states, with their tightness construction calibrated in-sandbox ([docs 34](docs/34_scad_vs_qmc_product_states.md)); its $\alpha>1$ functional-loop condition was **reproduced from an external dataset** (perfect CV separation at the threshold; [docs 36](docs/36_scad_galactose_alpha_analysis.md)). Every verdict lives in one ledger: [docs 37](docs/37_external_evidence_log.md).
+**Meta-analysis against the literature:** SCAD is distinguished from reservoir computing on four discriminating claims ([docs 41, Part B](docs/41_misc_complaints.md)); structurally rhymes with — and honestly does *not* transfer to — QMC product states, with their tightness construction calibrated in-sandbox ([docs 41, Part C](docs/41_misc_complaints.md)); its $\alpha>1$ functional-loop condition was **reproduced from an external dataset** (perfect CV separation at the threshold; [docs 36](docs/36_scad_galactose_alpha_analysis.md)). Every verdict lives in one ledger: [docs 37](docs/37_external_evidence_log.md).
 
 **New headline finding — Asgard archaea validate P1 historically:** The closest prokaryotic relatives of eukaryotes show that cellular complexity (cytoskeleton, membrane trafficking, ubiquitin tagging) accumulated at single-cell scale *before* any larger body or organelle existed — exactly what SCAD's core premise requires. Dated gene duplications and dominant-contribution phylogenomics (Nature 2025/2026) confirm this as historical fact, not logical consistency. Retrospective evaluation on unmodelable syntrophic partners yields a **4× information advantage** over predictive modeling ($\Delta I \approx 0.84$ vs $0.20$ nats), instantiating U5 in ecology rather than neurobiology. Reach extension via protrusions costs only ~3% of the W1 budget margin because transport is linear-in-L, not quadratic — the same tradeoff neurons exploit via dendrites. Four pre-registered tests (T1–T4) are specified with falsification criteria; none executed yet ([docs 40](docs/40_asgard_archaea_scad_evolution.md)).
 
@@ -51,13 +79,13 @@ A cell is a **goal-seeking resource-allocation process**: it integrates signals 
 
 ---
 
-**How to read the rest of this document — priors → hypotheses → clear results → meaning.** §1 lists the established prior work these ideas stand on. §2 states what is genuinely new, labeled with status. §3 presents the load-bearing results. §4 notes the early pathfinder work and its honest scorecard. §5 discusses implications. §6 indexes every document by audience (core vs auxiliary). §7–9: formal core, repo layout & how to run, epistemic stance.
+**How the rest of this page is organized — priors → hypotheses → clear results → meaning.** §1 lists the established prior work these ideas stand on. §2 states what is genuinely new, labeled with status. §3 presents the load-bearing results. §4 notes the early pathfinder work and its honest scorecard. §5 discusses implications. §6 indexes every document by reading path (not by number). §7–9: formal core, repo layout & how to run, epistemic stance.
 
 ---
 
 ## 1. Priors — the established ground these ideas stand on
 
-We did not start from nothing. Every load-bearing idea extends something already known; full sweep with per-claim novelty verdicts and refutation ranking in [docs/11](docs/11_prior_work_and_refutations.md).
+We did not start from nothing. Every load-bearing idea extends something already known; full sweep with per-claim novelty verdicts and refutation ranking in [docs/41, Part A](docs/41_misc_complaints.md) (former docs/11).
 
 | Prior (established) | What it gives us |
 | :--- | :--- |
@@ -136,54 +164,59 @@ But as load-bearing evidence it **did not bear much fruit**: physics-dominated n
 
 ---
 
-## 6. Documents by audience
+## 6. Document index — reading paths
 
-### Core — theory & mathematics
+The corpus is numbered historically (gaps were never reused); read it in this order instead of by number. Claim statuses live only in the ledger ([docs/37](docs/37_external_evidence_log.md)); notation, identifier families, and retired formulations live in [docs/42](docs/42_notation_and_status.md).
 
-| Document | For whom | One-line pitch |
-| :--- | :--- | :--- |
-| **[`docs/20_scad_theory.md`](docs/20_scad_theory.md)** | Anyone who wants the named theory | **SCAD in one place: core object, postulates, proven theorem stack, biological instantiation** |
-| **[`docs/07_scaling_and_nn_failure.md`](docs/07_scaling_and_nn_failure.md)** | Anyone who wants the math | **The centerpiece: $\alpha_n=\alpha_0$, the self-model at scale, and the structural failure of flat networks** |
-| [`docs/21_scad_plus_neural.md`](docs/21_scad_plus_neural.md) | Information scientists / ML architects | SCAD+: two walls as information-rate constraints, $R(\alpha,\kappa)$, and the NSN architecture spec |
-| [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | Researchers | The full theory, formal core, and the early-work record with honest status |
-| [`docs/17_variable_k_and_kappa_by_scale.md`](docs/17_variable_k_and_kappa_by_scale.md) | Theorists / experimenters | What breaks when $k$ or $\kappa$ vary by scale: the two walls, real-world estimates, test protocols |
-| [`docs/08_microtubules_maps_retrospective.md`](docs/08_microtubules_maps_retrospective.md) | Substrate-focused readers | The three threads: lattice (where), MAPs (which path), retrospective loop (how) |
-| [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md) | Everyone who's asked why cells don't sleep | Local plasticity ends forgetting & collapse without downtime — and what that makes of sleep |
+### Start here
+
+| Document | What it is |
+| :--- | :--- |
+| **This page** | The theory in five minutes (§ above), the scoreboard, and the index |
+| [`docs/01_public_story.md`](docs/01_public_story.md) | Why cells keep trying — the story, no math required (~6 min read) |
+| [`docs/32_honest_summary.md`](docs/32_honest_summary.md) | The honest one-pager: goals, declared priors and hopes, two entry framings — curious and skeptic |
+| [`docs/41_misc_complaints.md`](docs/41_misc_complaints.md) | **Defensive material in one place** (Parts A–D): prior work & refutations · vs. reservoir computing · vs. QMC product states · JEPA/PRH alignment protocol |
+| [`docs/42_notation_and_status.md`](docs/42_notation_and_status.md) | Canonical symbol table, identifier-family pointers, status glyphs, retired formulations |
+
+### Theory & mathematics
+
+| Document | One-line pitch |
+| :--- | :--- |
+| **[`docs/20_scad_theory.md`](docs/20_scad_theory.md)** | **SCAD in one place: core object, postulates, proven theorem stack, biological instantiation** |
+| **[`docs/07_scaling_and_nn_failure.md`](docs/07_scaling_and_nn_failure.md)** | **The centerpiece: $\alpha_n=\alpha_0$, the self-model at scale, and the structural failure of flat networks** |
+| [`docs/21_scad_plus_neural.md`](docs/21_scad_plus_neural.md) | SCAD+: two walls as information-rate constraints, $R(\alpha,\kappa)$, and the NSN architecture spec |
+| [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | The full theory, formal core, and the early-work record with honest status |
+| [`docs/17_variable_k_and_kappa_by_scale.md`](docs/17_variable_k_and_kappa_by_scale.md) | What breaks when $k$ or $\kappa$ vary by scale: the two walls, real-world estimates, test protocols |
+| [`docs/08_microtubules_maps_retrospective.md`](docs/08_microtubules_maps_retrospective.md) | The three threads: lattice (where), MAPs (which path), retrospective loop (how) — *one candidate substrate; see its honest-uncertainty section* |
+| [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md) | Local plasticity ends forgetting & collapse without downtime — and what that makes of sleep |
 
 ### Mechanism & applications
 
-| Document | For whom | One-line pitch |
-| :--- | :--- | :--- |
-| [`docs/09_trace_propagation.md`](docs/09_trace_propagation.md) | Mechanism-focused readers | What $\beta M_{i-1}$ actually does: the traveling eligibility wave, derived and verified |
-| [`docs/10_biological_story_and_digital_version.md`](docs/10_biological_story_and_digital_version.md) | Biologists & engineers alike | The cell's loop told twice: wet biology, then a runnable Python twin |
-| [`docs/18_visual_catching_model.md`](docs/18_visual_catching_model.md) / [`19_walking_model.md`](docs/19_walking_model.md) | Applied readers | The walls applied to real tasks: ball catching ($\kappa$-reduction), walking (plant-hardware wall, held-out learning curve) |
-| [`docs/22_scad_applied_three_tasks.md`](docs/22_scad_applied_three_tasks.md) | Applied readers | SCAD blind-applied to eating, whale swim/breathe, bow & arrow; introduces the W4 timing-gate |
-| [`docs/24_scad_applied_cognitive.md`](docs/24_scad_applied_cognitive.md) | Scope testers | General-vs-motor test: reading and conversation juggling — do the walls travel without a body? |
+| Document | One-line pitch |
+| :--- | :--- |
+| [`docs/09_trace_propagation.md`](docs/09_trace_propagation.md) | What $\beta M_{i-1}$ actually does: the traveling eligibility wave, derived and verified |
+| [`docs/10_biological_story_and_digital_version.md`](docs/10_biological_story_and_digital_version.md) | The cell's loop told twice: wet biology, then a runnable Python twin |
+| [`docs/18_visual_catching_model.md`](docs/18_visual_catching_model.md) / [`19_walking_model.md`](docs/19_walking_model.md) | The walls applied to real tasks: ball catching ($\kappa$-reduction), walking (plant-hardware wall, held-out learning curve) |
+| [`docs/22_scad_applied_three_tasks.md`](docs/22_scad_applied_three_tasks.md) | SCAD blind-applied to eating, whale swim/breathe, bow & arrow; introduces the W4 timing-gate |
+| [`docs/24_scad_applied_cognitive.md`](docs/24_scad_applied_cognitive.md) | General-vs-motor test: reading and conversation juggling — do the walls travel without a body? |
+| [`docs/26_scad_applied_butterfly_memory.md`](docs/26_scad_applied_butterfly_memory.md) | Memory bugs across complex life cycles read through the walls |
+| [`docs/27_scad_voltinism_and_cross_taxa.md`](docs/27_scad_voltinism_and_cross_taxa.md) | Voltinism and cross-taxa allocation compared against SCAD predictions |
 
-### Meta-analysis & external evidence
+### Evidence — external data & falsification
 
-| Document | For whom | One-line pitch |
-| :--- | :--- | :--- |
-| [`docs/11_prior_work_and_refutations.md`](docs/11_prior_work_and_refutations.md) | Reviewers | Prior work, refutations ranked by threat, per-claim novelty verdicts |
-| [`docs/29_vs_reservoir_computing.md`](docs/29_vs_reservoir_computing.md) | Reviewers / literature-facing | Is SCAD "just reservoir computing"? Side-by-side, honest concessions, four discriminators (D1–D4) |
-| [`docs/34_scad_vs_qmc_product_states.md`](docs/34_scad_vs_qmc_product_states.md) | Reviewers / literature-facing | vs. QMC product states: structural rhymes, monogamy bridge, in-sandbox calibration of their 1/2 tightness construction |
-| [`docs/35_scad_data_opportunities.md`](docs/35_scad_data_opportunities.md) | Applied / data-facing | Deep-search sweep: nine verified anchors re-analyzable against SCAD with no new wet-lab work; top-3 shortlist |
-| [`docs/36_scad_galactose_alpha_analysis.md`](docs/36_scad_galactose_alpha_analysis.md) | Falsification-minded readers | Analysis #1 executed: $\alpha>1$ condition reproduced from Nguyen-Huu et al. 2015 S1 data — perfect CV separation at the threshold |
-| [`docs/37_external_evidence_log.md`](docs/37_external_evidence_log.md) | Reviewers / falsification-minded | **Living ledger** of every external-data verdict, with per-claim status and corpus edits applied |
-| [`docs/38_scad_connectome_trace_test.md`](docs/38_scad_connectome_trace_test.md) | Falsification-minded / mechanism readers | Shortlist item 2 executed: docs/09 wave mechanics robust across connectome-calibrated heterogeneity (PASS, +1 site/substep at published compression range); "old tag has already faded" supported a fortiori; regularity modulation of path credit unmeasurable at twin-class decay |
-| [`docs/39_cross_domain_kappa_pipeline.md`](docs/39_cross_domain_kappa_pipeline.md) | Reviewers / SCAD+ readers | Shortlist item 3 executed as far as sandbox access allows: allocation-dominance SUPPORTED in both domains (80.4% published share; capacity-vs-geometry Δr = +0.34); closed-loop PARTIAL-PENDING; threshold alignment INCONCLUSIVE-by-access with blocked items recorded |
-| [`docs/40_asgard_archaea_scad_evolution.md`](docs/40_asgard_archaea_scad_evolution.md) | Evolutionary biologists / ML architects | Asgard archaea record mapped onto SCAD: P1 validated historically, U5 instantiated in syntrophy ecology, W1 reframed as operator completeness; four pre-registered tests T1–T4 with falsification criteria; ML implications for nesting, retrospective evaluation, and eligibility traces |
-| [`docs/25_jepa_prh_alignment.md`](docs/25_jepa_prh_alignment.md) | Literature-facing readers | JEPA/PRH alignment + meta-analysis protocol (prediction registry, verdict rules, freeze rule) |
-
-### Orientation & narrative
-
-| Document | For whom | One-line pitch |
-| :--- | :--- | :--- |
-| [`docs/32_honest_summary.md`](docs/32_honest_summary.md) | First-time readers | The honest one-pager: goals, declared priors and hopes, two entry framings — curious and skeptic |
-| [`docs/01_public_story.md`](docs/01_public_story.md) | Everyone | Why cells keep trying — the story, no math required (~6 min read) |
+| Document | One-line pitch |
+| :--- | :--- |
+| [`docs/37_external_evidence_log.md`](docs/37_external_evidence_log.md) | **The living ledger** — every external-data verdict, per-claim status, corpus edits applied. The single source of truth for statuses |
+| [`docs/35_scad_data_opportunities.md`](docs/35_scad_data_opportunities.md) | Deep-search sweep: nine verified anchors re-analyzable against SCAD with no new wet-lab work; top-3 shortlist |
+| [`docs/36_scad_galactose_alpha_analysis.md`](docs/36_scad_galactose_alpha_analysis.md) | Analysis #1 executed: $\alpha>1$ condition reproduced from Nguyen-Huu et al. 2015 S1 data — perfect CV separation at the threshold |
+| [`docs/38_scad_connectome_trace_test.md`](docs/38_scad_connectome_trace_test.md) | Shortlist item 2 executed: docs/09 wave mechanics robust across connectome-calibrated heterogeneity (PASS); regularity modulation unmeasurable at twin-class decay |
+| [`docs/39_cross_domain_kappa_pipeline.md`](docs/39_cross_domain_kappa_pipeline.md) | Shortlist item 3 as far as sandbox access allows: allocation-dominance SUPPORTED in both domains; closed-loop PARTIAL-PENDING; threshold alignment INCONCLUSIVE-by-access |
+| [`docs/40_asgard_archaea_scad_evolution.md`](docs/40_asgard_archaea_scad_evolution.md) | Asgard archaea record mapped onto SCAD: P1 validated historically, U5 instantiated in syntrophy ecology; four pre-registered tests T1–T4 with falsification criteria |
+| [`docs/28_u6_discriminator_spec.md`](docs/28_u6_discriminator_spec.md) | The 6× sampling-vs-computation discriminator, specified as a runnable protocol |
+| [`docs/30_wetlab_onepager.md`](docs/30_wetlab_onepager.md) | One page: the measurements worth doing and what each would settle |
 
 <details>
-<summary>Auxiliary & pitch materials (click to expand)</summary>
+<summary>Pitch & audience-specific materials (click to expand)</summary>
 
 | Document | For whom | One-line pitch |
 | :--- | :--- | :--- |
@@ -191,15 +224,11 @@ But as load-bearing evidence it **did not bear much fruit**: physics-dominated n
 | [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
 | [`docs/05_pitch_general.md`](docs/05_pitch_general.md) | General audience / neuro-AI teams | Shareable research pitch: what I built, what it found (as measured), the external-validation ask |
 | [`docs/15_challenge_task_pilot.md`](docs/15_challenge_task_pilot.md) | The external-validation offer | Continual-learning + confidence-gated challenge tasks; disconfirmation conditions stated in advance |
-| [`docs/26_scad_applied_butterfly_memory.md`](docs/26_scad_applied_butterfly_memory.md) | Applied readers | Memory bugs across complex life cycles read through the walls |
-| [`docs/27_scad_voltinism_and_cross_taxa.md`](docs/27_scad_voltinism_and_cross_taxa.md) | Comparative biologists | Voltinism and cross-taxa allocation compared against SCAD predictions |
-| [`docs/28_u6_discriminator_spec.md`](docs/28_u6_discriminator_spec.md) | Experimentalists | The 6× sampling-vs-computation discriminator, specified as a runnable protocol |
-| [`docs/30_wetlab_onepager.md`](docs/30_wetlab_onepager.md) | Wet-lab collaborators | One page: the measurements worth doing and what each would settle |
 | [`docs/31_peirce_pattee_biosemiotics.md`](docs/31_peirce_pattee_biosemiotics.md) | Biosemiotics readers | Peirce's triads, Pattee's epistemic cut, code-duality mapped onto SCAD claim by claim; prediction P-SEM-1 |
 
 </details>
 
-*Numbering is historical — gaps were never reused. Company-specific and personal documents (Asteria pitches, interview prep) are excluded from the public site and corpus by design.*
+*Numbering is historical — gaps were never reused. Former docs 11, 25, 29 and 34 were consolidated into [docs/41](docs/41_misc_complaints.md) (Parts A–D); originals are preserved in git history. Company-specific and personal documents now live in local `archive/personal_docs/` (gitignored), outside the corpus entirely.*
 
 ---
 
@@ -221,7 +250,8 @@ somatic-coupling-research-paper.md     ← the full research paper (source of tr
 build.sh / Makefile                    ← one-command autobuild (+ watch mode); `make site` builds _site/ for GitHub Pages
 digital_maps.py                        ← runnable digital twin of the cell's loop (Makefile `twin` target)
 falsification_studies/                 ← pre-registered stress tests; each writes its verdict to results/falsification/<study>/REPORT.md
-archive/                               ← local-only scratch space (gitignored): never part of the corpus
+archive/                               ← local-only, gitignored: superseded_docs/, personal_docs/, screenshots/
+                                          — never part of the corpus; history preserved in git
 ```
 
 **Running the simulations** (from repo root; deterministic seeds unless noted):
@@ -237,7 +267,7 @@ archive/                               ← local-only scratch space (gitignored)
 
 **Live site.** [`make site`](https://github.com/glassresistor/allocative-dynamics/blob/main/scripts/build_site.py) builds `_site/`: every corpus doc rendered to standalone HTML — math as server-side MathML (no JavaScript, no CDN), internal cross-links rewritten to page URLs, code/data references pointing at GitHub blob URLs, both compiled PDFs under `downloads/`. `.github/workflows/pages.yml` deploys on every push to main → **https://glassresistor.github.io/allocative-dynamics/**.
 
-**Verification workflow.** `make verify` is the regression gate: builds the Lean proofs (`lake build` — every theorem must still compile), re-runs every cheap deterministic simulation in place (~10 s), then diffs the working tree against HEAD — numerical drift shows up immediately as modified files; data drift **fails**, plot-rendering noise warns. Runs on every push/PR via [`.github/workflows/ci.yml`](https://github.com/glassresistor/allocative-dynamics/blob/main/.github/workflows/ci.yml); `make install-hooks` adds a local pre-push hook.
+**Verification workflow.** `make verify` is the regression gate: checks that every internal markdown link in README/docs/paper resolves (`scripts/check_corpus.py`, also runnable standalone via `make check-links`), builds the Lean proofs (`lake build` — every theorem must still compile), re-runs every cheap deterministic simulation in place (~10 s), then diffs the working tree against HEAD — numerical drift shows up immediately as modified files; data drift **fails**, plot-rendering noise warns. Runs on every push/PR via [`.github/workflows/ci.yml`](https://github.com/glassresistor/allocative-dynamics/blob/main/.github/workflows/ci.yml); `make install-hooks` adds a local pre-push hook.
 
 *The particle-brain Rust/Vulkan simulator and its experiment records live in a companion workspace, not this repo — referenced here only as early pathfinder work.*
 
@@ -248,6 +278,6 @@ archive/                               ← local-only scratch space (gitignored)
 1. **Positive results** on the clean formal + mechanism substrate are the load-bearing evidence for the structural dynamics.
 2. **Early work (particle-brain)** is pathfinder context: it motivated the framing and surfaced observations, but its noisy results are carried as *hypotheses to re-test*, not established facts.
 3. **No result here establishes consciousness.** The claims test where drive-like behavior can exist in parameter space; they do not measure experience.
-4. **Novelty is claimed only where a literature sweep found no prior statement** (docs/11) — and every such claim ships with its test condition.
+4. **Novelty is claimed only where a literature sweep found no prior statement** ([docs/41, Part A](docs/41_misc_complaints.md)) — and every such claim ships with its test condition.
 
 This is the discipline the theory was built to enforce: every claim is either proven, verified in controlled simulation, or explicitly labeled as early-work / speculative.
