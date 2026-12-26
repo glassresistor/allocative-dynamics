@@ -71,6 +71,7 @@ fi
 
 # ------------------------------------------------------------ corpus link gate (cheap, always)
 run_check "corpus: internal links resolve (check_corpus.py)" "$PYTHON" scripts/check_corpus.py
+run_check "ledger: claims.yaml matches its sources"          "$PYTHON" scripts/build_claims.py --check
 
 # ------------------------------------------------------- cheap deterministic sims
 if [ "$RUN_SIMS" = 1 ]; then

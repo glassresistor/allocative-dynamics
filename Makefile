@@ -50,5 +50,8 @@ site:		## build the static GitHub Pages site into _site/ (HTML docs + PDF downlo
 check-links:	## stale-link gate: every internal markdown link in README/docs/paper must resolve
 	python3 scripts/check_corpus.py
 
+claims:		## regenerate claims.yaml (machine-readable claim ledger) from README §2 + docs/37
+	python3 scripts/build_claims.py
+
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
