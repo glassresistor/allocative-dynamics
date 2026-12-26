@@ -150,3 +150,21 @@ underfitting of new tasks (final-task MSE ~0.12–0.19 vs naive ~0.0006), so "pr
 partly plasticity suppression. Net: N6 gating is weak-but-real protection in a slow-trace regime,
 with an explicit learn/protect tradeoff — not the free lunch Study 4b's null left open.
 Verdicts + addenda: `results/falsification/study9_n6_repair/REPORT.md`.
+
+---
+
+## Study 10 — `study10_galactose_bimodality.py`: "Is there a single-cell bimodality signature?" (docs/35 §2.3 proposal 2)
+
+**Claim under test:** SCAD+ predicts allocation switching near α→1 leaves a critical bimodality/
+hysteresis signature in single-cell traces that population averages erase. Ledger Entry 1 analyzed
+timing variability; this runs the distinct probe available locally: the per-cell Gal1p-YFP
+distribution of the galactose-only run (n=1341), unimodal vs bimodal.
+
+**Pre-registered verdict rules:** frozen in the script docstring before execution (GMM BIC + 1.0σ
+separation threshold; KDE mode count over a frozen bandwidth grid; both methods must agree).
+Two instrument bugs diagnosed and fixed before any verdict was read — logged in the iteration section.
+
+**Result (executed): UNIMODAL.** ΔBIC = −14.2 favoring one component; no persistent second KDE mode;
+both methods agree. Honest scope: one condition/snapshot cannot test α-dependence — this weakens the
+strong form of proposal 2 without refuting it. Recorded as ledger Entry 6 in docs/37.
+Verdict + numbers: `results/falsification/study10_galactose_bimodality/REPORT.md`.

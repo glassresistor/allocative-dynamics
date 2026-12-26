@@ -99,3 +99,15 @@
 **No corpus edits applied yet.** Entry 5 supports P1's historical premise, provides an ecological instantiation of U5, reframes W1 as operator completeness, and generates four pre-registered tests (T1–T4 in docs/40 §3). Flagged for next revision pass: if T1 executes with positive results, upgrade docs/20 §P1 status from "established prior" to "externally validated"; if any test falsifies, append TENSION note per docs/25 §3.2 discipline rather than silent reinterpretation.
 
 **Honesty caveat:** All quantitative anchors in `scad_asgard_evolution.py` are order-of-magnitude assumptions documented in code; qualitative verdicts robust to constant variation per docs/27 discipline. The mapping exercise itself is interpretive — citations are curiosity-and-tooling, not endorsement (docs/32 stance).
+
+## Entry 6 — Galactose-only single-cell distribution → critical-bimodality probe (docs/35 §2.3 proposal 2)
+**Source:** Nguyen-Huu et al., PLoS Comput Biol 2015 (doi:10.1371/journal.pcbi.1004399), S1 Dataset, 'Galactose only run' sheet — n=1341 individual cells with Gal1p-YFP fluorescence intensity; same file as Entry 1 but a distinct probe (single-cell allocation-state distribution vs Entry 1's timing-variability analysis).
+**Script:** `falsification_studies/study10_galactose_bimodality.py` → `results/falsification/study10_galactose_bimodality/REPORT.md`. Pre-registered verdict rules frozen in the script docstring before execution; two instrument bugs (array truthiness; covariance shape) diagnosed and fixed before any verdict was read — logged in the iteration section.
+
+| SCAD claim | Verdict | Key number |
+| :--- | :--: | :--- |
+| Allocation switching near α→1 leaves a single-cell bimodality signature that population averages erase (docs/35 §2.3 proposal 2, strong form) | **NOT OBSERVED in this condition** | ΔBIC(1 vs 2 comps) = −14.2 favoring unimodal; KDE finds no persistent second mode across the frozen bandwidth grid; both methods agree |
+
+**Reading:** one condition, one snapshot — this cannot test α-dependence of the signature, only whether a two-mode allocation structure exists here at all. The unimodal result weakens the strong form ("bimodality visible at single-cell resolution even in galactose-grown cells") without refuting the weaker claim that criticality signatures emerge near α→1 under switching dynamics; no such condition exists in this dataset. Recorded as a negative/limiting result per docs/32 stance — it counts, and proposal 2's strong form should not be cited as supported.
+
+**No corpus edits applied yet.** Flagged for docs/35 §2.3 revision pass: annotate proposal 2 with "untested at α→1 in available public data; single-cell galactose-only distribution is unimodal (Entry 6)."
