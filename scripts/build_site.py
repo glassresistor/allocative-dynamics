@@ -16,8 +16,9 @@ from build_pdf import convert_file  # math tokens -> MathML; tables/fenced_code/
 
 SITE_DIR = "_site"
 REPO_URL = "https://github.com/glassresistor/allocative-dynamics"
-# Company-specific / personal docs: intentionally never part of the public corpus.
-EXCLUDE_DOCS = {"05_pitch_astera.md", "06_email_astera.md", "13_interview_brief.md", "14_interview_prep.md"}
+# Company-specific / personal docs now live in local archive/personal_docs/ (gitignored),
+# outside docs/ entirely — no exclusion set needed here. Kept empty as a safety valve.
+EXCLUDE_DOCS = set()
 PAPER = "somatic-coupling-research-paper.md"
 
 

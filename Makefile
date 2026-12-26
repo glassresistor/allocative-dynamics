@@ -47,5 +47,8 @@ install-hooks:	## install the pre-push hook that blocks pushes failing verificat
 site:		## build the static GitHub Pages site into _site/ (HTML docs + PDF downloads)
 	$(PY) scripts/build_site.py
 
+check-links:	## stale-link gate: every internal markdown link in README/docs/paper must resolve
+	python3 scripts/check_corpus.py
+
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
