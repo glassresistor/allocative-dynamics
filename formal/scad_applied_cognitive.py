@@ -6,7 +6,7 @@ Tasks:
   T2  Juggling concurrent conversations (fast loop: attentional context switch)
   T3  Chess / strategic planning   (deliberative, slow end of the spread)
 
-Mission (PROMPT_scad_cognitive_test.md): does the tightness ranking and the
+Mission (archived: PROMPT_scad_cognitive_test.md, in local archive/): does the tightness ranking and the
 W1-W4 wall taxonomy survive when there is NO external body to control?
 A clean negative is as valuable as a positive. Nothing here is tuned to pass.
 
