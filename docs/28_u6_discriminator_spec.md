@@ -49,6 +49,8 @@ Pure closed-form evaluation — **no stochastic elements**, so `default_rng(42)`
 
 **Disconfirmation condition (stated in advance):** if the harness reproduces the documented ≈6× for sampling and ≈1× for computation on the *published* parameter values but any corpus-quoted constant disagrees with `formal/open_theorems.py`, the discrepancy — not the ratio — is the finding, and it goes to AUDIT_LEDGER as a claim-integrity event.
 
+**Sensitivity analysis (executed, permitted escalation path):** `u6_discriminator/u6_sensitivity.py` → `u6_sensitivity.json` + `SENSITIVITY_NOTES.md`. Key finding: the published γ₂ = 5×10¹¹ s⁻¹ sits just outside the robust support window [1.08×10¹¹, 4.41×10¹¹] s⁻¹ — at t_sample = 2 ps the verdict drops to INDETERMINATE (R ≈ 3.7). Recommendation recorded there: pin/measure t_sample before choosing γ₂, or move γ₂ to ≈4×10¹¹ for robustness across all three t_sample values. The decision rule below is unchanged and still awaits external measurement.
+
 ## 3. Ownership & boundaries
 
 - Lane A owns: this doc (completion edits only), new directory `u6_discriminator/` for harness + results.

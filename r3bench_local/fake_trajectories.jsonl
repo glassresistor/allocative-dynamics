@@ -1,0 +1,272 @@
+{"phase": "curve", "pid": "m1", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.07243628666754276}
+{"phase": "curve", "pid": "m1", "rho": 0.2, "budget": 300, "success": false, "reps": 2, "completion_tokens": 300, "ts": 0.36568891691258554}
+{"phase": "curve", "pid": "m2", "rho": 0.2, "budget": 100, "success": true, "reps": 2, "completion_tokens": 100, "ts": 0.4336456836623859}
+{"phase": "curve", "pid": "m2", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.09071301334386506}
+{"phase": "curve", "pid": "m3", "rho": 0.2, "budget": 100, "success": true, "reps": 2, "completion_tokens": 100, "ts": 0.22323896460701453}
+{"phase": "curve", "pid": "m3", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.9477089424570057}
+{"phase": "curve", "pid": "m4", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.04658268061775628}
+{"phase": "curve", "pid": "m4", "rho": 0.2, "budget": 300, "success": false, "reps": 2, "completion_tokens": 300, "ts": 0.28960928633167626}
+{"phase": "curve", "pid": "m5", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.8161263591200314}
+{"phase": "curve", "pid": "m5", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.5816001636624663}
+{"phase": "curve", "pid": "m6", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.06278897497332314}
+{"phase": "curve", "pid": "m6", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.20595871281932654}
+{"phase": "curve", "pid": "c1", "rho": 0.2, "budget": 100, "success": true, "reps": 2, "completion_tokens": 100, "ts": 0.5855618635076387}
+{"phase": "curve", "pid": "c1", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.29976699686368236}
+{"phase": "curve", "pid": "c2", "rho": 0.2, "budget": 100, "success": true, "reps": 2, "completion_tokens": 100, "ts": 0.574423710258671}
+{"phase": "curve", "pid": "c2", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.8751374955734289}
+{"phase": "curve", "pid": "c3", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.11806577825496212}
+{"phase": "curve", "pid": "c3", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.7571409295652494}
+{"phase": "curve", "pid": "c4", "rho": 0.2, "budget": 100, "success": true, "reps": 2, "completion_tokens": 100, "ts": 0.6682158565343952}
+{"phase": "curve", "pid": "c4", "rho": 0.2, "budget": 300, "success": false, "reps": 2, "completion_tokens": 300, "ts": 0.573025940277384}
+{"phase": "curve", "pid": "a1", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.5943698771050184}
+{"phase": "curve", "pid": "a1", "rho": 0.2, "budget": 300, "success": false, "reps": 2, "completion_tokens": 300, "ts": 0.45620533130141305}
+{"phase": "curve", "pid": "a2", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.6641522054746745}
+{"phase": "curve", "pid": "a2", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.7014920213044239}
+{"phase": "curve", "pid": "a3", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.28459553209414923}
+{"phase": "curve", "pid": "a3", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.6686527158841882}
+{"phase": "curve", "pid": "a4", "rho": 0.2, "budget": 100, "success": false, "reps": 2, "completion_tokens": 100, "ts": 0.11709579448173191}
+{"phase": "curve", "pid": "a4", "rho": 0.2, "budget": 300, "success": true, "reps": 2, "completion_tokens": 300, "ts": 0.7682329884725208}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.24761483369691428}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.8714219741262994}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.44918740094933096}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.8833838264415125}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 225, "success": false, "budget": 225, "ts": 0.8639844696985152}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.4152965172116986}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.884192827198217}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.15092090579110895}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.23195686681953576}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.4849627303413566}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.26274661929853793}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.41894650112532794}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.566341223706392}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.6904936571359779}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.6175927494091277}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.053992893223790195}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.7799694907060728}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.7978731211965661}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.398978832320273}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.634289565685709}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.06734761584302484}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.1623031877720974}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.05257560389026694}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.15126493227942794}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.363609922034571}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.8743323773738196}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 1, "ts": 0.14855048533089144}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.34738954605370154}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.12284223076219491}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 1, "ts": 0.9931027217047139}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.48383465641626944}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.10218761674816845}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.2647568917171801}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 2, "ts": 0.1614386105264315}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.9509855728747021}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.1466025388990907}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.027042491422168524}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.9785012427189728}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 3, "ts": 0.6961967859078019}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.36669979176117884}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.7719379084020312}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.7790548913381772}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 4, "ts": 0.22304167310318512}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 4, "ts": 0.9849260505908908}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 4, "ts": 0.8060785847856675}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 4, "ts": 0.7398730203757141}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 4, "ts": 0.5176387242435055}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 4, "ts": 0.028980150741365396}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.2794185390490298}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.6925219417001234}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 5, "ts": 0.44722767776672345}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 5, "ts": 0.9880380582028602}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 5, "ts": 0.3646358853618661}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.22684582673072795}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.20437336327622302}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 225, "success": false, "budget": 225, "ts": 0.9003083378841142}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 225, "success": false, "budget": 225, "ts": 0.4794734262615382}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 225, "success": false, "budget": 225, "ts": 0.7996437448496602}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 225, "success": true, "budget": 225, "ts": 0.6605856502048941}
+{"phase": "contest", "arm": "autonomous", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 225, "success": false, "budget": 225, "ts": 0.78230288409809}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.47803274459400025}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.7891354310202764}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.800823568896691}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.3958384950694481}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.946797006464893}
+{"phase": "contest", "arm": "uniform", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.17000365997189548}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.1511507003814898}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.8065019820321961}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.8265104785253871}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "ts": 0.6572682927360199}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.5486600439867791}
+{"phase": "contest", "arm": "static_gate", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "ts": 0.014242938156105556}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 0, "ts": 0.6496746696738306}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 0, "ts": 0.9336248050574267}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.8717429279894041}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 0, "ts": 0.2110423373281488}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.29296665267021893}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 0, "ts": 0.5864371681659617}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.41901255275454363}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.9100170563155565}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.45816098647173364}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 1, "ts": 0.9042967745420398}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.9177210843426643}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 1, "ts": 0.5318249624359338}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.01870486790542003}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.18310788727219873}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.7991704504922217}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.47349293246195634}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 2, "ts": 0.5564756249022133}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 2, "ts": 0.5183487127030368}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.7842724753654755}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.5602961335839522}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 3, "ts": 0.27691707046478153}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 3, "ts": 0.5077139917923206}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 3, "ts": 0.7599931425900166}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 3, "ts": 0.44324839357743884}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 4, "ts": 0.5055531308512217}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 4, "ts": 0.6927310025482292}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 4, "ts": 0.5332854375791709}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 4, "ts": 0.9415011275385007}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 4, "ts": 0.8765354817805934}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 4, "ts": 0.2595922941176907}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.9432670340134838}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 5, "ts": 0.13713443589685148}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.4421180882750436}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.24063875845326987}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 300, "success": true, "budget": 300, "trial_idx": 5, "ts": 0.6694721453098957}
+{"phase": "contest", "arm": "ucb", "rho": 0.2, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 300, "success": false, "budget": 300, "trial_idx": 5, "ts": 0.8970264328787668}
+{"phase": "curve", "pid": "m1", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.14297899792423718}
+{"phase": "curve", "pid": "m1", "rho": 0.8, "budget": 90, "success": false, "reps": 2, "completion_tokens": 90, "ts": 0.9675447826663839}
+{"phase": "curve", "pid": "m2", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.48726077499088016}
+{"phase": "curve", "pid": "m2", "rho": 0.8, "budget": 90, "success": false, "reps": 2, "completion_tokens": 90, "ts": 0.8324446694829476}
+{"phase": "curve", "pid": "m3", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.33911614433881987}
+{"phase": "curve", "pid": "m3", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.31852556833769397}
+{"phase": "curve", "pid": "m4", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.44045810180270206}
+{"phase": "curve", "pid": "m4", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.33149788914199063}
+{"phase": "curve", "pid": "m5", "rho": 0.8, "budget": 30, "success": true, "reps": 2, "completion_tokens": 30, "ts": 0.9850832441340993}
+{"phase": "curve", "pid": "m5", "rho": 0.8, "budget": 90, "success": false, "reps": 2, "completion_tokens": 90, "ts": 0.9716959586470741}
+{"phase": "curve", "pid": "m6", "rho": 0.8, "budget": 30, "success": true, "reps": 2, "completion_tokens": 30, "ts": 0.7789974300678922}
+{"phase": "curve", "pid": "m6", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.1295555593056773}
+{"phase": "curve", "pid": "c1", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.2586090147938417}
+{"phase": "curve", "pid": "c1", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.9191715085117713}
+{"phase": "curve", "pid": "c2", "rho": 0.8, "budget": 30, "success": true, "reps": 2, "completion_tokens": 30, "ts": 0.05752651244094631}
+{"phase": "curve", "pid": "c2", "rho": 0.8, "budget": 90, "success": false, "reps": 2, "completion_tokens": 90, "ts": 0.42531704079572263}
+{"phase": "curve", "pid": "c3", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.8016285915713898}
+{"phase": "curve", "pid": "c3", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.8562286363721489}
+{"phase": "curve", "pid": "c4", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.3391517772846362}
+{"phase": "curve", "pid": "c4", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.9266692840712272}
+{"phase": "curve", "pid": "a1", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.23843616946135393}
+{"phase": "curve", "pid": "a1", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.16144909159761134}
+{"phase": "curve", "pid": "a2", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.30500539787922676}
+{"phase": "curve", "pid": "a2", "rho": 0.8, "budget": 90, "success": false, "reps": 2, "completion_tokens": 90, "ts": 0.2899608347243582}
+{"phase": "curve", "pid": "a3", "rho": 0.8, "budget": 30, "success": false, "reps": 2, "completion_tokens": 30, "ts": 0.018163107294581704}
+{"phase": "curve", "pid": "a3", "rho": 0.8, "budget": 90, "success": true, "reps": 2, "completion_tokens": 90, "ts": 0.015346117455019681}
+{"phase": "curve", "pid": "a4", "rho": 0.8, "budget": 30, "success": true, "reps": 2, "completion_tokens": 30, "ts": 0.47476063851773376}
+{"phase": "curve", "pid": "a4", "rho": 0.8, "budget": 90, "success": false, "reps": 2, "completion_tokens": 90, "ts": 0.10628134502709141}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.4321775857844161}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.8346139333302227}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.5066859521551657}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.9824405404147971}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.8322865432644495}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.6359769488850147}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.34755218015523204}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.12981858115088285}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.7408891981829275}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.16324652027637576}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.8412689818507565}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.6705432979086785}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.24221293399248656}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.45945294339472076}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.44582460823374026}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.9617865333626133}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.5470733741189084}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.9656667700587851}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 0, "ts": 0.35658391701398706}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 0, "ts": 0.3816266066125822}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 0, "ts": 0.5027640063763996}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 0, "ts": 0.5047356395143127}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 0, "ts": 0.2641686858016571}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 0, "ts": 0.3995111702889258}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 1, "ts": 0.022494146970257534}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 1, "ts": 0.2328095665908061}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 1, "ts": 0.5291895482931099}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 1, "ts": 0.6575436733126727}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 1, "ts": 0.87909069356739}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 1, "ts": 0.3261347541263495}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.149463149042253}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.6432194497045294}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 2, "ts": 0.8352895432338937}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.6273321243319265}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.812218915712394}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 2, "ts": 0.5237572845285173}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.8349375934370263}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.8264091215019802}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.8928297364055078}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.6933261352992788}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 3, "ts": 0.031160526289508494}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 3, "ts": 0.3607074764334862}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 4, "ts": 0.835821199799971}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.6277671085211685}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.6806641760808205}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.0033143271278479602}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.7482653702237058}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.5351998142297709}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.06605035622215194}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.2521935314626901}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 5, "ts": 0.26555822219539893}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.20521752708208651}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.9757350941027705}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.382560477232485}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.6836965627023515}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.6169740157782497}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.07747181951780069}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.25394028165589533}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.30441713795923253}
+{"phase": "contest", "arm": "autonomous", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.012469213324939443}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.268772765789248}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.692185172570448}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.290856478429369}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.46466285337431434}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.11850286270156796}
+{"phase": "contest", "arm": "uniform", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.19925002985950302}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.9362543409537164}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.45897082296359715}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "ts": 0.9681082516506996}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.26865724017358084}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.9455872768948678}
+{"phase": "contest", "arm": "static_gate", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "ts": 0.581472367721074}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 0, "ts": 0.5240657125548196}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 0, "ts": 0.13260507288102608}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 0, "ts": 0.5087443536487809}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 0, "ts": 0.7033370387940744}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 0, "ts": 0.8977056956003996}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 0, "ts": 0.024834403090665202}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 1, "ts": 0.49169610948553766}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 1, "ts": 0.3019510412751344}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 1, "ts": 0.34396014642794537}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 1, "ts": 0.8402310336479869}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 1, "ts": 0.7507340411713169}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 1, "ts": 0.12004134759218255}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.7130235657969237}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.2898329589755253}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.39289938204110453}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.5891766553849033}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 2, "ts": 0.428052751389566}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 2, "ts": 0.0482680967497654}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 3, "ts": 0.8346759949771924}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 3, "ts": 0.9355898883112846}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 3, "ts": 0.2657280149775798}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.18984904716300688}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.9561652647536071}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 3, "ts": 0.8119622674707723}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.9134238874593851}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.5492281481879637}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.049476034443567296}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.45086042296077355}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 4, "ts": 0.6444907104185137}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 4, "ts": 0.04897690498758278}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m1", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.12731132038505966}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m2", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.3436628526579293}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m3", "prompt_tokens": 100, "completion_tokens": 90, "success": true, "budget": 90, "trial_idx": 5, "ts": 0.7390325049962496}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m4", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.26016905461407647}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m5", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.300836291038856}
+{"phase": "contest", "arm": "ucb", "rho": 0.8, "domain": "math", "pid": "m6", "prompt_tokens": 100, "completion_tokens": 90, "success": false, "budget": 90, "trial_idx": 5, "ts": 0.39436777770327414}

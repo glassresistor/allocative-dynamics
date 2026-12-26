@@ -1,0 +1,40 @@
+{
+ "source": "fake_trajectories.jsonl",
+ "meta": null,
+ "mode": null,
+ "definitions": {
+  "gap_total": "oracle - autonomous",
+  "alloc_share": "clip((uniform-aut)/gap,0,1)",
+  "context_proxy": "1 - alloc_share (residual attribution; see RUNBOOK \u00a75)",
+  "inversion": "mean single-problem q at own budget - autonomous"
+ },
+ "rows": [
+  {
+   "rho": 0.2,
+   "autonomous": 3.5,
+   "uniform": 3.5,
+   "static_gate": 3.0,
+   "ucb": 4.083333333333333,
+   "oracle": 6.0,
+   "alloc_share": 0.0,
+   "context_proxy": 1.0,
+   "inversion": -3.0833333333333335,
+   "closed_loop_gain": 1.083333333333333,
+   "recovery_frac": 0.23333333333333323
+  },
+  {
+   "rho": 0.8,
+   "autonomous": 1.0,
+   "uniform": 2.5,
+   "static_gate": 4.5,
+   "ucb": 2.0,
+   "oracle": 3.5,
+   "alloc_share": 0.6,
+   "context_proxy": 0.4,
+   "inversion": -0.5833333333333333,
+   "closed_loop_gain": -2.5,
+   "recovery_frac": 0.4
+  }
+ ],
+ "scope": "Local open-weight reproduction of published structure; absolute scores not comparable to arXiv:2608.16033v2."
+}
