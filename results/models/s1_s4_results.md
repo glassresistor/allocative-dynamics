@@ -1,7 +1,7 @@
 # S1-S4 Simulation Results — variable-k / variable-κ walls
 
 Params: λ=0.0, α₀=5.0, ε_floor=0.1. Deterministic (seed 42).
-Reproduce: `python3 formal/s1_s4_hierarchy_sim.py`. Figure: `s1_s4_hierarchy_sim.png`.
+Reproduce: `python3 formal/s1_s4_hierarchy_sim.py`. Figure: `results/models/s1_s4_hierarchy_sim.png`.
 
 ## S1 — critical depth (real tracking dynamics)
 | m | n_crit closed-form | n_diverge measured (>10× baseline) | agree within width? |
