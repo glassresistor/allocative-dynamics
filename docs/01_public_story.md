@@ -106,4 +106,16 @@ A single cell or a plant has no such bottleneck. Its memories live on separate r
 
 ---
 
+## The twist life adds: bodies rotate, cells remember
+
+So far the story is one organism with one continuous body. But look at what complex life actually does.
+
+A butterfly learns which host plant its mother's kind prefers. It eats leaves for weeks. Then **the body that learned liquefies into soup inside a sealed case** — and something with wings emerges and behaves as if it remembers. The caterpillar's motor memories die (the executing plant is digested). Its odor associations survive — but not because traces are immortal: a labile trace decaying over two weeks of pupa retains essentially nothing. Retention requires either decay matched to the storage window, or something more interesting that moth experiments confirmed: **substrate continuity plus circuit availability**. The memory survives only where consolidation ran onto tissue that does not dissolve — structures whose adult circuits exist by training time ([docs/26](26_scad_applied_butterfly_memory.md), [docs/27](27_scad_voltinism_and_cross_taxa.md)).
+
+Zoom out across the tree of life and the pattern repeats: migratory birds inherit routes no single bird lives long enough to learn; overwintering insects must carry host-fidelity through winter or oviposition-site memory is impossible. Complex organisms routinely **outlive the bodies that learned**, and evolution solved this repeatedly by making memory a property of cellular substrate — traces, tags, epigenetic marks, germline-borne structure — rather than of any one body's runtime state.
+
+This is why cells matter more than brains in this story. The loop was already cell-based before bodies were: if the integrate–sample–evaluate cycle runs on a cell's own scaffold with its own decaying eligibility tags, then learning was never confined to "the brain." Life cycles are evolution's standing experiment in what happens when you **rotate bodies around cell-borne memory** — and the loop keeps running even after every organ it once ran on is gone. That suggests a design direction current AI has no vocabulary for: treat learning as something that rotates through bodies rather than accumulating in one, with consolidation explicitly targeting substrate that persists ([docs/43](43_life_cycle_narrative.md) develops this framing and labels its honest caveats).
+
+---
+
 *Want more? → [02_executive_pitch.md](02_executive_pitch.md) (strategy view) · [03_academic_theory.md](03_academic_theory.md) (full theory + results) · [41_misc_complaints.md — Part A](41_misc_complaints.md) (what was already known vs. what's new; former docs/11).*

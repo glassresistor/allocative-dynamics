@@ -123,3 +123,11 @@ The literature measures τ_intrinsic per area but **does not measure τ_env per 
 - Contacting researchers who have both types of data to check whether m_i ≈ 1 holds implicitly in their existing analyses
 
 The outreach emails above are designed to elicit exactly this information without requiring new experiments. Even negative responses ("our system doesn't show that pattern") narrow the search space and prevent wasted development effort on infrastructure for a premise that may not hold biologically.
+
+---
+
+## Appendix: The one-paragraph version (optional attachment)
+
+*A condensed statement of what this work is about, suitable as background when contacting researchers outside the immediate P3 question. Full narrative: [docs/43_life_cycle_narrative.md](docs/43_life_cycle_narrative.md).*
+
+SCAD's premise is that a cell already runs a complete goal-seeking loop — integrate signals across its scaffold, sample one candidate response from noise, evaluate it retrospectively against what actually happened on a body it cannot fully control, and update locally along the path just used. Two consequences make the theory more than neuroscience. First, **self-models bootstrap from the bottom**: that self-referential scoring converges to a stable fixed point (a persistent "this is me acting"), so nesting composes units that already have selves rather than creating intelligence at brain scale — and the Asgard archaea record shows cellular completeness accumulated ~2 billion years before any larger body existed. Second, **complex life cycles are standing experiments in rotating bodies**: butterflies retain odor memory through pupal histolysis only where consolidation lands on non-dissolving substrate with available adult circuits; migration, diapause, and inheritance all require memory to outlive the body that learned. If learning is cell-borne from the start, the interesting unit of intelligence may never have been the individual — it was always the cell: small enough to rotate through bodies, complete enough to keep trying after each one fails.

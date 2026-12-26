@@ -8,6 +8,20 @@
 
 ---
 
+## The long view — bodies rotate, cells remember
+
+*(The whole story in one arc. Full version with honest status lines and citations: [docs/43](docs/43_life_cycle_narrative.md).)*
+
+**Before there was anyone to have a model.** Life began not with more machinery but with a conjunction: noise-driven candidate generation (Sample) plus retrospective scoring against an environment that persists regardless of any single candidate (Eval). Without both, the loop budget $\alpha$ isn't small — it's undefined; there is no loop to budget. And the first allocator was already a self: a cell had to score its own actions against outcomes *it* could not fully determine, which means representing something like "this is me acting on this body." Theorem I says that self-referential scoring converges to a stable fixed point — so persistence of self is older than neurons. It was done at cellular scale by one complete unit (P1), and the Asgard archaea record confirms the order: cellular complexity accumulated ~2 billion years before any larger body existed, and nesting never created intelligence — it composed units that already had it.
+
+**Experientially, from inside one organism's day.** You act; your body does something slightly different (the gap $G>0$, floored by logic because you are part of what you control). You don't predict whether it worked — you look back and score yourself against it. The update lands only on the route you actually took, gated by a decaying eligibility trace. Three things follow as structure, not philosophy: **the self is the fixed point** (a nonempty basin — you fail and still keep trying); **drive lives in the unclosable gap** between intention and execution; and **the world model is inherited from timescales** — practice doesn't add speed, it lowers $\kappa$, so skill is conditioning inside a budget. Self- and world-models bootstrap together from the bottom: score yourself against an unmodelable body → stable self; nest at slower timescales → richer worlds.
+
+**Then life adds its twist.** Bodies die, dissolve, and rotate — and memory still has somewhere to go. A butterfly's caterpillar liquefies into soup inside a sealed case; wings emerge behaving as if they remember. Motor memories die (the executing plant is digested); odor associations survive — not because traces are immortal, but through **substrate continuity plus circuit availability**: consolidation onto tissue that does not dissolve, whose adult circuits exist by training time ([docs/26](docs/26_scad_applied_butterfly_memory.md), [docs/27](docs/27_scad_voltinism_and_cross_taxa.md)). Across the tree of life — migration, diapause, inheritance — complex organisms routinely outlive the bodies that learned, and evolution repeatedly made memory a property of cellular substrate rather than any one body's runtime state. The loop was already cell-based before bodies were: **life cycles are standing experiments in rotating bodies around cell-borne memory**, which motivates treating learning as something that rotates through bodies rather than accumulating in one (design hypothesis, honestly labeled — [docs/43 §5](docs/43_life_cycle_narrative.md)).
+
+**Why it matters.** The alternative story — intelligence switching on at brain scale with enough parameters — is historically backwards and architecturally condemned by its own failures. Cells were complete allocators two billion years before nesting; self-models are fixed points of retrospective scoring against unmodelable bodies; drive is the pressure of an unclosable gap; skill is conditioning inside a budget; and memory outlives every body that learned. The interesting unit of learning may never have been the individual at all — it was always the cell: small enough to rotate through bodies, complete enough to keep trying after each one fails.
+
+---
+
 ## The theory in five minutes
 
 *(No math required. This is the whole argument in plain language; every claim below links to where it is proven or tested.)*
@@ -175,6 +189,7 @@ The corpus is numbered historically (gaps were never reused); read it in this or
 | **This page** | The theory in five minutes (§ above), the scoreboard, and the index |
 | [`docs/01_public_story.md`](docs/01_public_story.md) | Why cells keep trying — the story, no math required (~6 min read) |
 | [`docs/32_honest_summary.md`](docs/32_honest_summary.md) | The honest one-pager: goals, declared priors and hopes, two entry framings — curious and skeptic |
+| [`docs/43_life_cycle_narrative.md`](docs/43_life_cycle_narrative.md) | **The long view as a narrative**: how self- and world-models bootstrap from the cell up, and why complex life cycles point toward memory that rotates through bodies (additive; rotating-bodies framing labeled a design hypothesis) |
 | [`docs/41_misc_complaints.md`](docs/41_misc_complaints.md) | **Defensive material in one place** (Parts A–D): prior work & refutations · vs. reservoir computing · vs. QMC product states · JEPA/PRH alignment protocol |
 | [`docs/42_notation_and_status.md`](docs/42_notation_and_status.md) | Canonical symbol table, identifier-family pointers, status glyphs, retired formulations |
 
