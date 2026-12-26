@@ -178,3 +178,9 @@ external_verdicts:
     verdict: "SUPPORTED"
     detail: "All post-protocell stages have α ≫ 1 (~560–2900); pre-cellular ensembles lack Sample/Eval entirely rather than having low α. The Darwinian transition = loop closure, not α crossing."
     source: "docs/37_external_evidence_log.md"
+  - entry: 6
+    dataset_target: "Galactose-only single-cell distribution → critical-bimodality probe (docs/35 §2.3 proposal 2)"
+    claim: "Allocation switching near α→1 leaves a single-cell bimodality signature that population averages erase (docs/35 §2.3 proposal 2, strong form)"
+    verdict: "NOT OBSERVED in this condition"
+    detail: "ΔBIC(1 vs 2 comps) = −14.2 favoring unimodal; KDE finds no persistent second mode across the frozen bandwidth grid; both methods agree"
+    source: "docs/37_external_evidence_log.md"
