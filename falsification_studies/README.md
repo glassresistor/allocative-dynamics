@@ -64,3 +64,26 @@ after the setpoint is reached, normalized by puppet-condition baseline.
 stiffness/noise parameters, N1's generation mechanism is **not supported in clean substrate** —
 drive-like persistence was an artifact of the noisy physics-dominated early setup. Stated up front so
 a null result counts as information.
+
+---
+
+## Study 6 — `study6_sleep_overlap.py`: "Does sleep need scale with pathway overlap?" (N6b at model scale)
+
+**Claim under test (docs/12 §4, N6b):** the need for offline consolidation is an artifact of
+global/shared-weight interference and scales with route overlap; corollaries 1–4 were designated
+but never instantiated. This study instantiates them on a lattice: K=6 tent tasks, overlap grid via
+path width vs spacing, globalness g ∈ {0, 0.5, 1}, awake stream then offline replay until recovery.
+Sleep need S = substeps to mean expression ≥ 0.8 (cap-censored).
+
+**Pre-registered verdict rules:** frozen in the script docstring before any run, with tie/censor
+guards added after two instrument defects were diagnosed and logged (re-seeding during replay;
+one-directional trace advection invading neighbor regions). No threshold was ever changed.
+
+**Result (executed):** local gating recovers 12/12 seeds at every overlap level in a median ≤40
+substeps that does NOT grow with overlap; shared-substrate rules (g≥0.5) never recover within cap —
+sleep need effectively unbounded under maximal sharing. Awake-only interference scales with sharing
+(0.48–0.52 vs 0.17–0.29 mean expression). Frozen paired verdicts: INCONCLUSIVE-CENSORED (both sides
+must be measurable); secondary censoring-aware readout is direction-consistent with N6b but labeled
+post-hoc. Caveat recorded in REPORT.md: g=1 is maximal-overwrite semantics, not EWC-style importance
+weighting — Study 1's finding that diagonal-Fisher dominates traces under real interference stands.
+Verdicts and full tables: `results/falsification/study6_sleep_overlap/REPORT.md`.

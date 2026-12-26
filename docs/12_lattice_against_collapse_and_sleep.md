@@ -95,6 +95,8 @@ Corollaries, each a measurement:
 
 The honest boundary: N6a is a structural consequence of the gating rule and is demonstrated (100% vs 30%) in the digital twin; it is not yet shown in a *biological* substrate. N6b is an explanatory hypothesis that reframes established sleep facts; corollaries 1–4 are the designated tests. Neither claims consciousness or “rest”; both are about **interference and its scheduling**.
 
+> **Model-scale instantiation (executed, Study 6):** `falsification_studies/study6_sleep_overlap.py` instantiates corollaries 1–4 on a lattice with frozen pre-registered verdicts. Result: local gating recovers in finite, overlap-insensitive time while shared-substrate rules never recover within cap — direction-consistent with N6b's "nothing to serialize," formally inconclusive-censored under the paired rules; awake-only interference scales with substrate sharing (0.48–0.52 vs 0.17–0.29 mean expression). Full verdicts, iteration log, and caveats: `results/falsification/study6_sleep_overlap/REPORT.md`. The corollaries remain *biological* predictions; this is model-class evidence only.
+
 ---
 
 ## 6. The runnable demonstration
