@@ -168,3 +168,20 @@ Two instrument bugs diagnosed and fixed before any verdict was read — logged i
 both methods agree. Honest scope: one condition/snapshot cannot test α-dependence — this weakens the
 strong form of proposal 2 without refuting it. Recorded as ledger Entry 6 in docs/37.
 Verdict + numbers: `results/falsification/study10_galactose_bimodality/REPORT.md`.
+
+---
+
+## Study 8b — `study8b_nsn_recalibrated.py`: NSN vs flat, recalibrated (Study 8 prerequisite)
+
+**Why it exists:** Study 8 falsified docs/21 Prediction 1 but both arms sat near baseline with an
+off-by-one in retrospective scoring; its own REPORT flagged a recalibrated re-run as prerequisite.
+This is that re-run: differentiated children, clean one-step-delayed scoring, and a **validity gate**
+frozen before execution (both arms must beat baseline×0.8 or no architectural verdict issues).
+
+**Result (executed): INVALID-INSTRUMENTATION — the gate fired as designed.** Best NSN err 0.699,
+best flat err 0.550, threshold 0.509. Two independent instantiations of Prediction 1 now both fail
+to lift either arm above baseline on this task class: depth-vs-nesting is vacuous when nothing
+tracks. Recorded conclusion: docs/21 Prediction 1 needs a testbed where nesting has measurable
+content (per-level timescale budgets / multi-rate environments), not generic tracking — and further
+tuning of this design would be fishing past the gate, so it stops here.
+Verdict + numbers: `results/falsification/study8b_nsn_recalibrated/REPORT.md`.

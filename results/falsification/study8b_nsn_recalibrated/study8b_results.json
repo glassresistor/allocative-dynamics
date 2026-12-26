@@ -1,0 +1,48 @@
+{
+  "baseline": 0.6357817937546122,
+  "flat": {
+    "1": {
+      "err_mean": 0.552654472566429,
+      "err_std": 0.02434149190309422
+    },
+    "2": {
+      "err_mean": 0.5503191641124815,
+      "err_std": 0.011235890788371686
+    },
+    "4": {
+      "err_mean": 0.565992856721926,
+      "err_std": 0.044633604147397594
+    },
+    "8": {
+      "err_mean": 0.6277867802586293,
+      "err_std": 0.018224003280414184
+    }
+  },
+  "nsn": {
+    "1": {
+      "err_mean": 0.7271790340679267,
+      "err_std": 0.05782219372488822
+    },
+    "2": {
+      "err_mean": 0.7152761426005175,
+      "err_std": 0.10179715912748413
+    },
+    "4": {
+      "err_mean": 0.6987754219797964,
+      "err_std": 0.051136541773966
+    }
+  },
+  "ablations": {
+    "no_traces": 0.6987754219797964,
+    "predictive": 0.6987754219797964,
+    "no_aggregation": 0.6603812782392183,
+    "identical_children": 0.6922178547571569
+  },
+  "status": "INVALID-INSTRUMENTATION",
+  "detail": {
+    "baseline": 0.6357817937546122,
+    "best_nsn": 0.6987754219797964,
+    "best_flat": 0.5503191641124815,
+    "note": "an arm failed to beat baseline*0.8; architectural verdict withheld per frozen gate"
+  }
+}
