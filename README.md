@@ -40,6 +40,40 @@
 
 ---
 
+## The math in one block
+
+Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Notation is canonicalized in [docs/42](docs/42_notation_and_status.md).
+
+**1 · The loop.** A unit runs one composite operator on a substrate of length $L$ at transport speed $v$:
+
+$$\mathcal{U} = \text{Eval}\circ\text{Sample}_\eta\circ\text{Integrate}, \qquad \tau_{\text{loop}} = 2L/v + t_s, \qquad \alpha = \frac{\tau_{\text{env}}}{\tau_{\text{loop}}}$$
+
+One candidate response is sampled from noise ($t_s$ its duration) and scored *retrospectively* against what actually happened on a body whose dynamics the controller cannot fully determine. The loop only runs when $\alpha > 1$ — at least one full cycle before the world changes meaningfully; that threshold has one external data point in its favor (ledger Entry 1) but remains empirical. *Status: structural definition; timing verified in simulation; biological substrate hypothesized ([docs/08](docs/08_microtubules_maps_retrospective.md), [docs/20](docs/20_scad_theory.md)).*
+
+**2 · The trace.** Recently-used pathways carry a decaying, forward-propagating tag:
+
+$$M_i \leftarrow \beta M_{i-1} - \kappa M_i, \qquad 0 < \beta,\,\kappa < 1$$
+
+This is the memory that gates learning: updates fire where the trace fired and nowhere else. *Status: verified numerically — traveling wave, locality, mass decay ([docs/09](docs/09_trace_propagation.md)); mechanism-level only; in-vivo implementation unproven.*
+
+**3 · The score.** When the environment has independent dynamics that cannot be fully modeled, scoring against outcomes carries strictly more information than scoring against predictions:
+
+$$\Delta I = \tfrac{1}{2}\ln\!\left(1 + \rho^2\,\text{SNR}\right) > 0$$
+
+*Status: mathematically clean. Honest label: standard Gaussian-channel mutual information applied as a design principle — not a novel theorem ([docs/41](docs/41_misc_complaints.md), Part D).*
+
+**4 · The nesting identity.** Nest the same unit $n$ deep; if each level's environment changes on timescales scaled by exactly the factor that scales its loop time ($m_i = \tau_{\text{env},i}/\tau_{\text{loop},i} \approx 1$, postulate P3), then:
+
+$$\tau_n = k^n\,\tau_0, \quad \tau_{\text{env},n} = k^n\,\tau_{\text{env},0} \;\Longrightarrow\; \alpha_n = \frac{k^n\,\tau_{\text{env},0}}{k^n\,\tau_0} = \alpha_0$$
+
+The $k^n$ cancels: every level tracks with identical fidelity, and a single unit is already the full theory. *Status: proven algebra given P3 (Lean 4); **P3 itself is an open empirical premise** — measuring $m_i$ across adjacent levels is the designated test ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)).*
+
+**What follows from the four.** Drive becomes locatable where the body's dynamics outrun the controller (the irreducible gap); interference between memories is bounded by tag overlap; consolidation cost scales with shared-weight structure; and flat depth fails because there is nothing for $k^n$ to cancel — "deeper" in a stack of point units is not nesting. The corollaries are catalogued under Meaning (§5); the derivations live in [docs/07](docs/07_scaling_and_nn_failure.md).
+
+**Where a skeptic should push first.** Two effective constants ($\beta, \kappa$) and one premise (P3) carry most of the weight. Neither constant has been measured independently of simulation, and P3 is untested in biology. Those are designated measurements — not rhetorical defenses.
+
+---
+
 ## How to read this corpus
 
 | You are… | Read in this order |
