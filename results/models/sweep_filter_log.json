@@ -1,0 +1,826 @@
+{
+ "BIOMD0000000003": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000004": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000005": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000006": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000009": {
+  "n_settable": 7,
+  "kept": true
+ },
+ "BIOMD0000000010": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000011": {
+  "n_settable": 7,
+  "kept": true
+ },
+ "BIOMD0000000012": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000014": {
+  "n_settable": 8,
+  "kept": true
+ },
+ "BIOMD0000000016": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000021": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000022": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000024": {
+  "error": "Unable to support delay differential equations.  The function 'delay(M, paramete",
+  "kept": false
+ },
+ "BIOMD0000000025": {
+  "error": "Unable to support delay differential equations.  The function 'delay(dClk, tau1)",
+  "kept": false
+ },
+ "BIOMD0000000026": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000027": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000028": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000029": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000030": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000031": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000032": {
+  "n_settable": 11,
+  "kept": true
+ },
+ "BIOMD0000000034": {
+  "error": "Unable to support delay differential equations.  The function 'delay(parameter_0",
+  "kept": false
+ },
+ "BIOMD0000000035": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000036": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000037": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000039": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000043": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000044": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000045": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000046": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000055": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000067": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000093": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "BIOMD0000000094": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "BIOMD0000000102": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000103": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000122": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000145": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000151": {
+  "n_settable": 14,
+  "kept": true
+ },
+ "BIOMD0000000154": {
+  "error": "Unable to support delay differential equations.  The function 'delay(x, tau)' is",
+  "kept": false
+ },
+ "BIOMD0000000155": {
+  "error": "Unable to support delay differential equations.  The function 'delay(x, tau)' is",
+  "kept": false
+ },
+ "BIOMD0000000156": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000157": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000158": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000159": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000165": {
+  "n_settable": 13,
+  "kept": true
+ },
+ "BIOMD0000000170": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000173": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000174": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000182": {
+  "n_settable": 18,
+  "kept": true
+ },
+ "BIOMD0000000201": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "BIOMD0000000202": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000207": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000214": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000234": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000238": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000246": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "BIOMD0000000250": {
+  "n_settable": 10,
+  "kept": true
+ },
+ "BIOMD0000000251": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000262": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000263": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000264": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "BIOMD0000000270": {
+  "n_settable": 10,
+  "kept": true
+ },
+ "BIOMD0000000275": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000286": {
+  "n_settable": 11,
+  "kept": true
+ },
+ "BIOMD0000000296": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000298": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000313": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000314": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000319": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000322": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000325": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000329": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000330": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000372": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000394": {
+  "n_settable": 14,
+  "kept": true
+ },
+ "BIOMD0000000395": {
+  "n_settable": 12,
+  "kept": true
+ },
+ "BIOMD0000000396": {
+  "n_settable": 20,
+  "kept": true
+ },
+ "BIOMD0000000397": {
+  "n_settable": 21,
+  "kept": true
+ },
+ "BIOMD0000000398": {
+  "n_settable": 16,
+  "kept": true
+ },
+ "BIOMD0000000400": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000412": {
+  "n_settable": 23,
+  "kept": true
+ },
+ "BIOMD0000000435": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000438": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "BIOMD0000000476": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000477": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000483": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000507": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000543": {
+  "n_settable": 18,
+  "kept": true
+ },
+ "BIOMD0000000544": {
+  "n_settable": 18,
+  "kept": true
+ },
+ "BIOMD0000000577": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000580": {
+  "n_settable": 12,
+  "kept": true
+ },
+ "BIOMD0000000581": {
+  "n_settable": 10,
+  "kept": true
+ },
+ "BIOMD0000000586": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000587": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000597": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000598": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000632": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000643": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000644": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000648": {
+  "n_settable": 19,
+  "kept": true
+ },
+ "BIOMD0000000653": {
+  "n_settable": 19,
+  "kept": true
+ },
+ "BIOMD0000000656": {
+  "n_settable": 20,
+  "kept": true
+ },
+ "BIOMD0000000658": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000659": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000667": {
+  "n_settable": 8,
+  "kept": true
+ },
+ "BIOMD0000000678": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000691": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000697": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000704": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000822": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000923": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000933": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000936": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000937": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000940": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000943": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000952": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "BIOMD0000000968": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "BIOMD0000000973": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000000975": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000001006": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000001007": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000001009": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000001010": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "BIOMD0000001065": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL0406270966": {
+  "error": "Global parameter 'time_Environment' is missing a value.  While roadrunner gives ",
+  "kept": false
+ },
+ "MODEL0478740924": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL0848116681": {
+  "error": "Global parameter 'time_Environment' is missing a value.  While roadrunner gives ",
+  "kept": false
+ },
+ "MODEL0912180000": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL0975191032": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1001150000": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1004010000": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1004010001": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1004010002": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1006230035": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1006230117": {
+  "error": "recursive assignment rule or function detected, the symbol 'R_caveolar_beta_1_ad",
+  "kept": false
+ },
+ "MODEL1012090005": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1012090006": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1101170000": {
+  "n_settable": 33,
+  "kept": true
+ },
+ "MODEL1107050000": {
+  "n_settable": 99,
+  "kept": true
+ },
+ "MODEL1308080003": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "MODEL1502270000": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1504080004": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1504170000": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1504170001": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1504170002": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1504170003": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1505050000": {
+  "error": "Fatal SBML error, errors in sbml document: line 12: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL1505130001": {
+  "error": "Fatal SBML error, errors in sbml document: line 7: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL1506070001": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "MODEL1506260002": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1507180008": {
+  "n_settable": 56,
+  "kept": true
+ },
+ "MODEL1507180028": {
+  "n_settable": 351,
+  "kept": true
+ },
+ "MODEL1507180036": {
+  "n_settable": 48,
+  "kept": true
+ },
+ "MODEL1507180066": {
+  "n_settable": 5,
+  "kept": true
+ },
+ "MODEL1510010000": {
+  "n_settable": 48,
+  "kept": true
+ },
+ "MODEL1510190002": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1510190003": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1510190004": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1601250000": {
+  "n_settable": 106,
+  "kept": true
+ },
+ "MODEL1610060000": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1610060001": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL1611030000": {
+  "n_settable": 1,
+  "kept": false
+ },
+ "MODEL1612020000": {
+  "n_settable": 109,
+  "kept": true
+ },
+ "MODEL1804240001": {
+  "n_settable": 2,
+  "kept": false
+ },
+ "MODEL1809230001": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "MODEL1812210002": {
+  "n_settable": 4,
+  "kept": true
+ },
+ "MODEL1904020001": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1906070001": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL1910290003": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "MODEL2001290001": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2003060002": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2003160001": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2003170002": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2004140002": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2004300002": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2005150001": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2006170001": {
+  "error": "Fatal SBML error, errors in sbml document: line 9: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2006170002": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2009110001": {
+  "error": "Fatal SBML error, errors in sbml document: line 7: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2009210001": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2009210002": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2009210003": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2011260001": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2012070002": {
+  "error": "Fatal SBML error, errors in sbml document: line 9: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2109300001": {
+  "error": "Fatal SBML error, errors in sbml document: line 9: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2110270001": {
+  "error": "Fatal SBML error, errors in sbml document: line 14: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL2207210001": {
+  "error": "Fatal SBML error, errors in sbml document: line 7: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2207210002": {
+  "error": "Fatal SBML error, errors in sbml document: line 7: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2207210003": {
+  "error": "Fatal SBML error, errors in sbml document: line 7: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2210070001": {
+  "n_settable": 10,
+  "kept": true
+ },
+ "MODEL2212200001": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2212200002": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2301180001": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2307110001": {
+  "n_settable": 0,
+  "kept": false
+ },
+ "MODEL2307130001": {
+  "n_settable": 6,
+  "kept": true
+ },
+ "MODEL2503030004": {
+  "error": "Fatal SBML error, errors in sbml document: line 8: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2504040001": {
+  "error": "Fatal SBML error, errors in sbml document: line 7: (10103 [Error]) An SBML XML d",
+  "kept": false
+ },
+ "MODEL2509100001": {
+  "error": "Fatal SBML error, errors in sbml document: line 10: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL2605070001": {
+  "error": "This SBML model contains information from the 'qual' package (for qualitative or",
+  "kept": false
+ },
+ "MODEL8262229752": {
+  "n_settable": 3,
+  "kept": false
+ },
+ "MODEL9079740062": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL9080388197": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL9086207764": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ },
+ "MODEL9086518048": {
+  "error": "Fatal SBML error, errors in sbml document: line 17: (10103 [Error]) An SBML XML ",
+  "kept": false
+ }
+}

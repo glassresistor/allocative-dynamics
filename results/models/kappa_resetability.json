@@ -1,0 +1,35 @@
+{
+ "verdict_T_A": "INCONCLUSIVE-SAMPLE",
+ "n_models": 4,
+ "note": "frozen rule: n<8 models with formed memories + finite kappa -> no verdict",
+ "rows": [
+  {
+   "id": "BIOMD0000000011",
+   "kappa_eff": 14.833099192125134,
+   "reset_fraction": 1.0,
+   "n_edges": 30,
+   "n_nodes": 7
+  },
+  {
+   "id": "BIOMD0000000014",
+   "kappa_eff": 3.423386018927201,
+   "reset_fraction": 0.36363636363636365,
+   "n_edges": 300,
+   "n_nodes": 8
+  },
+  {
+   "id": "MODEL1809230001",
+   "kappa_eff": 2.4749593763912725,
+   "reset_fraction": 1.0,
+   "n_edges": 95,
+   "n_nodes": 6
+  },
+  {
+   "id": "MODEL2307130001",
+   "kappa_eff": 440498048.1784706,
+   "reset_fraction": 1.0,
+   "n_edges": 18,
+   "n_nodes": 6
+  }
+ ]
+}

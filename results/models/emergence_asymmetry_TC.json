@@ -1,0 +1,50 @@
+{
+ "n_usable": 2,
+ "n_resets": 1,
+ "C1_frac_E1rising_W0toW2": 1.0,
+ "C2_frac_persistence": 1.0,
+ "verdict_T_C": "INCONCLUSIVE-INSTRUMENTED",
+ "records": [
+  {
+   "id": "BIOMD0000000011",
+   "usable": true,
+   "triplet": [
+    "MAPKpp",
+    "MEKpRAFp",
+    "MAPKMEKpp"
+   ],
+   "reset_ok": false,
+   "E1_W0": 3.465119877782429,
+   "E1_W2": 3.5658658185509893,
+   "E1_W3": null,
+   "S_W0_base": 0.1997261232452825
+  },
+  {
+   "id": "BIOMD0000000014",
+   "usable": false
+  },
+  {
+   "id": "BIOMD0000000246",
+   "usable": false,
+   "error": "'NoneType' object is not subscriptable"
+  },
+  {
+   "id": "MODEL1809230001",
+   "usable": true,
+   "triplet": [
+    "IKK_P__IkBa_NFkB_P",
+    "IkBe_NFkB_nuc",
+    "TAK1_P"
+   ],
+   "reset_ok": true,
+   "E1_W0": 3.2810741549954603,
+   "E1_W2": 3.3393925123312296,
+   "E1_W3": 3.1286544765741,
+   "S_W0_base": 0.050484898429290895
+  },
+  {
+   "id": "MODEL2307130001",
+   "usable": false
+  }
+ ]
+}
