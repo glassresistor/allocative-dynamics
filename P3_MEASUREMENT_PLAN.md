@@ -1,6 +1,8 @@
 # P3 Measurement Plan — Option A + B Synthesis
 ### What we know, what's missing, and two paths forward
 
+> **Superseded as a standalone plan?** No — but consolidated: the formal program that integrates this plan (neural outreach track), Study 7 anchor tables, particle-brain probes, null-model specification, and data-source sweeps now lives in [docs/46_nesting_identity_workplan.md](docs/46_nesting_identity_workplan.md). This file remains the detailed record of the Option A/B synthesis; new work items route through docs/46.
+
 ---
 
 ## Current Status Summary
