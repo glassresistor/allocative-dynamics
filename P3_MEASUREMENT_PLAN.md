@@ -34,10 +34,12 @@
 - Unit tests passing (12/12 lib tests)
 
 **Current limitations:**
-1. Particle-brain directory is gitignored — instrumentation exists locally but isn't version-controlled unless .gitignore modified
-2. Lineage detection wiring is placeholder: lifecycle.tick() doesn't currently return clone event info needed to auto-populate parent_slot links
-3. Spatial neighbor population for τ_env measurement is TODO (empty vec passed; needs grid-based lookup)
-4. No output serialization yet — measurements computed but not written to JSON/CSV for analysis pipeline compatibility
+1. Particle-brain directory is gitignored — instrumentation exists locally but isn't version-controlled unless .gitignore modified *(still open — policy decision pending)*
+2. ~~Lineage detection wiring placeholder~~ **DONE 2026-12-26**: `lifecycle.tick()` now returns clone events `(child_slot, parent_slot)`; sim records them into the tracker.
+3. ~~Spatial neighbor population TODO~~ **DONE 2026-12-26**: neighbors built from pairwise distances within `sense_radius` (single-pass slot→particle index map); τ_env proxy uses true frame-to-frame neighbor signal deltas.
+4. ~~No output serialization~~ **DONE 2026-12-26**: `TimescaleTracker::dump_jsonl()` writes per-snapshot JSONL (`SCAD_TIMESCALE_OUT` env var, cadence = sampling_interval).
+
+**First results (2026-12-26):** 8 seeds × 1400 frames → [results/p3_emergence_probe/REPORT.md](results/p3_emergence_probe/REPORT.md). Headline: r_i median ≈ 1.09 — clone nesting produces no per-level loop-time slowdown absent a size gradient (structural clarification of what P3 needs); m_i median ~3 outside the ~2× tolerance but within known slot-reuse/heavy-tail bias; verdict INCONCLUSIVE-TOWARD-NOT-EMERGENT under this proxy. Note: sandbox OOM-kills particle-brain runs beyond ~1400–2700 frames regardless of instrumentation (pre-existing), hence short-run × many-seeds design.
 
 **What would make it functional:**
 1. Modify lifecycle.tick() to return Vec<(child_slot, parent_slot)> on clone/birth events → feed into tracker.record_lineage()
