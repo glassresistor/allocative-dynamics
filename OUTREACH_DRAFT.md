@@ -74,6 +74,44 @@ Best regards,
 
 ---
 
+## Quantitative Targets from Study 7b (Dec 2026) — what to ask for, with numbers
+
+Study 7b ([results](results/falsification/study7b_provenance_sensitivity/REPORT.md)) inverted Study 7's frozen tolerance rules into numeric measurement asks. These replace the qualitative phrasing in Emails 1–3 wherever a target applies:
+
+| Anchor | Currently assumed | Resolves P3 pair if measured in window | Past ~2× tolerance when |
+| :-- | --: | :-- | :-- |
+| L0→L1 · insect individual τ_loop (foraging trip / learning cycle) | 2 h | **≈6.7–11.7 h** | below ≈2.5 h |
+| L1→L2 · insect individual τ_loop | 2 h | ≈1.8–3.2 h | below ≈0.7 h or above ≈8.6 h |
+| L1→L2 · colony decision-making τ_loop (recruitment consensus / brood cycle) | 72 h | **≈47–81 h — current assumption already inside the window** | below ≈17 h or above ≈220 h |
+
+How these map onto the emails:
+- **Emails 1–3 (neural hierarchies):** unchanged in substance, but when a responder offers per-area integration windows, ask for them *paired with* environmental-change timescales at matched levels — Study 7b showed ASSUMED entries carry most of the anchor-table uncertainty, so an unpaired τ_loop alone cannot move any verdict.
+- **Emails 1–3 do NOT cover L1/L2** (those are insect-individual and colony scales). That gap is filled by Email 4 below — honeybee/foraging-ecology labs own exactly these quantities via the docs/35 §2.1 literature families (trip-scale reward-memory persistence, site fidelity, recruitment consensus).
+
+---
+
+## Email 4: Insect foraging / colony-decision timescales (NEW — targets Study 7b's L1/L2 asks)
+
+**Subject:** Two timescales that would settle a structural theory of biological scaling — nectar-trip learning loops and colony decision-making rates
+
+Dear Dr. [Name],
+
+I'm testing whether biological hierarchies preserve tracking quality across nesting levels because each level's environment changes on exactly the timescale its own integration loop can track (postulate P3). My first cross-scale anchor table found one pair — yeast single-cell metabolic loop → insect individual foraging/learning cycle — with a 4.5× mismatch, but it rests partly on an *assumed* value: I currently assume an insect individual learning/tracking loop of ~2 h (trip scale + reward-memory persistence literature).
+
+That assumption is now the bottleneck, and Study 7b turned it into a number: if your work or collaborators have measured how long an individual insect's tracking/learning cycle actually runs — e.g., nectar-trip-to-reward-association windows, reversal-learning trial cadence, site-fidelity revisit intervals — then:
+
+1. **If the true value lands in Study 7b's resolution window (≈6.7–11.7 h)**, that anchor pair settles within my ~2× tolerance and P3 survives its first cross-scale test.
+2. **If it's below ≈2.5 h**, the pair fails beyond my falsifier threshold, and I'd want to know what timescale structure your system actually shows instead — a clean "no" reshapes the theory as much as a "yes."
+
+A second quantity matters equally: colony-level decision-making rate (recruitment consensus time, brood-need cycle). My assumption (~72 h) already sits inside its tolerance window (47–81 h), so I'm mostly asking whether published values confirm or displace it.
+
+Would any of these be measurable from your existing data, or is there a lab in this space whose measurements land closest? Even rough order-of-magnitude values would help — the analysis pipeline ([results](results/falsification/study7b_provenance_sensitivity/REPORT.md)) consumes them directly.
+
+Thank you,
+[Your name]
+
+---
+
 ## Literature-Based First-Pass Estimate (Option A)
 
 ### What the existing literature says about hierarchical timescales
@@ -118,7 +156,7 @@ The literature measures τ_intrinsic per area but **does not measure τ_env per 
 
 ### What this means for next steps
 
-**P3 is plausible, partially probed, and now has a quantitative spec.** Study 7 executed our own first anchor-table pass (yeast cell → insect individual → colony) from published timescales: verdict INCONCLUSIVE-TOLERANCE-MAP — one pair shows a 4.5× mismatch on mixed-provenance anchors, and ratios must resolve better than ~2× to be meaningful ([results](results/falsification/study7_p3_cross_scale/REPORT.md)). At model scale the direction is encouraging: in Study 8c's multi-rate nesting testbed, budget-matched controllers held cross-level fidelity at ratio 1.76 while mismatched ones degraded to 2.34 (V-MR1 SUPPORTED; small effect sizes) — timescale *matching*, not nesting alone, appears to be the operative variable ([results](results/falsification/study8c_multirate_nesting/REPORT.md)). What remains genuinely unmeasured in biology:
+**P3 is plausible, partially probed, and now has quantitative targets.** Study 7 executed our own first anchor-table pass (yeast cell → insect individual → colony) from published timescales: verdict INCONCLUSIVE-TOLERANCE-MAP — one pair shows a 4.5× mismatch on mixed-provenance anchors ([results](results/falsification/study7_p3_cross_scale/REPORT.md)). Study 7b then attributed that uncertainty (ASSUMED entries dominate both pairs) and inverted the frozen tolerance rules into the numeric ask table above, including Email 4's targets; L0 is also now a measured range anchor rather than a point (docs/36 depletion family: α spans [0.08, 2.7]). At model scale the direction is encouraging: in Study 8c's multi-rate nesting testbed, budget-matched controllers held cross-level fidelity at ratio 1.76 while mismatched ones degraded to 2.34 (V-MR1 SUPPORTED; small effect sizes) — timescale *matching*, not nesting alone, appears to be the operative variable ([results](results/falsification/study8c_multirate_nesting/REPORT.md)). What remains genuinely unmeasured in biology:
 - New measurements pairing intrinsic timescales with environmental-change-timescale estimates at matched levels, OR
 - Contacting researchers who have both types of data to check whether m_i ≈ 1 holds implicitly in their existing analyses
 
