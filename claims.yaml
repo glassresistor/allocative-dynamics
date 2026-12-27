@@ -184,25 +184,25 @@ external_verdicts:
     verdict: "NOT OBSERVED in this condition"
     detail: "ΔBIC(1 vs 2 comps) = −14.2 favoring unimodal; KDE finds no persistent second mode across the frozen bandwidth grid; both methods agree"
     source: "docs/37_external_evidence_log.md"
-  - entry: 7
+  - entry: 9
     dataset_target: "Meghrazi & Otto proteome-allocation bridging model → SCAD core-object structure (docs/35 §2.3 proposal 1)"
     claim: "Cost ranking inverts along an environmental axis with benefit-differential-over-constraint-slack structure (docs/07 λ\\* architecture; docs/35 §2.3 proposal 1, model-side half)"
     verdict: "SUPPORTED (structural)"
     detail: "P1 reproduced independently: d(cost_structural)/d(food quality) = +0.018/+0.017 and d(cost_energy)/d(food quality) = −0.004/−0.002 across both degradation settings, 92–100% step-consistency"
     source: "docs/37_external_evidence_log.md"
-  - entry: 7
+  - entry: 9
     dataset_target: "Meghrazi & Otto proteome-allocation bridging model → SCAD core-object structure (docs/35 §2.3 proposal 1)"
     claim: "Energy-trait cost magnitude ≫ under provisioning limitation (>2× spread)"
     verdict: "NOT OBSERVED (direction correct, magnitude short)"
     detail: "~1.5× monotone decrease in both settings; post-hoc note in REPORT"
     source: "docs/37_external_evidence_log.md"
-  - entry: 7
+  - entry: 9
     dataset_target: "Meghrazi & Otto proteome-allocation bridging model → SCAD core-object structure (docs/35 §2.3 proposal 1)"
     claim: "Linear cost scaling at low degradation with nonlinear returns at large D"
     verdict: "NOT OBSERVED as pre-registered; mechanism confirmed post-hoc at larger shifts"
     detail: "doubling ratios 2.00 vs 1.98 (in-band); high-D ratio → 1.77 at δ=0.25 and strongly nonlinear at δ=0.5"
     source: "docs/37_external_evidence_log.md"
-  - entry: 7
+  - entry: 9
     dataset_target: "Meghrazi & Otto proteome-allocation bridging model → SCAD core-object structure (docs/35 §2.3 proposal 1)"
     claim: "Supply-freeze semantics: provisioning cannot cover maintenance+overhead → no allocation sustains growth (α<1 / W1 analog)"
     verdict: "SUPPORTED"
