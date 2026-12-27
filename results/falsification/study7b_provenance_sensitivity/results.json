@@ -1,0 +1,94 @@
+{
+ "study": "7b-provenance-sensitivity",
+ "seed": 20261227,
+ "n_mc": 8000,
+ "sigma_log": 1.151292546497023,
+ "tolerance_abs_log_m": 0.3,
+ "falsifier_abs_log_m": 1.0,
+ "verdict_label": "SENSITIVITY-MAP-RECORDED (no P3 verdict; Study 7 frozen rules unchanged)",
+ "arm_A_full_uncertainty": {
+  "L0->L1": {
+   "median": 1.8706361616974456,
+   "p_within_tol": 0.08675,
+   "p_past_falsifier": 0.723
+  },
+  "L1->L2": {
+   "median": 1.553512475652933,
+   "p_within_tol": 0.101625,
+   "p_past_falsifier": 0.66425
+  }
+ },
+ "arm_B_assumed_only_perturbation": {
+  "L0->L1": {
+   "median": 1.546865358020903,
+   "p_within_tol": 0.08375,
+   "p_past_falsifier": 0.693625
+  },
+  "L1->L2": {
+   "median": 1.1432524648382392,
+   "p_within_tol": 0.142625,
+   "p_past_falsifier": 0.55725
+  }
+ },
+ "measurement_asks": [
+  {
+   "pair": "L0->L1",
+   "anchor": "L1",
+   "side": "loop",
+   "current_value_s": 7200,
+   "resolve_window_h": [
+    6.731869017500846,
+    11.668032290471361
+   ],
+   "falsifies_below_h": 2.48,
+   "falsifies_above_h": null,
+   "entire_range_outside_tolerance": false
+  },
+  {
+   "pair": "L1->L2",
+   "anchor": "L1",
+   "side": "loop",
+   "current_value_s": 7200,
+   "resolve_window_h": [
+    1.8346483338096222,
+    3.179909761300916
+   ],
+   "falsifies_below_h": 0.67,
+   "falsifies_above_h": 8.64,
+   "entire_range_outside_tolerance": false
+  },
+  {
+   "pair": "L1->L2",
+   "anchor": "L2",
+   "side": "loop",
+   "current_value_s": 259200,
+   "resolve_window_h": [
+    46.60740663784065,
+    80.78242821001014
+   ],
+   "falsifies_below_h": 17.15,
+   "falsifies_above_h": 219.59,
+   "entire_range_outside_tolerance": false
+  }
+ ],
+ "l0_anchor_upgrade_note": {
+  "from": "single LIT-ish tau_env = 8 h",
+  "to_measured_family_h": [
+   0.25,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   8.0
+  ],
+  "tau_loop_validated_intrinsic_h": 3.0,
+  "alpha_span": [
+   0.083,
+   2.667
+  ],
+  "source": "docs/36 (Nguyen-Huu et al. 2015 S1 re-analysis); results/models/galactose_alpha.json"
+ }
+}
