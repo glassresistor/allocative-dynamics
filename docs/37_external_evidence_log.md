@@ -15,6 +15,8 @@
 
 **Corpus edits applied:** docs/20 §1 (α-condition evidence note); docs/17 two-walls paragraph (evidence-status update).
 
+**Annotation (Dec 2026, per Entry 12):** a parametric form was fitted to this dataset's CV(α) — mild power law exponent ≈ −0.34 (ΔAIC +17.5 vs constant), form-ambiguous vs saturating exponential; degradation is gradual over α ∈ [0.08, 2.7], not a sharp critical divergence. The separation-level verdict above stands unchanged as written; see Study 14 (`falsification_studies/study14_alpha_joint_fit.py`) and the docs/36 F1′ annotation.
+
 ## Entry 2 — Drosophila optic-lobe connectome → F_complete structure & P2 regularity
 **Source:** *"Energy-efficient information processing and eligibility-trace plasticity in the Drosophila optic lobe connectome,"* Sci Rep 2026 (doi:10.1038/s41598-026-52140-3), open access; full text parsed (`scad_data_search/analysis2/connectome.html`).
 
@@ -191,4 +193,4 @@
 **Form ambiguity recorded per frozen mixed-outcome rule:** M1 vs M2 (saturating exponential) differ by ΔAIC 1.17 < 2 — the data do not select between decreasing functional forms; neither is cited as THE form.
 **Secondary finding:** median t_ind grows sublinearly with T_dep (b=0.54, not ~1) while the lag metric itself plateaus near τ_loop — docs/36's "lag intrinsic" claim stands for the lag metric, not raw induction timing; onset interacts with growth-phase dynamics.
 **Reading:** Entry 1's separation-level α-dependence now has a parametric counterpart: variability scales as a mild power law in α (exponent ≈ −0.34), i.e., degradation is gradual over [0.08, 2.7] rather than a sharp critical divergence — consistent with docs/17's "necessity-not-sufficiency" reading but NOT evidence for the wall mechanism itself; that remains WS-B/WS-C territory.
-**No corpus edit applied yet.** Flagged for next revision pass: annotate Entry 1 and docs/36 F1′ with "parametric form fitted (Entry 12); power-law exponent −0.34, form-ambiguous vs saturating exponential."
+**Corpus edits applied (Dec 2026):** the flagged annotation pass was executed — Entry 1 now carries a pointer annotation; docs/36 F1′ gained a parametric-refinement note scoped to shape only. No status changes anywhere: Entry 1's SUPPORTED row and docs/36's F1′ separation verdict stand as written.
