@@ -1,0 +1,197 @@
+{
+ "verdict_T_A_v2": "DIRECTIONAL",
+ "n_models": 26,
+ "rows": [
+  {
+   "id": "BIOMD0000000011",
+   "kappa_eff": 14.833099192125134,
+   "reset_fraction": 1.0,
+   "quasi_steady": null,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000014",
+   "kappa_eff": 3.423386018927201,
+   "reset_fraction": 0.36363636363636365,
+   "quasi_steady": null,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000032",
+   "kappa_eff": 2586.9328091950874,
+   "reset_fraction": 0.2,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000093",
+   "kappa_eff": 1395.7449052451268,
+   "reset_fraction": 0.3333333333333333,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000094",
+   "kappa_eff": 1.755386854020773,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000151",
+   "kappa_eff": 3696.953452686384,
+   "reset_fraction": 0.2222222222222222,
+   "quasi_steady": true,
+   "converged": false
+  },
+  {
+   "id": "BIOMD0000000165",
+   "kappa_eff": 60.128795171193204,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000182",
+   "kappa_eff": 69.54774522459309,
+   "reset_fraction": 0.3333333333333333,
+   "quasi_steady": true,
+   "converged": false
+  },
+  {
+   "id": "BIOMD0000000250",
+   "kappa_eff": 1476.590551069263,
+   "reset_fraction": 0.14285714285714285,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000270",
+   "kappa_eff": 1451.968988419912,
+   "reset_fraction": 0.6,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000394",
+   "kappa_eff": 219.06883448262795,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000395",
+   "kappa_eff": 16.340749099422588,
+   "reset_fraction": 0.9166666666666666,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000396",
+   "kappa_eff": 114.40194814911736,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000397",
+   "kappa_eff": 121.47010313153277,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000398",
+   "kappa_eff": 62.214451247182794,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000543",
+   "kappa_eff": 6339.311830295299,
+   "reset_fraction": 0.1,
+   "quasi_steady": true,
+   "converged": false
+  },
+  {
+   "id": "BIOMD0000000544",
+   "kappa_eff": 889.2902172853884,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000580",
+   "kappa_eff": 203.24979097976788,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000581",
+   "kappa_eff": 134.3931881959328,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "BIOMD0000000656",
+   "kappa_eff": 1024.7486799557353,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "MODEL1308080003",
+   "kappa_eff": 5.582741837556684,
+   "reset_fraction": 0.1,
+   "quasi_steady": true,
+   "converged": false
+  },
+  {
+   "id": "MODEL1506070001",
+   "kappa_eff": 65111.55456858957,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "MODEL1809230001",
+   "kappa_eff": 2.4749593763912725,
+   "reset_fraction": 1.0,
+   "quasi_steady": null,
+   "converged": true
+  },
+  {
+   "id": "MODEL1812210002",
+   "kappa_eff": 20.05885382294757,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "MODEL2210070001",
+   "kappa_eff": 1642309.289909754,
+   "reset_fraction": 0.0,
+   "quasi_steady": false,
+   "converged": true
+  },
+  {
+   "id": "MODEL2307130001",
+   "kappa_eff": 440498048.1784706,
+   "reset_fraction": 1.0,
+   "quasi_steady": null,
+   "converged": true
+  }
+ ],
+ "spearman_kappa_reset": [
+  -0.058527718531075,
+  0.7764103548755559
+ ],
+ "partial_kappa_reset_given_edges": 0.44302996575283854,
+ "spearman_edges_reset": [
+  0.20883073548443548,
+  0.3059266852854
+ ]
+}

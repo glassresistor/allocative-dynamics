@@ -1,0 +1,115 @@
+{
+ "n": 26,
+ "partial_kappa_reset_edges": {
+  "r": 0.44302996575283854,
+  "perm_p": 0.031998400079996
+ },
+ "boot_CI95": [
+  -0.25702133807919325,
+  0.7952575700653957
+ ],
+ "partial_logk_reset_edges": {
+  "r": 0.06646868443099933,
+  "perm_p": 0.751462426878656
+ },
+ "partial_edges_reset_given_kappa": 0.10224166907446863,
+ "partial_log_edges_reset_given_kappa": 0.0793491157468848,
+ "partial_n_memories_reset_given_kappa": 0.5888507914069256,
+ "excluding_quasi_steady": {
+  "n": 22,
+  "r": 0.4461060960084832,
+  "perm_p": 0.035548222588870554
+ },
+ "top5_resettable": [
+  {
+   "id": "BIOMD0000000011",
+   "reset_frac": 1.0,
+   "kappa": 14.833099192125134,
+   "edges": 30,
+   "quasi": false,
+   "memories": 26
+  },
+  {
+   "id": "MODEL1809230001",
+   "reset_frac": 1.0,
+   "kappa": 2.4749593763912725,
+   "edges": 95,
+   "quasi": false,
+   "memories": 13
+  },
+  {
+   "id": "MODEL2307130001",
+   "reset_frac": 1.0,
+   "kappa": 440498048.1784706,
+   "edges": 18,
+   "quasi": false,
+   "memories": 25
+  },
+  {
+   "id": "BIOMD0000000395",
+   "reset_frac": 0.9166666666666666,
+   "kappa": 16.340749099422588,
+   "edges": 12,
+   "quasi": false,
+   "memories": 16
+  },
+  {
+   "id": "BIOMD0000000270",
+   "reset_frac": 0.6,
+   "kappa": 1451.968988419912,
+   "edges": 42,
+   "quasi": false,
+   "memories": 5
+  }
+ ],
+ "bottom5_resettable": [
+  {
+   "id": "BIOMD0000000581",
+   "reset_frac": 0.0,
+   "kappa": 134.3931881959328,
+   "edges": 32,
+   "quasi": false,
+   "memories": 16
+  },
+  {
+   "id": "MODEL1506070001",
+   "reset_frac": 0.0,
+   "kappa": 65111.55456858957,
+   "edges": 31,
+   "quasi": false,
+   "memories": 12
+  },
+  {
+   "id": "BIOMD0000000580",
+   "reset_frac": 0.0,
+   "kappa": 203.24979097976788,
+   "edges": 26,
+   "quasi": false,
+   "memories": 4
+  },
+  {
+   "id": "MODEL1812210002",
+   "reset_frac": 0.0,
+   "kappa": 20.05885382294757,
+   "edges": 19,
+   "quasi": false,
+   "memories": 1
+  },
+  {
+   "id": "MODEL2210070001",
+   "reset_frac": 0.0,
+   "kappa": 1642309.289909754,
+   "edges": 62,
+   "quasi": false,
+   "memories": 7
+  }
+ ],
+ "spearman_kappa_reset": [
+  -0.058527718531075,
+  0.7764103548755559
+ ],
+ "spearman_logk_reset": [
+  -0.058527718531075,
+  0.7764103548755559
+ ]
+}

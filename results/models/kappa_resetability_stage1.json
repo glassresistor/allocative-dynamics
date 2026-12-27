@@ -1,0 +1,311 @@
+[
+ {
+  "id": "BIOMD0000000009",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 7,
+  "n_edges": 20,
+  "kappa_eff": 13.198721225260025,
+  "eig_top": [
+   6.061195031138166e-08,
+   2.0067771700089478e-07,
+   6.000437200598033e-07,
+   7.092779344945343e-07,
+   7.992528575512705e-07,
+   8.000002350792392e-07
+  ],
+  "stage2": "few_responsive"
+ },
+ {
+  "id": "BIOMD0000000010",
+  "status": "degenerate",
+  "n_nodes": 3,
+  "n_edges": 10
+ },
+ {
+  "id": "BIOMD0000000011",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 7,
+  "n_edges": 30,
+  "kappa_eff": 14.833099192125134,
+  "eig_top": [
+   2.410193462375128e-08,
+   1.0049080364435297e-07,
+   2.2925929496525586e-07,
+   2.61609343342359e-07,
+   3.575063869962179e-07,
+   3.575063869962179e-07
+  ],
+  "stage2": "done",
+  "n_triplets_tested": 30,
+  "n_memories_formed": 26,
+  "reset_fraction": 1.0
+ },
+ {
+  "id": "BIOMD0000000014",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 8,
+  "n_edges": 300,
+  "kappa_eff": 3.423386018927201,
+  "eig_top": [
+   9.52723950782511e-08,
+   9.52723950782511e-08,
+   1.269090642936289e-07,
+   1.269090642936289e-07,
+   1.8400847113415128e-07,
+   2.462065091268964e-07
+  ],
+  "stage2": "done",
+  "n_triplets_tested": 30,
+  "n_memories_formed": 11,
+  "reset_fraction": 0.36363636363636365
+ },
+ {
+  "id": "BIOMD0000000021",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 24
+ },
+ {
+  "id": "BIOMD0000000022",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 32
+ },
+ {
+  "id": "BIOMD0000000026",
+  "status": "degenerate",
+  "n_nodes": 3,
+  "n_edges": 10
+ },
+ {
+  "id": "BIOMD0000000027",
+  "status": "degenerate",
+  "n_nodes": 3,
+  "n_edges": 4
+ },
+ {
+  "id": "BIOMD0000000028",
+  "status": "degenerate",
+  "n_nodes": 3,
+  "n_edges": 17
+ },
+ {
+  "id": "BIOMD0000000029",
+  "status": "degenerate",
+  "n_nodes": 3,
+  "n_edges": 7
+ },
+ {
+  "id": "BIOMD0000000037",
+  "status": "degenerate",
+  "n_nodes": 3,
+  "n_edges": 12
+ },
+ {
+  "id": "BIOMD0000000156",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 5
+ },
+ {
+  "id": "BIOMD0000000157",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 6
+ },
+ {
+  "id": "BIOMD0000000158",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 6
+ },
+ {
+  "id": "BIOMD0000000159",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 6
+ },
+ {
+  "id": "BIOMD0000000170",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 17
+ },
+ {
+  "id": "BIOMD0000000234",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 0
+ },
+ {
+  "id": "BIOMD0000000238",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 0
+ },
+ {
+  "id": "BIOMD0000000246",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 6,
+  "n_edges": 41,
+  "kappa_eff": null,
+  "eig_top": [],
+  "stage2": "done",
+  "n_triplets_tested": 30,
+  "n_memories_formed": 6,
+  "reset_fraction": 1.0
+ },
+ {
+  "id": "BIOMD0000000251",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 9
+ },
+ {
+  "id": "BIOMD0000000476",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 36
+ },
+ {
+  "id": "BIOMD0000000577",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 64
+ },
+ {
+  "id": "BIOMD0000000659",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 0
+ },
+ {
+  "id": "BIOMD0000000697",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 30
+ },
+ {
+  "id": "BIOMD0000000704",
+  "status": "degenerate",
+  "n_nodes": 1,
+  "n_edges": 33
+ },
+ {
+  "id": "BIOMD0000000923",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 4
+ },
+ {
+  "id": "BIOMD0000000933",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 3
+ },
+ {
+  "id": "BIOMD0000000940",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 60
+ },
+ {
+  "id": "BIOMD0000000952",
+  "status": "degenerate",
+  "n_nodes": 1,
+  "n_edges": 15
+ },
+ {
+  "id": "BIOMD0000000975",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 48
+ },
+ {
+  "id": "MODEL0478740924",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 0
+ },
+ {
+  "id": "MODEL1107050000",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 99,
+  "n_edges": 218,
+  "kappa_eff": null,
+  "eig_top": [],
+  "stage2": "few_responsive"
+ },
+ {
+  "id": "MODEL1504080004",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 48
+ },
+ {
+  "id": "MODEL1809230001",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 6,
+  "n_edges": 95,
+  "kappa_eff": 2.4749593763912725,
+  "eig_top": [
+   3.2323763195150563e-07,
+   6.706753749720555e-07,
+   6.880546288503465e-07,
+   7.936952049178199e-07,
+   8.0000000800089e-07
+  ],
+  "stage2": "done",
+  "n_triplets_tested": 30,
+  "n_memories_formed": 13,
+  "reset_fraction": 1.0
+ },
+ {
+  "id": "MODEL2001290001",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 482
+ },
+ {
+  "id": "MODEL2003170002",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 14
+ },
+ {
+  "id": "MODEL2004300002",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 22
+ },
+ {
+  "id": "MODEL2307110001",
+  "status": "degenerate",
+  "n_nodes": 0,
+  "n_edges": 7
+ },
+ {
+  "id": "MODEL2307130001",
+  "status": "ok",
+  "converged": true,
+  "n_nodes": 6,
+  "n_edges": 18,
+  "kappa_eff": 440498048.1784706,
+  "eig_top": [
+   1.5951654141696848e-08,
+   1.5951654141696848e-08,
+   0.009123809921703696,
+   7.026672514635479
+  ],
+  "stage2": "done",
+  "n_triplets_tested": 30,
+  "n_memories_formed": 25,
+  "reset_fraction": 1.0
+ }
+]

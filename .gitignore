@@ -19,6 +19,9 @@ scad_data_search/analysis2/mnist_cache/
 # --- Runtime trajectory logs from the local R³-Bench reimplementation (regenerable by re-running run_r3bench.py; analyzer outputs in results/models/ ARE committed when real runs happen) ---
 r3bench_local/trajectories*.jsonl
 
+# --- Stentor conditioning data: has its own git history / too large to embed as a plain directory ---
+stentor_data/
+
 # --- Unrelated sandbox projects & toolchains (not part of this repo; rules are root-anchored so nested same-name dirs stay trackable) ---
 .cache/
 .nagacheck/

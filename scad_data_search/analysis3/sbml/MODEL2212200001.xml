@@ -1,0 +1,2170 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" level="3" version="1">
+  <model areaUnits="area" extentUnits="extent" id="U2019_3" lengthUnits="length" metaid="_8ec81456-1326-4e3a-8343-881525389096" name="Urquiza2021 - Arabidopsis circadian clock U2019.3, absolute RNA units" substanceUnits="substance" timeUnits="time_unit" volumeUnits="volume">
+    <notes>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+     <p>Model U2019.3.
+This model of the clock gene circuit in the plant Arabidopsis thaliana is inspired by the P2011 model, published in Pokhilko et al Mol Syst Biol 2012. The U2019 version uses very similar interactions to P2011, where the combined LHY/CCA1 component indirectly activates the wave of PRR gene expression, whereas the U2020 version uses both indirect activation and inter-PRR repression. The .3 versions of each model are scaled to match the absolute RNA level data from the TiMet project, in Flis et al. 2015.
+SBML files were verified using COPASI 4.24 (Build 197) software. The full process is described in Urquiza and Millar, In Silico Plants, 2021.</p>
+  </body>
+    </notes>
+    <annotation>
+	<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/">
+        <rdf:Description rdf:about="#_8ec81456-1326-4e3a-8343-881525389096">
+	<bqbiol:hasProperty>
+	<rdf:Bag>
+	<rdf:li rdf:resource="http://identifiers.org/mamo/MAMO_0000046"/>
+	</rdf:Bag>
+	</bqbiol:hasProperty>
+	</rdf:Description>
+	
+	
+	
+	</rdf:RDF>
+	</annotation>
+      <listOfUnitDefinitions>
+      <unitDefinition id="substance" name="nM (default)">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1" scale="-9"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="extent">
+        <listOfUnits>
+          <unit exponent="1" kind="mole" multiplier="1" scale="-9"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="time_unit" name="hour (default)">
+        <listOfUnits>
+          <unit exponent="1" kind="second" multiplier="3.6" scale="3"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="area">
+        <listOfUnits>
+          <unit exponent="2" kind="metre" multiplier="1" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="length">
+        <listOfUnits>
+          <unit exponent="1" kind="metre" multiplier="1" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="volume">
+        <listOfUnits>
+          <unit exponent="1" kind="litre" multiplier="1" scale="0"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment constant="true" id="cell" size="1" spatialDimensions="3"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cL_m" initialConcentration="252.728343156918"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cL" initialConcentration="0.134882246800611"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cLmod" initialConcentration="0.153619044997695"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP" initialConcentration="9.4177741749482E-32"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP9_m" initialConcentration="4.56113793774777"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP9" initialConcentration="0.0444600273145643"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP7_m" initialConcentration="15.7759875351729"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP7" initialConcentration="0.234575257412019"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP5_m" initialConcentration="8.41408964218989"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cP5" initialConcentration="0.498901179591259"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cT_m" initialConcentration="9.16853244245707"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cT" initialConcentration="0.558700321767383"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cE4_m" initialConcentration="5.61384707688613"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cE4" initialConcentration="1.09065387899409"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cE3_m" initialConcentration="10.5865127586024"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cE3c" initialConcentration="0.145090835491192"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cE3n" initialConcentration="0.00597318861783341"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cLUX_m" initialConcentration="5.61384707688613"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cLUX" initialConcentration="4.64494409785375"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cCOP1c" initialConcentration="0.23"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cCOP1n" initialConcentration="0.276"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cCOP1d" initialConcentration="0.092"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cEGc" initialConcentration="0.234360343662386"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cEC" initialConcentration="0.00938826503162791"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cZTL" initialConcentration="0.113925453138486"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cZG" initialConcentration="0.835425605398341"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cG_m" initialConcentration="6.8973538663628"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cGc" initialConcentration="0.0339624833418517"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cGn" initialConcentration="0.452116499721156"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cEGn" initialConcentration="0.112112173133488"/>
+      <species boundaryCondition="false" compartment="cell" constant="false" hasOnlySubstanceUnits="false" id="cE34" initialConcentration="0.0290228583512842"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter constant="false" id="cGn_tot" value="0.564228672854644"/>
+      <parameter constant="true" id="q1" value="224.070236452074"/>
+      <parameter constant="false" id="L" value="1"/>
+      <parameter constant="true" id="gml" value="1"/>
+      <parameter constant="true" id="n1" value="1012.37718630491"/>
+      <parameter constant="true" id="g1" value="0.0924989429194312"/>
+      <parameter constant="true" id="m1" value="0.472478224440627"/>
+      <parameter constant="true" id="m2" value="0.270383383879274"/>
+      <parameter constant="true" id="p2" value="0.00122878848822599"/>
+      <parameter constant="true" id="p1" value="0.000890384681341936"/>
+      <parameter constant="true" id="m3" value="0.209726654834423"/>
+      <parameter constant="true" id="p3" value="0.138507260209719"/>
+      <parameter constant="true" id="g3" value="0.401907624866968"/>
+      <parameter constant="true" id="p7" value="0.3"/>
+      <parameter constant="true" id="m11" value="1"/>
+      <parameter constant="true" id="q3" value="175.758127101537"/>
+      <parameter constant="true" id="gm9" value="1"/>
+      <parameter constant="true" id="g8" value="0.013727897692468"/>
+      <parameter constant="true" id="n4" value="3.79395856628938"/>
+      <parameter constant="true" id="n7" value="14.2167613360537"/>
+      <parameter constant="true" id="g9" value="0.303207630540409"/>
+      <parameter constant="true" id="m12" value="1.51872508902782"/>
+      <parameter constant="true" id="p8" value="0.00690982654847693"/>
+      <parameter constant="true" id="m13" value="0.500914464916436"/>
+      <parameter constant="true" id="m22" value="0.0624119331983405"/>
+      <parameter constant="true" id="n8" value="18.403678260775"/>
+      <parameter constant="true" id="g10" value="0.613888529345322"/>
+      <parameter constant="true" id="gm7" value="1"/>
+      <parameter constant="true" id="n9" value="5.88499980572144"/>
+      <parameter constant="true" id="g11" value="0.827141647779455"/>
+      <parameter constant="true" id="m14" value="0.440879974257324"/>
+      <parameter constant="true" id="p9" value="0.0180063039896456"/>
+      <parameter constant="true" id="m15" value="0.982634835562064"/>
+      <parameter constant="true" id="m23" value="1.48057704025775"/>
+      <parameter constant="true" id="n10" value="5.01512745875978"/>
+      <parameter constant="true" id="g12" value="0.153738014145348"/>
+      <parameter constant="true" id="gm5" value="1"/>
+      <parameter constant="true" id="n11" value="6.69496958196885"/>
+      <parameter constant="true" id="g13" value="1.11866877018643"/>
+      <parameter constant="true" id="m16" value="0.632510327340643"/>
+      <parameter constant="true" id="p10" value="0.0521883128509265"/>
+      <parameter constant="true" id="m17" value="0.606609704046493"/>
+      <parameter constant="true" id="m24" value="0.0766744701909765"/>
+      <parameter constant="true" id="n2" value="74.5202814722954"/>
+      <parameter constant="true" id="g4" value="0.015186421346016"/>
+      <parameter constant="true" id="g5" value="0.190782710296209"/>
+      <parameter constant="true" id="gmt" value="1"/>
+      <parameter constant="true" id="m5" value="0.365603548533465"/>
+      <parameter constant="true" id="p4" value="0.00580761646795074"/>
+      <parameter constant="true" id="m6" value="0.106923346685408"/>
+      <parameter constant="true" id="m7" value="0.202204789877226"/>
+      <parameter constant="true" id="p5" value="10.5410689922583"/>
+      <parameter constant="true" id="m8" value="0.386558514560172"/>
+      <parameter constant="true" id="n13" value="123.397741207481"/>
+      <parameter constant="true" id="g2" value="0.0200396142598497"/>
+      <parameter constant="true" id="g6" value="0.222876410841046"/>
+      <parameter constant="true" id="gm4" value="1"/>
+      <parameter constant="true" id="m34" value="0.639825570593053"/>
+      <parameter constant="true" id="p23" value="0.00489292414588834"/>
+      <parameter constant="true" id="m35" value="0.247772032610646"/>
+      <parameter constant="true" id="p25" value="17.7324473475865"/>
+      <parameter constant="true" id="p21" value="2.65390547631073"/>
+      <parameter constant="true" id="n3" value="17.9030199538489"/>
+      <parameter constant="true" id="g16" value="0.255910593485932"/>
+      <parameter constant="true" id="gm3" value="1"/>
+      <parameter constant="true" id="m26" value="0.412244305031997"/>
+      <parameter constant="true" id="p16" value="0.0262187306980944"/>
+      <parameter constant="true" id="m9" value="5.23628610457024"/>
+      <parameter constant="true" id="p17" value="63.6643806479195"/>
+      <parameter constant="true" id="p19" value="1.69252446195173"/>
+      <parameter constant="true" id="p20" value="0.0857149842402559"/>
+      <parameter constant="true" id="m30" value="13.0722781787554"/>
+      <parameter constant="true" id="m29" value="15.4767161839369"/>
+      <parameter constant="true" id="p27" value="0.0262030071921937"/>
+      <parameter constant="true" id="m39" value="0.394230519151613"/>
+      <parameter constant="true" id="p26" value="0.179491414011742"/>
+      <parameter constant="true" id="n5" value="0.23"/>
+      <parameter constant="true" id="p6" value="0.6"/>
+      <parameter constant="true" id="m27" value="0.1"/>
+      <parameter constant="true" id="p15" value="3"/>
+      <parameter constant="true" id="n6" value="20"/>
+      <parameter constant="true" id="n14" value="0.1"/>
+      <parameter constant="true" id="m31" value="0.3"/>
+      <parameter constant="true" id="m33" value="13"/>
+      <parameter constant="true" id="p18" value="0.236910457951958"/>
+      <parameter constant="true" id="p31" value="0.140795715737152"/>
+      <parameter constant="true" id="m36" value="0.0988627559324387"/>
+      <parameter constant="true" id="m37" value="0.638671244532235"/>
+      <parameter constant="true" id="m32" value="0.17786749055661"/>
+      <parameter constant="true" id="p24" value="11.2645147978309"/>
+      <parameter constant="true" id="g7" value="0.199260140711394"/>
+      <parameter constant="true" id="p14" value="0.27147097156507"/>
+      <parameter constant="true" id="p12" value="30.4292560794357"/>
+      <parameter constant="true" id="p13" value="0.0765570658950953"/>
+      <parameter constant="true" id="m20" value="1.23924716050164"/>
+      <parameter constant="true" id="m21" value="0.0800304547984497"/>
+      <parameter constant="true" id="q2" value="149.393841965426"/>
+      <parameter constant="true" id="gmg" value="1"/>
+      <parameter constant="true" id="n12" value="1047.3417892582"/>
+      <parameter constant="true" id="g14" value="0.00694586247895883"/>
+      <parameter constant="true" id="g15" value="0.384196561838963"/>
+      <parameter constant="true" id="m18" value="4.17528060369758"/>
+      <parameter constant="true" id="p11" value="0.0104348821303489"/>
+      <parameter constant="true" id="m19" value="1.18499836603551"/>
+      <parameter constant="true" id="p28" value="21.5197740727555"/>
+      <parameter constant="true" id="p29" value="0.305804164480483"/>
+      <parameter constant="true" id="m10" value="4.16475304417486"/>
+      <parameter constant="true" id="cEG" value="0.00381490790681182"/>
+      <parameter constant="true" id="m4" value="0.2"/>
+    </listOfParameters>
+    <listOfInitialAssignments>
+      <initialAssignment symbol="cL_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 1.05129004396331 </cn>
+            <cn> 240.398303596736 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cP9_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.0656063461084473 </cn>
+            <cn> 69.5228161344057 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cP7_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.429686087062748 </cn>
+            <cn> 36.7151462664629 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cP5_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.778001394975754 </cn>
+            <cn> 10.8150058554228 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cT_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.0928798167556545 </cn>
+            <cn> 98.7139376747197 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cE4_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.0949886368399 </cn>
+            <cn> 59.100196230293 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cE3_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.282857048667234 </cn>
+            <cn> 37.4270777712061 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cLUX_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.0949886368399 </cn>
+            <cn> 59.100196230293 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+      <initialAssignment symbol="cG_m">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <times/>
+            <cn> 0.096830093091897 </cn>
+            <cn> 71.2315112597985 </cn>
+          </apply>
+        </math>
+            </initialAssignment>
+    </listOfInitialAssignments>
+    <listOfRules>
+      <assignmentRule variable="cGn_tot">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">        
+          <apply>
+            <plus/>
+            <ci> cGn </ci>
+            <ci> cEGn </ci>
+          </apply>
+        </math>
+            </assignmentRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction fast="false" id="cL_m_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cL_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP"/>
+          <modifierSpeciesReference species="cP9"/>
+          <modifierSpeciesReference species="cP7"/>
+          <modifierSpeciesReference species="cT"/>
+          <modifierSpeciesReference species="cP5"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> q1 </ci>
+                    <ci> L </ci>
+                    <ci> cP </ci>
+                    <ci> gml </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> n1 </ci>
+                        <apply>
+                          <power/>
+                          <ci> g1 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g1 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <plus/>
+                            <ci> cP9 </ci>
+                            <ci> cP7 </ci>
+                            <ci> cP5 </ci>
+                            <ci> cT </ci>
+                          </apply>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gml </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <ci> m1 </ci>
+                      <ci> L </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m2 </ci>
+                      <apply>
+                        <minus/>
+                        <cn type="integer"> 1 </cn>
+                        <ci> L </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> cL_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cL_m_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cL" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cL_m"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <plus/>
+                        <ci> p2 </ci>
+                        <apply>
+                          <times/>
+                          <ci> p1 </ci>
+                          <ci> L </ci>
+                        </apply>
+                      </apply>
+                      <ci> cL_m </ci>
+                    </apply>
+                    <ci> gml </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> m3 </ci>
+                    <ci> cL </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> p3 </ci>
+                    <apply>
+                      <power/>
+                      <ci> cL </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <power/>
+                      <ci> cL </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                    <apply>
+                      <power/>
+                      <ci> g3 </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cL_mod_pro" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cLmod" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> p3 </ci>
+                    <apply>
+                      <power/>
+                      <ci> cL </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <power/>
+                      <ci> cL </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                    <apply>
+                      <power/>
+                      <ci> g3 </ci>
+                      <cn type="integer"> 2 </cn>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m3 </ci>
+                  <ci> cLmod </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP_prod" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP" stoichiometry="1"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> p7 </ci>
+                  <apply>
+                    <minus/>
+                    <cn type="integer"> 1 </cn>
+                    <ci> L </ci>
+                  </apply>
+                  <apply>
+                    <minus/>
+                    <cn type="integer"> 1 </cn>
+                    <ci> cP </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m11 </ci>
+                  <ci> cP </ci>
+                  <ci> L </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP9_m_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP9_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP"/>
+          <modifierSpeciesReference species="cEC"/>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> L </ci>
+                    <ci> q3 </ci>
+                    <ci> cP </ci>
+                    <ci> gm9 </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <ci> g8 </ci>
+                      <apply>
+                        <plus/>
+                        <ci> g8 </ci>
+                        <ci> cEC </ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <ci> n4 </ci>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <times/>
+                          <ci> n7 </ci>
+                          <apply>
+                            <power/>
+                            <ci> cL </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                        </apply>
+                        <apply>
+                          <plus/>
+                          <apply>
+                            <power/>
+                            <ci> cL </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                          <apply>
+                            <power/>
+                            <ci> g9 </ci>
+                            <cn type="integer"> 2 </cn>
+                          </apply>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gm9 </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m12 </ci>
+                  <ci> cP9_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP9_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP9" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP9_m"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> p8 </ci>
+                    <ci> cP9_m </ci>
+                  </apply>
+                  <ci> gm9 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <ci> m13 </ci>
+                    <apply>
+                      <times/>
+                      <ci> m22 </ci>
+                      <apply>
+                        <minus/>
+                        <cn type="integer"> 1 </cn>
+                        <ci> L </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> cP9 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP7_m_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP7_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cLmod"/>
+          <modifierSpeciesReference species="cP9"/>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> n8 </ci>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <plus/>
+                            <ci> cL </ci>
+                            <ci> cLmod </ci>
+                          </apply>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g10 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <apply>
+                            <plus/>
+                            <ci> cL </ci>
+                            <ci> cLmod </ci>
+                          </apply>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gm7 </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> n9 </ci>
+                        <apply>
+                          <power/>
+                          <ci> cP9 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g11 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <ci> cP9 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gm7 </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m14 </ci>
+                  <ci> cP7_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP7_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP7" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP7_m"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> p9 </ci>
+                    <ci> cP7_m </ci>
+                  </apply>
+                  <ci> gm7 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <ci> m15 </ci>
+                    <apply>
+                      <times/>
+                      <ci> m23 </ci>
+                      <apply>
+                        <minus/>
+                        <cn type="integer"> 1 </cn>
+                        <ci> L </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> cP7 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP5_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP5_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cLmod"/>
+          <modifierSpeciesReference species="cP7"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> n10 </ci>
+                        <apply>
+                          <power/>
+                          <ci> cLmod </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g12 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <ci> cLmod </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gm5 </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> n11 </ci>
+                        <apply>
+                          <power/>
+                          <ci> cP7 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g13 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <ci> cP7 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gm5 </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m16 </ci>
+                  <ci> cP5_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cP5_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cP5" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP5_m"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> p10 </ci>
+                    <ci> cP5_m </ci>
+                  </apply>
+                  <ci> gm5 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <ci> m17 </ci>
+                    <apply>
+                      <times/>
+                      <ci> m24 </ci>
+                      <apply>
+                        <minus/>
+                        <cn type="integer"> 1 </cn>
+                        <ci> L </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> cP5 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cT_m_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cT_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cEC"/>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <times/>
+                          <ci> n2 </ci>
+                          <ci> g4 </ci>
+                        </apply>
+                        <apply>
+                          <plus/>
+                          <ci> g4 </ci>
+                          <ci> cEC </ci>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> g5 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <power/>
+                        <ci> g5 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> cL </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> gmt </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m5 </ci>
+                  <ci> cT_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cT_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cT" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cZTL"/>
+          <modifierSpeciesReference species="cT_m"/>
+          <modifierSpeciesReference species="cZG"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <ci> p4 </ci>
+                      <ci> cT_m </ci>
+                    </apply>
+                    <ci> gmt </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <plus/>
+                      <ci> m6 </ci>
+                      <apply>
+                        <times/>
+                        <ci> m7 </ci>
+                        <apply>
+                          <minus/>
+                          <cn type="integer"> 1 </cn>
+                          <ci> L </ci>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> cT </ci>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <times/>
+                        <ci> cZTL </ci>
+                        <ci> p5 </ci>
+                      </apply>
+                      <ci> cZG </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m8 </ci>
+                  <ci> cT </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cE4_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cE4_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cEC"/>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <times/>
+                          <ci> n13 </ci>
+                          <ci> g2 </ci>
+                        </apply>
+                        <apply>
+                          <plus/>
+                          <ci> g2 </ci>
+                          <ci> cEC </ci>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> g6 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <power/>
+                        <ci> g6 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> cL </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> gm4 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m34 </ci>
+                  <ci> cE4_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cE4_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cE4" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cE34"/>
+          <modifierSpeciesReference species="cE4_m"/>
+          <modifierSpeciesReference species="cE3n"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <plus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> p23 </ci>
+                        <ci> cE4_m </ci>
+                      </apply>
+                      <ci> gm4 </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m35 </ci>
+                      <ci> cE4 </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p25 </ci>
+                    <ci> cE4 </ci>
+                    <ci> cE3n </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p21 </ci>
+                  <ci> cE34 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cE3_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cE3_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <ci> n3 </ci>
+                      <apply>
+                        <power/>
+                        <ci> g16 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <power/>
+                        <ci> g16 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> cL </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> gm3 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m26 </ci>
+                  <ci> cE3_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cE3c_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cE3c" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cE3_m"/>
+          <modifierSpeciesReference species="cCOP1c"/>
+          <modifierSpeciesReference species="cGc"/>
+          <modifierSpeciesReference species="cE3n"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <plus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <minus/>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <times/>
+                          <ci> p16 </ci>
+                          <ci> cE3_m </ci>
+                        </apply>
+                        <ci> gm3 </ci>
+                      </apply>
+                      <apply>
+                        <times/>
+                        <ci> m9 </ci>
+                        <ci> cE3c </ci>
+                        <ci> cCOP1c </ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> p17 </ci>
+                      <ci> cE3c </ci>
+                      <ci> cGc </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p19 </ci>
+                    <ci> cE3c </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p20 </ci>
+                  <ci> cE3n </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cE3n_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cE3n" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cCOP1n"/>
+          <modifierSpeciesReference species="cE34"/>
+          <modifierSpeciesReference species="cE4"/>
+          <modifierSpeciesReference species="cE3c"/>
+          <modifierSpeciesReference species="cCOP1d"/>
+          <modifierSpeciesReference species="cGn"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <minus/>
+                      <apply>
+                        <minus/>
+                        <apply>
+                          <minus/>
+                          <apply>
+                            <times/>
+                            <ci> p19 </ci>
+                            <ci> cE3c </ci>
+                          </apply>
+                          <apply>
+                            <times/>
+                            <ci> p20 </ci>
+                            <ci> cE3n </ci>
+                          </apply>
+                        </apply>
+                        <apply>
+                          <times/>
+                          <ci> p17 </ci>
+                          <ci> cE3n </ci>
+                          <ci> cGn </ci>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <times/>
+                        <ci> m30 </ci>
+                        <ci> cE3n </ci>
+                        <ci> cCOP1d </ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m29 </ci>
+                      <ci> cE3n </ci>
+                      <ci> cCOP1n </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p21 </ci>
+                    <ci> cE34 </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p25 </ci>
+                  <ci> cE4 </ci>
+                  <ci> cE3n </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cLUX_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cLUX_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cEC"/>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <apply>
+                        <divide/>
+                        <apply>
+                          <times/>
+                          <ci> n13 </ci>
+                          <ci> g2 </ci>
+                        </apply>
+                        <apply>
+                          <plus/>
+                          <ci> g2 </ci>
+                          <ci> cEC </ci>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> g6 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <plus/>
+                      <apply>
+                        <power/>
+                        <ci> g6 </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                      <apply>
+                        <power/>
+                        <ci> cL </ci>
+                        <cn type="integer"> 2 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> gm4 </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m34 </ci>
+                  <ci> cLUX_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cLUX_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cLUX" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cE34"/>
+          <modifierSpeciesReference species="cLUX_m"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <ci> p27 </ci>
+                      <ci> cLUX_m </ci>
+                    </apply>
+                    <ci> gm4 </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> m39 </ci>
+                    <ci> cLUX </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p26 </ci>
+                  <ci> cLUX </ci>
+                  <ci> cE34 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cCOP1c_prod" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cCOP1c" stoichiometry="1"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <ci> n5 </ci>
+                  <apply>
+                    <times/>
+                    <ci> p6 </ci>
+                    <ci> cCOP1c </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m27 </ci>
+                  <ci> cCOP1c </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <ci> p15 </ci>
+                      <ci> L </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cCOP1n_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cCOP1n" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP"/>
+          <modifierSpeciesReference species="cCOP1c"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <times/>
+                      <ci> p6 </ci>
+                      <ci> cCOP1c </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> n6 </ci>
+                      <ci> L </ci>
+                      <ci> cP </ci>
+                      <ci> cCOP1n </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> n14 </ci>
+                    <ci> cCOP1n </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m27 </ci>
+                  <ci> cCOP1n </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <ci> p15 </ci>
+                      <ci> L </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cCOP1d_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cCOP1d" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cCOP1n"/>
+          <modifierSpeciesReference species="cP"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> n14 </ci>
+                    <ci> cCOP1n </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> n6 </ci>
+                    <ci> L </ci>
+                    <ci> cP </ci>
+                    <ci> cCOP1n </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m31 </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <times/>
+                      <ci> m33 </ci>
+                      <apply>
+                        <minus/>
+                        <cn type="integer"> 1 </cn>
+                        <ci> L </ci>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <ci> cCOP1d </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cEGc_prod" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cEGc" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cCOP1c"/>
+          <modifierSpeciesReference species="cE3c"/>
+          <modifierSpeciesReference species="cGc"/>
+          <modifierSpeciesReference species="cEGn"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <plus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <times/>
+                      <ci> p17 </ci>
+                      <ci> cE3c </ci>
+                      <ci> cGc </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m9 </ci>
+                      <ci> cEGc </ci>
+                      <ci> cCOP1c </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p18 </ci>
+                    <ci> cEGc </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p31 </ci>
+                  <ci> cEGn </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cEC_form" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cEC" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cCOP1n"/>
+          <modifierSpeciesReference species="cE34"/>
+          <modifierSpeciesReference species="cLUX"/>
+          <modifierSpeciesReference species="cCOP1d"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <times/>
+                      <ci> p26 </ci>
+                      <ci> cLUX </ci>
+                      <ci> cE34 </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m36 </ci>
+                      <ci> cEC </ci>
+                      <ci> cCOP1n </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> m37 </ci>
+                    <ci> cEC </ci>
+                    <ci> cCOP1d </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m32 </ci>
+                  <ci> cEC </ci>
+                  <apply>
+                    <plus/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <ci> p24 </ci>
+                        <ci> L </ci>
+                        <apply>
+                          <power/>
+                          <ci> cGn_tot </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g7 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <ci> cGn_tot </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cZTL_prod" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cZTL" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cZG"/>
+          <modifierSpeciesReference species="cGc"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <minus/>
+                    <ci> p14 </ci>
+                    <apply>
+                      <times/>
+                      <ci> p12 </ci>
+                      <ci> L </ci>
+                      <ci> cZTL </ci>
+                      <ci> cGc </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p13 </ci>
+                    <ci> cZG </ci>
+                    <apply>
+                      <minus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> L </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m20 </ci>
+                  <ci> cZTL </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cZG_prod" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cZG" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cZTL"/>
+          <modifierSpeciesReference species="cGc"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <times/>
+                    <ci> p12 </ci>
+                    <ci> L </ci>
+                    <ci> cZTL </ci>
+                    <ci> cGc </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p13 </ci>
+                    <ci> cZG </ci>
+                    <apply>
+                      <minus/>
+                      <cn type="integer"> 1 </cn>
+                      <ci> L </ci>
+                    </apply>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m21 </ci>
+                  <ci> cZG </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cG_m_trscr" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cG_m" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cP"/>
+          <modifierSpeciesReference species="cEC"/>
+          <modifierSpeciesReference species="cL"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> L </ci>
+                    <ci> q2 </ci>
+                    <ci> cP </ci>
+                    <ci> gmg </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <apply>
+                      <divide/>
+                      <apply>
+                        <times/>
+                        <apply>
+                          <divide/>
+                          <apply>
+                            <times/>
+                            <ci> n12 </ci>
+                            <ci> g14 </ci>
+                          </apply>
+                          <apply>
+                            <plus/>
+                            <ci> g14 </ci>
+                            <ci> cEC </ci>
+                          </apply>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <ci> g15 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <power/>
+                          <ci> g15 </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                        <apply>
+                          <power/>
+                          <ci> cL </ci>
+                          <cn type="integer"> 2 </cn>
+                        </apply>
+                      </apply>
+                    </apply>
+                    <ci> gmg </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> m18 </ci>
+                  <ci> cG_m </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cG_trans" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cGc" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cZTL"/>
+          <modifierSpeciesReference species="cZG"/>
+          <modifierSpeciesReference species="cE3c"/>
+          <modifierSpeciesReference species="cG_m"/>
+          <modifierSpeciesReference species="cGn"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <plus/>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <minus/>
+                      <apply>
+                        <plus/>
+                        <apply>
+                          <minus/>
+                          <apply>
+                            <divide/>
+                            <apply>
+                              <times/>
+                              <ci> p11 </ci>
+                              <ci> cG_m </ci>
+                            </apply>
+                            <ci> gmg </ci>
+                          </apply>
+                          <apply>
+                            <times/>
+                            <ci> p12 </ci>
+                            <ci> L </ci>
+                            <ci> cZTL </ci>
+                            <ci> cGc </ci>
+                          </apply>
+                        </apply>
+                        <apply>
+                          <times/>
+                          <ci> p13 </ci>
+                          <ci> cZG </ci>
+                          <apply>
+                            <minus/>
+                            <cn type="integer"> 1 </cn>
+                            <ci> L </ci>
+                          </apply>
+                        </apply>
+                      </apply>
+                      <apply>
+                        <times/>
+                        <ci> m19 </ci>
+                        <ci> cGc </ci>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> p17 </ci>
+                      <ci> cE3c </ci>
+                      <ci> cGc </ci>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p28 </ci>
+                    <ci> cGc </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p29 </ci>
+                  <ci> cGn </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cGn_traspo" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cGn" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cGc"/>
+          <modifierSpeciesReference species="cE3n"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> p28 </ci>
+                  <ci> cGc </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <ci> p29 </ci>
+                    <ci> m19 </ci>
+                    <apply>
+                      <times/>
+                      <ci> p17 </ci>
+                      <ci> cE3n </ci>
+                    </apply>
+                  </apply>
+                  <ci> cGn </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cE34_compl" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cE34" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cCOP1n"/>
+          <modifierSpeciesReference species="cE4"/>
+          <modifierSpeciesReference species="cLUX"/>
+          <modifierSpeciesReference species="cCOP1d"/>
+          <modifierSpeciesReference species="cE3n"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> p25 </ci>
+                  <ci> cE4 </ci>
+                  <ci> cE3n </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <ci> p26 </ci>
+                      <ci> cLUX </ci>
+                    </apply>
+                    <ci> p21 </ci>
+                    <apply>
+                      <times/>
+                      <ci> m37 </ci>
+                      <ci> cCOP1d </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m36 </ci>
+                      <ci> cCOP1n </ci>
+                    </apply>
+                  </apply>
+                  <ci> cE34 </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+      <reaction fast="false" id="cEGn_tranp" reversible="false">
+        <listOfProducts>
+          <speciesReference constant="true" species="cEGn" stoichiometry="1"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="cCOP1n"/>
+          <modifierSpeciesReference species="cCOP1d"/>
+          <modifierSpeciesReference species="cEGc"/>
+          <modifierSpeciesReference species="cE3n"/>
+          <modifierSpeciesReference species="cGn"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">          
+            <apply>
+              <times/>
+              <ci> cell </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> p18 </ci>
+                    <ci> cEGc </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p17 </ci>
+                    <ci> cE3n </ci>
+                    <ci> cGn </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <apply>
+                    <plus/>
+                    <apply>
+                      <times/>
+                      <ci> m9 </ci>
+                      <ci> cCOP1n </ci>
+                    </apply>
+                    <apply>
+                      <times/>
+                      <ci> m10 </ci>
+                      <ci> cCOP1d </ci>
+                    </apply>
+                    <ci> p31 </ci>
+                  </apply>
+                  <ci> cEGn </ci>
+                </apply>
+              </apply>
+            </apply>
+          </math>
+                </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

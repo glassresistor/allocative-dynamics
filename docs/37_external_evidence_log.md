@@ -112,6 +112,35 @@
 
 **No corpus edits applied yet.** Flagged for docs/35 §2.3 revision pass: annotate proposal 2 with "untested at α→1 in available public data; single-cell galactose-only distribution is unimodal (Entry 6)."
 
+## Entry 7 — Pigozzi/Cirrito/Levin GRN memory-resetting preprint → W1/W2 evidence sweep + meta-memory replication attempt
+**Source:** *"AI-Guided Resetting of Memories in Gene Regulatory Network Models,"* bioRxiv 2025.09.10.675114 (preprint, not peer-reviewed). Full text parsed; our re-execution: `formal/scad_kappa_resetability_TA.py` → `results/models/kappa_resetability{,_stage1}.json`, logs in `results/models/TA_run.log`, `TA_stage2.log`. Write-up and paper synthesis: **docs/44**.
+
+| SCAD claim | Verdict (executed) | Key number |
+| :--- | :--: | :--- |
+| W1/α — timing budget gates whether the loop runs (docs/20 §3, docs/17) | **SUPPORTED (paper-internal)** | Their best erasure channel is RL over stimulus *time* (64.7% reset) vs node-set search (53.6%) and value search (26.9%, rugged landscape); timing dominates both |
+| W2/κ — conditioning quality separates methods; robust basins resist perturbation | **DIRECTIONAL** | Reset fraction anti-correlates with DFA long-range correlation (ρ=−0.47, p≈0.06) and rises with edge/path density (ρ=0.55); our FD-Jacobian κ sweep gave no verdict (n=4 usable models < 8 bar) |
+| U5/N6 — evaluation-derived integration persists beyond the trained association | **INCONCLUSIVE-INSTRUMENTED** | Paper reports Φ\|ID rises with training and survives erasure in ~64% of resets, correlates with learning ability (ρ=0.76) but not resettability (ρ=0.15); our two-proxy replication on 2 usable GRNs showed E1 rising W0→W2 in both and persisting after the one successful erasure — directionally consistent, far too few cases |
+| P1 — cell/GRN is already a complete allocator; memory needs no rewiring | **SUPPORTED (functional)** | Memories formed AND erased by stimuli alone across 19 networks with connectivity intact |
+
+**Executed-test caveat (recorded per Entry-6 discipline):** stage-2's first-pass `run_reset` applied candidate stimuli from the relaxed baseline instead of re-establishing memory first — reset fractions there are biased upward and were discarded; T-C (`formal/scad_emergence_TC.py`) implements the paper-faithful sequence. Stage-1 κ values for 5/7 converged models were finite; MODEL2307130001 (κ≈4.4×10⁸, resettable) vs BIOMD0000000014 (κ≈3.4, hardest to reset, 36%) is the one κ-resettability pairing worth re-testing with more models.
+
+**Addendum — T-A v2 sweep executed (Dec 2026):** `formal/scad_grn_sweep_TA2.py` expanded the pool to 207 SBML models (~30 BioModels search queries), replaced rule-parsing with a trial-setValue settable-species probe, added a quasi-steady fallback for oscillators (matching Pigozzi's fixed-phase baseline semantics), and applied resets paper-faithfully from memory-active state. Result: **n=26 usable models** — partial κ~reset|edges = +0.44 (permutation p=0.032) crossing the frozen DIRECTIONAL bar, but flagged NOT-ESTABLISHED after robustness checks (`formal/scad_ta_v2_characterize.py` → `results/models/ta_v2_char.log`): bootstrap CI [−0.26,+0.80] straddles zero; signal vanishes under log(κ) (+0.07, p=0.75), indicating single-model leverage (MODEL2307130001); and the sign is opposite to the robust-basin reading of Pigozzi's DFA result. The strongest predictor instead is n_memories_formed ~ reset | κ = +0.59 — easily-formed memories erase easily, pointing at a latent malleability axis rather than conditioning. **W2/κ verdict for this claim pair: DIRECTIONAL-AS-FROZEN but NOT-ESTABLISHED; do not cite as support in either direction.** Outputs: `results/models/kappa_resetability_v2.json`, `kappa_resetability_stage1_v2.json`, `sweep_filter_log.json`.
+
+**No docs/20 postulate edits.** Flagged for docs/17: keep DFA-robustness and Jacobian-conditioning as *distinct* κ operationalizations; do not conflate. Preprint status noted — citations are curiosity-and-tooling, not endorsement (docs/32 stance).
+
+## Entry 8 — Doan et al. Stentor conditioning preprint → W1 at cellular scale: instrument failure recorded honestly
+**Source:** *"Associative learning in the protozoan Stentor coeruleus,"* bioRxiv 2026.02.25.708045 (preprint). Public per-cell data cloned from `nhithuydoan/associative_learning_Stentor`; our re-analysis: `formal/scad_stentor_alpha_TB.py` → `results/models/stentor_alpha_boundary.json`. Write-up: **docs/44**.
+
+| SCAD claim | Verdict (executed) | Key number |
+| :--- | :--: | :--- |
+| W1/α — learning probability should collapse at an ITI/τ_loop boundary (~one order above the ≥45s re-extension timescale) | **INCONCLUSIVE-INSTRUMENTED** | Our continuous-enhancement metric failed its frozen calibration gate on the public subset (ws−control contrast −0.09, Welch p≈1e-31 — sign opposite to paper Fig 2B); ITI slope flat/positive (p=0.27). The α-boundary prediction is untested until a validated classifier exists |
+| W2 vs W1 dissociation — timing sets *whether* the channel opens, conditioning/consistency how well it runs | **SUPPORTED (partial replication)** | ISI→strength replicated in our data: E declines with log2(ISI), β=−0.0066, p=5×10⁻⁴; matches paper's finding that ISI predicts peak consistency while ITI does not |
+| P1 — associative learning exists without synapses (cell is already an allocator) | **SUPPORTED (paper-internal)** | Three control experiments rule out arousal/sensitization/pre-salience explanations in the source paper |
+
+**Instrument note:** two classifier iterations failed before the gate verdict was frozen; the failure mode (weak-tap baseline salience ~0.42 in ws conditions overlaps the learning window, making peak-minus-baseline enhancement unreliable per-cell) is itself informative — single-cell associative signals here are small relative to trial-to-trial noise, which is exactly the heterogeneity the source paper documents ("individual runs show substantial heterogeneity"). Population-level curves DO show the weak rise-then-decay in ws vs monotone decay in ww; a population-aggregate re-run of T-B is the natural next step.
+
+**No docs/20 edits.** Flagged for docs/17 and future test rounds: (i) population-aggregate T-B variant, (ii) request author learner labels if available. Preprint status noted per docs/32 stance.
+
 ---
 
 ## Entry 7 — Meghrazi & Otto proteome-allocation bridging model → SCAD core-object structure (docs/35 §2.3 proposal 1)
