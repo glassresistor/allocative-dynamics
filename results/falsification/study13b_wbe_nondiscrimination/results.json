@@ -1,0 +1,46 @@
+{
+ "study": "13b-wbe-nondiscrimination",
+ "seed": 20261227,
+ "n_mc_per_draw": 4000,
+ "L": 6,
+ "g_size": 2.0,
+ "sigma_ln_env": 0.6931471805599453,
+ "rows": [
+  {
+   "beta": 0.5,
+   "familyB_median_abs_log_m": 0.703,
+   "familyB_std": 0.6286,
+   "familyA_mean_log_m": 0.0,
+   "familyA_spread": 0.0
+  },
+  {
+   "beta": 0.75,
+   "familyB_median_abs_log_m": 0.7629,
+   "familyB_std": 0.6629,
+   "familyA_mean_log_m": -0.0,
+   "familyA_spread": 0.0
+  },
+  {
+   "beta": 1.0,
+   "familyB_median_abs_log_m": 0.8304,
+   "familyB_std": 0.7099,
+   "familyA_mean_log_m": 0.0,
+   "familyA_spread": 0.0
+  },
+  {
+   "beta": 1.2,
+   "familyB_median_abs_log_m": 0.9238,
+   "familyB_std": 0.7389,
+   "familyA_mean_log_m": -0.0,
+   "familyA_spread": 0.0
+  }
+ ],
+ "verdict_rules_outcome": {
+  "NON_DISCRIMINATION_DEMONSTRATED": false,
+  "B_median_range_across_betas": [
+   0.703,
+   0.9238
+  ],
+  "note": "family A has m\u22611 by construction (zero spread); family B's median |log m| is invariant in beta"
+ }
+}

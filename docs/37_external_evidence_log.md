@@ -154,3 +154,28 @@
 | Supply-freeze semantics: provisioning cannot cover maintenance+overhead → no allocation sustains growth (α<1 / W1 analog) | **SUPPORTED** | N ≤ 0 ⇒ b_opt undefined at εP=0.3, φS=0.6, SM=0.5 |
 
 **Reading:** the deposit contains model code only, so proposal 1's data-side half ("do observed allocations sit at argmax predictions out-of-sample?") remains open — this entry covers the model-side structural test. Overall verdict PARTIAL per frozen rules; P1 is the load-bearing result and should be cited as *structural* support for SCAD's cost-crossover architecture, not confirmation of SCAD-specific numbers. The supply-wall demonstration gives a second biologically-grounded instance of α<1 freeze semantics independent of the yeast data (Entry 1).
+
+---
+
+## Entry 9 — Study 13a drift-shape testbed → S2 shape discriminator: plateau-and-cliff vs monotonic decay (docs/46 WS-C)
+**Source:** internal pre-registered study per `falsification_studies/study13_null_models_spec.md` §S2; rules frozen in-script before execution. Script: `falsification_studies/study13a_drift_shape.py` → `results/falsification/study13a_drift_shape/{REPORT.md,results.json}`. Extends Study 8c's Revision-B architecture to L=6 with a controlled per-level mismatch knob δ (η_n = η₀·(2(1+δ))⁻ⁿ); consistency check reproduces Study 8c's matched arm bit-exactly at δ=0 (max|diff| = 0.0).
+
+| Frozen rule | Outcome |
+| :--- | :--: |
+| V-S2a — P-logistic wins best-AIC at majority of valid drifts>0, M never wins | **SUPPORTED** (5/5; margins grow with δ, 0.48→6.58) |
+| V-S2b — all fits within ΔAIC<2 (unobservable) | not fired |
+| V-S2c — N-IND monotonic shape wins majority | not fired |
+
+**docs/17 corroboration:** fitted knee D_crit vs δ Spearman = −0.8 (deeper drift → shallower plateau), consistent with finite-critical-depth predictions at model scale.
+**Reading / caveats recorded in-report:** knees are curvature changes in log-quality, NOT collapses to zero; F(n) is non-monotonic even at δ=0 (testbed artifact); 6-point fits are ordinal evidence only; margins thin (<2 AIC) at the smallest drifts. This discriminates SHAPES — it does not touch P3's empirical premise, which stays blocked on WS-B anchor measurements.
+**No corpus edit applied yet.** Supports the architectural reading of docs/17 U3′ (mismatch degrades composition; matched budget holds it) with a shape-level discriminator Studies 8/8c lacked. Flagged for next revision pass: if biological anchors ever show plateau-and-cliff structure, this entry becomes the model-scale comparator.
+
+## Entry 10 — Study 13b non-discrimination preview → why allometry exponents cannot settle S1 (docs/46 WS-C)
+**Source:** internal pre-registered structural demonstration per `study13_null_models_spec.md` execution order step 2. Script: `falsification_studies/study13b_wbe_nondiscrimination.py` → `results/falsification/study13b_wbe_nondiscrimination/{REPORT.md,results.json}`.
+**Frozen rule outcome:** NON-DISCRIMINATION DEMONSTRATED = **False as frozen** — the auxiliary invariance clause fired FALSE (family B's median |log m| ranges 0.70–0.92 across β ∈ {0.5,…,1.2}, exceeding ±0.05). Recorded verbatim per the escalation branch; no thresholds or seeds touched.
+**Reading:** the frozen rule conflated two claims. The CORE claim holds at every fixed β: families with identical tau_loop-vs-size scaling (hence identical allometric observables) differ by orders of magnitude in m_i structure (m≡1 vs median |log m| ≈ 0.7–0.9). So O3-type exponent data cannot discriminate N-WBE from SCAD — dogfood's qualitative argument, now numerical. The corrected auxiliary reading: under ASSUMED forcing-independent env statistics, exponents constrain the expected mismatch distribution only weakly, and no public dataset contains the paired tau_env/tau_loop measurements that would exploit it.
+**No corpus edit applied.** Consequence recorded in docs/46 WS-C/D: WS-B anchor measurements remain irreplaceable regardless of any new allometry dataset; Study 13c (N-LV) unaffected by this branch.
+
+---
+
+**Bookkeeping flag (pre-existing, not introduced here):** the ledger contains two entries labeled "Entry 7" — Pigozzi/Cirrito/Levin GRN memory-resetting and Meghrazi & Otto proteome-allocation bridging. References in docs/35 §2.3, docs/46 WS-C, and Study 11's report cite the Meghrazi entry as "Entry 7"; renumbering would require auditing every cross-reference, so this is flagged for a dedicated bookkeeping pass rather than fixed inline.
