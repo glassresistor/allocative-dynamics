@@ -65,10 +65,7 @@ The dogfood review's four practical recommendations, mapped onto existing assets
 
 **Question:** do the three unlocated resource classes exist under other names, and are the newly located resources usable?
 
-- **D1.** Second-round targeted queries (alternative naming conventions; repository-specific search):
-  - *DARCHE chemostat database:* try "chemostat multi-omics", "resource allocation proteome time series", BioStudies/OMICS repositories rather than web search.
-  - *Cross-feeding community omics:* query MetaboLights and PRIDE directly for co-culture/syntrophy metabolomics-proteomics pairs (MetaCyc/BRENDA are pathway catalogs, not datasets — the dogfood review correctly excluded them).
-  - *Developmental lineage tracing:* search scverse/CellxGene collections, EvoMap-type resources, and published quantitative lineage-tree + morphokinetics datasets.
+- **D1. DONE (Dec 2026): second-round queries executed** — full query log and findings in [`scad_data_search/dogfood_followup.md`](../scad_data_search/dogfood_followup.md). Outcomes: *cross-feeding* → **LOCATED**, PXD019952-2 on PRIDE (Gabrielli et al. 2023 MSB, yeast–bacteria co-culture with measured exchange structure; feeds Study 13c); *lineage tracing* → **PARTIALLY LOCATED**, scLTdb catalogued (NAR 2025 D1 + Zenodo record 12176634) as strongest WS-B cell-level anchor candidate, though morphokinetic-timescale datasets remain the open half; *DARCHE* → **CLOSED AS NEGATIVE** after two independent rounds with different phrasings (no evidence it exists under this name in public indexing).
 - **D2.** Catalog newly located resources with access constraints (dogfood findings):
 
 | Resource | What it provides | Access constraint | SCAD use | Verdict on fitness |
@@ -77,6 +74,8 @@ The dogfood review's four practical recommendations, mapped onto existing assets
 | TRACERx multiregion WGS (EGAD00001003206, DAC EGAC00001000632) | Clonal architecture across 421 NSCLC tumors | Managed access; application via ctc.tracerx@ucl.ac.uk | — | **Rejected as testbed for now:** tumor evolution is mutation+selection without eligibility traces or evaluation loops; the mapping to SCAD's loop structure is unvalidated. Revisit only if a timescale-resolved TRACERx dataset (e.g., therapy-response dynamics) surfaces |
 | Human Protein Atlas single-cell + tissue resources | Cell-type and organ-level allocation proxies | Public | Cross-tissue coherence check for B1 anchor table | Comparability across organs is a design assumption, not an empirical finding — flag wherever used |
 | ProteomeXchange/PRIDE (e.g., PXD055590 multi-organ map) | Organ-level quantitative proteomes | Public via ProteomeXchange | Same as above; WS-D1 cross-feeding queries run here too | Allocation-state proxies only; no timescales |
+| **PXD019952-2** (Gabrielli et al. 2023 MSB) — *newly located this round* | Yeast–bacteria co-culture allocation with measured exchange structure (¹³C proteomics + supernatant metabolites + mutant fitness control) | Public via PRIDE | **Study 13c / N-LV null input** (WS-C S3); community-allocation proxy for WS-D | First concrete cross-feeding dataset; still no timescale measurements |
+| **scLTdb** (NAR 2025 D1; scltdb.com + Zenodo record 12176634) — *newly located this round* | Curated single-cell lineage-tracing database: barcode fate outcomes + molecular profiles across studies | Public | WS-B cell-level anchor candidate (τ_loop proxies from fate/cycle windows); developmental time structure | Fate atlases, not morphokinetic timeseries — open half remains; PEtracer Cell 2026 lead unverified |
 
 - **D3.** Log every negative result (docs/35 pass-1 convention): a confirmed "doesn't exist" is worth as much as a located dataset.
 
