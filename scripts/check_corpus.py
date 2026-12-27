@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stale-link gate for the SCAD corpus.
 
-Checks every markdown link target in README.md, docs/*.md and the research paper:
+Checks every markdown link target in README.md and docs/*.md:
 skip external schemes (http/mailto), strip #anchors, then resolve relative to the
 source file's directory first and repo root second — the same resolution order
 scripts/build_site.py uses. A target that resolves under neither is a broken link.
@@ -21,8 +21,6 @@ def sources():
     for d in sorted(os.listdir("docs")):
         if d.endswith(".md"):
             yield f"docs/{d}"
-    if os.path.exists("somatic-coupling-research-paper.md"):
-        yield "somatic-coupling-research-paper.md"
 
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 

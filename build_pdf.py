@@ -8,6 +8,7 @@ import latex2mathml.converter as l2m
 
 FILES = [
     ("README.md", "Overview & Honest Scoreboard"),
+    ("docs/20_scad_theory.md", "SCAD — Scaled Cellular Allocative Dynamics: the biological theory, named and unified"),
     ("docs/01_public_story.md", "Why Cells Keep Trying \u2014 the story, no math"),
     ("docs/02_executive_pitch.md", "Intelligence Is a Conditional Strategy \u2014 executive view"),
     ("docs/03_academic_theory.md", "Full Theory: 14 Hypotheses with Status + Revision Program"),
@@ -24,7 +25,6 @@ FILES = [
     ("docs/17_variable_k_and_kappa_by_scale.md", "Scaling with Variable k and κ by Scale: the two hidden uniformity assumptions, real-world estimates & test protocols"),
     ("docs/18_visual_catching_model.md", "Hand-Eye Coordination from the Scaling Walls: ball catching in the human visual system"),
     ("docs/19_walking_model.md", "Walking, Predicted Forward From the Scaling Walls: birth-to-walking and trauma relearning, with the learning curve held out as a test"),
-    ("docs/20_scad_theory.md", "SCAD — Scaled Cellular Allocative Dynamics: the biological theory, named and unified"),
     ("docs/21_scad_plus_neural.md", "SCAD+ — Neural Extension: information-rate walls and the Nested Self-Modeling Network architecture"),
     ("docs/22_scad_applied_three_tasks.md", "SCAD Applied Blindly: eating, whale swim-and-breathe, and the bow & arrow — three structures, forward-predicted with learning curves held out"),
 ]

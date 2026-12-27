@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the static GitHub Pages site into _site/.
 
-Renders README + every corpus doc (+ the research paper) to HTML using the SAME
+Renders README + every corpus doc to HTML using the SAME
 markdown/math pipeline as build_pdf.py (latex2mathml -> MathML, so math renders
 self-contained with no JS or CDN). Rewrites internal .md links to page URLs and
 other repo-relative file references to GitHub blob URLs. Copies root PDFs into
@@ -19,7 +19,6 @@ REPO_URL = "https://github.com/glassresistor/allocative-dynamics"
 # Company-specific / personal docs now live in local archive/personal_docs/ (gitignored),
 # outside docs/ entirely — no exclusion set needed here. Kept empty as a safety valve.
 EXCLUDE_DOCS = set()
-PAPER = "somatic-coupling-research-paper.md"
 
 
 def first_h1(text, fallback):
@@ -28,14 +27,12 @@ def first_h1(text, fallback):
 
 
 def corpus_docs():
-    """Ordered [(site_output_path, source_md)] — index first, docs sorted, paper last."""
+    """Ordered [(site_output_path, source_md)] — index first, docs sorted."""
     docs = sorted(d for d in os.listdir("docs")
                   if d.endswith(".md") and d not in EXCLUDE_DOCS)
     pages = [("index.html", "README.md")]
     for d in docs:
         pages.append((f"docs/{d[:-3]}.html", f"docs/{d}"))
-    if os.path.exists(PAPER):
-        pages.append(("paper.html", PAPER))
     return pages
 
 

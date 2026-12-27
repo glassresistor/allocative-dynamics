@@ -4,7 +4,7 @@
 Extracts machine-readable claim statuses from the two structured sources and
 writes /claims.yaml (repo root):
 
-  * hypotheses        — README.md §2 hypothesis table (N1–N6, glyph + label)
+  * hypotheses        — README.md hypothesis-ledger table (N1–N6, glyph + label)
   * external_verdicts — docs/37_external_evidence_log.md verdict tables
                         (per entry: claim → SUPPORTED / INCONCLUSIVE / PASS …)
 
@@ -50,11 +50,11 @@ def corpus_files():
 
 # ---------------------------------------------------------------- extraction
 def extract_hypotheses():
-    """README §2 table: | **N#** | hypothesis | extends prior → delta | status |."""
+    """README hypothesis ledger: | **N#** | hypothesis | extends prior → delta | status |."""
     out = []
     in_table = False
     for line in open("README.md", encoding="utf-8"):
-        if line.startswith("## 2. Hypotheses"):
+        if line.startswith("## 2. Hypotheses") or line.startswith("## The hypothesis ledger"):
             in_table = True; continue
         if in_table and line.startswith("## "):
             break
@@ -70,7 +70,7 @@ def extract_hypotheses():
         out.append({"id": m.group(1), "name": c[1], "extends_prior": c[2],
                     "glyph": glyph, "status_key": key,
                     "raw_status": re.sub(rf"^{re.escape(glyph)}\s*", "", c[-1]),
-                    "source": "README.md §2"})
+                    "source": "README.md (hypothesis ledger)"})
     if not out:
         raise SystemExit("build_claims: no hypothesis rows found in README §2")
     return out

@@ -9,47 +9,47 @@ status_glyphs:
 
 hypotheses:
   - id: N1
-    name: "Drive is *generated in the intention–execution gap* — pressure arising where the body has dynamics the controller cannot determine — not computed and emitted by a controller"
-    extends_prior: "Drive theory → mechanism (gap generation, not homeostatic deficit)"
-    raw_status: "**Explored in early work; threshold located at model scale** — causal puppet observation was suggestive, and the clean-substrate re-test passed all six pre-registered signatures ([docs 16](docs/16_n1_n2_clean_substrate_retest.md)); biological claim still open"
+    name: "Drive is generated in the intention–execution gap — pressure where the body has dynamics the controller cannot determine, not computed and emitted by a controller"
+    extends_prior: "Drive theory → mechanism (gap generation)"
+    raw_status: "Explored; threshold located at model scale ([docs/16](docs/16_n1_n2_clean_substrate_retest.md)); biologically open"
     glyph: "🧭"
     status_key: explored_not_confirmed
-    source: "README.md §2"
+    source: "README.md (hypothesis ledger)"
   - id: N2
-    name: "A *self-model* — representing the system as a persistent entity with needs that can fail — amplifies drive: silent error correction becomes attributed persistence"
+    name: "A self-model amplifies drive: silent error correction becomes attributed persistence (\"I am failing — I will keep trying\")"
     extends_prior: "Attention schema theory / Solms 2021 → falsifiable amplification mechanism"
-    raw_status: "**Threshold located at model scale** — early implementation too crude (❌ as originally claimed); per the pre-registered rule, the clean-substrate re-test moved it from \"falsified here\" to \"threshold located in a minimal model\" ([docs 16](docs/16_n1_n2_clean_substrate_retest.md), [docs 04](docs/04_ml_engineering.md)); biological claim still open"
+    raw_status: "Threshold located in a minimal model ([docs/16](docs/16_n1_n2_clean_substrate_retest.md)); early implementation ❌ as originally claimed, rebuilt per the pre-registered rule"
     glyph: "🧭"
     status_key: explored_not_confirmed
-    source: "README.md §2"
+    source: "README.md (hypothesis ledger)"
   - id: N3
-    name: "*MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \\leftarrow \\beta M_{i-1} - \\nu M_i$ — local, propagating, decaying memory that gates learning"
+    name: "MAPs on the microtubule lattice are a path-propagating eligibility trace: $M_i \\leftarrow \\beta M_{i-1} - \\nu M_i$ — local, propagating, decaying memory that gates learning"
     extends_prior: "Synaptic eligibility traces → cytoskeletal substrate + propagation term (no prior statement found)"
-    raw_status: "**Verified** in controlled simulation (`digital_maps.py`)"
+    raw_status: "Verified in controlled simulation ([docs/09](docs/09_trace_propagation.md); `digital_maps.py`); mechanism level only"
     glyph: "✅"
     status_key: proven_or_verified
-    source: "README.md §2"
+    source: "README.md (hypothesis ledger)"
   - id: N4
-    name: "*Nesting scale invariance*: $\\alpha_n = \\alpha_0$ for all levels — falls out of the $k^n$ cancellation between loop time and environment time; a single neuron is already the full unit, so nesting composes intelligence rather than creating it"
+    name: "Nesting scale invariance $\\alpha_n = \\alpha_0$: the $k^n$ cancellation between loop time and environment time preserves tracking quality at every depth; a single unit is already the full theory"
     extends_prior: "Scale-invariance principle → dynamical derivation from nesting (no prior statement found)"
-    raw_status: "**Proven** in Lean 4 (U3.1, ring-proven + sympy)"
+    raw_status: "Proven in Lean 4 given premise P3 ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)); P3 itself remains an open empirical measurement"
     glyph: "✅"
     status_key: proven_or_verified
-    source: "README.md §2"
+    source: "README.md (hypothesis ledger)"
   - id: N5
-    name: "*Retrospective evaluation* vs *predictive* scoring is the fundamental loop difference — and flat networks lack all three ingredients: independent-dynamics substrate, path memory, retrospective loop"
-    extends_prior: "Dopamine beyond-RPE literature → structural diagnosis of NN failure (no prior statement found)"
-    raw_status: "**Mathematically clean**; empirical substrate support from early work"
+    name: "Retrospective evaluation vs predictive scoring is the fundamental loop difference — and flat networks lack all three ingredients: independent-dynamics substrate, path memory, retrospective loop"
+    extends_prior: "Dopamine-beyond-RPE literature → structural diagnosis of NN failure (no prior statement found)"
+    raw_status: "Mathematically clean; empirical substrate support from early work only"
     glyph: "🆕"
     status_key: mathematically_clean_untested
-    source: "README.md §2"
+    source: "README.md (hypothesis ledger)"
   - id: N6
-    name: "*Path-gated plasticity bounds interference by tag overlap:* no catastrophic forgetting on near-disjoint routes (protection is marginal at intermediate overlap — Study 5), self stays in its basin, consolidation is continuous tag decay. Corollary: **sleep scales with pathway overlap**"
-    extends_prior: "Catastrophic forgetting + EWC/replay; eligibility traces, replay & SHY hypothesis → unifying online-consolidation principle"
-    raw_status: "**Verified at mechanism level** (100% vs 30% on disjoint routes — zero overlap by construction; Study 5 measured collapse to ≈0 at intermediate ρ, [docs/43 §5](docs/43_life_cycle_narrative.md)); 🆕 sleep corollary ([docs 12](docs/12_lattice_against_collapse_and_sleep.md))"
+    name: "Path-gated plasticity bounds interference by tag overlap; corollary: sleep scales with pathway overlap"
+    extends_prior: "Catastrophic forgetting + EWC/replay/SHY hypothesis → unifying online-consolidation principle"
+    raw_status: "Verified at mechanism level (100% vs 30%, disjoint routes); Study 5 falsified the stronger form — protection is marginal at intermediate overlap ([docs/43 §5](docs/43_life_cycle_narrative.md))"
     glyph: "✅"
     status_key: proven_or_verified
-    source: "README.md §2"
+    source: "README.md (hypothesis ledger)"
 
 external_verdicts:
   - entry: 1
