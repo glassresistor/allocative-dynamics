@@ -34,9 +34,12 @@ The dogfood review's four practical recommendations, mapped onto existing assets
 **Question:** does allocation quality degrade as τ_env → τ_loop at a *controlled* environmental timescale, and where?
 
 - **A1.** Pre-register the design: chemostat or batch cultures with exogenously varied nutrient-fluctuation period spanning τ_env/τ_loop ∈ [0.5, 4]; observables = proteome allocation state (ribosomal fraction) + response timing/variability distributions at single-cell resolution (population averages erase the critical signature — Study 10's lesson).
-- **A2.** Re-analyze A3/A4 data as a pilot before any new experiment: fit α-dependence of timing variability with existing depletion-rate families; state what the fit *cannot* discriminate.
+- **A2. SCOPED (Dec 2026): the pilot is partly executed already.** docs/36 ran F1′–F3′ on the ten-depletion-rate family (α-wall SUPPORTED via clean CV separation at α=1; τ_loop≈3 h validated intrinsic) and Study 10 ran the single-cell bimodality probe on one condition (UNIMODAL, ΔBIC −14.2 — weakens the strong form without refuting). What a *true* A2 pilot still needs:
+  1. **Parametric fit across all ten rates jointly** instead of per-condition verdicts — an exponent/critical-point estimate comparable against docs/17's wall predictions, rather than separation counts.
+  2. **A3 data acquisition:** the mBio 2020 single-cell diauxic-dynamics dataset is not in this sandbox; fetch from supplementary materials before any re-analysis (same discipline as Study 13c — no stub-runs without data).
+  3. **Pre-state what fits cannot discriminate** (docs/46 WS-C logic applies here too): a variance-vs-α fit alone cannot separate "the loop can't track" from "the environment changed faster than the lineage could adapt to," and bimodality/hysteresis near criticality needs multiple conditions × snapshots — Study 10's single-condition UNIMODAL result is consistent with both readings.
 - **Falsification criterion:** if response quality is flat in τ_env/τ_loop across [0.5, 4] at single-cell resolution, the functional-loop claim (α > 1 as a binding constraint) loses its strongest empirical support and docs/36's Entry-1 verdict must be re-opened per docs/25 §3.2 discipline.
-- **Dependency:** none — executable from public data now; wet-lab arm deferred like other wet-lab items (docs/45 item 2).
+- **Dependency:** none for item 1 (data local); item 2 blocked on download.
 
 ### WS-B · Cross-scale k-ratio estimation (the designated P3 measurement)
 
@@ -92,5 +95,5 @@ Per docs/32's stance, `DOGFOOD_DEEPRESEARCH.md` enters this corpus as a **stress
 1. **WS-C null-model stubs** — cheapest, highest leverage: without calibrated nulls, every WS-A/B result is uninterpretable. One page per null, filed before any analysis runs.
 2. **WS-B1 same-provenance anchor-table pass** — executable in-sandbox; directly sharpens the designated P3 measurement with data that already exists.
 3. **WS-D1 repository queries** — bounded effort; resolves or closes three open questions from the dogfood review.
-4. **WS-A2 pilot re-analysis** of A3/A4 α-dependence fits — sets up (or moots) any future wet-lab arm.
+4. **WS-A2 remaining half:** joint parametric fit across the ten depletion rates (data local); A3 diauxic-dynamics fetch is blocked on download — see WS-A status note.
 5. Outreach follow-ups per [P3_MEASUREMENT_PLAN.md](../P3_MEASUREMENT_PLAN.md) continue on their own schedule; responses feed WS-B1 without changing this plan's structure.
