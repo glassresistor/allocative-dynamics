@@ -1,0 +1,4007 @@
+Bridging energy and proteome
+allocation models allows prediction
+of the resource cost of traits across
+environments
+I n [ ] : =
+
+assumptions =
+{κB ≥ 0, ρ ≥ 0 , 0 ≤ ϕS ≤ 1, 0 ≤ ϕB ≤ 1, 0 ≤ ϕP ≤ 1, ϕS + ϕB + ϕP  1, SM ≥ 0, D ≥ 0, 0 ≤ c ≤ 1,
+ϵB > 0, ϵP > 0, MTotal ≥ 0, ϵP (1 - ϕS ) - SM + c D ≥ 0 , ϵP (1 - ϕS ) - SM ≥ 0 , α ≥ 0 , δ ≥ 0};
+
+Results in the main text
+Derivation of equations 3 to 9
+According to equations 1 and 2, the birth rate equals:
+I n [ ] : =
+
+saturation =
+
+I n [ ] : =
+
+birth = ϕB ϵB
+
+1
+ϵB ϕB -D
+1+
+ϵP ϕP -SM +c D
+
+1
+1+
+
+ϵB ϕB -D
+ϵP ϕP -SM +c D
+
+/. ϕP  1 - ϕB - ϕS ;
+
+- D /. ϕP  1 - ϕB - ϕS ;
+
+The optimal size of the biosynthesis fraction equals:
+I n [ ] : =
+
+solutions = Simplify[Solve[D[birth, ϕB ]  0, ϕB ], assumptions]
+
+O u t [ ] =
+
+ϕB 
+
+1
+(ϵB - ϵP ) ϵP
+
+(D - c D + SM ) ϵP +
+
+ϵP (D ϵP + ϵB (-c D + SM + ϵP (-1 + ϕS ))) (D - c D + SM + ϵP (-1 + ϕS )) +
+
+ϵ2P (-1 + ϕS ), ϕB 
+
+1
+(ϵB - ϵP ) ϵP
+
+(D - c D + SM ) ϵP -
+
+ϵP (D ϵP + ϵB (-c D + SM + ϵP (-1 + ϕS ))) (D - c D + SM + ϵP (-1 + ϕS )) + ϵ2P (-1 + ϕS )
+I n [ ] : =
+
+solutions /. {ϵP  1.1, ϵB  10, ϕS  0.1, c  1, D  2, SM  0.1}
+
+O u t [ ] =
+
+{{ϕB  0.422233}, {ϕB  -0.622233}}
+
+We need the larger root that is positive:
+
+2
+
+2
+
+Supplementary_Mathematica.nb
+
+ϕB 
+
+ϵP (D ϵP +ϵB (-c D+SM +ϵP (-1+ϕS ))) (D-c D+SM +ϵP (-1+ϕS )) +ϵ2P (-1+ϕS )
+(ϵB -ϵP ) ϵP
+
+(D-c D+SM ) ϵP +
+
+Optimal biosynthesis fraction
+We define δ = ϵB and α = ϵP (1 - ϕS ) + c D -SM .
+ϵ
+
+P
+
+I n [ ] : =
+
+FullSimplify[solutions〚1〛 /. {ϵB  δ ϵP , SM  ϵP (1 - ϕS ) + c D - α}, assumptions]
+
+O u t [ ] =
+
+ϕB 
+I n [ ] : =
+
+D-α+
+
+(D - α) (D - α δ)
+
+(-1 + δ) ϵP
+
+biosynthesisOptimal = Simplify[% /. {α  ϵP (1 - ϕS ) - SM + c D}, assumptions]
+
+O u t [ ] =
+
+ϕB 
+
+D - c D + S M - ϵP +
+
+(D - c D + SM + ϵP (-1 + ϕS )) (D - c D δ + δ SM + δ ϵP (-1 + ϕS )) + ϵP ϕS
+
+
+
+(-1 + δ) ϵP
+
+Taylor series expansion:
+I n [ ] : =
+
+biosynthesisOptimalTaylor1 = Simplify[Series[ϕB /. %, {D, 0, 2}], assumptions]
+
+O u t [ ] =
+
+-
+
+SM + ϵP (-1 + ϕS )
+1 +
+
+δ  ϵP
+
+1 - 2 c 2 1 +
+
+1
+δ
+
+D
++
+
+δ  ϵP 
+
+(-1 + δ) D2
+8δ
+
+3/2
+
++ O[D]3
+
+ϵP (SM + ϵP (-1 + ϕS ))
+
+Saturation under optimal allocation
+I n [ ] : =
+
+FullSimplify[saturation /. {biosynthesisOptimal} /.
+{ϵB  δ ϵP , SM  ϵP (1 - ϕS ) + c D - α }, assumptions]
+
+O u t [ ] =
+
+α
+
+
+
+-D + α +
+
+I n [ ] : =
+
+(D - α) (D - α δ)
+
+saturationOptimal = Simplify[% /. {α  ϵP (1 - ϕS ) - SM + c D}, assumptions]
+
+O u t [ ] =
+
+c D - SM - ϵP (-1 + ϕS )
+
+D - c D + SM -
+
+(D - c D + SM + ϵP (-1 + ϕS )) (D - c D δ + δ SM + δ ϵP (-1 + ϕS )) + ϵP (-1 + ϕS )
+
+Taylor series expansion:
+I n [ ] : =
+
+saturationOptimalTaylor1 = Simplify[Series[%, {D, 0, 1}], assumptions]
+
+O u t [ ] =
+
+1
+
+
+1+
+
+D
+
++
+δ
+
+2
+
+δ (SM + ϵP (-1 + ϕS ))
+
+2
+
++ O[D]2 
+
+
+
+Supplementary_Mathematica.nb
+
+Birth rate under optimal allocation
+I n [ ] : =
+
+FullSimplify[
+birth /. {biosynthesisOptimal〚1〛} /. {ϵB  δ ϵP , SM  ϵP (1 - ϕS ) + c D - α }, assumptions]
+
+O u t [ ] =
+
+-D 1 + δ2  + δ α + α δ - 2
+
+(D - α) (D - α δ) 
+
+(-1 + δ)2
+I n [ ] : =
+
+birthOptimal = Simplify[% /. {α  ϵP (1 - ϕS ) - SM + c D}, assumptions]
+
+O u t [ ] =
+
+1
+
+-
+
+(-1 + δ)
+2δ
+
+2
+
+D - c D δ + D δ2 - c D δ2 + δ (1 + δ) SM + δ (1 + δ) ϵP (-1 + ϕS ) +
+
+((-1 + c) D - SM - ϵP (-1 + ϕS )) (D (-1 + c δ) - δ SM + ϵP (δ - δ ϕS )) 
+
+If degradation rate is small, we can use Taylor series to simplify this
+I n [ ] : =
+
+birthOptimalTaylor1 = Simplify[Series[%, {D, 0, 1}], assumptions] // Normal
+
+O u t [ ] =
+
+D 1 +
+
+δ + δ - c δ
+
+δ
+
+1 +
+
+-
+
+2
+
+δ (SM + ϵP (-1 + ϕS ))
+δ
+
+1 +
+
+2
+
+We then rearrange as follows:
+δ (ϵP (1 - ϕS ))
+1 +
+=
+
+δ
+
+δ
+
+2
+
+δ (ϵP (1 - ϕS ))
+1 +
+
+=
+
+1 +
+
+δ (ϵP (1 - ϕS ))
+1 +
+
+=
+
+2
+
+δ
+
+2
+
+δ (ϵP (1 - ϕS ))
+1 +
+
+δ
+
+2
+
+D 1 +
+
+δ SM
+
+-
+
+-
+
+δ
+
+δ SM
+1 +
+
+-
+
+δ
+
+2
+
+δ
+
+2
+
+δ SM
+1 +
+
+δ
+
+2
+
+2
+
+1 +
+
+δ
+
+D 1 + 2
+
+δ -
+
+δ + (1 - c) δ
+
+1 +
+
+δ
+
+D 1 + 2
+
+δ SM
+1 +
+
+-
+
+2
+
+δ + (1 - c) δ
+
+-
+
+2
+
+δ + δ - D  δ + -c δ
+
+1 +
+-D 1-
+
+δ
+
+2
+
+δ +cδ
+1 +
+
+δ
+
+2
+
+Derivation of the intercept of growth laws (the biosynthesis fraction and
+saturation level when the growth rate approaches zero)
+The provisioning efficiency that results in a 0 birth rate equals
+
+3
+
+4
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+SolvebirthOptimal  0 /. δ 
+
+ϵB
+ϵP
+
+, ϵP 
+
+Solve : There may be values of the parameters for which some or all solutions are not valid.
+O u t [ ] =
+
+ϵP 
+
+(-D + c D - SM ) ϵB
+D - ϵ B + ϵ B ϕS
+
+
+
+At that provisioning efficiency, the biosynthesis fraction equals ϵD and the biosynthesis saturation level
+B
+
+is maximal:
+I n [ ] : =
+
+SimplifybiosynthesisOptimal /. δ 
+
+ϵB
+ϵP
+
+O u t [ ] =
+
+ϕB 
+
+I n [ ] : =
+
+D
+
+/. ϵP 
+
+(-D + c D - SM ) ϵB
+D - ϵ B + ϵ B ϕS
+
+, assumptions
+
+
+
+ϵB
+
+SimplifysaturationOptimal /. δ 
+
+ϵB
+ϵP
+
+/. ϵP 
+
+(-D + c D - SM ) ϵB
+D - ϵ B + ϵ B ϕS
+
+, assumptions
+
+O u t [ ] =
+
+{1}
+
+However if degradation is absent, the saturation approaches 
+
+1
+1+
+
+ϵ (-1+ϕS )
+
+- B
+
+ at the provisioning
+
+SM
+
+efficiency that leads to zero growth
+I n [ ] : =
+
+SolvebirthOptimal  0 /. δ 
+
+ϵB
+ϵP
+
+O u t [ ] =
+
+ϵP  I n [ ] : =
+
+SM
+
+/. D  0, ϵP 
+
+
+
+-1 + ϕS
+
+FullSimplify[
+saturation /. {biosynthesisOptimal} /. {ϵB  δ ϵP , SM  ϵP (1 - ϕS ) + c D - α} /. D  0,
+assumptions]
+
+O u t [ ] =
+
+1
+
+
+1+
+I n [ ] : =
+
+
+δ
+
+Simplify% /. δ 
+
+ϵB
+ϵP
+
+O u t [ ] =
+
+1
+
+
+1+
+
+/. ϵP  -
+
+SM
+
+, assumptions
+
+-1 + ϕS
+
+
+
+ϵ (-1+ϕS )
+SM
+
+- B
+
+The biosynthesis efficiency that results in a zero growth rate equals
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+SolvebirthOptimal  0 /. δ 
+
+ϵB
+ϵP
+
+, ϵB 
+
+Solve : There may be values of the parameters for which some or all solutions are not valid.
+O u t [ ] =
+
+D ϵP
+
+ϵB 
+
+-D + c D - SM + ϵP - ϵP ϕS
+
+
+
+At that provisioning efficiency, the biosynthesis fraction and the biosynthesis saturation level equal:
+I n [ ] : =
+
+SimplifybiosynthesisOptimal /. δ 
+
+ϵB
+
+/. ϵB 
+
+ϵP
+O u t [ ] =
+
+ϕB  -
+
+I n [ ] : =
+
+D - c D + SM + ϵP (-1 + ϕS )
+
+D ϵP
+-D + c D - SM + ϵP - ϵP ϕS
+
+, assumptions
+
+
+
+ϵP
+
+SimplifysaturationOptimal /. δ 
+
+ϵB
+ϵP
+
+/. ϵB 
+
+D ϵP
+-D + c D - SM + ϵP - ϵP ϕS
+
+, assumptions
+
+O u t [ ] =
+
+{1}
+
+Deriving the slope of the growth laws
+In the absence of degradation and maintenance the slope of growth laws when calculating provisioning efficiency (ϵP ) is calculated as follows
+I n [ ] : =
+
+Simplify
+SimplifyDϕB /. biosynthesisOptimal /. δ 
+SimplifyDbirthOptimal /. δ 
+
+ϵB
+ϵP
+
+ϵB
+ϵP
+
+/. {D  0, SM  0}, ϵP , assumptions
+
+/. {D  0, SM  0}, ϵP , assumptions
+
+,
+
+assumptions
+O u t [ ] =
+
+I n [ ] : =
+
+1
+
+1
+
+2
+
+ϵB
+
++
+
+1
+ϵB ϵP
+
+Simplify[% /. ϵB  δ ϵP , {δ > 0, ϵP > 0, ϵB > 0}] /. δ 
+
+ϵB
+ϵP
+
+O u t [ ] =
+
+1+
+
+ϵB
+ϵP
+
+2 ϵB
+
+In the absence of degradation and maintenance the slope of growth laws when calculating biosynthesis efficiency (ϵB ) is calculated as follows
+
+5
+
+6
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+Simplify
+SimplifyDϕB /. biosynthesisOptimal /. δ 
+SimplifyDbirthOptimal /. δ 
+
+ϵB
+ϵP
+
+ϵB
+ϵP
+
+/. {D  0, SM  0}, ϵB , assumptions
+
+/. {D  0, SM  0}, ϵB , assumptions
+
+,
+
+{ϵP > 0, ϵB > 0, ϵP (1 - ϕS ) - SM + c D ≥ 0 ,
+ϵP (1 - ϕS ) - SM ≥ 0 , ϵP (1 - ϕS ) + c D ≥ SM + D, 0 < ϕS < 1}
+O u t [ ] =
+
+(ϵB - ϵP )3
+
+2  ϵB +
+I n [ ] : =
+
+ϵP 
+
+2
+
+ϵB ϵP -3 ϵB ϵP - ϵ2P +
+
+ϵ3B ϵP + 3
+
+ϵB ϵ3P 
+
+Simplify[% /. ϵB  δ ϵP , {δ > 0, ϵP > 0, ϵB > 0}] /. δ 
+
+O u t [ ] =
+
+1+
+-
+
+ϵB
+ϵP
+
+1
+ϵB
+ϵP
+
+2 ϵP
+
+Derivation of results in the supplementary material
+Explicitly modelling substrate dynamics (S1 Appendix)
+Solving equation S1 for for steady state substrate concentration:
+I n [ ] : =
+
+SubstrateSS = Solve  ϕP ϵP + c D - SM -
+
+ϕB ϵB
+κ
+1+ B
+S
+
+-
+
+ϕB ϵB
+1+
+
+κB
+S
+
+- D S  0, S
+
+Solve : This system cannot be solved with the methods available to Solve. Try Reduce or FindInstance instead.
+O u t [ ] =
+
+Solvec D - SM -
+
+ϵB ϕB
+κ
+1+ B
+S
+
+- S -D +
+
+ϵB ϕB
+1+
+
+κB
+S
+
++ ϵP ϕP  0, S
+
+As the equation cannot be directly solved, we define Supply = ϕP ϵP + c D - SM and ConsumptionMax
+= ϕB ϵB , which correspond to θ and βMax in the main text, respectively.
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+SimplifySolve 
+
+Supply -
+
+ConsumptionMax
+
+
+
+- b S /. b 
+
+κ
+1 + B
+S
+
+ϕB ϵB
+1 +
+
+κB
+
+S
+
+-D
+
+7
+
+
+ 0, S,
+
+{ ConsumptionMax > D}
+O u t [ ] =
+
+
+S  -
+
+1
+2 (D - ϵB ϕB )
+
+-ConsumptionMax + Supply + D κB +
+
+(-ConsumptionMax + Supply + D κB )2 - 4 Supply κB (D - ϵB ϕB ) ,
+
+S 
+
+1
+2 (D - ϵB ϕB )
+
+ConsumptionMax - Supply - D κB +
+
+(-ConsumptionMax + Supply + D κB )2 - 4 Supply κB (D - ϵB ϕB ) 
+I n [ ] : =
+
+% /. Simplify[ConsumptionMax  Supply - temp + D κB , assumptions]
+
+O u t [ ] =
+
+temp +
+
+S  -
+
+temp2 - 4 Supply κB (D - ϵB ϕB )
+
+-temp +
+
+S 
+
+temp2 - 4 Supply κB (D - ϵB ϕB )
+
+2 (D - ϵB ϕB )
+
+2 (D - ϵB ϕB )
+
+We need the larger root that is positive:
+I n [ ] : =
+
+temp+
+
+,
+
+
+
+temp2 -4 Supply κB (D-ϵB φB )
+2 (ϵB φB -D)
+
+Clear[SubstrateSS];
+SubstrateSS =
+temp +
+
+temp2 - 4 Supply κB (D - ϵB ϕB )
+2 (ϵB ϕB - D)
+
+/. temp  Supply - ConsumptionMax + D κB /.
+
+{ConsumptionMax  ϕB ϵB ρ, Supply  (ϕP ϵP + c D - SM ) ρ} /. ϕP  1 - ϕS - ϕB
+O u t [ ] =
+
+1
+2 (-D + ϵB ϕB )
+
+D κB - ρ ϵB ϕB +
+
+(D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 - 4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) +
+ρ (c D - SM + ϵP (1 - ϕB - ϕS ))
+
+The following plot shows the steady state substrate concentration as a function of the biosynthesis
+fraction;
+
+8
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+Plot[
+SubstrateSS /. {ConsumptionMax  ϕB ϵB , Supply  ϵP ϕP + c D - SM } /. ϕP  1 - ϕS - ϕB /.
+κB  0.9 /. ϕS  0.1 /. SM  0.1 /.
+D  0.1 /. c  1 /. ϵB  3 /. ϵP  2 /. ρ  2, {ϕB , 0, 1}]
+
+O u t [ ] =
+
+10
+
+5
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+-5
+
+The biosynthesis saturation level equals:
+I n [ ] : =
+
+Simplify
+
+1
+1+
+
+κB
+SubstrateSS
+
+
+
+O u t [ ] =
+
+1
+1 - (2 κB (D - ϵB ϕB ))  c D ρ - ρ SM + ρ ϵP + D κB - ρ ϵB ϕB - ρ ϵP ϕB - ρ ϵP ϕS + √ -4 ρ κB (D - ϵB ϕB )
+(c D - SM - ϵP (-1 + ϕB + ϕS )) + (-c D ρ + ρ SM - D κB + ρ ϵB ϕB + ρ ϵP (-1 + ϕB + ϕS ))2 
+
+Assuming κB = ρ, this simplifies to:
+I n [ ] : =
+
+Simplify[% /. κB  ρ, assumptions]
+
+O u t [ ] =
+
+ComplexInfinity
+
+c D + ϵP ϕP ≤ D + SM + ϵB (-1 + ϕP + ϕS )
+
+c D-SM +ϵP ϕP
+D-c D+SM -ϵP ϕP +ϵB (-1+ϕP +ϕS )
+
+True
+
+c D + ϵB ϕB ≤ D + SM + ϵP (-1 + ϕB + ϕS ) can be rearranged to
+c D + ϵB ϕB + ϵP (1 - ϕB - ϕS ) ≤ D + SM , which is always false under realistic conditions. Therefore
+c D-SM +ϵP ϕP
+, which can be rearranged to:
+biosynthesis saturation equals - D-c D+S -ϵ
+ϕ +ϵ (-1+ϕ +ϕ )
+M
+
+1
+
+P
+
+P
+
+B
+
+P
+
+S
+
+-D+ϵB ϕB
+
+1+ c D-S +ϵ (1-ϕ -ϕ )
+M
+
+P
+
+B
+
+S
+
+We next turn into calculating the birth rate, optimal biosynthesis fraction, and birth rate under the
+optimal allocation:
+I n [ ] : =
+
+
+temp +
+S
+
+Simplify 
+ϕB ϵB - D /. S 
+S + κB
+
+temp2 - 4 Supply κB (D - ϵB ϕB )
+2 (ϵB ϕB - D)
+
+O u t [ ] =
+
+(D - ϵB ϕB ) temp - 2 D κB +
+temp - 2 κB (D - ϵB ϕB ) +
+
+temp2 - 4 Supply κB (D - ϵB ϕB ) 
+temp2 - 4 Supply κB (D - ϵB ϕB )
+
+, assumptions
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+Clear[birthExact];
+birthExact = -
+
+(D - ϵB ϕB ) temp - 2 D κB +
+
+temp2 - 4 Supply κB (D - ϵB ϕB ) 
+/.
+
+temp - 2 κB (D - ϵB ϕB ) +
+
+temp2 - 4 Supply κB (D - ϵB ϕB )
+
+temp  Supply - ConsumptionMax + D κB /.
+{ConsumptionMax  ϕB ϵB ρ, Supply  (ϕP ϵP + c D - SM ) ρ} /. ϕP  1 - ϕS - ϕB
+O u t [ ] =
+
+-(D - ϵB ϕB ) -D κB - ρ ϵB ϕB + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS )) 
+D κB - ρ ϵB ϕB - 2 κB (D - ϵB ϕB ) + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS ))
+I n [ ] : =
+
+BiosynthesisOptimalExact = Simplify[Solve[
+D[birthExact /. temp  Supply - ConsumptionMax + D κB /. {ConsumptionMax  ϕB ϵB ρ,
+Supply  (ϕP ϵP + c D - SM ) ρ} /. ϕP  1 - ϕS - ϕB , ϕB ]  0, ϕB ], assumptions]
+Solve : There may be values of the parameters for which some or all solutions are not valid.
+
+O u t [ ] =
+
+ϕB  c D ρ ϵ2P - ρ SM ϵ2P + ρ ϵ3P - D ϵ2P κB +
+Abs[ϵB - ϵP ] √ ϵP κB D ϵP (ρ SM + D (-c ρ + κB ) + ρ ϵP (-1 + ϕS )) + ρ ϵB (-1 + c) c D2 + S2M +
+SM (D - 2 c D + 2 ϵP (-1 + ϕS )) - (-1 + 2 c) D ϵP (-1 + ϕS ) + ϵ2P (-1 + ϕS )2  +
+ϵB ϵP (-SM (ρ - 2 κB ) + D (c ρ + κB - 2 c κB ) - ϵP (ρ - 2 κB ) (-1 + ϕS )) - ρ ϵ3P ϕS  
+ϵP ρ ϵ2B + ρ ϵ2P + 2 ϵB ϵP (ρ - 2 κB ),
+ϕB  c D ρ ϵ2P - ρ SM ϵ2P + ρ ϵ3P - D ϵ2P κB - Abs[ϵB - ϵP ]
+√ ϵ κ D ϵ (ρ S + D (-c ρ + κ ) + ρ ϵ (-1 + ϕ )) + ρ ϵ (-1 + c) c D2 + S2 + S
+P B
+P
+M
+B
+P
+S
+B
+M
+M
+(D - 2 c D + 2 ϵP (-1 + ϕS )) - (-1 + 2 c) D ϵP (-1 + ϕS ) + ϵ2P (-1 + ϕS )2  +
+ϵB ϵP (-SM (ρ - 2 κB ) + D (c ρ + κB - 2 c κB ) - ϵP (ρ - 2 κB ) (-1 + ϕS )) - ρ ϵ3P ϕS  
+ϵP ρ ϵ2B + ρ ϵ2P + 2 ϵB ϵP (ρ - 2 κB )
+
+9
+
+10
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameters = {ϵB  2, ϵP  1, c  0.8, ϕS  0.5, D  0.01, SM  0.005, κB  1, ρ  10};
+Show[
+Plot[birthExact /. useparameters, {ϕB , 0, 1}],
+ListPlot[
+{{ϕB /. BiosynthesisOptimalExact〚1〛, 0}, {ϕB /. BiosynthesisOptimalExact〚1〛, 1}} /.
+useparameters, PlotStyle 
+
+, Joined  True],
+
+ListPlot[
+{{ϕB /. BiosynthesisOptimalExact〚2〛, 0}, {ϕB /. BiosynthesisOptimalExact〚2〛, 1}} /.
+useparameters, PlotStyle 
+
+, Joined  True],
+
+PlotRange  {{0, 1}, {0, 1}}, AxesLabel  {"ϕB ", "birth rate"}]
+O u t [ ] =
+
+birth rate
+1.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+ϕB
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+11
+
+useparameters = {ϵB  2, ϵP  4, c  0.8, ϕS  0.5, D  0.01, SM  0.005, κB  1, ρ  10};
+Show[
+Plot[birthExact /. useparameters, {ϕB , 0, 1}],
+ListPlot[
+{{ϕB /. BiosynthesisOptimalExact〚1〛, 0}, {ϕB /. BiosynthesisOptimalExact〚1〛, 1}} /.
+useparameters, PlotStyle 
+
+, Joined  True],
+
+ListPlot[
+{{ϕB /. BiosynthesisOptimalExact〚2〛, 0}, {ϕB /. BiosynthesisOptimalExact〚2〛, 1}} /.
+useparameters, PlotStyle 
+
+, Joined  True],
+
+PlotRange  {{0, 1}, {0, 1}}, AxesLabel  {"ϕB ", "birth rate"}]
+O u t [ ] =
+
+birth rate
+1.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+ϕB
+
+By exploring the parameter space, we find that when
+ϵB > ϵP , the first solution is relevant and when ϵB < ϵP , the second solutions is relevant. Therefore the
+optimal allocation always equals
+(notice the sign of Abs[ϵB - ϵP ] in previous solutions):
+1
+ϕB 
+c D ρ ϵ2P - ρ SM ϵ2P + ρ ϵ3P - D ϵ2P κB +
+2
+2
+ϵP ρ ϵB +ρ ϵP +2 ϵB ϵP (ρ-2 κB )
+
+(ϵB - ϵP ) √ ϵP κB D ϵP (ρ SM + D (-c ρ + κB ) + ρ ϵP (-1 + ϕS )) +
+ρ ϵB (-1 + c) c D2 + S2M + SM (D - 2 c D + 2 ϵP (-1 + ϕS )) (-1 + 2 c) D ϵP (-1 + ϕS ) + ϵ2P (-1 + ϕS )2  +
+ϵB ϵP (-SM (ρ - 2 κB ) + D (c ρ + κB - 2 c κB ) - ϵP (ρ - 2 κB ) (-1 + ϕS )) ρ ϵ3P ϕS 
+
+12
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+Clear[BiosynthesisOptimalExactRelevant];
+BiosynthesisOptimalExactRelevant [ϵP_, ϵB_, ϕS_, c_, D_, SM_, κB_, ρ_] :=
+BiosynthesisOptimalExactRelevant [ϵP, ϵB, ϕS, c, D, SM, κB, ρ] =
+1
+ϵP ρ ϵ2B + ρ ϵ2P + 2 ϵB ϵP (ρ - 2 κB )
+
+c D ρ ϵ2P - ρ SM ϵ2P + ρ ϵ3P - D ϵ2P κB +
+
+(ϵB - ϵP ) √ ϵP κB D ϵP (ρ SM + D (-c ρ + κB ) + ρ ϵP (-1 + ϕS )) + ρ ϵB (-1 + c) c D2 + S2M + SM
+(D - 2 c D + 2 ϵP (-1 + ϕS )) - (-1 + 2 c) D ϵP (-1 + ϕS ) + ϵ2P (-1 + ϕS )2  +
+ϵB ϵP (-SM (ρ - 2 κB ) + D (c ρ + κB - 2 c κB ) - ϵP (ρ - 2 κB ) (-1 + ϕS )) - ρ ϵ3P ϕS  /.
+{ϵB  ϵB , ϵP  ϵP, ϕS  ϕS , SM  SM, κB  κB}
+I n [ ] : =
+
+BiosynthesisOptimalExactRelevant [1, 2, 0.5, 0.85, 0.01, 0.05, 1, 1]
+
+O u t [ ] =
+
+0.189301
+I n [ ] : =
+
+Clear[SaturationOptimalExact];
+SaturationOptimalExact[ϵP_, ϵB_, ϕS_, c_, D_, SM_, κB_, ρ_] :=
+SaturationOptimalExact [ϵP, ϵB, ϕS, c, D, SM, κB, ρ] =
+1
+1
+
+/. S  D κB - ρ ϵB ϕB + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 κB
+2 (D - ϵB ϕB )
+1+ 
+S
+
+4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS )) /.
+{ϵB  ϵB , ϵP  ϵP, ϕS  ϕS , SM  SM, κB  κB} /. ϕB 
+BiosynthesisOptimalExactRelevant [ϵP, ϵB, ϕS, c, D, SM, κB, ρ]
+I n [ ] : =
+
+SaturationOptimalExact [1, 2, 0.5, 0.85, 0.01, 0.05, 1, 1]
+
+O u t [ ] =
+
+0.422075
+I n [ ] : =
+
+birthExact
+
+O u t [ ] =
+
+-(D - ϵB ϕB ) -D κB - ρ ϵB ϕB + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS )) 
+D κB - ρ ϵB ϕB - 2 κB (D - ϵB ϕB ) + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS ))
+I n [ ] : =
+
+Clear[BirthOptimalExact];
+BirthOptimalExact [ϵP_, ϵB_, ϕS_, c_, D_, SM_, κB_, ρ_] :=
+BirthOptimalExact [ϵP, ϵB, ϕS, c, D, SM, κB, ρ] =
+-(D - ϵB ϕB ) -D κB - ρ ϵB ϕB + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 - 4 ρ κB
+(D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS )) 
+D κB - ρ ϵB ϕB - 2 κB (D - ϵB ϕB ) + √ (D κB - ρ ϵB ϕB + ρ (c D - SM + ϵP (1 - ϕB - ϕS )))2 4 ρ κB (D - ϵB ϕB ) (c D - SM + ϵP (1 - ϕB - ϕS )) + ρ (c D - SM + ϵP (1 - ϕB - ϕS )) /.
+ϕB  BiosynthesisOptimalExactRelevant [ϵP, ϵB, ϕS, c, D, SM, κB, ρ] /.
+{ϵB  ϵB , ϵP  ϵP, ϕS  ϕS , SM  SM, κB  κB};
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+13
+
+BirthOptimalExact [1, 2, 0.5, 0.85, 0.01, 0.05, 1, 1]
+
+O u t [ ] =
+
+0.149798
+
+Under optimal allocation the steady state substrate concentration equals
+I n [ ] : =
+
+Simplify[Simplify[SubstrateSS /. κB  ρ, assumptions] /.
+Abs[D - c D + SM - ϵP ϕP + ϵB (-1 + ϕP + ϕS )]  ϵP ϕP + ϵB (1 - ϕP - ϕS ) + c D - SM - D, assumptions]
+
+O u t [ ] =
+
+-
+
+ρ (c D - SM + ϵP ϕP )
+D - ϵ B ϕB
+
+We then plug in optimal biosynthesis fraction
+I n [ ] : =
+
+optimalBiosynthesis =
+1
+
+c D ρ ϵ2P - ρ SM ϵ2P + ρ ϵ3P - D ϵ2P κB + (ϵB - ϵP )
+ϵP ρ ϵ2B + ρ ϵ2P + 2 ϵB ϵP (ρ - 2 κB )
+√ ϵ κ D ϵ (ρ S + D (-c ρ + κ ) + ρ ϵ (-1 + ϕ )) + ρ ϵ (-1 + c) c D2 + S2 + S (D P B
+P
+M
+B
+P
+S
+B
+M
+M
+2 c D + 2 ϵP (-1 + ϕS )) - (-1 + 2 c) D ϵP (-1 + ϕS ) + ϵ2P (-1 + ϕS )2  +
+ϵB ϵP (-SM (ρ - 2 κB ) + D (c ρ + κB - 2 c κB ) - ϵP (ρ - 2 κB ) (-1 + ϕS )) - ρ ϵ3P ϕS ;
+
+Simplify
+-
+
+ρ (c D - SM + ϵP ϕP )
+D - ϵ B ϕB
+
+/. ϕP  1 - ϕB - ϕS /. ϕB  optimalBiosynthesis /. κB  ρ /. ϵB  δ ϵP ,
+
+assumptions
+O u t [ ] =
+
+ρ D - c D δ + δ SM - δ ϵP +
+
+(D - c D + SM + ϵP (-1 + ϕS )) (D - c D δ + δ SM + δ ϵP (-1 + ϕS )) + δ ϵP ϕS 
+
+D - c D δ + δ SM - δ ϵP + δ
+
+(D - c D + SM + ϵP (-1 + ϕS )) (D - c D δ + δ SM + δ ϵP (-1 + ϕS )) + δ ϵP ϕS
+
+-
+
+I n [ ] : =
+
+Simplify[Normal[Series[%, {D, 0, 1}]], assumptions]
+
+O u t [ ] =
+
+2
+
+δ  + 2 δ SM + 2 δ ϵP (-1 + ϕS )
+
+ρ -D 1 +
+
+2 δ3/2 (SM + ϵP (-1 + ϕS ))
+
+Taylor Series Expansion:
+I n [ ] : =
+
+Series[%, {D, 0, 1}] /. δ 
+
+ϵB
+
+// Normal
+
+ϵP
+O u t [ ] =
+
+D ρ 1 +
+
+ρ
+ϵB
+ϵP
+
+2 B
+ϵ
+ϵP
+
+3/2
+
+ϵB
+
+ϵP
+
+2
+
+(SM + ϵP (-1 + ϕS ))
+
+Figures
+Exact model refers to the versions of the model that explicitly accounts for the substrate dynamics
+
+14
+
+Supplementary_Mathematica.nb
+
+(described in S4 Text).
+
+Fig 3: Trade-off
+I n [ ] : =
+
+(*panel a: useparameters = {ϵP 2,ϵB 1, ϕS 0.1, c0.8, D0, SM 0};*)
+useparameters = {ϵP  2, ϵB  1, ϕS  0.1, c  0.8, D  0, SM  0};
+Show 
+Plot [{ϕB } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  {RGBColor[.4, .8, .8]}],
+Plot [{ϵB saturation } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  {RGBColor[.9, .8, .3]}],
+Plot [{birth } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  {RGBColor[.7, .1, .5]}],
+ListPlot
+{{ϕB /. biosynthesisOptimal〚1〛, 0}, {ϕB /. biosynthesisOptimal〚1〛, 1}} /. δ 
+useparameters, Joined  True, PlotStyle  {Black}
+
+
+O u t [ ] =
+
+1.0
+
+0.8
+
+0.6
+
+0.4
+
+0.2
+
+0.0
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+ϵB
+ϵP
+
+/.
+
+Supplementary_Mathematica.nb
+
+(*panels b-g:;
+panel b: useparametersalt = {ϵP 2,ϵB .2, ϕS 0.1, c0.8, D0, SM 0};
+panel c: useparametersalt = {ϵP .1,ϵB 1, ϕS 0.1, c0.8, D0, SM 0};
+panel d: useparametersalt = {ϵP 2,ϵB 1, ϕS 0.4, c0.8, D0, SM 0};
+panel e: useparametersalt = {ϵP 2,ϵB 1, ϕS 0.1, c0.8, D0.4, SM 0};
+panel f: useparametersalt = {ϵP 2,ϵB 1, ϕS 0.1, c0.8, D0, SM 0.5};
+*)
+useparameters = {ϵP  2, ϵB  1, ϕS  0.1, c  0.8, D  0, SM  0};
+useparametersalt = {ϵP  2, ϵB  1, ϕS  0.1, c  0.8, D  0, SM  0.5};
+Show 
+Plot [{ϕB } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  RGBColor[.4, .8, .8],
+AxesStyle  Directive[Black, Thick], TicksStyle  15],
+Plot [{ϵB saturation } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  RGBColor[.9, .8, .3]],
+Plot [{birth } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  RGBColor[.7, .1, .5]],
+ListPlot
+{{ϕB /. biosynthesisOptimal〚1〛, 0}, {ϕB /. biosynthesisOptimal〚1〛, 1}} /. δ 
+
+ϵB
+
+/.
+
+ϵP
+
+useparameters, Joined  True, PlotStyle  {Black},
+Plot [{ϵB saturation } /. useparametersalt, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  {RGBColor[.9, .8, .3], Dashing[0.01]}],
+Plot [{birth } /. useparametersalt, {ϕB , 0, 1}, PlotRange  {{0, 1}, {0, 1}},
+PlotStyle  {RGBColor[.7, .1, .5], Dashing[0.01]}],
+ListPlot
+{{ϕB /. biosynthesisOptimal〚1〛, 0}, {ϕB /. biosynthesisOptimal〚1〛, 1}} /. δ 
+useparametersalt, Joined  True, PlotStyle  {Black, Dashing[0.01]}
+
+
+ϵB
+ϵP
+
+/.
+
+15
+
+16
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+1.0
+0.8
+0.6
+0.4
+0.2
+0.0
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+Supplementary_Mathematica.nb
+
+Fig B: Trade-off_exact
+I n [ ] : =
+
+useparameters = {ϵP  2, ϵB  1, ϕS  0.1, c  0.8, D  0, SM  0};
+Show 
+Plot [{birth } /. useparameters, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle 
+
+, PlotLegends  {"Equation (2)"},
+
+AxesStyle  Directive[Black, Thick], TicksStyle  13],
+Plot {birthExact } /. useparameters /. { κB  1, ρ  10}, {ϕB , 0, 1},
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle 
+
+, PlotLegends  "
+
+κB
+
+=0.1",
+
+ρ
+Plot {birthExact } /. temp  Supply - ConsumptionMax + D κB /.
+{ConsumptionMax  ϕB ϵB ρ, Supply  (ϕP ϵP + c D - SM ) ρ} /.
+ϕP  1 - ϕS - ϕB /. useparameters /. { κB  10, ρ  1}, {ϕB , 0, 1},
+κB
+PlotRange  {{0, 1}, {0, 1}}, PlotStyle  , PlotLegends  " =10",
+ρ
+Plot {birthExact } /. temp  Supply - ConsumptionMax + D κB /.
+{ConsumptionMax  ϕB ϵB ρ, Supply  (ϕP ϵP + c D - SM ) ρ} /. ϕP  1 - ϕS - ϕB /.
+useparameters /. { κB  1, ρ  1}, {ϕB , 0, 1}, PlotRange  {{0, 1}, {0, 1}},
+κB
+PlotStyle  { , Dashing[0.02]}, PlotLegends  " =1"(*,
+ρ
+ListPlot[
+{{ϕB /.BiosynthesisOptimalExact〚1〛,0},{ϕB /.BiosynthesisOptimalExact〚1〛,1}}/.
+useparameters/.{ κB 1,ρ10}, JoinedTrue],
+ListPlot[
+{{ϕB /.BiosynthesisOptimalExact〚2〛,0},{ϕB /.BiosynthesisOptimalExact〚2〛,1}}/.
+useparameters/.{ κB 1,ρ10}, JoinedTrue, PlotStyle ]*)
+
+O u t [ ] =
+
+1.0
+0.8
+
+Equation (2)
+κB
+
+0.6
+
+ρ
+κB
+
+0.4
+
+ρ
+
+=10
+κB
+
+0.2
+0.0
+0.0
+
+=0.1
+
+ρ
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+=1
+
+17
+
+18
+
+Supplementary_Mathematica.nb
+
+Fig 4: Cost of traits
+I n [ ] : =
+
+useparametersref = {ϵB  1, ϕS  0.5, c  0.8, D  0.01, SM  0.005};
+useparameterstraitMacroMol = {ϵB  1, ϕS  0.55, c  .8, D  0.01, SM  0.005};
+useparameterstraitEnergy = {ϵB  1, ϕS  0.5, c  0.8, D  0.01, SM  0.055};
+useparameterstraitDeg = {ϵB  1, ϕS  0.5, c  0.8, D  0.06, SM  0.005};
+useparameterstraitslowbios = {ϵB  0.95, ϕS  0.5, c  0.8, D  0.01, SM  0.005};
+Show
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitMacroMol ,
+
+ϵP
+{ϵP , 0, 10}, PlotStyle 
+
+, PlotRange  {{0., 10}, {0, .05}},
+
+AxesStyle  Directive[Black, Thick], AspectRatio  .8, TicksStyle  14,
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitEnergy ,
+
+ϵP
+{ϵP , 0.12, 10}, PlotStyle 
+Plot birthOptimal /. δ 
+
+ϵB
+
+, PlotRange  All,
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+Plot birthOptimal /. δ 
+
+/. useparameterstraitDeg , {ϵP , 0, 10}, PlotStyle 
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+PlotStyle 
+
+/. useparameterstraitslowbios , {ϵP , 0, 10},
+
+(*ListPlot
+
+((-1+c) D-SM ) ϵB
+((-1+c) D-SM ) ϵB
+,0,
+,1/.
+D+ϵB (-1+ϕS )
+D+ϵB (-1+ϕS )
+
+useparameterstraitEnergy, JoinedTrue*)
+
+
+,
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.05
+
+0.04
+
+0.03
+
+0.02
+
+0.01
+
+0.00
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+19
+
+20
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparametersref = {ϵP  1.5, ϕS  0.5, c  0.8, D  0.01, SM  0.005};
+useparameterstraitMacroMol = {ϵP  1.5, ϕS  0.55, c  .8, D  0.01, SM  0.005};
+useparameterstraitEnergy = {ϵP  1.5, ϕS  0.5, c  .8, D  0.01, SM  0.055};
+useparameterstraitDeg = {ϵP  1.5, ϕS  0.5, c  .8, D  0.06, SM  0.005};
+useparameterstraitslowprov = {ϵP  1.45, ϕS  0.5, c  0.8, D  0.01, SM  0.005};
+Show
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitMacroMol ,
+
+ϵP
+{ϵB , 0, 10}, PlotStyle 
+
+, PlotRange  {{0., 10}, {0, .05}},
+
+AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+PlotLegends  {"Macromoleculre production (I)"}, TicksStyle  14,
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitEnergy ,
+
+ϵP
+{ϵB , 0, 10}, PlotStyle 
+Plot birthOptimal /. δ 
+
+, PlotLegends  {"Energy consumption (II)"},
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+PlotStyle 
+
+/. useparameterstraitDeg , {ϵB , 0.12, 10},
+
+, PlotLegends  {"Increased degradation (III)"},
+
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+PlotStyle 
+
+/. useparameterstraitslowprov , {ϵB , 0, 10},
+
+, PlotLegends  {"Slower provisioning (IV)"},
+
+Plot[{-0.01}, {ϵB , 0, 10}, PlotStyle 
+
+,
+
+PlotLegends  {"Slower biosynthesis (IV)"}]
+(*ListPlot
+
+D ϵP
+D ϵP
+,0,
+,1/.useparameterstraitDeg,
+-D+c D-SM +ϵP -ϵP ϕS
+-D+c D-SM +ϵP -ϵP ϕS
+
+JoinedTrue, PlotStyleBlack*)
+
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.05
+
+0.04
+Macromoleculre production (I)
+
+0.03
+
+Energy consumption (II)
+Increased degradation (III)
+
+0.02
+
+Slower provisioning (IV)
+Slower biosynthesis (IV)
+
+0.01
+
+0.00
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+21
+
+22
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameterstraitMacroMolHighDeg =
+{ϵP  1.5, ϵB  1, ϕS  0.5 + z, c  .8, D  0.2, SM  0.005};
+useparameterstraitEnergyHighDeg =
+{ϵP  1.5, ϵB  1, ϕS  0.5, c  .8, D  0.2, SM  0.005 + z};
+useparameterstraitMacroMolLowDeg =
+{ϵP  1.5, ϵB  1, ϕS  0.5 + z, c  .8, D  0.01, SM  0.005};
+useparameterstraitEnergyLowDeg =
+{ϵP  1.5, ϵB  1, ϕS  0.5, c  .8, D  0.01, SM  0.005 + z};
+Show
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitMacroMolLowDeg , {z, 0, 0.485},
+
+ϵP
+PlotStyle  Directive[ , Dashed], PlotRange  {{0, 0.75}, {0, 0.2}},
+AxesStyle  Directive[Black, Thick], AspectRatio  .8, TicksStyle  14,
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitEnergyLowDeg ,
+
+ϵP
+{z, 0, 0.73}, PlotStyle  Directive[ , Dashed], PlotLegends  {"D= 0.01"},
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitMacroMolHighDeg ,
+
+ϵP
+{z, 0, 0.26}, PlotStyle 
+
+, PlotRange  {{0, 0.73}, {0, 0.2}},
+
+AxesStyle  Directive[Black, Thick], AspectRatio  .8, TicksStyle  14,
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitEnergyHighDeg ,
+
+ϵP
+{z, 0, 0.39}, PlotStyle 
+
+(*ListPlot
+
+, PlotLegends  {" D = 0.2"}
+
+D ϵP
+D ϵP
+,0,
+,1/.useparameterstraitDeg,
+-D+c D-SM +ϵP -ϵP ϕS
+-D+c D-SM +ϵP -ϵP ϕS
+
+JoinedTrue, PlotStyleBlack*)
+
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.20
+
+0.15
+
+D= 0.01
+
+0.10
+
+D = 0.2
+
+0.05
+
+0.00
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+23
+
+24
+
+Supplementary_Mathematica.nb
+
+Comparing cost of degradation using Taylor approximation and the full
+expression (not in the paper or S1 Appendix)
+I n [ ] : =
+
+useparametersref = {ϵB  2, ϕS  0.1, c  0.1, D  0, SM  0};
+useparameterstraitMacroMol = {ϵB  2, ϕS  0.3, c  0.1, D  0, SM  0};
+useparameterstraitEnergy = {ϵB  2, ϕS  0.1, c  0.1, D  0., SM  0.3};
+useparameterstraitDeg = {ϵB  2, ϕS  0.1, c  0.1, D  0.3, SM  0};
+useparameterstraitslowbios = {ϵB  1.5, ϕS  0.1, c  0.1, D  0, SM  0};
+Show
+ϵB
+
+Plot birthOptimal /. δ 
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+/. useparameterstraitMacroMol , {ϵP , 0, 10},
+
+PlotStyle  RGBColor[.9, .8, .3], PlotRange  {{0., 10}, {0, .3}},
+AxesStyle  Directive[Black, Thick], AspectRatio  .8, TicksStyle  14,
+ϵB
+
+Plot birthOptimal /. δ 
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitEnergy ,
+
+ϵP
+{ϵP , 0, 10}, PlotStyle  RGBColor[.7, .1, .5],
+ϵB
+
+Plot birthOptimal /. δ 
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitDeg ,
+
+ϵP
+{ϵP , 0, 10}, PlotStyle  RGBColor[.4, .8, .8],
+Plot birthOptimalTaylor1 /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimalTaylor1 /. δ 
+
+ϵB
+
+/. useparameterstraitDeg ,
+
+ϵP
+{ϵP , 0, 10}, PlotStyle  {RGBColor[.4, .8, .8], Dashing[0.01]},
+ϵB
+
+Plot birthOptimal /. δ 
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+
+/. useparameterstraitslowbios ,
+
+ϵP
+{ϵP , 0, 10}, PlotStyle  {Green},
+ListPlot
+
+((-1 + c) D - SM ) ϵB
+D + ϵB (-1 + ϕS )
+
+, 0, 
+
+((-1 + c) D - SM ) ϵB
+D + ϵB (-1 + ϕS )
+
+useparameterstraitEnergy, Joined  True
+
+
+, 1 /.
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.30
+0.25
+0.20
+0.15
+0.10
+0.05
+0.00
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+25
+
+26
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparametersref = {ϵP  2, ϕS  0.1, c  0, D  0, SM  0};
+useparameterstraitMacroMol = {ϵP  2, ϕS  0.3, c  .0, D  0, SM  0};
+useparameterstraitEnergy = {ϵP  2, ϕS  0.1, c  .0, D  0., SM  0.3};
+useparameterstraitDeg = {ϵP  2, ϕS  0.1, c  .0, D  0.3, SM  0};
+Show
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+/. useparameterstraitMacroMol , {ϵB , 0, 10},
+
+PlotStyle  RGBColor[.9, .8, .3], PlotRange  {{0., 10}, {0, .3}},
+AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+PlotLegends  {"Macromoleculre production"}, TicksStyle  14,
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+/. useparameterstraitEnergy , {ϵB , 0, 10},
+
+PlotStyle  RGBColor[.7, .1, .5], PlotLegends  {"Energy consumption"},
+Plot birthOptimal /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+/. useparameterstraitDeg , {ϵB , 0, 10},
+
+PlotStyle  RGBColor[.4, .8, .8], PlotLegends  {"Increased degradation"},
+Plot birthOptimalTaylor1 /. δ 
+
+ϵB
+
+/. useparametersref
+
+-
+
+ϵP
+birthOptimalTaylor1 /. δ 
+
+ϵB
+
+/. useparameterstraitDeg ,
+
+ϵP
+{ϵB , 0, 10}, PlotStyle  {RGBColor[.4, .8, .8], Dashing[0.01]},
+ListPlot
+
+D ϵP
+-D + c D - SM + ϵP - ϵP ϕS
+
+, 0, 
+
+D ϵP
+-D + c D - SM + ϵP - ϵP ϕS
+
+useparameterstraitDeg, Joined  True, PlotStyle  Black
+
+
+, 1 /.
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.30
+0.25
+0.20
+Macromoleculre production
+
+0.15
+
+Energy consumption
+
+0.10
+
+Increased degradation
+
+0.05
+0.00
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+27
+
+28
+
+Supplementary_Mathematica.nb
+
+Fig C: Cost of traits_exact
+I n [ ] : =
+
+useparametersref = {ϵB  2, ϕS  0.5, c  0.8, D  0, SM  0 , κB  1, ρ  10};
+useparameterstraitMacroMol = {ϵB  2, ϕS  0.55, c  0.8, D  0, SM  0, κB  1, ρ  10};
+useparameterstraitEnergy =
+{ϵB  2, ϕS  0.5, c  0.8, D  0., SM  0.05, κB  1, ρ  10};
+useparameterstraitDeg = {ϵB  2, ϕS  0.5, c  0.8, D  0.05, SM  0, κB  1, ρ  10};
+useparameterstraitDegnoRecycle =
+{ϵB  2, ϕS  0.5, c  0, D  0.05, SM  0, κB  1, ρ  10};
+useparameterstraitslowbios =
+{ϵB  1.95, ϕS  0.5, c  0.8, D  0, SM  0, κB  1, ρ  10};
+Show
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS ,
+c, D, SM , κB , ρ] /. useparameterstraitMacroMol)},
+{ϵP , 0, 10}, PlotStyle 
+
+, PlotRange  {{0., 10}, {0, .07}},
+
+AxesStyle  Directive[Black, Thick],
+AspectRatio  .8,
+TicksStyle  14],
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS ,
+c, D, SM , κB , ρ] /. useparameterstraitEnergy)},
+{ϵP , 0, 10}, PlotStyle 
+
+, PlotRange  All],
+
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c,
+D, SM , κB , ρ] /. useparameterstraitDeg)}, {ϵP , 0, 10}, PlotStyle 
+
+],
+
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB ,
+ϕS , c, D, SM , κB , ρ] /. useparametersref) - (birthExact /.
+ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /.
+useparameterstraitslowbios)}, {ϵP , 0, 10}, PlotStyle 
+
+],
+
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP ,
+ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) - (birthExact /.
+ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /.
+useparameterstraitDegnoRecycle)}, {ϵP , 0, 10}, PlotStyle 
+
+]
+
+(*ListPlot
+
+
+
+((-1+c) D-SM ) ϵB
+((-1+c) D-SM ) ϵB
+,0,
+,1/.useparameterstraitEnergy,
+D+ϵB (-1+ϕS )
+D+ϵB (-1+ϕS )
+
+JoinedTrue*)
+
+Supplementary_Mathematica.nb
+
+29
+
+O u t [ ] =
+
+0.07
+0.06
+0.05
+0.04
+0.03
+0.02
+0.01
+0.00
+0
+I n [ ] : =
+
+2
+
+4
+
+6
+
+8
+
+10
+
+useparametersref = {ϵP  2, ϕS  0.5, c  0.8, D  0, SM  0 , κB  1, ρ  10};
+useparameterstraitMacroMol = {ϵP  2, ϕS  0.55, c  0.8, D  0, SM  0, κB  1, ρ  10};
+useparameterstraitEnergy =
+{ϵP  2, ϕS  0.5, c  0.8, D  0., SM  0.05, κB  1, ρ  10};
+useparameterstraitDeg = {ϵP  2, ϕS  0.5, c  0.8, D  0.05, SM  0, κB  1, ρ  10};
+useparameterstraitDegnoRecycle =
+{ϵP  2, ϕS  0.5, c  0, D  0.05, SM  0, κB  1, ρ  10};
+useparameterstraitslowprov =
+{ϵP  1.95, ϕS  0.5, c  0.8, D  0, SM  0, κB  1, ρ  10};
+Show
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS ,
+c, D, SM , κB , ρ] /. useparameterstraitMacroMol)},
+{ϵB , 0, 10}, PlotStyle 
+
+, PlotRange  {{0., 10}, {0, .07}},
+
+AxesStyle  Directive[Black, Thick],
+AspectRatio  .8,
+PlotLegends  {"Macromolecule production"},
+TicksStyle  14],
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS ,
+c, D, SM , κB , ρ] /. useparameterstraitEnergy)},
+{ϵB , 0, 10}, PlotStyle 
+
+, PlotRange  All, PlotLegends 
+
+{"Energy consumption"}],
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS ,
+
+30
+
+Supplementary_Mathematica.nb
+
+c, D, SM , κB , ρ] /. useparameterstraitDeg)}, {ϵB , 0.06, 10},
+PlotStyle 
+
+, PlotLegends  {"Increased degradation(c=0.8)"}],
+
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS ,
+c, D, SM , κB , ρ] /. useparameterstraitslowprov)},
+{ϵB , 0, 10}, PlotStyle 
+
+, PlotLegends  {"Slower provisioning"}],
+
+Plot[{(birthExact /. ϕB  BiosynthesisOptimalExactRelevant [
+ϵP , ϵB , ϕS , c, D, SM , κB , ρ] /. useparametersref) (birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c,
+D, SM , κB , ρ] /. useparameterstraitDegnoRecycle)}, {ϵB , 0, 10},
+PlotStyle 
+
+, PlotLegends  {"Increased degradation(c=0)"}],
+
+Plot[{-0.01}, {ϵB , 0, 10}, PlotStyle 
+
+, PlotLegends  {"Slower biosynthesis"}]
+
+D ϵP
+D ϵP
+(*ListPlot
+,0,
+,1/.useparameterstraitDeg,
+-D+c D-SM +ϵP -ϵP ϕS
+-D+c D-SM +ϵP -ϵP ϕS
+
+JoinedTrue, PlotStyleBlack*)
+
+O u t [ ] =
+
+0.07
+0.06
+Macromolecule production
+
+0.05
+
+Energy consumption
+
+0.04
+
+Increased degradation(c=0.8)
+
+0.03
+
+Slower provisioning
+
+0.02
+
+Increased degradation(c=0)
+Slower biosynthesis
+
+0.01
+0.00
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+Supplementary_Mathematica.nb
+
+31
+
+Fig 5: Growth laws
+I n [ ] : =
+
+useparameters = {ϕS  0.5, c  0.8, ϵB  2};
+Show
+ListPlotTablebirthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /.
+
+ϵP
+
+useparameters /. SM  0 /. D  0, {ϵP , 0.000, 5, 0.001},
+Joined  True, PlotStyle 
+
+, AxesStyle  Directive[Black, Thick],
+
+AspectRatio  .8, PlotRange  All, TicksStyle  14,
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.005 /. D  0, {ϵP , 0.01, 10, 0.001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  .01, {ϵP , 0.00, 10, 0.001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.005 /. D  0.01, {ϵP , 0.0, 15, 0.001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+(*ListPlotTable
+birthOptimalTaylor1/.δ  B ,biosynthesisOptimalTaylor1/.δ  B /.useparameters/.
+ϵ
+ϵP
+
+ϵ
+ϵP
+
+SM 0.005/.D0.01,{ϵP ,0.015,10,0.001},
+JoinedTrue,PlotStyle{ ,Dashing[0.01]},PlotRangeAll,*)
+PlotRange  {{0, 0.1}, {0, 0.17}}
+(*The Taylor approximation is very close to the exact
+result and including it does not help as it is indistinguishable*)
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0.
+Power : Infinite expression
+
+1
+0.
+
++ ComplexInfinity + ComplexInfinity encountered.
+
+encountered.
+
+32
+
+Supplementary_Mathematica.nb
+
+Power : Infinite expression
+General : Further output of
+
+1
+0.
+
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+Infinity : Indeterminate expression 0.
+
++ ComplexInfinity + ComplexInfinity encountered.
+
+Infinity : Indeterminate expression 0.
+
++ ComplexInfinity + ComplexInfinity encountered.
+
+General : Further output of
+
+Infinity::indet
+
+will be suppressed during this calculation.
+
+O u t [ ] =
+
+0.15
+
+0.10
+
+0.05
+
+0.02
+
+0.04
+
+0.06
+
+0.08
+
+0.10
+
+Zooming on the near zero growth regime of the previous graph
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+33
+
+useparameters = {ϕS  0.5, c  0.8, ϵB  2};
+Show
+ListPlotTablebirthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /.
+
+ϵP
+
+useparameters /. SM  0 /. D  0, {ϵP , 0.00001, 0.01, 0.00001},
+Joined  True, PlotStyle 
+
+, AxesStyle  Directive[Black, Thick],
+
+AspectRatio  .8, PlotRange  All, TicksStyle  16,
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.005 /. D  0, {ϵP , 0.005, 0.02, 0.00001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  .01, {ϵP , 0.00408, 0.02, 0.00001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.005 /. D  0.01, {ϵP , 0.0142, 0.02, 0.00001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+(*ListPlotTable
+birthOptimalTaylor1/.δ  B ,biosynthesisOptimalTaylor1/.δ  B /.useparameters/.
+ϵ
+ϵP
+
+ϵ
+ϵP
+
+SM 0.005/.D0.01,{ϵP ,0.015,10,0.001},
+JoinedTrue,PlotStyle{ ,Dashing[0.01]},PlotRangeAll,*)
+PlotRange  {{0, 0.001}, {0, 0.04}}
+(*The Taylor approximation is very close to the exact
+result and including it does not help as it is indistinguishable*)
+
+34
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.04
+
+0.03
+
+0.02
+
+0.01
+
+0.0002 0.0004 0.0006 0.0008 0.0010
+I n [ ] : =
+
+(*Calculating the ϵP which results in birth rate being equal to zero*)
+((-1 + c) D - SM ) ϵB
+/. {SM  0.005, D  0.01, ϕS  0.5, c  .8, ϵB  2}
+D + ϵB (-1 + ϕS )
+
+O u t [ ] =
+
+0.0141414
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameters = {ϕS  0.5, c  0.8, ϵB  2};
+ShowListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  0, {ϵP , 0.0000, 5, 0.001}, Joined  True,
+, AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+
+PlotStyle 
+
+PlotLegends  {"D=0, SM =0"}, PlotRange  All, TicksStyle  14,
+ListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.005 /. D  0, {ϵP , 0.0, 5, 0.001}, Joined  True,
+PlotStyle 
+
+, PlotLegends  {"D=0, SM =0.005"}, PlotRange  All,
+
+ListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  0.01, {ϵP , 0.000, 20, 0.001}, Joined  True,
+PlotStyle 
+
+, PlotLegends  {"D=0.01, SM =0"}, PlotRange  All,
+
+ListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.005 /. D  0.01, {ϵP , 0, 20, 0.001}, Joined  True,
+PlotStyle 
+
+, PlotLegends  {"D=0.01, SM =0.005"}, PlotRange  All,
+
+(*ListPlotTable
+birthOptimalTaylor1/.δ  B ,saturationOptimalTaylor1/.δ  B /.useparameters/.
+ϵ
+ϵP
+
+ϵ
+ϵP
+
+SM 0.005/.D0.01,{ϵP ,.015,10,0.001},
+JoinedTrue,PlotStyle{ ,Dashing[0.01]},PlotLegends
+{"D=0.01, SM =0.005; first-order Taylor approx"}, PlotRangeAll,
+*)(*Plot
+
+1
+1+
+
+ϵ
+
+- B
+
+(-1+ϕS )
+
+/.SM  0.5/.useparameters,{ϵP ,-0.01,0.01},PlotStyleBlack,*)
+
+SM
+
+PlotRange  {{0, .1}, {0, 0.5}}
+
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0.
+Power : Infinite expression
+
+1
+0.
+
++ ComplexInfinity + ComplexInfinity encountered.
+
+encountered.
+
+Infinity : Indeterminate expression 0.
+
++ D + ComplexInfinity + ComplexInfinity encountered.
+
+35
+
+36
+
+Supplementary_Mathematica.nb
+
+Power : Infinite expression
+General : Further output of
+
+1
+0. 2
+
+encountered.
+
+Power::infy
+
+Infinity : Indeterminate expression 0.
+General : Further output of
+
+will be suppressed during this calculation.
+
++ ComplexInfinity + ComplexInfinity encountered.
+
+Infinity::indet
+
+will be suppressed during this calculation.
+
+O u t [ ] =
+
+0.5
+0.4
+D=0, SM =0
+
+0.3
+
+D=0, SM =0.005
+D=0.01, SM =0
+
+0.2
+
+D=0.01, SM =0.005
+
+0.1
+
+0.02
+
+0.04
+
+0.06
+
+0.08
+
+0.10
+
+Fig D: Growth laws_exact
+
+I n [ ] : =
+
+(*Calculating the ϵP which results in birth rate being equal to zero*)
+((-1 + c) D - SM ) ϵB
+/. {SM  0.5, D  0.5, ϕS  0, c  .9, ϵB  2}
+D + ϵB (-1 + ϕS )
+
+O u t [ ] =
+
+0.733333
+
+Supplementary_Mathematica.nb
+
+37
+
+useparameters = {ϕS  0.5, c  0.8, ϵB  2, κB  1, ρ  10};
+Show[ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. {D  0.0, SM  0.0}, {ϵP , 0., 5, 0.001}], Joined  True,
+PlotStyle 
+
+, AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+
+PlotRange  {{0, .1}, {0, 0.17}}, TicksStyle  14],
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. SM  0.005 /. D  0, {ϵP , 0, 10, 0.001}],
+Joined  True, PlotStyle 
+
+, PlotRange  All],
+
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. SM  0 /. D  .01, {ϵP , 0.0, 10, 0.001}],
+Joined  True, PlotStyle 
+
+, PlotRange  All],
+
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. SM  0.005 /. D  0.01, {ϵP , .0, 30, 0.001}],
+Joined  True, PlotStyle 
+
+, PlotRange  All]
+
+(*ListPlot[Table[{birthExact /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2],
+ϕB /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2]}/.useparameters/.
+SM 0.5/.D0.5,{ϵP ,.8,30,0.01}],JoinedTrue,
+PlotStyle{RGBColor[.2,.2,.1],Dashing[0.01]}],*)
+]
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+General : Further output of
+
+1
+0.
+
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+General : Further output of
+
+Infinity::indet
+
+will be suppressed during this calculation.
+
+38
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.15
+
+0.10
+
+0.05
+
+0.00
+0.00
+
+I n [ ] : =
+
+0.02
+
+0.04
+
+0.06
+
+0.08
+
+0.10
+
+useparameters = {ϕS  0.5, c  .8, ϵB  2, κB  1, ρ  10};
+Show[ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /.
+{D  0.0, SM  0.0}, {ϵP , 0., 5, 0.001}], Joined  True, PlotStyle 
+
+,
+
+AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+PlotRange  {{0, .2}, {0, 1}}, PlotLegends  {"D=0, SM =0"}],
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /.
+SM  0.005 /. D  0, {ϵP , 0, 10, 0.001}], Joined  True,
+PlotStyle 
+
+, PlotRange  All, PlotLegends  {"D=0, SM =0.005"}],
+
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /.
+SM  0 /. D  .01, {ϵP , 0.0, 10, 0.001}], Joined  True,
+PlotStyle 
+
+, PlotRange  All, PlotLegends  {"D=0.01, SM =0"}],
+
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /.
+SM  0.005 /. D  0.01, {ϵP , .0, 30, 0.001}], Joined  True,
+PlotStyle 
+
+, PlotRange  All, PlotLegends  {"D=0.01, SM =0.005"}]
+
+(*ListPlot[Table[{birthExact /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2],
+ϕB /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2]}/.useparameters/.
+SM 0.5/.D0.5,{ϵP ,.8,30,0.01}],JoinedTrue,
+PlotStyle{RGBColor[.2,.2,.1],Dashing[0.01]}],*)
+]
+
+Supplementary_Mathematica.nb
+
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+General : Further output of
+
+1
+0.
+
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+General : Further output of
+
+Infinity::indet
+
+will be suppressed during this calculation.
+
+O u t [ ] =
+
+1.0
+
+0.8
+
+D=0, SM =0
+
+0.6
+
+D=0, SM =0.005
+D=0.01, SM =0
+
+0.4
+
+D=0.01, SM =0.005
+0.2
+
+0.0
+0.00
+
+0.05
+
+0.10
+
+0.15
+
+0.20
+
+39
+
+40
+
+Supplementary_Mathematica.nb
+
+Fig G: Growth laws_exact_density’s effect
+I n [ ] : =
+
+useparameters = {ϕS  0.5, c  0.8, ϵB  2, κB  1, SM  0.005, D  0.01};
+Show[ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. ρ  0.1, {ϵP , 0., 5, 0.001}], Joined  True,
+PlotStyle 
+
+, AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+
+PlotRange  {{0, .15}, {0, 0.3}}],
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. ρ  1, {ϵP , 0, 10, 0.001}],
+Joined  True, PlotStyle 
+
+, PlotRange  All],
+
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. ρ  10, {ϵP , 0.0, 10, 0.001}],
+Joined  True, PlotStyle 
+
+, PlotRange  All],
+
+ListPlot[Table[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /.
+useparameters /. ρ  100, {ϵP , .0, 30, 0.001}],
+Joined  True, PlotStyle 
+
+, PlotRange  All]
+
+(*ListPlot[Table[{birthExact /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2],
+ϕB /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2]}/.useparameters/.
+SM 0.5/.D0.5,{ϵP ,.8,30,0.01}],JoinedTrue,
+PlotStyle{RGBColor[.2,.2,.1],Dashing[0.01]}],*)
+]
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+General : Further output of
+
+1
+0.
+
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+General : Further output of
+
+Infinity::indet
+
+will be suppressed during this calculation.
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.30
+
+0.25
+
+0.20
+
+0.15
+
+0.10
+
+0.05
+
+0.00
+0.00
+
+0.02
+
+0.04
+
+0.06
+
+0.08
+
+0.10
+
+0.12
+
+0.14
+
+41
+
+42
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameters = {ϕS  0.5, c  0.8, ϵB  2, κB  1, SM  0.005, D  0.01};
+ShowListPlotTable[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /.
+ρ  0.1, {ϵP , 0., 25, 0.001}], Joined  True, PlotStyle 
+
+,
+
+AxesStyle  Directive[Black, Thick], AspectRatio  .8,
+κB
+PlotRange  {{0, .3}, {0, 1}}, PlotLegends  " =10",
+ρ
+ListPlotTable[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /. ρ  1,
+{ϵP , 0, 10, 0.001}], Joined  True, PlotStyle 
+κB
+PlotRange  All, PlotLegends  " =1",
+ρ
+
+,
+
+ListPlotTable[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /. ρ  10,
+{ϵP , 0.0, 10, 0.001}], Joined  True, PlotStyle 
+κB
+PlotRange  All, PlotLegends  " =0.1",
+ρ
+
+,
+
+ListPlotTable[
+{birthExact /. ϕB  BiosynthesisOptimalExactRelevant [ϵP , ϵB , ϕS , c, D, SM , κB , ρ],
+SaturationOptimalExact [ϵP , ϵB , ϕS , c, D, SM , κB , ρ]} /. useparameters /.
+ρ  100, {ϵP , .0, 30, 0.001}], Joined  True, PlotStyle 
+κB
+PlotRange  All, PlotLegends  " =0.01"
+ρ
+
+,
+
+(*ListPlot[Table[{birthExact /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2],
+ϕB /.BiosynthesisOptimalExactrelevant[ϵP ,ϵB /.ϵB 2]}/.useparameters/.
+SM 0.5/.D0.5,{ϵP ,.8,30,0.01}],JoinedTrue,
+PlotStyle{RGBColor[.2,.2,.1],Dashing[0.01]}],*)
+
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+
+1
+0.
+
+encountered.
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+Power : Infinite expression
+General : Further output of
+
+1
+0.
+
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+Supplementary_Mathematica.nb
+
+Infinity : Indeterminate expression 0. ComplexInfinity encountered.
+General : Further output of
+
+Infinity::indet
+
+will be suppressed during this calculation.
+
+O u t [ ] =
+
+1.0
+
+0.8
+κB
+ρ
+0.6
+
+κB
+ρ
+κB
+
+0.4
+
+ρ
+κB
+ρ
+
+0.2
+
+0.0
+0.00
+
+0.05
+
+0.10
+
+0.15
+
+0.20
+
+0.25
+
+0.30
+
+=10
+=1
+=0.1
+=0.01
+
+43
+
+44
+
+Supplementary_Mathematica.nb
+
+Fig A: Growth laws_altering ϵB
+I n [ ] : =
+
+useparameters = {ϕS  0.5, c  .8, ϵP  2};
+Show
+ListPlotTablebirthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /.
+
+ϵP
+
+useparameters /. SM  0 /. D  0, {ϵB , 0.00, 5, 0.001},
+Joined  True, PlotStyle 
+
+, AxesStyle  Directive[Black, Thick],
+
+AspectRatio  .8, PlotRange  All,
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.05 /. D  0, {ϵB , 0., 10, 0.001},
+Joined  True, PlotRange  All, PlotStyle 
+
+, PlotRange  All,
+
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  .1, {ϵB , 0.205, 10, 0.001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+ListPlotTable
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+, ϕB /. biosynthesisOptimal〚1〛 /. δ 
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.05 /. D  0.1, {ϵB , 0.215, 10, 0.001},
+Joined  True, PlotStyle 
+
+, PlotRange  All,
+
+(*ListPlotTable
+birthOptimalTaylor1/.δ  B ,biosynthesisOptimalTaylor1/.δ  B /.useparameters/.
+ϵ
+ϵP
+
+SM 0.5/.D0.5,{ϵP ,.8,30,0.01},
+JoinedTrue,PlotStyle{RGBColor[.2,.2,.1],Dashing[0.01]},*)
+PlotRange  {{0, 0.3}, {0, 0.5}}
+
+Power : Infinite expression
+Power : Infinite expression
+Power : Infinite expression
+General : Further output of
+
+1
+0. 2
+1
+0.
+1
+0. 2
+
+encountered.
+encountered.
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+ϵ
+ϵP
+
+Supplementary_Mathematica.nb
+
+O u t [ ] =
+
+0.5
+
+0.4
+
+0.3
+
+0.2
+
+0.1
+
+0.05
+
+I n [ ] : =
+
+0.10
+
+0.15
+
+0.20
+
+0.25
+
+0.30
+
+(*Calculating the ϵP which results in birth rate being equal to zero*)
+D ϵP
+/. {SM  0.0, D  0.1, ϕS  0.5, c  .8, ϵP  2}
+-D + c D - SM + ϵP - ϵP ϕS
+
+O u t [ ] =
+
+0.204082
+
+45
+
+46
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameters = {ϕS  0.2, c  .8, ϵP  2};
+ShowListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  0, {ϵB , 0.001, 5, 0.001},
+, AxesStyle  Directive[Black, Thick],
+
+Joined  True, PlotStyle 
+
+AspectRatio  .8, PlotLegends  {"D=0, SM =0"},
+ListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.05 /. D  0, {ϵB , 0.001, 10, 0.001}, Joined  True,
+PlotRange  All, PlotStyle 
+
+, PlotLegends  {"D=0, SM =0.05"},
+
+ListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0 /. D  .1, {ϵB , 0.0, 10, 0.001},
+Joined  True, PlotStyle 
+
+, PlotLegends  {"D=0.1, SM =0"},
+
+ListPlot
+TablebirthOptimal /. δ 
+
+ϵB
+
+, saturationOptimal〚1〛 /. δ 
+
+ϵP
+
+ϵB
+
+ /. useparameters /.
+
+ϵP
+
+SM  0.05 /. D  0.1, {ϵB , .05, 30, 0.001}, Joined  True,
+PlotRange  All, PlotStyle 
+
+, PlotLegends  {"D=0.1, SM =0.05"},
+
+PlotRange  {{0, 0.1}, {0.6, 1}}, Axes  True
+
+Power : Infinite expression
+Power : Infinite expression
+Power : Infinite expression
+General : Further output of
+
+1
+0. 2
+1
+0. 2
+1
+0. 2
+
+encountered.
+encountered.
+encountered.
+
+Power::infy
+
+will be suppressed during this calculation.
+
+Supplementary_Mathematica.nb
+
+47
+
+O u t [ ] =
+
+1.0
+
+0.9
+
+D=0, SM =0
+D=0, SM =0.05
+0.8
+
+D=0.1, SM =0
+D=0.1, SM =0.05
+
+0.7
+
+0.6
+
+Fig F: Heat maps for the slope at slow growth
+I n [ ] : =
+
+biosynthesisOptimal /. δ 
+
+ϵB
+ϵP
+
+/. ϵB  ϵB /. ϵP  ϵP /. ϕS  ϕS /. SM  SM
+
+O u t [ ] =
+
+D - c D + SM - ϵP +
+
+D -
+
+ϕB 
+
+c D ϵB
+SM ϵB
++
++ ϵB (-1 + ϕS) (D - c D + SM + ϵP (-1 + ϕS)) + ϵP ϕS
+ϵP
+ϵP
+
+-1 +
+I n [ ] : =
+
+ϵB
+ ϵP
+ϵP
+
+Clear[BiosynthesisOptimal];
+BiosynthesisOptimal [ϵP_, ϵB_, ϕS_, c_, D_, SM_] :=
+BiosynthesisOptimal [ϵP, ϵB, ϕS, c, D, SM] =
+D - c D + SM - ϵP +
+
+D -
+
+c D ϵB
+SM ϵB
++
++ ϵB (-1 + ϕS) (D - c D + SM + ϵP (-1 + ϕS)) + ϵP ϕS
+ϵP
+ϵP
+
+-1 +
+I n [ ] : =
+
+birthOptimal /. δ 
+
+ϵB
+ϵP
+
+ϵB
+ ϵP
+ϵP
+
+/. ϵB  ϵB /. ϵP  ϵP /. ϕS  ϕS /. SM  SM
+
+O u t [ ] =
+
+-
+
+1
+-1 +
+
+ϵB 2
+
+ϵP
+
+2 ϵB
+
+D+
+
+D ϵB2
+ϵP2
+
+-
+
+c D ϵB2
+ϵP2
+
+-
+
+c D ϵB
+
+SM ϵB 1 +
++
+
+ϵP
+
+ϵP
+
+((-1 + c) D - SM - ϵP (-1 + ϕS)) D -1 +
+ϵP
+
+ϵB
+
+ϵP
+
++ ϵB 1 +
+
+ϵB
+(-1 + ϕS) +
+ϵP
+
+c ϵB
+SM ϵB
+ϵB
+ϵB ϕS
++ ϵP  
+ϵP
+ϵP
+ϵP
+ϵP
+
+
+
+48
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+Clear[BirthOptimal];
+BirthOptimal [ϵP_, ϵB_, ϕS_, c_, D_, SM_] :=
+BirthOptimal [ϵP, ϵB, ϕS, c, D, SM] =
+
+-
+
+1
+ϵB 2
+-1 + 
+ϵP
+
+2 ϵB
+
+D+
+
+D ϵB2
+ϵP
+
+2
+
+-
+
+c D ϵB2
+ϵP
+
+2
+
+-
+
+c D ϵB
+
+SM ϵB 1 +
++
+
+ϵP
+
+ϵB
+
+ϵP
+
+ϵB
+(-1 + ϕS) +
+ϵP
+
+ϵP
+
+((-1 + c) D - SM - ϵP (-1 + ϕS)) D -1 +
+
++ ϵB 1 +
+
+c ϵB
+SM ϵB
+ϵB
+ϵB ϕS
++ ϵP  
+ϵP
+ϵP
+ϵP
+ϵP
+
+ϵP
+I n [ ] : =
+
+Clear[slopeFinder];
+slopeFinder [ϵP_, ϵB_, ϕS_, c_, D_, SM_, δ_] :=
+slopeFinder [ϵP, ϵB, ϕS, c, D, SM, δ] =
+(BiosynthesisOptimal [ϵP + δ, ϵB, ϕS, c, D, SM] BiosynthesisOptimal [ϵP, ϵB, ϕS, c, D, SM]) /
+(BirthOptimal [ϵP + δ, ϵB, ϕS, c, D, SM] - BirthOptimal [ϵP, ϵB, ϕS, c, D, SM])
+
+I n [ ] : =
+
+Clear[Concavity];
+Concavity[ϵP0_, ϵB_, ϕS_, c_, D_, SM_, δ_] :=
+Concavity[ ϵP0, ϵB, ϕS, c, D, SM, δ] =
+slopeFinder [ϵP, ϵB, ϕS, c, D, SM, δ]
+slopeFinder [20, ϵB, ϕS, c, D, SM, δ]
+
+/. ϵP 
+
+((-1 + c) D - SM) ϵB
+D + ϵB (-1 + ϕS)
+
++ ϵP0
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameters = {ϵP0  0.1, ϵB  3, ϕS  0.5};
+Table[
+Labeled[DensityPlot[Concavity[ϵP0, ϵB, ϕS, c, D, SM, 0.01] /. useparameters,
+{SM, 0, 0.5}, {D, 0, .5}, Ticks  None, MeshFunctions  {#3 &}, Mesh  {{0, 1}},
+ImageSize  Small, MeshStyle  Directive[Dashed, GrayLevel[0.3]],
+Exclusions  None, PlotLegends  Automatic,
+ColorFunction  (ColorData["SunsetColors"][#] &), ColorFunctionScaling  True,
+FrameLabel  {"Maintenance demands(SM )", "Degradation(D)"}],
+"c=" <> ToString[c], Top], {c, {0, 0.5, 0.85, 1}}]
+
+O u t [ ] =
+
+c=0
+
+c=0.5
+20
+
+17.5
+15.0
+
+15
+12.5
+
+
+
+10.0
+
+,
+
+,
+10
+
+7.5
+5.0
+
+5
+
+c=1
+
+c=0.85
+
+20
+
+20
+
+15
+
+15
+
+,
+10
+
+10
+
+
+
+5
+5
+
+Fig E: Heat maps for the slope at slow growth_Exact
+I n [ ] : =
+
+Clear[slopeFinderExact];
+slopeFinderExact [ϵP_, ϵB_, ϕS_, c_, D_, SM_, κB_, ρ_, δ_] :=
+slopeFinderExact [ϵP, ϵB, ϕS, c, D, SM, κB, ρ, δ] =
+(BiosynthesisOptimalExactRelevant [ϵP + δ, ϵB, ϕS, c, D, SM, κB, ρ] BiosynthesisOptimalExactRelevant [ϵP, ϵB, ϕS, c, D, SM, κB, ρ]) /
+(BirthOptimalExact [ϵP + δ, ϵB, ϕS, c, D, SM, κB, ρ] BirthOptimalExact [ϵP, ϵB, ϕS, c, D, SM, κB, ρ])
+
+49
+
+50
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+slopeFinderExact [1, 2, 0.5, 0.85, 0.01, 0.05, 1, 1, 0.01]
+
+O u t [ ] =
+
+0.692924
+I n [ ] : =
+
+Clear[ConcavityExact];
+ConcavityExact[ϵP0_, ϵB_, ϕS_, c_, D_, SM_, κB_, ρ_, δ_] :=
+ConcavityExact[ ϵP0, ϵB, ϕS, c, D, SM, κB, ρ, δ] =
+slopeFinderExact [ϵP, ϵB, ϕS, c, D, SM, κB, ρ, δ]
+slopeFinderExact [20, ϵB, ϕS, c, D, SM, κB, ρ, δ]
+
+I n [ ] : =
+
+/. ϵP 
+
+ConcavityExact [1, 2, 0.5, 0.85, 0.01, 0.05, 1, 1, 0.01]
+
+O u t [ ] =
+
+1.98917
+
+((-1 + c) D - SM) ϵB
+D + ϵB (-1 + ϕS)
+
++ ϵP0
+
+Supplementary_Mathematica.nb
+
+I n [ ] : =
+
+useparameters = {ϵP0  0.1, ϵB  3, ϕS  0.5, κB  1, ρ  10};
+Table[Labeled[
+DensityPlot[ConcavityExact[ϵP0, ϵB, ϕS, c, D, SM, κB, ρ, 0.01] /. useparameters,
+{SM, 0, 0.5}, {D, 0, .5}, Ticks  None, MeshFunctions  {#3 &}, Mesh  {{0, 1}},
+ImageSize  Small, MeshStyle  Directive[Dashed, GrayLevel[0.3]],
+Exclusions  None, PlotLegends  Automatic,
+ColorFunction  (ColorData["SunsetColors"][#] &), ColorFunctionScaling  True,
+FrameLabel  {"Maintenance demands(SM )", "Degradation(D)"}],
+"c=" <> ToString[c], Top], {c, {0, 0.5, 0.85, 1}}]
+
+O u t [ ] =
+
+c=0
+
+c=0.5
+3.25
+
+3.5
+
+3.00
+3.0
+
+2.75
+2.50
+
+
+
+,
+
+2.5
+
+2.25
+2.00
+
+2.0
+
+1.75
+
+c=1
+
+c=0.85
+4.0
+
+4.0
+3.5
+
+3.5
+
+3.0
+
+3.0
+
+,
+
+2.5
+
+2.5
+2.0
+2.0
+1.5
+
+
+
+,
+
+51
+
+

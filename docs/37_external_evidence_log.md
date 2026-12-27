@@ -111,3 +111,17 @@
 **Reading:** one condition, one snapshot — this cannot test α-dependence of the signature, only whether a two-mode allocation structure exists here at all. The unimodal result weakens the strong form ("bimodality visible at single-cell resolution even in galactose-grown cells") without refuting the weaker claim that criticality signatures emerge near α→1 under switching dynamics; no such condition exists in this dataset. Recorded as a negative/limiting result per docs/32 stance — it counts, and proposal 2's strong form should not be cited as supported.
 
 **No corpus edits applied yet.** Flagged for docs/35 §2.3 revision pass: annotate proposal 2 with "untested at α→1 in available public data; single-cell galactose-only distribution is unimodal (Entry 6)."
+
+---
+
+## Entry 7 — Meghrazi & Otto proteome-allocation bridging model → SCAD core-object structure (docs/35 §2.3 proposal 1)
+**Source:** Meghrazi M, Otto SP (2026), "Bridging energy and proteome allocation models allows prediction of the resource cost of traits across environments," PLoS Biol 24(10):e3003995 (doi:10.1371/journal.pbio.3003995); model code deposited at Zenodo 10.5281/zenodo.22756291 (Wolfram notebook + PDF; no observational dataset). **Script:** `falsification_studies/study11_a2_proteome_bridging.py` → `results/falsification/study11_a2_proteome_bridging/REPORT.md`. Verdict rules frozen in the script docstring before execution; model independently reconstructed and validated to 6 decimals against the paper's worked example (φB\* = 0.422233).
+
+| SCAD claim | Verdict | Key number |
+| :--- | :--: | :--- |
+| Cost ranking inverts along an environmental axis with benefit-differential-over-constraint-slack structure (docs/07 λ\* architecture; docs/35 §2.3 proposal 1, model-side half) | **SUPPORTED (structural)** | P1 reproduced independently: d(cost_structural)/d(food quality) = +0.018/+0.017 and d(cost_energy)/d(food quality) = −0.004/−0.002 across both degradation settings, 92–100% step-consistency |
+| Energy-trait cost magnitude ≫ under provisioning limitation (>2× spread) | **NOT OBSERVED** (direction correct, magnitude short) | ~1.5× monotone decrease in both settings; post-hoc note in REPORT |
+| Linear cost scaling at low degradation with nonlinear returns at large D | **NOT OBSERVED as pre-registered**; mechanism confirmed post-hoc at larger shifts | doubling ratios 2.00 vs 1.98 (in-band); high-D ratio → 1.77 at δ=0.25 and strongly nonlinear at δ=0.5 |
+| Supply-freeze semantics: provisioning cannot cover maintenance+overhead → no allocation sustains growth (α<1 / W1 analog) | **SUPPORTED** | N ≤ 0 ⇒ b_opt undefined at εP=0.3, φS=0.6, SM=0.5 |
+
+**Reading:** the deposit contains model code only, so proposal 1's data-side half ("do observed allocations sit at argmax predictions out-of-sample?") remains open — this entry covers the model-side structural test. Overall verdict PARTIAL per frozen rules; P1 is the load-bearing result and should be cited as *structural* support for SCAD's cost-crossover architecture, not confirmation of SCAD-specific numbers. The supply-wall demonstration gives a second biologically-grounded instance of α<1 freeze semantics independent of the yeast data (Entry 1).
