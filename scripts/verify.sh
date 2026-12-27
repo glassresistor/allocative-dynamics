@@ -82,6 +82,7 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: symbolic verification (sympy)"             "$PYTHON" formal/symbolic_verification.py
   run_check "sim: stage B body+NSN learning arms (~4-15 s)"   "$PYTHON" scad_life/experiments/run_stage_b.py
   run_check "sim: study 7b provenance sensitivity (fixed seed)" "$PYTHON" falsification_studies/study7b_provenance_sensitivity.py
+  run_check "sim: study 13a drift-shape testbed (<2 s, fixed seeds)" "$PYTHON" falsification_studies/study13a_drift_shape.py
 fi
 
 # ------------------------------------- regression gate vs committed artifacts ----
