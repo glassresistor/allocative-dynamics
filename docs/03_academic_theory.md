@@ -188,4 +188,4 @@ Where JEPA is a corollary and not an identity: it lacks the **body** — no auto
 
 ---
 
-*Source of truth for the early-work detail: `somatic-coupling-research-paper.md` (95 KB) + `formal/` Lean sources.*
+*Early-work record preserved in git history and the companion particle-brain workspace (the standalone paper was retired when this corpus consolidated); formal core lives in `formal/`.*

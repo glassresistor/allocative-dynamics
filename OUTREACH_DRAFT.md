@@ -18,7 +18,7 @@ Your work on [specific paper about fly visual system timing/integration windows]
 1. Do you have published or unpublished data characterizing integration timescales at multiple levels of the fly visual pathway (e.g., photoreceptor → lamina monopolar cell → T4/T5 → lobula plate tangential cells)? Even rough estimates would help.
 2. Has anyone in your group looked at whether these timescales co-scale systematically, or does each level have its own characteristic window independent of neighbors?
 
-I've done a preliminary literature search (see attached summary) and found strong evidence for hierarchical ordering of intrinsic timescales in mammalian cortex (Murray et al. 2014 Nat Neurosci: ~50ms sensory → ~350ms prefrontal; Gao/Honey ACW studies showing similar gradients). But nobody has explicitly tested whether the *ratios* between adjacent levels are consistent with self-similar scaling, which is what P3 requires.
+I've done a preliminary literature search (see attached summary) and found strong evidence for hierarchical ordering of intrinsic timescales in mammalian cortex (Murray et al. 2014 Nat Neurosci: ~50ms sensory → ~350ms prefrontal; Gao/Honey ACW studies showing similar gradients). We have since run our own first anchor-table pass from published timescales spanning yeast cell → insect individual → colony (Study 7; verdict INCONCLUSIVE-TOLERANCE-MAP — one pair shows a 4.5× mismatch on mixed-provenance anchors, and the measurement now has a quantitative spec: adjacent-level ratios must resolve better than ~2× to be meaningful). So this is not an open-ended ask: we need published or unpublished τ_env estimates paired with intrinsic timescales at matched levels — even rough values would move P3 from "unverified premise" toward measured.
 
 If this line of inquiry sounds interesting but not your area, I'd genuinely appreciate a pointer to someone who studies hierarchical timescale organization in any neural system. Even "no, that's not how our data looks" would be enormously valuable — it tells me whether my premise survives contact with real biology before I build measurement tools for it.
 
@@ -118,7 +118,7 @@ The literature measures τ_intrinsic per area but **does not measure τ_env per 
 
 ### What this means for next steps
 
-**P3 is plausible but unverified.** The structural pattern (timescales increase along hierarchy) matches predictions. Whether the *ratios* satisfy self-similarity within tolerance is unknown and requires either:
+**P3 is plausible, partially probed, and now has a quantitative spec.** Study 7 executed our own first anchor-table pass (yeast cell → insect individual → colony) from published timescales: verdict INCONCLUSIVE-TOLERANCE-MAP — one pair shows a 4.5× mismatch on mixed-provenance anchors, and ratios must resolve better than ~2× to be meaningful ([results](results/falsification/study7_p3_cross_scale/REPORT.md)). At model scale the direction is encouraging: in Study 8c's multi-rate nesting testbed, budget-matched controllers held cross-level fidelity at ratio 1.76 while mismatched ones degraded to 2.34 (V-MR1 SUPPORTED; small effect sizes) — timescale *matching*, not nesting alone, appears to be the operative variable ([results](results/falsification/study8c_multirate_nesting/REPORT.md)). What remains genuinely unmeasured in biology:
 - New measurements pairing intrinsic timescales with environmental-change-timescale estimates at matched levels, OR
 - Contacting researchers who have both types of data to check whether m_i ≈ 1 holds implicitly in their existing analyses
 
