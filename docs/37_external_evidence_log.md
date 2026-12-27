@@ -179,3 +179,16 @@
 ---
 
 **Bookkeeping note (collision resolved Dec 2026):** an earlier duplicate-numbering defect had two entries labeled "Entry 7" — Pigozzi/Cirrito/Levin GRN memory-resetting and Meghrazi & Otto proteome-allocation bridging. Resolved by renumbering in physical file order: Pigozzi stays Entry 7, Doan/Stentor stays Entry 8, Meghrazi → **Entry 9**, Study 13a → **Entry 10**, Study 13b → **Entry 11**. All cross-references audited and updated (docs/35 §2.3 proposal 1; docs/45 bookkeeping items 1 & 4; study13_null_models_spec.md N-LV note). Pigozzi-7 references in formal/scad_emergence_TC.py, scad_ta_v2_characterize.py, docs/44 and docs/45 item 4 remain valid unchanged.
+
+## Entry 12 — Study 14 joint parametric fit → CV(α) has functional form; power-law vs saturating-exp unresolved (docs/46 WS-A item 1)
+**Source:** re-analysis of committed docs/36 artifacts (`results/models/galactose_alpha.json`; τ_loop=3 h frozen from Entry 1's validation). Script: `falsification_studies/study14_alpha_joint_fit.py` → `results/falsification/study14_alpha_joint_fit/{REPORT.md,results.json}`; rules frozen in-script before execution.
+
+| Frozen rule | Outcome |
+| :--- | :--: |
+| Sanity gate (lag plateau ≥ 0.8·τ_loop at slow rates) | **PASS** (2.83–4.17 h vs 2.4 h bar) |
+| V-J1 parametric support (decreasing model beats constant by ΔAIC ≥ 2) | **SUPPORTED** — M1 power law CV=0.090·α^−0.34, ΔAIC = +17.5 vs constant |
+
+**Form ambiguity recorded per frozen mixed-outcome rule:** M1 vs M2 (saturating exponential) differ by ΔAIC 1.17 < 2 — the data do not select between decreasing functional forms; neither is cited as THE form.
+**Secondary finding:** median t_ind grows sublinearly with T_dep (b=0.54, not ~1) while the lag metric itself plateaus near τ_loop — docs/36's "lag intrinsic" claim stands for the lag metric, not raw induction timing; onset interacts with growth-phase dynamics.
+**Reading:** Entry 1's separation-level α-dependence now has a parametric counterpart: variability scales as a mild power law in α (exponent ≈ −0.34), i.e., degradation is gradual over [0.08, 2.7] rather than a sharp critical divergence — consistent with docs/17's "necessity-not-sufficiency" reading but NOT evidence for the wall mechanism itself; that remains WS-B/WS-C territory.
+**No corpus edit applied yet.** Flagged for next revision pass: annotate Entry 1 and docs/36 F1′ with "parametric form fitted (Entry 12); power-law exponent −0.34, form-ambiguous vs saturating exponential."
