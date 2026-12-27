@@ -28,7 +28,7 @@
 
 **Every component, separately, has predecessors.** Each is credited below with its closest prior work. The theory's contribution is the *wiring* — which components are load-bearing on which others — not any single ingredient.
 
-**Two claims are genuinely novel (no prior statement found): (1)** MAPs playing the structural role of a *path-propagating* eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) on the microtubule lattice — eligibility traces are established at the **synaptic** level, but the cytoskeletal/MAP instantiation with path propagation has no prior statement found; **(2)** the nesting scale-invariance theorem $\alpha_n = \alpha_0$ derived from the $k^n$ cancellation between loop time and environment time — scale invariance is a recognized organizing principle of brain networks, but this dynamical derivation from genuine nesting has no prior statement found.
+**Two claims are genuinely novel (no prior statement found): (1)** MAPs playing the structural role of a *path-propagating* eligibility trace ($M_i \leftarrow \beta M_{i-1} - \nu M_i$) on the microtubule lattice — eligibility traces are established at the **synaptic** level, but the cytoskeletal/MAP instantiation with path propagation has no prior statement found; **(2)** the nesting scale-invariance theorem $\alpha_n = \alpha_0$ derived from the $k^n$ cancellation between loop time and environment time — scale invariance is a recognized organizing principle of brain networks, but this dynamical derivation from genuine nesting has no prior statement found.
 
 ---
 
@@ -118,7 +118,7 @@ Also noted for citation hygiene: arXiv:2612.26987 (Lean-verified impossibility c
 | Dimension | Reservoir Computing (Jaeger/Maass lineage) | SCAD / SCAD+ / NSN |
 |:---|:---|:---|
 | **Core object** | Fixed random recurrent map; state trajectory `x(t)` used as features for a trained readout | Goal-seeking allocation manifold $\arg\max_p F_{complete}(p)$, with self-map fixed point $z^*$ (Theorem I) |
-| **What learns** | Only the readout; reservoir never adapts | Plasticity inside the loop — path-gated eligibility traces ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$, N3/N6); learning reshapes the substrate, not just a head on top |
+| **What learns** | Only the readout; reservoir never adapts | Plasticity inside the loop — path-gated eligibility traces ($M_i \leftarrow \beta M_{i-1} - \nu M_i$, N3/N6); learning reshapes the substrate, not just a head on top |
 | **Timescale theory** | Echo state property / spectral-radius conditions; fading memory is an *assumed* contract with the data | $\alpha = \tau_{env}/\tau_{loop}$ as derived budget with hard threshold ($\alpha<1$ ⇒ channel closes, W1) and proven scale invariance (U3.1, $k^n$ cancellation); no nesting theorem exists for RC |
 | **Conditioning** | Not formalized; spectral radius proxies stability only | $\kappa_{crit}(\alpha,\varepsilon)$ as the second wall; $R(\alpha,\kappa)$ unifies both into one sustainable information rate (doc 21) — this is SCAD+'s actual contribution relative to RC |
 | **Body / evaluation** | Readout trained offline against labeled targets; no environment with independent dynamics in the loop | Gap floor $G^*>0$: retrospective eval against a body whose dynamics the controller cannot determine ⇒ $\rho_{env}>0$ and the generativity term of $R$. RC structurally has gap = 0 (doc 21 §3) |

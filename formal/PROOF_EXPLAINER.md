@@ -928,13 +928,13 @@ This is **gradient descent with an eligibility trace**. The four factors:
 - $\nabla_i G$: The gradient. Which direction to push the weight to reduce the error.
 
 **2. Eligibility trace update (the "memory decay"):**
-$$M_i \leftarrow \beta M_{i-1} - \kappa M_i$$
+$$M_i \leftarrow \beta M_{i-1} - \nu M_i$$
 
 Two processes:
 - **Propagation:** $\beta M_{i-1}$: the trace from the *previous* site flows forward. This encodes "the signal came from this direction." It's like a wave of activation traveling along the lattice.
-- **Decay:** $-\kappa M_i$: MAPs unbind over time. The trace fades. This is **forgetting** — if you don't use a path, its memory decays.
+- **Decay:** $-\nu M_i$: MAPs unbind over time. The trace fades. This is **forgetting** — if you don't use a path, its memory decays.
 
-The ratio $\beta/\kappa$ sets the **memory timescale**: how long a "recently used" tag lasts before fading.
+The ratio $\beta/\nu$ sets the **memory timescale**: how long a "recently used" tag lasts before fading.
 
 ### The Lean Code (Convergence Theorem)
 

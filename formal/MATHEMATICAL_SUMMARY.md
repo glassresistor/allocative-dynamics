@@ -66,7 +66,7 @@ $$N_{\text{crit}}(\alpha) = \frac{2(1+\alpha)}{s_0 \Delta q_{\max} \cdot \alpha}
 **Theorem I** (Self-Model Existence):
 $$z^* = (\xi I + \eta A)^{-1}\eta b \quad \text{(unique, stable iff } \eta < (2-\xi)/\mu_{\max}\text{)}$$
 
-**Theorem III** (Basin Robustness): At $\eta_{\text{opt}} = (1-\xi)/\mu_{\max}$: $\rho = 0$ (one-step convergence). Robustness $R = 1 - \rho \in [0, 1]$.
+**Theorem III** (Basin Robustness): At $\eta_{\text{opt}} = (1-\xi)/\mu_{\max}$ the contraction rate vanishes: $\rho(\eta_{\text{opt}}) = 0$ (one-step convergence). Robustness $R(\eta) = 1 - \rho(\eta) \in [0, 1]$.
 
 **Tension Theorem (proven form):** the steady-state tracking cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$: more noise → slower/stabler optimum, more drift → faster/less-lag optimum. Rigorous scalar; numerics for $d=2,3,5$.
 *(Audit note: an earlier draft claimed $J(\alpha)=\bar f\cdot R$ peaks at $\alpha^*\approx 3.5$ with organisms operating at $\alpha\sim3$–5. That claim had no derivation anywhere in the corpus and conflated $\eta^*$ (step size) with $\alpha$; it is removed pending a real derivation.)*

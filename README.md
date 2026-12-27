@@ -42,7 +42,7 @@
 
 ## The math in one block
 
-Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Every symbol below is defined plainly in [docs/42 — Notation & Status](docs/42_notation_and_status.md), where the two historical letter collisions are resolved by rename ($M_i$ keeps trace mass alone; self-state is $z$; damping is $\xi$; metabolic cost weight keeps $\lambda$) and every equation here is walked through sentence by sentence.
+Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Every symbol below is defined plainly in [docs/42 — Notation & Status](docs/42_notation_and_status.md), where all three historical letter collisions are resolved ($M_i$ keeps trace mass alone; self-state is $z$; damping is $\xi$; trace fade rate is $\nu$; metabolic cost weight keeps $\lambda$) and every equation here is walked through sentence by sentence.
 
 **1 · The loop.** A unit runs one composite operator on a substrate of length $L$ at transport speed $v$:
 
@@ -52,7 +52,7 @@ One candidate response is sampled from noise ($t_s$ its duration) and scored *re
 
 **2 · The trace.** Recently-used pathways carry a decaying, forward-propagating tag:
 
-$$M_i \leftarrow \beta M_{i-1} - \kappa M_i, \qquad 0 < \beta,\,\kappa < 1$$
+$$M_i \leftarrow \beta M_{i-1} - \nu M_i, \qquad 0 < \beta,\,\nu < 1$$
 
 This is the memory that gates learning: updates fire where the trace fired and nowhere else. *Status: verified numerically — traveling wave, locality, mass decay ([docs/09](docs/09_trace_propagation.md)); mechanism-level only; in-vivo implementation unproven.*
 
@@ -70,7 +70,7 @@ The $k^n$ cancels: every level tracks with identical fidelity, and a single unit
 
 **What follows from the four.** Drive becomes locatable where the body's dynamics outrun the controller (the irreducible gap); interference between memories is bounded by tag overlap; consolidation cost scales with shared-weight structure; and flat depth fails because there is nothing for $k^n$ to cancel — "deeper" in a stack of point units is not nesting. The corollaries are catalogued under Meaning (§5); the derivations live in [docs/07](docs/07_scaling_and_nn_failure.md).
 
-**Where a skeptic should push first.** Two effective constants ($\beta, \kappa$) and one premise (P3) carry most of the weight. Neither constant has been measured independently of simulation, and P3 is untested in biology. Those are designated measurements — not rhetorical defenses.
+**Where a skeptic should push first.** Two effective constants ($\beta, \nu$) and one premise (P3) carry most of the weight. Neither constant has been measured independently of simulation, and P3 is untested in biology. Those are designated measurements — not rhetorical defenses.
 
 ---
 
@@ -162,7 +162,7 @@ We did not start from nothing. Every load-bearing idea extends something already
 | :---: | :--- | :--- | :--- |
 | **N1** | Drive is *generated in the intention–execution gap* — pressure arising where the body has dynamics the controller cannot determine — not computed and emitted by a controller | Drive theory → mechanism (gap generation, not homeostatic deficit) | 🧭 **Explored in early work; threshold located at model scale** — causal puppet observation was suggestive, and the clean-substrate re-test passed all six pre-registered signatures ([docs 16](docs/16_n1_n2_clean_substrate_retest.md)); biological claim still open |
 | **N2** | A *self-model* — representing the system as a persistent entity with needs that can fail — amplifies drive: silent error correction becomes attributed persistence | Attention schema theory / Solms 2021 → falsifiable amplification mechanism | 🧭 **Threshold located at model scale** — early implementation too crude (❌ as originally claimed); per the pre-registered rule, the clean-substrate re-test moved it from "falsified here" to "threshold located in a minimal model" ([docs 16](docs/16_n1_n2_clean_substrate_retest.md), [docs 04](docs/04_ml_engineering.md)); biological claim still open |
-| **N3** | *MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ — local, propagating, decaying memory that gates learning | Synaptic eligibility traces → cytoskeletal substrate + propagation term (no prior statement found) | ✅ **Verified** in controlled simulation (`digital_maps.py`) |
+| **N3** | *MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \leftarrow \beta M_{i-1} - \nu M_i$ — local, propagating, decaying memory that gates learning | Synaptic eligibility traces → cytoskeletal substrate + propagation term (no prior statement found) | ✅ **Verified** in controlled simulation (`digital_maps.py`) |
 | **N4** | *Nesting scale invariance*: $\alpha_n = \alpha_0$ for all levels — falls out of the $k^n$ cancellation between loop time and environment time; a single neuron is already the full unit, so nesting composes intelligence rather than creating it | Scale-invariance principle → dynamical derivation from nesting (no prior statement found) | ✅ **Proven** in Lean 4 (U3.1, ring-proven + sympy) |
 | **N5** | *Retrospective evaluation* vs *predictive* scoring is the fundamental loop difference — and flat networks lack all three ingredients: independent-dynamics substrate, path memory, retrospective loop | Dopamine beyond-RPE literature → structural diagnosis of NN failure (no prior statement found) | 🆕 **Mathematically clean**; empirical substrate support from early work |
 | **N6** | *Path-gated plasticity bounds interference by tag overlap:* no catastrophic forgetting on near-disjoint routes (protection is marginal at intermediate overlap — Study 5), self stays in its basin, consolidation is continuous tag decay. Corollary: **sleep scales with pathway overlap** | Catastrophic forgetting + EWC/replay; eligibility traces, replay & SHY hypothesis → unifying online-consolidation principle | ✅ **Verified at mechanism level** (100% vs 30% on disjoint routes — zero overlap by construction; Study 5 measured collapse to ≈0 at intermediate ρ, [docs/43 §5](docs/43_life_cycle_narrative.md)); 🆕 sleep corollary ([docs 12](docs/12_lattice_against_collapse_and_sleep.md)) |
@@ -188,7 +188,7 @@ One-sentence version of N5: *a neural network fails to scale because depth in a 
 
 Small enough to verify cleanly, without large-system noise:
 
-- **Traveling eligibility wave:** $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ advects the "just used" tag forward and fades it — peak travels site 3→12; mass decays 2.0→~0.
+- **Traveling eligibility wave:** $M_i \leftarrow \beta M_{i-1} - \nu M_i$ advects the "just used" tag forward and fades it — peak travels site 3→12; mass decays 2.0→~0.
 - **Locality:** only tagged sites update; untouched sites are exactly unchanged.
 - **No-downtime consolidation (N6):** learning task B on a disjoint path leaves task A at **100% retention** vs **30%** for a global backprop-style update — the entire difference is the eligibility gate. Disjoint routes are zero-overlap by construction, so this verifies gating correctness, not biological forgetting prevention; Study 5 measured collapse to ≈0 at intermediate overlap ([docs/43 §5](docs/43_life_cycle_narrative.md)).
 - The full retrospective loop (**Sample → Apply → Observe → Evaluate → Update**) runs end to end, scored against the body's actual outcome, not a target.

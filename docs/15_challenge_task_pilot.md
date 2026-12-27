@@ -16,7 +16,7 @@
 **Conditions (the actual comparison):**
 | Arm | Update rule | Notes |
 | :--- | :--- | :--- |
-| **Path-gated (ours)** | $w_i\leftarrow w_i+\eta\,G\,M_i\,\nabla_i G$ with $M_i\leftarrow\beta M_{i-1}-\kappa M_i$; only tagged sites move | the eligibility gate is the single structural difference |
+| **Path-gated (ours)** | $w_i\leftarrow w_i+\eta\,G\,M_i\,\nabla_i G$ with $M_i\leftarrow\beta M_{i-1}-\nu M_i$; only tagged sites move | the eligibility gate is the single structural difference |
 | **Global backprop** | $w\leftarrow w+\eta\,\nabla_w L$ on all weights | the standard baseline |
 | **EWC** | global + Fisher penalty on important weights | standard fix #1 (needs a cost) |
 | **Experience replay** | global + re-present old data in an offline phase | standard fix #2 (needs downtime) |

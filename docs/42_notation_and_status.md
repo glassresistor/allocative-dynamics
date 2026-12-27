@@ -1,6 +1,6 @@
 # Notation & Status — symbols in plain language, statuses in one ledger
 
-**Why this document exists.** The corpus accumulated symbols and identifier families organically (N1–N6, U1–U7, W1–W6, T1–T4, D1–D4…). This page is where every core symbol gets exactly one plain-language meaning — with the two historical overloads ($M$, $\lambda$) now *resolved by rename* rather than declared (§1, legacy mapping at the end), the remaining $\kappa$ dual role declared explicitly, and claim-status ownership stated once (§4). Every equation in the README's "math in one block" is walked through sentence by sentence (§2). If a symbol appears anywhere in the corpus, its definition lives here or it doesn't exist.
+**Why this document exists.** The corpus accumulated symbols and identifier families organically (N1–N6, U1–U7, W1–W6, T1–T4, D1–D4…). This page is where every core symbol gets exactly one plain-language meaning — with all three historical collisions resolved ($M\to z$, damping-$\lambda\to\xi$, trace-fade-$\kappa\to\nu$; legacy mapping in §6), the $\rho$ ambiguity settled by notation convention (§1), and claim-status ownership stated once (§4). Every equation in the README's "math in one block" is walked through sentence by sentence (§2). If a symbol appears anywhere in the corpus, its definition lives here or it doesn't exist.
 
 ---
 
@@ -12,11 +12,15 @@ $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$: **how many complete sense→try
 
 ### $\beta$ — how far the "just used" tag travels (and how bright it stays)
 
-In the trace rule $M_i \leftarrow \beta M_{i-1} - \kappa M_i$, $\beta \in (0,1)$ is **the fraction of a site's tag handed to its downstream neighbor each substep.** High $\beta$: recent activity propagates far and stays bright — long-range coordination, blurrier credit. Low $\beta$: credit stays local — sharp but myopic. One measured fact worth knowing: the wave *peak* advances exactly one site per substep at every coupling level tested (docs/38, +1.000 sites/substep across 32 seeds/cell) — **$\beta$ and $\kappa$ set how fast the tag's mass fades, not how fast it moves.** Status: fitted in simulation; never measured independently of it — one of the two constants a skeptic should attack first (README, "Where a skeptic should push first").
+In the trace rule $M_i \leftarrow \beta M_{i-1} - \nu M_i$, $\beta \in (0,1)$ is **the fraction of a site's tag handed to its downstream neighbor each substep.** High $\beta$: recent activity propagates far and stays bright — long-range coordination, blurrier credit. Low $\beta$: credit stays local — sharp but myopic. One measured fact worth knowing: the wave *peak* advances exactly one site per substep at every coupling level tested (docs/38, +1.000 sites/substep across 32 seeds/cell) — **$\beta$ and $\nu$ set how fast the tag's mass fades, not how fast it moves.** Status: fitted in simulation; never measured independently of it — one of the two constants a skeptic should attack first (README, "Where a skeptic should push first").
+
+### $\nu$ — trace fade rate (the forgetting term of N3)
+
+In $M_i \leftarrow \beta M_{i-1} - \nu M_i$, $\nu \in (0,1)$ is **the per-substep fraction of a site's tag mass that fades away** — structural forgetting, not regularization. With $\beta$ it sets the memory timescale ($\sim\beta/\nu$: how long "recently used" stays true) and the envelope decay of the traveling wave; docs/38 measured that these set *how fast the tag dims*, never *how fast it moves* (peak advances one site per substep regardless). Status: fitted in simulation, never measured independently — a designated skeptic target. Historical note: this was formerly $\kappa$, colliding with conditioning throughout the walls literature; falsification-study code keeps its original `kappa` identifiers because pre-registered result artifacts are keyed on them (§6).
 
 ### $M_i$ — eligibility-trace mass on the lattice
 
-The scalar credit at site $i$ in $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ — think *a fading highlighter on the pathway you just walked.* It says "something happened here recently; if an outcome arrives, let learning land here." Untouched sites hold exactly zero, which is why memories on disjoint routes cannot interfere with each other (docs/09, `digital_maps.py`). **$M_i$ now carries this letter alone** — the self-model state that used to share it has been renamed $z$ (§1 legacy mapping).
+The scalar credit at site $i$ in $M_i \leftarrow \beta M_{i-1} - \nu M_i$ — think *a fading highlighter on the pathway you just walked.* It says "something happened here recently; if an outcome arrives, let learning land here." Untouched sites hold exactly zero, which is why memories on disjoint routes cannot interfere with each other (docs/09, `digital_maps.py`). **$M_i$ now carries this letter alone** — the self-model state that used to share it has been renamed $z$ (§1 legacy mapping).
 
 ### $z$ — the internal state of the self-model
 
@@ -38,14 +42,13 @@ The per-step *leakage* coefficient — how strongly unrefreshed internal state r
 
 The objective is $U_{net} = U(\alpha) - \lambda C(L,m)$ — utility minus a cost term weighted by $\lambda$ — and docs/07 proves a crossover $\lambda^* = [U(\alpha_B)-U(\alpha_C)]/(\gamma_{cost}L-\epsilon)$ at which the fast-vs-cheap mechanism ranking inverts: below critical scarcity pay for speed; above it, save cost. No theorem connects $\lambda$ to anything else; if you see it outside a cost/utility context, it is stale notation — check the legacy mapping below.
 
-### $\kappa$ — conditioning *(declared overload)*
+### $\kappa$ — conditioning (condition number; now its own letter alone)
 
-- **Primary meaning (docs/07 symbol map):** the condition number of the error landscape — how badly small input errors get amplified when solving for the update. The *quality wall*: each level needs $\kappa_n < \kappa_{crit}(\alpha_0, \varepsilon)$ or tracking degrades no matter how good $\alpha$ is (docs/17).
-- **Secondary meaning:** in the trace equation, the per-substep fade rate of tag mass. Same letter, different quantity — declared here so neither usage can silently borrow the other's intuitions.
+The condition number of the error landscape — how badly small input errors get amplified when solving for the update. The *quality wall*: each level needs $\kappa_n < \kappa_{crit}(\alpha_0, \varepsilon)$ or tracking degrades no matter how good $\alpha$ is (docs/17). **Resolved:** the trace equation's fade rate used to share this letter; it is now $\nu$ (§1 above), so $\kappa$ means conditioning everywhere in the corpus.
 
-### Known residual ambiguity: $\rho$
+### $\rho$ — resolved by convention (not rename)
 
-$\rho$ appears as (a) prediction–outcome correlation in the retrospective bonus $\Delta I = \tfrac{1}{2}\ln(1+\rho^2\,\text{SNR})$, and (b) per-step contraction rate near the fixed point in docs/17 ($\rho(\eta) = \max_i|(1-\xi)-\eta\mu_i|$). The contexts never collide inside a single equation, but readers should not carry intuitions between them. Declared here rather than renamed because both usages are established across many documents.
+Two quantities share this letter; the fix is notation rather than a new symbol: **contraction rate always carries its argument or level subscript** — $\rho(\eta)$, $\rho_n$, $\rho^*$ (docs/17, Theorems I & III; enforced corpus-wide) — while **bare $\rho$ appears only as prediction–outcome correlation inside the retrospective bonus** $\Delta I = \tfrac{1}{2}\ln(1+\rho^2\,\text{SNR})$. The functional form makes the two structurally impossible to confuse within any single equation.
 
 ### The supporting cast
 
@@ -74,9 +77,9 @@ Read right to left as a pipeline: **Integrate** carries signals across the subst
 
 One full cycle costs two signal transits across the unit (the integrate phase out, the evaluate phase back — docs/07's symbol map counts transport twice per cycle) plus the time to draw one stochastic candidate. **The crucial structural fact: $\tau_{\text{loop}}$ grows linearly in size $L$, while diffusion-limited tracking would grow quadratically.** That single exponent difference is worth ~$10^4$ in viable unit size and puts the predicted diffusion limit at $L^* \approx 44.7\,\mu m$ — close to observed single-cell sizes (docs/07). Then $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$ asks: how many of these cycles fit before the world changes meaningfully? Move a knob and watch two walls appear: slow the loop or speed up the world until $\alpha < 1$ and the budget wall closes the channel (the level freezes while its target drifts); keep $\alpha$ fine but let update conditioning blow up and the quality wall degrades tracking anyway.
 
-### 2.3 The trace — $M_i \leftarrow \beta M_{i-1} - \kappa M_i$, with $0 < \beta, \kappa < 1$
+### 2.3 The trace — $M_i \leftarrow \beta M_{i-1} - \nu M_i$, with $0 < \beta, \nu < 1$
 
-Two operations per substep: **hand off** a fraction $\beta$ of the upstream site's tag to this site, then **fade** a fraction $\kappa$ of what you hold. The result is a highlighter that advects one site downstream per step (verified exactly — docs/38) while its brightness decays behind it; untouched sites stay at precisely zero. That last property is load-bearing: it means interference between two memories is bounded by how much their tags *overlap* — disjoint routes interfere not at all, which is the mechanism-level content of N6's retention result (with Study 5's boundary: protection requires near-disjoint routes and is marginal at intermediate overlap). Move a knob: $\beta \to$ coordination range vs credit sharpness; $\kappa \to$ how long "recently used" stays true. Both are currently fitted in simulation, never measured independently — the honest weak point of this equation.
+Two operations per substep: **hand off** a fraction $\beta$ of the upstream site's tag to this site, then **fade** a fraction $\nu$ of what you hold. The result is a highlighter that advects one site downstream per step (verified exactly — docs/38) while its brightness decays behind it; untouched sites stay at precisely zero. That last property is load-bearing: it means interference between two memories is bounded by how much their tags *overlap* — disjoint routes interfere not at all, which is the mechanism-level content of N6's retention result (with Study 5's boundary: protection requires near-disjoint routes and is marginal at intermediate overlap). Move a knob: $\beta \to$ coordination range vs credit sharpness; $\nu \to$ how long "recently used" stays true. Both are currently fitted in simulation, never measured independently — the honest weak point of this equation.
 
 ### 2.4 The update rule it gates — $w_i \leftarrow w_i + \eta\, G\, M_i\, \nabla_i G$
 
@@ -133,11 +136,13 @@ This formulation is **retired**: it suggested a well-defined optimization proble
 
 ## 6. Legacy symbol mapping (for older materials)
 
-Two renames were applied corpus-wide on 2026-12-25 to eliminate letter collisions. Older PDFs, archived drafts, and any external notes using the old symbols should be read through this table:
+Three symbol fixes were applied to eliminate letter collisions (M→z and damping-λ→ξ on 2026-12-25; trace-fade κ→ν and the ρ convention on 2026-12-26). Older PDFs, archived drafts, and any external notes using the old symbols should be read through this table:
 
 | Old symbol | New symbol | Why |
 | :---: | :---: | :--- |
 | vector $M$, fixed point $M^*$ (self-model state; Theorems I & III) | $z$, $z^*$ | Collided with lattice trace mass $M_i$; also unifies with the $z_t$ already used in docs/04/docs/07 for predicted internal state |
 | $\lambda$ as self-map damping (Theorems I & III, docs/17 table) | $\xi$ | Freed $\lambda$ exclusively for the metabolic cost weight ($U_{net} = U(\alpha)-\lambda C$, crossover $\lambda^*$) |
+| trace fade rate $\kappa$ in $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ | $\nu$ | Collided with conditioning $\kappa$ across the walls literature. Exception: falsification-study code and their pre-registered result artifacts keep `kappa` identifiers — frozen by design, not an oversight |
+| bare $\rho$ for contraction rate | notation convention only | Contraction now always written $\rho(\eta)$/$\rho_n$; bare $\rho$ reserved for ΔI correlation (§1) |
 
 Unaffected: lattice trace mass $M_i$ and its rule (unchanged), metabolic $\lambda/\lambda^*$ (unchanged), and every other symbol. The Lean proofs (`formal/src/AllocativeDynamics/unit_hierarchy.lean`) were renamed in lockstep and re-verified by `lake build`.

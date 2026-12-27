@@ -3,7 +3,7 @@
 Each unit runs U = Eval o Sample o Integrate over an allocation simplex
 p = {forage, store, grow}, with MAP-style eligibility traces gating plasticity.
 N3 is implemented here in its policy-coordinate form (v1); the full spatial
-lattice version M_i <- beta*M_{i-1} - kappa*M_i was verified separately in
+lattice version M_i <- beta*M_{i-1} - nu*M_i was verified separately in
 digital_maps.py and is a planned upgrade once nesting exists (Stage B).
 """
 
@@ -56,7 +56,7 @@ class AllocativeUnit:
         # allocation policy + eligibility traces (N3/N6)
         self.p = np.full(len(self.uses), 1.0 / len(self.uses))
         self.M = np.zeros(len(self.uses))  # decaying, path-gated credit memory
-        self.beta, self.kappa = 0.95, 0.12 # trace propagation / decay
+        self.beta, self.nu = 0.95, 0.12 # trace propagation / fade rate ν
         self.eta = 0.03                    # plasticity rate (Theorem I bound applies)
 
         # retrospective evaluation pipeline (N5): action at t is graded against

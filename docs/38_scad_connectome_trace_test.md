@@ -19,7 +19,7 @@ docs/35 §3 shortlist item 2: *"Extract their symmetry-compression numbers as es
 
 ### T1 — propagation fidelity under heterogeneity: **PASS**
 
-docs/09 §2 claims the peak advances exactly one site per substep (r = β/(1+κ) sets envelope decay, not speed). On lattices whose coupling pooling spans s ∈ {0, 0.09, 0.16, 0.5} — including both published compression levels — median advance is **+1.000 site/substep at every level**, mass decays monotonically in all seeds (32 per cell). Wave mechanics are robust to wiring heterogeneity calibrated at the connectome's regularity range.
+docs/09 §2 claims the peak advances exactly one site per substep (r = β/(1+ν) sets envelope decay, not speed). On lattices whose coupling pooling spans s ∈ {0, 0.09, 0.16, 0.5} — including both published compression levels — median advance is **+1.000 site/substep at every level**, mass decays monotonically in all seeds (32 per cell). Wave mechanics are robust to wiring heterogeneity calibrated at the connectome's regularity range.
 
 ### T2 — regularity → path credit under retargeting: **INCONCLUSIVE-no-signal**
 
@@ -33,12 +33,12 @@ Two-phase gated learning with digital-twin semantics (M persists across cycles; 
 
 Every cell sits **two to three orders of magnitude below** any misallocation bar (S_low = 0.02, S_min_effect = 0.01). Two readings, both honest:
 
-1. **docs/09's "old tag has already faded" holds a fortiori in model class.** At twin-class decay rates traces fall >50× within one cycle's propagation window; stale credit never becomes measurable even at κ̄ = 0.05 (five times slower than committed).
-2. **Regularity modulation is unmeasurable here** — the ordering of S across pooling levels flips sign between decay levels (ρ = +1.0 at κ̄=0.05, −0.4 at κ̄=0.10/0.25) at magnitudes far below the effect-size floor. The v3 pre-registered rule initially fired FALSIFIED on a noise-level ordering; that was caught and fixed with an explicit magnitude guard (v4 iteration log in the script header) **before** any external use of these numbers.
+1. **docs/09's "old tag has already faded" holds a fortiori in model class.** At twin-class decay rates traces fall >50× within one cycle's propagation window; stale credit never becomes measurable even at ν̄ = 0.05 (five times slower than committed).
+2. **Regularity modulation is unmeasurable here** — the ordering of S across pooling levels flips sign between decay levels (ρ = +1.0 at ν̄=0.05, −0.4 at ν̄=0.10/0.25) at magnitudes far below the effect-size floor. The v3 pre-registered rule initially fired FALSIFIED on a noise-level ordering; that was caught and fixed with an explicit magnitude guard (v4 iteration log in the script header) **before** any external use of these numbers.
 
 ### T2b — measurable-stale-credit boundary: outside explored range
 
-S stays < 3e-4 across κ̄ ∈ {0.05, 0.10, 0.25} at both pooling levels; the committed twin regime (β=0.7, κ̄=0.25) is trivially in the low-S region because everything tested is. A boundary would require much slower decay or a higher gate threshold — i.e., this effect is not where SCAD's load-bearing claims live.
+S stays < 3e-4 across ν̄ ∈ {0.05, 0.10, 0.25} at both pooling levels; the committed twin regime (β=0.7, ν̄=0.25) is trivially in the low-S region because everything tested is. A boundary would require much slower decay or a higher gate threshold — i.e., this effect is not where SCAD's load-bearing claims live.
 
 ### T3 — E-prop consistency: qualitative only
 
@@ -51,7 +51,7 @@ Their ~186-pass best objective vs REINFORCE ~509 (2.74× efficiency advantage) u
 | Claim tested | Status | Key number |
 | :-- | :--: | :-- |
 | docs/09 wave mechanics robust to connectome-calibrated heterogeneity | **PASS** | +1.000 site/substep at all s incl. published range |
-| docs/09 "old tag has already faded" (retargeting) | **SUPPORTED a fortiori** | S ≤ 3e-4 ≪ 0.02 bar, even at κ̄=0.05 |
+| docs/09 "old tag has already faded" (retargeting) | **SUPPORTED a fortiori** | S ≤ 3e-4 ≪ 0.02 bar, even at ν̄=0.05 |
 | Wiring regularity modulates path credit at twin-class decay | **INCONCLUSIVE-no-signal** | ordering flips sign across decay levels at noise magnitudes |
 | E-prop efficiency advantage consistent with local-credit theory | **DIRECTIONAL (qualitative)** | 2.74× pass-count ratio; no numeric mapping |
 
@@ -61,7 +61,7 @@ Their ~186-pass best objective vs REINFORCE ~509 (2.74× efficiency advantage) u
 
 ## 4. What this changes in the corpus
 
-- docs/37 Entry 2's "candidate κ-analog" language for idiosyncratic wiring: **not promoted**. Heterogeneity at published compression levels produces no measurable credit misallocation at twin-class decay rates; the κ-analog question stays open pending wet-lab β/κ measurements (docs/30 ask).
+- docs/37 Entry 2's "candidate ν-analog" language for idiosyncratic wiring: **not promoted**. Heterogeneity at published compression levels produces no measurable credit misallocation at twin-class decay rates; the ν-analog question stays open pending wet-lab β/ν measurements (docs/30 ask).
 - No edits to docs/09 or docs/20 — nothing here contradicts them; T1 confirms their mechanics, T2 confirms their fading claim more strongly than tested.
 
 Reproduce: `python3 formal/scad_connectome_trace_test.py` (deterministic seeds 42/43/44 per section).

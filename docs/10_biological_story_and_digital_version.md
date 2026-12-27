@@ -47,13 +47,13 @@ The gap $G$ modulates a weight/conductivity change, **gated by the MAP trace**:
 
 $$w_i \;\leftarrow\; w_i + \eta\, G\, M_i\, \nabla_i G.$$
 
-Only sites with $M_i>0$ — the path that was actually used, within its $\sim\beta/\kappa$ lifetime — are eligible to change. This is LTP/LTD in structural form: the outcome’s credit lands on the route taken, and only there. Sites the signal never touched keep their $w_i$.
+Only sites with $M_i>0$ — the path that was actually used, within its $\sim\beta/\nu$ lifetime — are eligible to change. This is LTP/LTD in structural form: the outcome’s credit lands on the route taken, and only there. Sites the signal never touched keep their $w_i$.
 
 ## 7. Forget — the tag fades (structural decay)
 
 MAPs unbind over time; calcium clears; the trace evolves by
 
-$$M_i \leftarrow \beta M_{i-1} - \kappa M_i,$$
+$$M_i \leftarrow \beta M_{i-1} - \nu M_i,$$
 
 so the “recently used” fingerprint **travels forward and decays** (`docs/09`). Forgetting is not an add-on regularizer — it is built into the memory rule. After a while, if the same route is not re-taken, its tag is gone and the path can be relearned.
 
@@ -78,7 +78,7 @@ The point of this section is to show that Part I is not a story *about* a mechan
 | Apply: MAPs bind on the traversed path | `seed_path(M, actual)` deposits a smooth bump on $[0..\text{actual}]$ | `AMPLITUDE` |
 | Evaluate retrospectively | $G = 1 - \text{actual}/\text{goal}$ (scored vs. what happened) | — |
 | Update, gated & local | `w[i] += ETA*G*M[i]` **only if** `M[i] > M_THRESH` | `ETA`, `M_THRESH` |
-| Forget: trace travels + decays | `propagate(M)`: $M_i\leftarrow\beta M_{i-1}-\kappa M_i$ (clip ≥ 0) | `BETA`, `KAPPA` |
+| Forget: trace travels + decays | `propagate(M)`: $M_i\leftarrow\beta M_{i-1}-\nu M_i$ (clip ≥ 0) | `BETA`, `KAPPA` |
 
 ## The core, verbatim
 

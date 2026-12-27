@@ -31,7 +31,7 @@ Both are “the state left the region where it should be.” Both are, in this f
 
 The MAP rule (`docs/09`) updates a site **only if its eligibility tag is present**:
 
-$$w_i \;\leftarrow\; w_i + \eta\, G\, M_i\, \nabla_i G, \qquad M_i \leftarrow \beta M_{i-1} - \kappa M_i .$$
+$$w_i \;\leftarrow\; w_i + \eta\, G\, M_i\, \nabla_i G, \qquad M_i \leftarrow \beta M_{i-1} - \nu M_i .$$
 
 Two properties do all the work.
 
@@ -43,7 +43,7 @@ The gate $M_i$ means an update touches **only the path just used**. Two memories
 Within the twin this is interference blocked **by route separation** — no EWC penalty, no replay buffer, no offline phase — because there is simply nowhere for B's gradient to reach A. The boundary: that holds only while routes stay separable; Study 5 measured collapse at intermediate overlap, so "solved" belongs to the mechanism-level result, not to biology (yet).
 
 ### 2.2 Time-gating makes consolidation continuous (no write phase)
-Consolidation — making a memory stable so it won't be clobbered — is not a separate step here; it **is** the tag decay. While a path is hot ($M_i$ high) it is plastic; as it cools ($-\kappa M_i$), it becomes inert and frozen *in real time*, with no dedicated “write” phase. An old memory is protected precisely because its tag has faded, so new learning cannot touch it; **reactivation** (the path being used again) re-deposits the tag and reopens the plasticity window. This is the eligibility-trace mechanism of biological LTP (tag + neuromodulator → consolidation), running continuously.
+Consolidation — making a memory stable so it won't be clobbered — is not a separate step here; it **is** the tag decay. While a path is hot ($M_i$ high) it is plastic; as it cools ($-\nu M_i$), it becomes inert and frozen *in real time*, with no dedicated “write” phase. An old memory is protected precisely because its tag has faded, so new learning cannot touch it; **reactivation** (the path being used again) re-deposits the tag and reopens the plasticity window. This is the eligibility-trace mechanism of biological LTP (tag + neuromodulator → consolidation), running continuously.
 
 ### 2.3 Why this also prevents model collapse
 - **Basin preservation (Theorem III, decoupled).** The robustness–speed tension says a larger $\eta$ shrinks the basin. But that tension is about *global* disruption per step. Locality decouples **local speed** from **global disruption**: you can run a high learning rate on the active path while only a small fraction of the state moves per step, so the trajectory stays inside $z^*$'s basin even when each touched site updates fast. The self does not get ejected by its own learning because no single step is a large push to the whole state.

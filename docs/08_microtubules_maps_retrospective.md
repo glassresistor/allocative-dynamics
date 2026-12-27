@@ -82,14 +82,14 @@ $$w_i \leftarrow w_i + \eta \cdot G \cdot M_i \cdot \nabla_i G$$
 Only sites with $M_i > 0$ (recently used) are updated. Sites that haven't been touched have $M_i \approx 0$ and don't change. **Learning is local in space** — only the path you just took gets modified. This is fundamentally different from backprop, which updates *all* weights by their gradient regardless of recent use.
 
 **Property 2: Propagation (path memory).**
-$$M_i \leftarrow \beta M_{i-1} - \kappa M_i$$
+$$M_i \leftarrow \beta M_{i-1} - \nu M_i$$
 
 The trace from the *previous* site flows forward ($\beta M_{i-1}$). This encodes "the signal came from this direction" — it is a wave of activation traveling along the lattice. The path itself leaves a structural fingerprint on the weights. This is what Test B (Trace) in the lattice-layer protocol measures: $W_{final}(Path_A) \neq W_{final}(Path_B)$.
 
 **Property 3: Decay (built-in forgetting).**
-$$M_i \leftarrow \cdots - \kappa M_i$$
+$$M_i \leftarrow \cdots - \nu M_i$$
 
-MAPs unbind over time. The trace fades. This is **forgetting as a structural feature**, not an add-on regularization term. The ratio $\beta/\kappa$ sets the memory timescale: how long a "recently used" tag lasts before fading.
+MAPs unbind over time. The trace fades. This is **forgetting as a structural feature**, not an add-on regularization term. The ratio $\beta/\nu$ sets the memory timescale: how long a "recently used" tag lasts before fading.
 
 ### 2.3 What neural networks have instead
 
@@ -101,7 +101,7 @@ MAPs unbind over time. The trace fades. This is **forgetting as a structural fea
 
 ### 2.4 The biological grounding
 
-MAPs (Microtubule-Associated Proteins: tau, MAP1B, MAP2) are real molecules that bind to microtubules and regulate their stability and dynamics. In the theory, they play the role of **eligibility traces**: they mark "this pathway was recently used" and make it available for modification. The biological mechanism (calcium influx → CaMKII activation → MAP recruitment → microtubule stabilization) is the physical instantiation of $M_i \leftarrow \beta M_{i-1} - \kappa M_i$. The theory does not claim that MAPs *are* eligibility traces in a computational sense; it claims they play the **structural role** of one: local, propagating, decaying memory of recent use.
+MAPs (Microtubule-Associated Proteins: tau, MAP1B, MAP2) are real molecules that bind to microtubules and regulate their stability and dynamics. In the theory, they play the role of **eligibility traces**: they mark "this pathway was recently used" and make it available for modification. The biological mechanism (calcium influx → CaMKII activation → MAP recruitment → microtubule stabilization) is the physical instantiation of $M_i \leftarrow \beta M_{i-1} - \nu M_i$. The theory does not claim that MAPs *are* eligibility traces in a computational sense; it claims they play the **structural role** of one: local, propagating, decaying memory of recent use.
 
 ---
 
@@ -143,7 +143,7 @@ The key: **the evaluation function scores the model against a known target, not 
 | **Source of surprise** | The body's autonomous dynamics (lattice rules the brain can't set) | Label noise, distribution shift, or model misspecification |
 | **Update scope** | Local: only sites with $M_i > 0$ (recently used pathway) | Global: all weights with nonzero gradient |
 | **Memory of path** | Yes: MAP propagation ($\beta M_{i-1}$) encodes route taken | No: forward pass is a function; no route record |
-| **Forgetting** | Structural: $-\kappa M_i$ decay in the learning rule | External: weight decay, dropout, scheduled pruning |
+| **Forgetting** | Structural: $-\nu M_i$ decay in the learning rule | External: weight decay, dropout, scheduled pruning |
 | **Self-prediction** | The model predicts its *own* next state (the self-map $\Phi$) | The model predicts the *data's* next state (next token, next frame) |
 | **Gap floor** | $G^* > 0$ (irreducible; J2 holds as stated) | $L \to 0$ possible in principle (overfitting achieves this) |
 
@@ -206,7 +206,7 @@ A network that scales — in the biological sense — must contain:
 
 1. **A substrate with independent dynamics.** Not a weight matrix, but a physical (or simulated) body whose behavior is not fully determined by the controller. In simulation: an interaction matrix with `matter_rule_scale > 0`. In hardware: actual mechanical/chemical dynamics the AI cannot override.
 
-2. **Path-dependent updates with eligibility traces.** Per-pathway weights $w_i$ updated only where $M_i > 0$, with propagation ($\beta M_{i-1}$) and decay ($-\kappa M_i$). The memory timescale $\beta/\kappa$ is a tunable hyperparameter (analog: LTP/LTD ratio).
+2. **Path-dependent updates with eligibility traces.** Per-pathway weights $w_i$ updated only where $M_i > 0$, with propagation ($\beta M_{i-1}$) and decay ($-\nu M_i$). The memory timescale $\beta/\nu$ is a tunable hyperparameter (analog: LTP/LTD ratio).
 
 3. **A retrospective evaluation loop.** The model does not predict an external target. It *acts* on the substrate, *observes* the outcome, and *scores itself* against that outcome. The fixed point of this self-referential map is the self-model.
 

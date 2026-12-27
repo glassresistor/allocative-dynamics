@@ -71,7 +71,7 @@ This converts Peirce's strongest objection to internalist self-modeling into a m
 
 ### 2.3 The cost of engaging Peirce
 
-Peircean framing invites pansemiotic overreach ("the cell as sign" taken literally, thirdness as an unfinalizable escape hatch). Two existing clauses are the ballast and must stay prominent if this vocabulary is adopted: **P5** (one noisy sample per cycle; Tegmark decoherence bounds) keeps the physics honest, and doc 20 §6's structural-not-phenomenal clause plus the vector-space clause block the mystification moves. Rule of engagement: *every Peircean term must map to a measured or measurable quantity* ($\alpha$, $\kappa$, $G^*$, trace decay $\beta$) — otherwise it is decoration.
+Peircean framing invites pansemiotic overreach ("the cell as sign" taken literally, thirdness as an unfinalizable escape hatch). Two existing clauses are the ballast and must stay prominent if this vocabulary is adopted: **P5** (one noisy sample per cycle; Tegmark decoherence bounds) keeps the physics honest, and doc 20 §6's structural-not-phenomenal clause plus the vector-space clause block the mystification moves. Rule of engagement: *every Peircean term must map to a measured or measurable quantity* ($\alpha$, $\kappa$, $G^*$, trace dynamics $\beta/\nu$) — otherwise it is decoration.
 
 ---
 
@@ -79,7 +79,7 @@ Peircean framing invites pansemiotic overreach ("the cell as sign" taken literal
 
 ### 3.1 MAP traces are indexical signs (mechanism-level instantiation)
 
-$$M_i \leftarrow \beta M_{i-1} - \kappa M_i \qquad (\text{N3, docs 20 §4})$$
+$$M_i \leftarrow \beta M_{i-1} - \nu M_i \qquad (\text{N3, docs 20 §4})$$
 
 is a path-propagating, decaying pointer: *this trace marks this pathway as recently used*. That is Hoffmeyer's deictic sign in mechanism form — code-duality has a substrate-level instantiation, not merely an interpretive overlay. This strengthens the biological story against the "just Hebbian plasticity" objection: Hebbian tags encode *strength*, MAP traces encode *route* (indexicality), which is what bounds interference by tag overlap (N6).
 
@@ -90,7 +90,7 @@ Polysemy means one allocation policy must be re-interpreted as contexts shift; i
 > **New falsifiable prediction (P-SEM-1): interpretive ambiguity correlates with measured effective conditioning, and high-polysemy tasks fail at W2 before W1.**
 >
 > - *Operationalization:* define task-level ambiguity $A$ = variance of the policy's scored outcome across context permutations that preserve physical structure (e.g., same reach target approached from different body configurations; same swallow timing gate under different postural loads). Measure $\kappa_{\text{eff}}$ per docs 17/24 machinery.
-> - *Prediction:* across tasks, $A \uparrow \Rightarrow \kappa_{\text{eff}} \uparrow$, and the binding wall shifts from W1 (timing budget) to W2 (quality) — polysemy is a quality-wall phenomenon, not a timing one. Falsified if high-$A$ tasks fail at W1 with $\kappa_{\text{eff}}$ in range.
+> - *Prediction:* across tasks, $A \uparrow \Rightarrow \kappa_{\text{eff}} \uparrow$, and the binding wall shifts from W1 (timing budget) to W2 (quality) — polysemy is a quality-wall phenomenon, not a timing one. Falsified if high-$A$ tasks fail at W1 with $\nu_{\text{eff}}$ in range.
 > - *Status:* prediction only; no simulation run yet. Candidate test bed: the doc 24 cognitive battery (reading fixation commitment vs. conversational turn deadlines differ precisely in polysemy load).
 
 ### 3.3 W4 timing-gates as timed signs
@@ -105,7 +105,7 @@ A discrete all-or-nothing decision under deadline (docs 20 §3, from swallowing/
 |:---|:---|:---|
 | **Pattee (2001)** | Strongly confirmatory; supplies vocabulary for why $G^*>0$ is structural; Theorem I = stability condition on internal interpretation | Cite in docs 03/20 §6; add the "$z^*$ is local closure, not absolute interpreter" caveat there |
 | **Peirce (triads)** | Confirmatory against dyadic reductionism (esp. doc 29); infinite-interpretant regress answered by nesting + scale invariance — make that answer explicit | This doc §2.2; cross-reference from docs 03/29 |
-| **Hoffmeyer & Emmeche (1991)** | Most generative: indexicality of MAP traces, $\kappa$-as-polysemy-absorption, W4 as timed sign; yields P-SEM-1 | Add P-SEM-1 to docs 20 §5 falsifiable list |
+| **Hoffmeyer & Emmeche (1991)** | Most generative: indexicality of MAP traces, $\nu$-as-polysemy-absorption, W4 as timed sign; yields P-SEM-1 | Add P-SEM-1 to docs 20 §5 falsifiable list |
 
 **Standing risk (all three):** semiotic vitalism — meaning irreducible, cells-as-signs taken literally. SCAD survives it only via the decoherence bound (P5) and the structural-not-phenomenal clause; if Peircean/Patteeian vocabulary is adopted anywhere in the corpus, every term must remain mapped to a measurable quantity ($\alpha$, $\kappa_{\text{eff}}$, $G^*$, $\beta$). "Thirdness" that maps to nothing is decoration and should be cut.
 

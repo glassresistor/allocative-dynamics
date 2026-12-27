@@ -9,7 +9,7 @@ lattice (docs/08 + docs/10). It mirrors the biological loop 1:1:
 
 and it makes three structural claims visible rather than asserted:
   (1) The eligibility trace M_i is a *traveling wave*, not a static highlight:
-      the rule  M_i <- beta*M_{i-1} - kappa*M_i  advects the "just used" tag
+      the rule  M_i <- beta*M_{i-1} - nu*M_i  advects the "just used" tag
       forward along the lattice while it fades.
   (2) Learning is *local*: the weight update w_i <- w_i + eta*G*M_i*grad_i fires
       only where M_i > 0, i.e. only on the path that was actually used.
@@ -25,7 +25,7 @@ import random
 # ---------------- parameters (biologically motivated) ----------------
 N          = 24     # lattice sites (one microtubule chain)
 BETA       = 0.7    # trace propagation (how far the tag travels per substep)
-KAPPA      = 0.25   # trace decay (forgetting timescale ~ beta/kappa)
+NU         = 0.25   # trace fade rate ν (forgetting timescale ~ beta/nu)
 ETA        = 0.5    # learning rate
 WAVE_STEPS = 8      # substeps to let the seeded trace travel+fade within a cycle
 M_THRESH   = 0.02   # eligibility gate: only sites with M above this are updated
@@ -37,11 +37,11 @@ import math
 def _gauss(i, c, s=1.2): return math.exp(-((i-c)**2)/(2*s*s))
 
 def propagate(M):
-    """M_i <- beta*M_{i-1} - kappa*M_i, simultaneous, clipped at 0 (concentration)."""
+    """M_i <- beta*M_{i-1} - nu*M_i, simultaneous, clipped at 0 (concentration)."""
     out = [0.0]*len(M)
     for i in range(len(M)):
         left = M[i-1] if i > 0 else 0.0
-        out[i] = max(0.0, BETA*left - KAPPA*M[i])
+        out[i] = max(0.0, BETA*left - NU*M[i])
     return out
 
 def seed_path(M, reach):
@@ -74,7 +74,7 @@ def run_cycle(w, M, goal, slip_p=0.35):
 # ---------------- (A) show the traveling wave inside one cycle ----------------
 def demo_wave():
     print("="*78)
-    print("(A) ONE CYCLE, trace propagation  (M_i <- beta*M_{i-1} - kappa*M_i)")
+    print("(A) ONE CYCLE, trace propagation  (M_i <- beta*M_{i-1} - nu*M_i)")
     print("    a signal just traversed sites 0..3 -> seed at site 3, then let it run")
     print("="*78)
     M = [0.0]*N; seed_path(M, 3)

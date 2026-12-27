@@ -23,7 +23,7 @@ hypotheses:
     status_key: explored_not_confirmed
     source: "README.md §2"
   - id: N3
-    name: "*MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \\leftarrow \\beta M_{i-1} - \\kappa M_i$ — local, propagating, decaying memory that gates learning"
+    name: "*MAPs on the microtubule lattice are a path-propagating eligibility trace*: $M_i \\leftarrow \\beta M_{i-1} - \\nu M_i$ — local, propagating, decaying memory that gates learning"
     extends_prior: "Synaptic eligibility traces → cytoskeletal substrate + propagation term (no prior statement found)"
     raw_status: "**Verified** in controlled simulation (`digital_maps.py`)"
     glyph: "✅"
@@ -134,7 +134,7 @@ external_verdicts:
     dataset_target: "Connectome-calibrated trace propagation → docs/09 mechanics & fading claim"
     claim: "docs/09 \"old tag has already faded\" under retargeting"
     verdict: "SUPPORTED a fortiori"
-    detail: "stale-trace gate firing S ≤ 3e-4 in every cell, even at κ̄=0.05 — two orders below the 0.02 misallocation bar"
+    detail: "stale-trace gate firing S ≤ 3e-4 in every cell, even at ν̄=0.05 — two orders below the 0.02 misallocation bar"
     source: "docs/37_external_evidence_log.md"
   - entry: 4
     dataset_target: "Connectome-calibrated trace propagation → docs/09 mechanics & fading claim"

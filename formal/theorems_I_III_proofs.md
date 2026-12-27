@@ -57,7 +57,7 @@ Both hold $\iff 0<\eta<(2-\xi)/\mu_{\max}$. ∎
 
 ### 1.3 Convergence rate and speed-optimal step
 
-**Proof.** In a neighborhood of $z^*$, $\|M_{t+1}-z^*\le\rho(\eta)\|M_t-z^*\|$ with $\rho(\eta)=\max_i|(1-\xi)-\eta\mu_i|$ (spectral radius of the symmetric $J_\Phi(z^*)$). The two binding extremes are $\mu_{\min}$ and $\mu_{\max}$. For $\eta>(1-\xi)/\mu_{\max}$, $\sigma_{\max}<0$ and
+**Proof.** In a neighborhood of $z^*$, $\|z_{t+1}-z^*\| \le \rho(\eta)\,\|z_t-z^*\|$ with $\rho(\eta)=\max_i|(1-\xi)-\eta\mu_i|$ (spectral radius of the symmetric $J_\Phi(z^*)$). The two binding extremes are $\mu_{\min}$ and $\mu_{\max}$. For $\eta>(1-\xi)/\mu_{\max}$, $\sigma_{\max}<0$ and
 $$\rho(\eta)=\max\big((1-\xi)-\eta\mu_{\min},\ \eta\mu_{\max}-(1-\xi)\big).$$
 This is minimized when the two terms are equal:
 $$(1-\xi)-\eta\mu_{\min}=\eta\mu_{\max}-(1-\xi)\iff \eta^{*}_{\text{speed}}=\frac{2(1-\xi)}{\mu_{\max}+\mu_{\min}},$$

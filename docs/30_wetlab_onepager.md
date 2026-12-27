@@ -7,7 +7,7 @@
 
 ## 1. The claim being tested (one paragraph, no jargon)
 
-We propose that learning in cells is **local and path-credited**: when a signal travels through a cell's cytoskeletal lattice, it leaves behind a decaying memory tag — an *eligibility trace* — at every site the signal touched, and the tag **travels forward along the path** while fading (modeled as $M_i \leftarrow \beta M_{i-1} - \kappa M_i$: copy from the upstream site, scaled by β; lose a fraction κ in place). Only recently-tagged sites are allowed to change weight, so credit lands on the route actually traversed and nowhere else. This is modeled computationally as a **damped rightward-traveling pulse**: the peak moves exactly one lattice site per substep (r = β/(1+κ) < 1) while total mass decays — verified numerically in our digital twin (`digital_maps.py`, ✅ within model class; 🧭 as biology).
+We propose that learning in cells is **local and path-credited**: when a signal travels through a cell's cytoskeletal lattice, it leaves behind a decaying memory tag — an *eligibility trace* — at every site the signal touched, and the tag **travels forward along the path** while fading (modeled as $M_i \leftarrow \beta M_{i-1} - \nu M_i$: copy from the upstream site, scaled by β; lose a fraction ν in place). Only recently-tagged sites are allowed to change weight, so credit lands on the route actually traversed and nowhere else. This is modeled computationally as a **damped rightward-traveling pulse**: the peak moves exactly one lattice site per substep (r = β/(1+ν) < 1) while total mass decays — verified numerically in our digital twin (`digital_maps.py`, ✅ within model class; 🧭 as biology).
 
 **The wet-lab question is binary and cheap to state:** after a localized stimulus, does the recruitment of MAP proteins (GFP-tagged) show a *traveling* concentration peak that propagates away from the stimulus site with a decaying amplitude — or is the tag static / non-directional?
 
@@ -20,14 +20,14 @@ We propose that learning in cells is **local and path-credited**: when a signal 
 **Protocol sketch:**
 1. Image baseline MAP-GFP distribution along the imaged process/lattice.
 2. Deliver one localized calcium pulse at site *i₀* (single flash; sub-pulse calibration to avoid saturation artifacts).
-3. Acquire time-lapse stacks (cadence ≪ expected trace decay; expect seconds-to-minutes scale, tunable via β/κ analogs — e.g., temperature or Mg²⁺/ATP depletion as decay knobs if the lab wants a dose-response on κ).
+3. Acquire time-lapse stacks (cadence ≪ expected trace decay; expect seconds-to-minutes scale, tunable via β/ν analogs — e.g., temperature or Mg²⁺/ATP depletion as decay knobs if the lab wants a dose-response on ν).
 4. Quantify: position of MAP-GFP concentration peak vs time (kymograph), total fluorescence mass vs time, and directionality relative to the stimulus site.
 
 **What each measurement settles:**
 | Measurement | Settles |
 |---|---|
 | Peak position propagates away from i₀ over time | **Traveling tag** (N3 core prediction) vs static highlight ❌→✅/❌ |
-| Mass decays ~exponentially with a measurable timescale | Decay term κ; gives the LTP/LTD-window analog and sets β/κ for modeling |
+| Mass decays ~exponentially with a measurable timescale | Decay term ν; gives the LTP/LTD-window analog and sets β/ν for modeling |
 | Tag follows the *stimulated path*, not all processes equally | Path-credit specificity → locality of learning (why updates can be local) |
 | Direction reverses when stimulus site moves | Causality control: propagation is signal-driven, not an intrinsic wave artifact |
 
@@ -38,7 +38,7 @@ We propose that learning in cells is **local and path-credited**: when a signal 
 ## 3. What this buys you (the collaborator's side)
 
 - **A clean binary result** on a mechanism that currently exists only as a verified computational model — publishable either way, and directly relevant to any lab studying local synaptic tagging / plasticity-related protein trafficking.
-- **Two-photon + MAP-GFP access is the ask**; we bring: the full quantitative prediction set (travel speed r = β/(1+κ), decay law, path-specificity controls), analysis code for kymographs, and pre-registered decision rules. No journal-first commitment — open technical reports, data released without delay.
+- **Two-photon + MAP-GFP access is the ask**; we bring: the full quantitative prediction set (travel speed r = β/(1+ν), decay law, path-specificity controls), analysis code for kymographs, and pre-registered decision rules. No journal-first commitment — open technical reports, data released without delay.
 
 ---
 
