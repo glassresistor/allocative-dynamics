@@ -18,7 +18,7 @@ A **structural theory of motivation** — the claim that sustained goal-directed
 
 ## What it found — reported exactly as measured
 
-**Confirmed (clean setting):** the MAP trace travels and decays (a damped rightward pulse); learning is local because the update is gated by the trace; path-gated plasticity leaves a disjoint-path old memory at **100% retention** vs **30%** for a global backprop-style update — catastrophic forgetting solved online, no offline phase.
+**Confirmed (clean setting):** the MAP trace travels and decays (a damped rightward pulse); learning is local because the update is gated by the trace; path-gated plasticity leaves a disjoint-path old memory at **100% retention** vs **30%** for a global backprop-style update — a mechanism-level result on zero-overlap-by-construction routes; protection is marginal at intermediate overlap (Study 5, [docs/43 §5](../docs/43_life_cycle_narrative.md)).
 
 **Falsified or inverted (the interesting part):**
 - “Struggle drives exploration” **inverted** in the early sim ($r = -0.793$): the system explored when *succeeding*. Carried as a hypothesis (confidence-gated exploration), not a law — with a specified external test.

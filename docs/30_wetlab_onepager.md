@@ -64,7 +64,7 @@ We propose that learning in cells is **local and path-credited**: when a signal 
 | Claim | Status |
 |---|---|
 | Eligibility trace travels + decays in the modeled lattice (peak moves one site/substep; mass decay) | ✅ verified numerically (`digital_maps.py`) — model class only |
-| Path-gated plasticity prevents catastrophic forgetting online (100% vs 30% retention, disjoint pathways) | ✅ controlled digital twin |
+| Path-gated plasticity bounds interference on near-disjoint routes (100% vs 30% retention — zero overlap by construction; marginal at intermediate ρ per Study 5, docs/43 §5) | ✅ controlled digital twin (mechanism level) |
 | Traveling tag exists in real cells with these dynamics | 🧭 hypothesis — **this is the experiment** |
 | "Struggle drives exploration" | ❌ falsified/inverted in early work (r = −0.793); carried as confidence-gauge hypothesis only |
 | U6 discriminator: sampling vs computation differ ≈6× at T₂ | ✅ model prediction verified internally; external measurement pending |

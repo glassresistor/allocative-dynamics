@@ -44,9 +44,9 @@ hypotheses:
     status_key: mathematically_clean_untested
     source: "README.md §2"
   - id: N6
-    name: "*Path-gated plasticity solves both collapse modes online — no downtime:* interference bounded by tag overlap (no catastrophic forgetting), self stays in its basin (no model collapse), consolidation is continuous tag decay. Corollary: **sleep scales with pathway overlap**"
+    name: "*Path-gated plasticity bounds interference by tag overlap:* no catastrophic forgetting on near-disjoint routes (protection is marginal at intermediate overlap — Study 5), self stays in its basin, consolidation is continuous tag decay. Corollary: **sleep scales with pathway overlap**"
     extends_prior: "Catastrophic forgetting + EWC/replay; eligibility traces, replay & SHY hypothesis → unifying online-consolidation principle"
-    raw_status: "**Verified** (100% vs 30% retention); 🆕 sleep corollary ([docs 12](docs/12_lattice_against_collapse_and_sleep.md))"
+    raw_status: "**Verified at mechanism level** (100% vs 30% on disjoint routes — zero overlap by construction; Study 5 measured collapse to ≈0 at intermediate ρ, [docs/43 §5](docs/43_life_cycle_narrative.md)); 🆕 sleep corollary ([docs 12](docs/12_lattice_against_collapse_and_sleep.md))"
     glyph: "✅"
     status_key: proven_or_verified
     source: "README.md §2"

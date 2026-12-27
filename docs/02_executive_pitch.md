@@ -34,7 +34,7 @@ Full sweep with citations and per-claim novelty verdicts: [Part A of `docs/41_mi
 | **N3** | MAPs on microtubules are a path-propagating eligibility trace ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$) — no prior statement found | ✅ **Verified** in a runnable digital twin (`digital_maps.py`) |
 | **N4** | Nesting scale invariance: $\alpha_n = \alpha_0$ at every level under P3 (self-similar timescales). Algebraic identity verified in Lean; empirical status depends on whether biology satisfies P3. | ⚠️ **Algebraically verified under P3**; empirical test pending |
 | **N5** | Retrospective evaluation (score your own action against its outcome) vs. predictive (score against a target) is the fundamental loop difference; flat networks lack all three ingredients — *depth in a flat stack is not nesting* | 🆕 **Mathematically clean**; empirical substrate support came from early work |
-| **N6** | Path-gated plasticity ends catastrophic forgetting + model collapse online (no downtime); sleep scales with pathway overlap | ✅ **Verified** (100% vs 30% retention); 🆕 sleep corollary |
+| **N6** | Path-gated plasticity bounds interference on near-disjoint routes (marginal at intermediate overlap — Study 5, [docs/43 §5](../docs/43_life_cycle_narrative.md)); sleep scales with pathway overlap | ✅ **Verified at mechanism level** (100% vs 30% on disjoint routes — zero overlap by construction); 🆕 sleep corollary |
 
 ---
 
@@ -87,7 +87,7 @@ The formal result behind the first two rows: there exists a **critical cost thre
 
 ### A corollary you can act on: consolidation cost scales with shared-weight interference (N6)
 
-Path-gated learning solves **catastrophic forgetting and model collapse online** — no offline phase. In our digital twin, learning task B on a separate path leaves task A at **100% retention**; a global (backprop-style) update that touches every weight leaves only **30%**. The entire difference is the eligibility gate. The strategic read: **the cost of consolidation scales with how much your system's capabilities share weights.** Today's models are maximally shared, which is exactly why they need replay buffers, EWC penalties, or offline fine-tuning phases to avoid clobbering what they already know. Architectures that localize learning (path-gated updates, modular substrates) buy back that downtime — the same reason a single cell never sleeps but a mammal must.
+Path-gated learning **bounds interference-based forgetting online** — no offline phase needed when routes are separable. In our digital twin, learning task B on a separate path leaves task A at **100% retention**; a global (backprop-style) update that touches every weight leaves only **30%**. The entire difference is the eligibility gate — but read it as gating correctness on disjoint routes by construction, not forgetting solved: Study 5 measured collapse to ≈0 at intermediate route overlap ([docs/43 §5](../docs/43_life_cycle_narrative.md)). The strategic read: **the cost of consolidation scales with how much your system's capabilities share weights.** Today's models are maximally shared, which is exactly why they need replay buffers, EWC penalties, or offline fine-tuning phases to avoid clobbering what they already know. Architectures that localize learning (path-gated updates, modular substrates) buy back that downtime — the same reason a single cell never sleeps but a mammal must.
 
 ### The bottom line
 
