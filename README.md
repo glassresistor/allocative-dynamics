@@ -42,7 +42,7 @@
 
 ## The math in one block
 
-Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Notation is canonicalized in [docs/42](docs/42_notation_and_status.md).
+Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Every symbol below is defined plainly — including the letters doing double duty ($\kappa$, $M$, $\lambda$) — and every equation here is walked through sentence by sentence, in [docs/42 — Notation & Status](docs/42_notation_and_status.md).
 
 **1 · The loop.** A unit runs one composite operator on a substrate of length $L$ at transport speed $v$:
 
