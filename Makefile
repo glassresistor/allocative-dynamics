@@ -53,5 +53,8 @@ check-links:	## stale-link gate: every internal markdown link in README/docs/pap
 claims:		## regenerate claims.yaml (machine-readable claim ledger) from README §2 + docs/37
 	python3 scripts/build_claims.py
 
+check-notation: ## lint corpus prose + committed PDFs for stale notation (docs/42 §1)
+	python3 scripts/check_notation.py corpus && python3 scripts/check_notation.py --artifacts
+
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'

@@ -149,7 +149,7 @@ The agent runs the retrospective loop:
 
 **Code estimate:** ~400 lines Python. Runtime: minutes (single agent, no population).
 
-**Key comparison to Theorem I:** The numerically observed fixed point M*_numeric should match the analytic formula M* = (lambda*I + eta*A)^-1 * eta*b. Any discrepancy indicates the evaluation function E is not exactly quadratic (i.e., the linearization is imperfect).
+**Key comparison to Theorem I:** The numerically observed fixed point z*_numeric should match the analytic formula z* = (xi*I + eta*A)^-1 * eta*b. Any discrepancy indicates the evaluation function E is not exactly quadratic (i.e., the linearization is imperfect).
 
 ---
 

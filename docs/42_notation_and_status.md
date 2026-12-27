@@ -146,3 +146,10 @@ Three symbol fixes were applied to eliminate letter collisions (M→z and dampin
 | bare $\rho$ for contraction rate | notation convention only | Contraction now always written $\rho(\eta)$/$\rho_n$; bare $\rho$ reserved for ΔI correlation (§1) |
 
 Unaffected: lattice trace mass $M_i$ and its rule (unchanged), metabolic $\lambda/\lambda^*$ (unchanged), and every other symbol. The Lean proofs (`formal/src/AllocativeDynamics/unit_hierarchy.lean`) were renamed in lockstep and re-verified by `lake build`.
+
+**Frozen code exceptions — beyond the falsification studies.** These files keep legacy identifiers *by design*, because committed artifacts are keyed on them or their values are unchanged; renaming them requires regenerating the artifact first:
+
+- `formal/{variable_k_by_scale, s1_s4_hierarchy_sim, theorems_I_III_verify, scad_plus_info, visual_catching_model, walking_model}.py` keep `lam` as the damping coefficient (prose — docs/17 and elsewhere — says $\xi$; only the code identifiers are legacy).
+- `formal/scad_connectome_trace_test.py` and its committed output `results/models/connectome_trace_test.json` keep `kappa` for trace fade rate.
+
+These exceptions, plus this document's own legacy table, are encoded in `scripts/check_notation.py`, which `make verify` runs against both the corpus prose **and** the committed PDF artifacts — so a renamed-docs-but-stale-PDF failure (found once on 2026-12-26) now fails the gate instead of shipping.

@@ -87,7 +87,7 @@ $$\boxed{\;\kappa_{\text{crit}}(\alpha_0,\,\varepsilon_{\text{floor}}) \;=\; \fr
 $$
 If **any** level has $\kappa_n > \kappa_{\text{crit}}$, that level cannot converge within its env window — a **quality wall** that exists even though $\alpha$ is perfectly invariant. This is the precise sense in which $\alpha_n=\alpha_0$ is *necessary but not sufficient*: it fixes the *budget*, not the *speed of using it*.
 
-**Measured curves** (`variable_k_by_scale.py`, Part 2; $\lambda=0$, $\alpha_0=5$, $\varepsilon_{\text{floor}}=0.1$ → $\kappa_{\text{crit}}=4.42$):
+**Measured curves** (`variable_k_by_scale.py`, Part 2; undamped, $\xi=0`, $\alpha_0=5$, $\varepsilon_{\text{floor}}=0.1$ → $\kappa_{\text{crit}}=4.42$):
 
 | $\kappa_n$ curve | $\kappa_{60}$ | first level that fails to converge in time |
 |:---|:---:|:---:|

@@ -20,7 +20,7 @@
 | $\kappa_{\text{eff}}$ | effective condition number | $\kappa$ *after* the internal model (cerebellum) and gain normalization flatten it — what the fast loop actually sees |
 | $\kappa_{\text{crit}}(\alpha,\varepsilon)$ | maximal tolerable condition number | largest $\kappa_{\text{eff}}$ that still converges within budget; $=(1+q)/(1-q)$, $q=\varepsilon_{\text{floor}}^{1/\alpha}$ (docs 17) |
 | $\varepsilon_{\text{floor}}$ | convergence floor | residual intercept error that still counts as a catch (set here to 0.10) |
-| $\rho$ | per-throw contraction | fraction of internal-model error removed each practice throw; sets the learning curve |
+| $\rho_{\text{throw}}$ | per-throw contraction | fraction of internal-model error removed each practice throw; sets the learning curve |
 
 ---
 
@@ -86,9 +86,9 @@ The question has three honest answers, at three different scales:
 
 **(A) Execution — per throw = the flight time.** A skilled catcher catches *within one flight*: ~0.6 s (fast) to 1.0 s (slow). Once both walls are inside, no extra time is needed — the catch happens inside the ball's own travel time. This is why a good fielder never "waits" for the ball.
 
-**(B) Skill acquisition — practice, for an adult with mature hardware.** The slow per-throw learning loop (the internal model refining itself) converges in $N=\ln(\varepsilon_{\text{floor}})/\ln\rho$ throws:
+**(B) Skill acquisition — practice, for an adult with mature hardware.** The slow per-throw learning loop (the internal model refining itself) converges in $N=\ln(\varepsilon_{\text{floor}})/\ln\rho_{\text{throw}}$ throws:
 
-| per-throw contraction $\rho$ | throws to converge | active practice (at ~3 s/throw) |
+| per-throw contraction $\rho_{\text{throw}}$ | throws to converge | active practice (at ~3 s/throw) |
 |:---:|:---:|:---:|
 | 0.7 | ~6 | ~20 s |
 | 0.8 | ~10 | ~30 s |

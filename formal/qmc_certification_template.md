@@ -15,7 +15,7 @@
 **Why it matters for SCAD.** docs/17's κ-wall is currently "proven + simulated S1–S4": the claim that T_adapt(κ) → ∞ as κ → κ_crit(α₀, ε_floor), and that quality dies past κ_crit, rests on curves measured by simulation. The Lemma-6 pattern says: if you can show d/dκ of the relevant quantity has a fixed sign (or bound it via series/algebraic inequalities), the wall location becomes an exact statement checkable at one point — e.g., verify T_adapt(κ_crit) = ∞ or the contraction condition ρ*(η) < 1 fails, symbolically.
 
 **Recipe.**
-1. Write the wall quantity as a single-variable function (e.g., G(κ) := required env-cycles to reach ε_floor given ρ*(η)=(1−λ)(κ−1)/(κ+1) and η < (2−λ)/μ_max).
+1. Write the wall quantity as a single-variable function (e.g., G(κ) := required env-cycles to reach ε_floor given ρ*(η)=(1−ξ)(κ−1)/(κ+1) and η < (2−ξ)/μ_max).
 2. Prove sign-of-derivative or monotonicity algebraically — sympy first (`theorems_I_III_verify.py` pipeline), then Lean if it ports cleanly into `unit_hierarchy.lean`'s existing spectral-bound hypotheses (`hbound`, `hspec`).
 3. Discharge the boundary condition at one explicit parameter value.
 4. Record in AUDIT_LEDGER as CALC (sympy) or LEAN-PROVEN per outcome; never upgrade SIM rows to PROVEN without this step.
@@ -26,7 +26,7 @@
 
 **Verified here.** `lemma7_symbolic.py` re-certifies this with sympy exact arithmetic: eigenvector residuals zero; the Schur numerator simplifies to exactly 3×(inequality-14 residual) — constant-factor equivalence, no numerics. Log: `qmc_analysis/lemma7_verification_log.txt`. Empirical region check: 0 mismatches in 20,000 random triples (`tightness_calibration.py` Part 2).
 
-**Why it matters for SCAD.** The analog of "M ⪰ 0" for a nested level is *feasibility of the inter-child correction within the stability window*: given children's models and couplings, when does there exist a parent self-model M* satisfying concavity + basin conditions (Theorem I/III)? Pattern B says: replace "does a feasible object exist?" (an infinite-dimensional search) with "do finitely many polynomial inequalities in canonical coupling coordinates hold?" — exactly checkable.
+**Why it matters for SCAD.** The analog of "M ⪰ 0" for a nested level is *feasibility of the inter-child correction within the stability window*: given children's models and couplings, when does there exist a parent self-model z* satisfying concavity + basin conditions (Theorem I/III)? Pattern B says: replace "does a feasible object exist?" (an infinite-dimensional search) with "do finitely many polynomial inequalities in canonical coupling coordinates hold?" — exactly checkable.
 
 **Recipe.** Identify the small number of *canonical configurations* whose feasibility implies all others by symmetry/monotonicity (their SWAP trick: one vector per edge instead of three; their Fact 2/L is-a-matching reduction). For SCAD nesting, candidate canonical configurations are the worst-case child-pair couplings at depth n — e.g., uniform coupling vs. maximally anisotropic κ_n. Prove the reduction lemma (symmetry or averaging argument), then certify each configuration with Pattern A/B tooling.
 

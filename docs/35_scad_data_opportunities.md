@@ -31,7 +31,7 @@
 - *Dopamine-mediated interactions between short- and long-term memory dynamics* (Nature 2024); memory-transcriptome time course of LTM consolidation factors (Nat Commun 2025).
 
 **Proposals.**
-1. **Trace-decay fits against N3/N6.** Extinction/reversal curves in the Drosophila papers give decay constants per task; fit M_i ← βM_{i−1} − κM_i and test whether interference (N6 tag-overlap bound) predicts *simultaneous* reversal deficits across tasks better than single-trace models. Discriminator: N6 requires overlap-dependent cross-task interference that single-trace fits cannot produce.
+1. **Trace-decay fits against N3/N6.** Extinction/reversal curves in the Drosophila papers give decay constants per task; fit M_i ← βM_{i−1} − νM_i and test whether interference (N6 tag-overlap bound) predicts *simultaneous* reversal deficits across tasks better than single-trace models. Discriminator: N6 requires overlap-dependent cross-task interference that single-trace fits cannot produce.
 2. **STM→LTM gating as Eval stage.** The Nature 2024 dopamine interaction data can be re-read as 𝓤's retrospective grading step: does dopaminergic manipulation change the *gain* on consolidation (Eval) or the sampling rate (Sample)? SCAD predicts gain modulation with loop-time invariance.
 3. **Colony-vs-individual scale-invariance test (N4/U3).** Colony-level energetics papers give τ_env at colony scale; individual foraging gives τ_loop at cell scale. If α_n = α₀ holds across the nesting, colony-level allocation ratios should match individual-level ones after k-timescale rescaling — a direct empirical shot at U3's load-bearing premise (P3), which docs/20 admits is "measurable, not settled by algebra."
 
@@ -43,7 +43,7 @@
 - Cuttlefish episodic-like memory simulation (Sci Rep 2025).
 
 **Proposals.**
-1. **Cleaner fish as Theorem-I testbed.** Self-recognition + body-size estimation is the only published non-mammalian case where a self-model M* with measurable accuracy exists; re-analyze recognition latencies/accuracy vs client density (τ_env proxy) and ask whether performance degrades along docs/17's κ-wall or α-wall predictions.
+1. **Cleaner fish as Theorem-I testbed.** Self-recognition + body-size estimation is the only published non-mammalian case where a self-model z* with measurable accuracy exists; re-analyze recognition latencies/accuracy vs client density (τ_env proxy) and ask whether performance degrades along docs/17's κ-wall or α-wall predictions.
 2. **Heatwave cognition = τ_env manipulation.** Marine-heatwave cleaner-fish studies change environmental variability exogenously — exactly the knob SCAD+ uses for R(α,κ). Re-fit their learning curves to predict which cognitive tasks fail first (docs/17's ordering: W1 channel closure before quality wall).
 3. **Octopus arm independence as inter-child correction probe.** Nine semi-autonomous arms = nine near-independent allocation units under one central model; persistence data can test whether parent-model averaging + correction (P2) beats or loses to fully independent local loops — the factorization-ceiling question from docs/34 §4.3.
 

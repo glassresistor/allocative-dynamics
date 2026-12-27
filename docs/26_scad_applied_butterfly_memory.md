@@ -14,7 +14,7 @@
 
 ## 2. The core structural result: memory is substrate, not trace
 
-N3 says MAP eligibility traces are local and decaying (`M_i ← β·M_{i-1} − κ·M_i`). N6 bounds interference by tag overlap. Combined with histolysis this gives a hard constraint:
+N3 says MAP eligibility traces are local and decaying (`M_i ← β·M_{i-1} − ν·M_i`). N6 bounds interference by tag overlap. Combined with histolysis this gives a hard constraint:
 
 - A labile trace (half-life ~1 day) surviving a ~14-day pupa retains **~6×10⁻⁵** — effectively zero, *even if* the decay law were somehow preserved in dissolved tissue.
 - Retention >50% across the pupa requires the consolidation target's half-life to be **≥ T_pupa** (decay constant matched to pupal duration).

@@ -42,7 +42,7 @@ The first term is what makes it *travel*; the second is what makes it *fade*. Th
 
 Look for a stationary spatial profile $M_i = r^i$ of the update operator. Substituting gives
 
-$$r^{i} = \beta\, r^{i-1} - \kappa\, r^{i} \;\Rightarrow\; 1 = \tfrac{\beta}{r} - \kappa \;\Rightarrow\; \boxed{r = \tfrac{\beta}{1+\kappa}.}$$
+$$r^{i} = \beta\, r^{i-1} - \nu\, r^{i} \;\Rightarrow\; 1 = \tfrac{\beta}{r} - \nu \;\Rightarrow\; \boxed{r = \tfrac{\beta}{1+\nu}.}$$
 
 For $\beta<1,\,\nu>0$ we have $r<1$: the profile decays to the right, and each time step shifts it one index forward while scaling it down. That is precisely a **damped rightward-traveling pulse**.
 

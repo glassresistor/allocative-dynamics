@@ -120,7 +120,7 @@ Three ingredients combine:
 2. **U4.2 (proven):** the self-representation dimension is $d_{\text{self}}(n) = (k^n-1)/(k-1)$, and $d\cdot k^n \ge d_{\text{self}}(n)$ for all $n$ when $d\ge1$ — i.e. $d_{\min}<1$ for all $k\ge2$: **the model always has enough capacity to represent itself.**
 3. **T4.1 (proof direction):** if the evaluation function $E$ is strictly concave, $\Phi$ has a unique stable fixed point for $\eta < (2-\xi)/\mu_{\max}$.
 
-**The stability computation (quadratic case).** Write $E(z) = -\tfrac12 z^T A z + b^T z$ with $A$ positive definite. The fixed point $(A + \tfrac{\lambda}{\eta}I)z^* = b$ is unique since the matrix is positive definite. The Jacobian:
+**The stability computation (quadratic case).** Write $E(z) = -\tfrac12 z^T A z + b^T z$ with $A$ positive definite. The fixed point $(A + \tfrac{\xi}{\eta}I)z^* = b$ is unique since the matrix is positive definite. The Jacobian:
 $$J_\Phi \;=\; (1-\xi)I - \eta A, \qquad \text{eigenvalues } (1-\xi) - \eta\mu_i,\; \mu_i>0.$$
 Stability requires $|(1-\xi)-\eta\mu_i|<1$ for all $i$; the binding constraint is
 $$\boxed{\eta \;<\; \frac{2-\xi}{\mu_{\max}}}.$$

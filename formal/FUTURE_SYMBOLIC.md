@@ -47,11 +47,11 @@
 **Effort:** 1-2 weeks. The analysis is standard but the formalization of the remainder term R(z) requires care.
 
 ### 2.2 The Basin Volume Formula
-**Problem:** Theorem III gives the convergence rate rho but not the actual basin volume in the nonlinear system.
+**Problem:** Theorem III gives the contraction rate ρ(η) but not the actual basin volume in the nonlinear system.
 
 **What to prove:** For the self-map Phi with a hyperbolic fixed point z* (all |eigenvalues of J| < 1), the local basin of attraction contains an open ball of radius:
-```r_min >= epsilon / (1 + L/(1-rho))```
-where L is the Lipschitz constant of Phi - J on a neighborhood of z*, and epsilon is the radius where the linear approximation holds.
+```r_min >= epsilon / (1 + L/(1-ρ(η)))```
+where ρ(η) = max_i |(1−ξ) − ημ_i| is the contraction rate, L is the Lipschitz constant of Phi - J on a neighborhood of z*, and epsilon is the radius where the linear approximation holds.
 
 **Tools needed:** Mean value theorem for vector fields, contraction mapping on balls. Mathlib has the pieces but not this specific corollary.
 **Effort:** 2-3 weeks.

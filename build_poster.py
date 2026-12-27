@@ -95,7 +95,7 @@ def panel_a():
     # decay note near node5 (low M)
     x5=pts[5][0]
     s.append(f'<line x1="{x5}" y1="276" x2="{x5}" y2="300" stroke="{GREY}" stroke-width="1.5"/>')
-    s.append(label(x5,318,"−κ · Mᵢ",size=14,color=INK))
+    s.append(label(x5,318,"−ν · Mᵢ",size=14,color=INK))
     s.append(label(x5,334,"fades it out",size=12.5,color=GREY))
     # locality badge -> untouched nodes 6/7
     bx,by,bw,bh=470,352,214,44
@@ -109,7 +109,7 @@ def panel_a():
     s.append(f'<text x="250" y="{fy+58}" font-size="20" text-anchor="middle" fill="{INK}" font-weight="bold">'
              f'{sub("w","i")} ← {sub("w","i")} + η · G · {sub("M","i")} · {sub("∇","i")}G</text>')
     s.append(f'<text x="530" y="{fy+58}" font-size="20" text-anchor="middle" fill="{INK}" font-weight="bold">'
-             f'{sub("M","i")} ← β · {sub("M","i−1")} − κ · {sub("M","i")}</text>')
+             f'{sub("M","i")} ← β · {sub("M","i−1")} − ν · {sub("M","i")}</text>')
     return s
 
 # ================= PANEL B : COLLECTION OF NEURONS =================
@@ -160,7 +160,7 @@ STEPS=[
  ("TRACE","Mᵢ > 0 on the used path — it propagates forward (β·Mᵢ₋₁)"),
  ("EVALUATE","retrospective gap G = intention vs actual outcome (not a prediction)"),
  ("UPDATE","MAP-gated & local: wᵢ ← wᵢ + η·G·Mᵢ·∇ᵢG — only used sites move"),
- ("DECAY","Mᵢ fades (−κ·Mᵢ); memory timescale = β/κ; loop repeats"),
+ ("DECAY","Mᵢ fades (−ν·Mᵢ); memory timescale = β/ν; loop repeats"),
 ]
 
 def step_card(i,title,cap):

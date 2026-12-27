@@ -194,7 +194,7 @@ QMC maximizes ⟨ψ|H|ψ⟩ over *all* quantum states, H = Σ w_ij·(I − X_iX_
 
 | Dimension | Parekh & Thompson (QMC) | SCAD |
 | :--- | :--- | :--- |
-| **Core object** | argmax ⟨ψ\|H\|ψ⟩, H = Σ positive 2-local terms | argmax F_complete(p), p = {p_B, p_A, p_C} on the allocation manifold (docs/20 §1) |
+| **Core object** | argmax ⟨ψ\|H\|ψ⟩, H = Σ positive 2-local terms | The composite loop 𝒰 = Eval∘Sample∘Integrate scored benefit-minus-cost inside the update rule; p_B/p_A/p_C are transport type tags only — the old "argmax F_complete(p)" display is retired (docs/42 §5, docs/20 §1) |
 | **Locality structure** | Pairwise couplings only; "no 1-local parts" is load-bearing | Nested units: parent model = average of children + *inter-child correction* — local terms plus coupling between them (P2) |
 | **Restricted-class question** | Product states vs. full quantum states → tight bound 1/2 | Factorization analog: if allocation policies across nested levels were fully independent, what tracking quality survives? U3′ "two walls" is this flavor of ceiling result (docs/17) |
 | **Certification style** | Exact nonlinear inequality from Level-2 Lasserre; analytic single-point check instead of numeric search | Lean-proven theorem stack + sympy verification (`formal/AUDIT_LEDGER.md`); same epistemic ambition — exact statements over heuristics |

@@ -16,7 +16,7 @@
 2. **Verified mechanism (§5):** the microtubule-lattice + MAP-trace instantiation, checked in a small controlled simulation (`digital_maps.py`). Clean substrate, reproducible byte-for-byte.
 3. **Pathfinder work (§6):** an early 20,000-particle simulation that *motivated* the framing but was too noisy to bear weight. Its observations are carried forward as hypotheses with specified re-tests — explicitly not evidence.
 
-**Key symbols.** α = τ_env/τ_loop (how many control cycles fit before the environment moves; α > 1 required for a functional loop); κ = condition number of the error landscape (convergence difficulty); L = system size; G(t) = control gap, measured as 1 − |cos û·v̂|; η = learning rate; M* = the self-map's stable fixed point (the "persistent self" of Theorem I).
+**Key symbols.** α = τ_env/τ_loop (how many control cycles fit before the environment moves; α > 1 required for a functional loop); κ = condition number of the error landscape (convergence difficulty); L = system size; G(t) = control gap, measured as 1 − |cos û·v̂|; η = learning rate; z* = the self-map's stable fixed point (the "persistent self" of Theorem I).
 
 ---
 
