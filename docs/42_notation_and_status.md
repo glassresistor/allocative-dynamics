@@ -1,6 +1,6 @@
 # Notation & Status — symbols in plain language, statuses in one ledger
 
-**Why this document exists.** The corpus accumulated symbols and identifier families organically (N1–N6, U1–U7, W1–W6, T1–T4, D1–D4…), including a few letters doing double duty. This page is where every core symbol gets exactly one plain-language meaning — with known overloads declared rather than hidden — every equation in the README's "math in one block" is walked through sentence by sentence (§2), and claim-status ownership is stated once (§4). If a symbol appears anywhere in the corpus, its definition lives here or it doesn't exist.
+**Why this document exists.** The corpus accumulated symbols and identifier families organically (N1–N6, U1–U7, W1–W6, T1–T4, D1–D4…). This page is where every core symbol gets exactly one plain-language meaning — with the two historical overloads ($M$, $\lambda$) now *resolved by rename* rather than declared (§1, legacy mapping at the end), the remaining $\kappa$ dual role declared explicitly, and claim-status ownership stated once (§4). Every equation in the README's "math in one block" is walked through sentence by sentence (§2). If a symbol appears anywhere in the corpus, its definition lives here or it doesn't exist.
 
 ---
 
@@ -14,28 +14,38 @@ $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$: **how many complete sense→try
 
 In the trace rule $M_i \leftarrow \beta M_{i-1} - \kappa M_i$, $\beta \in (0,1)$ is **the fraction of a site's tag handed to its downstream neighbor each substep.** High $\beta$: recent activity propagates far and stays bright — long-range coordination, blurrier credit. Low $\beta$: credit stays local — sharp but myopic. One measured fact worth knowing: the wave *peak* advances exactly one site per substep at every coupling level tested (docs/38, +1.000 sites/substep across 32 seeds/cell) — **$\beta$ and $\kappa$ set how fast the tag's mass fades, not how fast it moves.** Status: fitted in simulation; never measured independently of it — one of the two constants a skeptic should attack first (README, "Where a skeptic should push first").
 
-### $M_i$ vs $M$ — two different quantities sharing a letter *(declared overload)*
+### $M_i$ — eligibility-trace mass on the lattice
 
-- **$M_i$ (scalar, indexed):** the eligibility-trace mass at lattice site $i$ — think *a fading highlighter on the pathway you just walked.* It says "something happened here recently; if an outcome arrives, let learning land here." Untouched sites hold exactly zero, which is why memories on disjoint routes cannot interfere with each other (docs/09, `digital_maps.py`).
-- **$M$ (vector):** in Theorems I & III the internal state of the self-model itself — the quantity whose concave evaluation $E(M)$ has a stable fixed point $M^*$ (docs/07 §T4). Context disambiguates: indexed $M_i$ lives on the lattice; unindexed bold/vector $M$ is the self-map's state.
+The scalar credit at site $i$ in $M_i \leftarrow \beta M_{i-1} - \kappa M_i$ — think *a fading highlighter on the pathway you just walked.* It says "something happened here recently; if an outcome arrives, let learning land here." Untouched sites hold exactly zero, which is why memories on disjoint routes cannot interfere with each other (docs/09, `digital_maps.py`). **$M_i$ now carries this letter alone** — the self-model state that used to share it has been renamed $z$ (§1 legacy mapping).
+
+### $z$ — the internal state of the self-model
+
+The vector quantity whose concave evaluation $E(z)$ has a stable fixed point $z^*$ under Theorems I & III (docs/07 §T4) — the system's running representation of itself as it acts on the body. This rename *unifies* notation rather than inventing it: docs/04 and docs/07 already used $z_t$ for the predicted internal state in the JEPA-corollary and NSN-spec discussions; Theorems I & III now use the same letter, so "the self-map's state" has exactly one symbol across the corpus. (Historical note: it was formerly vector $M$, colliding with lattice trace mass $M_i$.)
 
 ### Fixed point — the settled configuration the loop returns to
 
-A **fixed point** of a map $\Phi$ is a state $s^*$ with $\Phi(s^*) = s^*$: run the system one more step and nothing changes. It is not a symbol but the central *concept* of Theorems I & III: if the self-model's evaluation $E$ is strictly concave, the self-map has a **unique stable fixed point** — a settled configuration of "me as a persistent thing with needs that can fail" that perturbations get corrected back toward. Uniqueness holds when the adaptation gain is small enough relative to curvature: $\eta < (2-\lambda)/\mu_{max}$; the *basin* $V \sim 2^d/|\det J_\Phi|$ measures how many starting states converge into it. N2's claim — that a self-model turns silent error correction into attributed persistence — is precisely the claim that this fixed point exists and carries goal-level content.
+A **fixed point** of a map $\Phi$ is a state $s^*$ with $\Phi(s^*) = s^*$: run the system one more step and nothing changes. It is not a symbol but the central *concept* of Theorems I & III: if the self-model's evaluation $E$ is strictly concave, the self-map has a **unique stable fixed point** — a settled configuration of "me as a persistent thing with needs that can fail" that perturbations get corrected back toward. Uniqueness holds when the adaptation gain is small enough relative to curvature: $\eta < (2-\xi)/\mu_{max}$; the *basin* $V \sim 2^d/|\det J_\Phi|$ measures how many starting states converge into it. N2's claim — that a self-model turns silent error correction into attributed persistence — is precisely the claim that this fixed point exists and carries goal-level content.
 
 ### $\eta$ — adaptation gain (how hard one evaluation pulls)
 
 How strongly a single scored outcome moves the system's state per step. Bigger $\eta$: faster learning, but corrections can overshoot — hence the stability ceiling above and the *interior optimum* $\eta^*$: the speed that best balances adapting fast against keeping a stable self (the Tension Theorem). Evolution should select for robustness-weighted speed, not raw speed.
 
-### $\lambda$ — two roles *(declared overload)*
+### $\xi$ — damping of the self-map (Theorems I & III)
 
-- **$\lambda$ in Theorems I & III:** the per-step *leakage* of the self-map — how strongly unrefreshed internal state relaxes toward zero each step. Read off docs/07's Jacobian $J_\Phi = (1-\lambda)I - \eta A$: with no input, a fraction $(1-\lambda)$ of the state survives; larger $\lambda$ means faster forgetting of unrefreshed configuration and a tighter ceiling on allowed gain ($\eta < (2-\lambda)/\mu_{max}$).
-- **$\lambda^*$ in the metabolic layer:** the *critical scarcity* at which paying for speed stops being worth it. The objective is $U_{net} = U(\alpha) - \lambda C(L,m)$ — utility minus a cost term weighted by $\lambda$ — and docs/07 proves a crossover $\lambda^* = [U(\alpha_B)-U(\alpha_C)]/(\gamma_{cost}L-\epsilon)$ at which the fast-vs-cheap mechanism ranking inverts: below critical scarcity pay for speed; above it, save cost. The two roles share only a letter; nothing in any theorem connects them.
+The per-step *leakage* coefficient — how strongly unrefreshed internal state relaxes toward zero each step. Read off docs/07's Jacobian $J_\Phi = (1-\xi)I - \eta A$: with no input, a fraction $(1-\xi)$ of the state survives; larger $\xi$ means faster forgetting of unrefreshed configuration and a tighter ceiling on allowed gain ($\eta < (2-\xi)/\mu_{max}$). In docs/17's notation table it is the "damping" coefficient of $\Phi(z) = (1-\xi)z + \eta\,\nabla E(z)$, $\xi \in [0,1)$. **Renamed from $\lambda$** so that this letter now belongs exclusively to the metabolic layer:
+
+### $\lambda$, $\lambda^*$ — metabolic cost weight and its crossover (metabolic layer only)
+
+The objective is $U_{net} = U(\alpha) - \lambda C(L,m)$ — utility minus a cost term weighted by $\lambda$ — and docs/07 proves a crossover $\lambda^* = [U(\alpha_B)-U(\alpha_C)]/(\gamma_{cost}L-\epsilon)$ at which the fast-vs-cheap mechanism ranking inverts: below critical scarcity pay for speed; above it, save cost. No theorem connects $\lambda$ to anything else; if you see it outside a cost/utility context, it is stale notation — check the legacy mapping below.
 
 ### $\kappa$ — conditioning *(declared overload)*
 
 - **Primary meaning (docs/07 symbol map):** the condition number of the error landscape — how badly small input errors get amplified when solving for the update. The *quality wall*: each level needs $\kappa_n < \kappa_{crit}(\alpha_0, \varepsilon)$ or tracking degrades no matter how good $\alpha$ is (docs/17).
 - **Secondary meaning:** in the trace equation, the per-substep fade rate of tag mass. Same letter, different quantity — declared here so neither usage can silently borrow the other's intuitions.
+
+### Known residual ambiguity: $\rho$
+
+$\rho$ appears as (a) prediction–outcome correlation in the retrospective bonus $\Delta I = \tfrac{1}{2}\ln(1+\rho^2\,\text{SNR})$, and (b) per-step contraction rate near the fixed point in docs/17 ($\rho(\eta) = \max_i|(1-\xi)-\eta\mu_i|$). The contexts never collide inside a single equation, but readers should not carry intuitions between them. Declared here rather than renamed because both usages are established across many documents.
 
 ### The supporting cast
 
@@ -80,9 +90,9 @@ The information advantage of scoring against *outcomes* over scoring against *pr
 
 Nest the unit $n$ levels deep and every timescale picks up a factor $k^n$ — *if* P3 holds (each level's environment scales by exactly the same $k$ as its loop time). Then in the ratio $\alpha_n = \tau_{\text{env},n}/\tau_n$, the $k^n$ cancels top and bottom: **every level tracks with identical fidelity.** The plain analogy is gears: if each gear turns $k$ times slower but sits in a world that also changes $k$ times slower, every gear sees the same number of opportunities per event — and nothing degrades as you stack more gears. This is why nesting *composes* intelligence rather than creating it at depth, and its contrapositive is the NN diagnosis: a flat stack has no shared-timescale structure, so there is nothing to cancel, and "deeper" buys nothing on that axis. The cancellation itself is proven algebra (Lean 4); **P3 — the premise doing all the work — is untested in biology**, which is why measuring $m_i$ across adjacent levels is the designated experiment.
 
-### 2.7 The self-model fixed point — $(A + \tfrac{\lambda}{\eta}I)M^* = b$, stable when $\eta < (2-\lambda)/\mu_{max}$
+### 2.7 The self-model fixed point — $(A + \tfrac{\xi}{\eta}I)z^* = b$, stable when $\eta < (2-\xi)/\mu_{max}$
 
-Under a concave evaluation, the settled configuration solves a linear system with a unique solution ($A$ positive definite ⇒ no flat directions to wander in). Stability asks: does one more step shrink errors toward $M^*$? The Jacobian's eigenvalues are $(1-\lambda) - \eta\mu_i$, and requiring them all inside the unit circle collapses to one inequality — **gain times curvature must stay inside a contraction window**: adapt hard enough to correct, not so hard that corrections overshoot and oscillate. $V \sim 2^d/|\det J_\Phi|$ measures the basin of attraction (how many starting states converge in). The corpus's own audit correction is worth keeping visible: an earlier draft claimed larger $\eta$ shrinks the basin via this formula — that direction was false under the correct measure; robustness is governed by the bias/variance trade-off, and $\eta^*$ is interior for exactly that reason (docs/07 §T4 audit note).
+Under a concave evaluation, the settled configuration solves a linear system with a unique solution ($A$ positive definite ⇒ no flat directions to wander in). Stability asks: does one more step shrink errors toward $z^*$? The Jacobian's eigenvalues are $(1-\xi) - \eta\mu_i$, and requiring them all inside the unit circle collapses to one inequality — **gain times curvature must stay inside a contraction window**: adapt hard enough to correct, not so hard that corrections overshoot and oscillate. $V \sim 2^d/|\det J_\Phi|$ measures the basin of attraction (how many starting states converge in). The corpus's own audit correction is worth keeping visible: an earlier draft claimed larger $\eta$ shrinks the basin via this formula — that direction was false under the correct measure; robustness is governed by the bias/variance trade-off, and $\eta^*$ is interior for exactly that reason (docs/07 §T4 audit note).
 
 ### 2.8 The quality wall — $\kappa_n < \kappa_{crit}(\alpha_0, \varepsilon)$
 
@@ -118,3 +128,16 @@ $$\text{Allocative Dynamics} = \underset{\mathbf{p}}{\operatorname{argmax}} F_{\
 This formulation is **retired**: it suggested a well-defined optimization problem over three coordinates when no such objective or coordinate space was ever constructed. The symbols $p_B$, $p_A$, $p_C$ persist **only as type tags** naming transport mechanisms within the composite operator $\mathcal{U}$ (docs/20 §1). They are not decision variables of any optimization problem, and no theorem depends on them.
 
 *This section supersedes the notation note that previously lived at the top of README.md.*
+
+---
+
+## 6. Legacy symbol mapping (for older materials)
+
+Two renames were applied corpus-wide on 2026-12-25 to eliminate letter collisions. Older PDFs, archived drafts, and any external notes using the old symbols should be read through this table:
+
+| Old symbol | New symbol | Why |
+| :---: | :---: | :--- |
+| vector $M$, fixed point $M^*$ (self-model state; Theorems I & III) | $z$, $z^*$ | Collided with lattice trace mass $M_i$; also unifies with the $z_t$ already used in docs/04/docs/07 for predicted internal state |
+| $\lambda$ as self-map damping (Theorems I & III, docs/17 table) | $\xi$ | Freed $\lambda$ exclusively for the metabolic cost weight ($U_{net} = U(\alpha)-\lambda C$, crossover $\lambda^*$) |
+
+Unaffected: lattice trace mass $M_i$ and its rule (unchanged), metabolic $\lambda/\lambda^*$ (unchanged), and every other symbol. The Lean proofs (`formal/src/AllocativeDynamics/unit_hierarchy.lean`) were renamed in lockstep and re-verified by `lake build`.

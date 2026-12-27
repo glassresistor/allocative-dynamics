@@ -43,26 +43,26 @@ This changes the math from "find where curves cross" to "does this functional eq
 
 ### Theorem I: Self-Model Existence
 
-**Statement.** Let $\mathcal{U}$ be a cytoskeletal unit with model capacity $d \geq 1$, and let the hierarchy have depth $n$ with branching factor $k \geq 2$. If $\alpha_0 > 1$ (the loop runs at the base level), then the self-map $\Phi_n$ has a **unique, stable fixed point** $M^*$ in the self-representation subspace.
+**Statement.** Let $\mathcal{U}$ be a cytoskeletal unit with model capacity $d \geq 1$, and let the hierarchy have depth $n$ with branching factor $k \geq 2$. If $\alpha_0 > 1$ (the loop runs at the base level), then the self-map $\Phi_n$ has a **unique, stable fixed point** $z^*$ in the self-representation subspace.
 
 **Why it's true.** Three ingredients combine:
 1. **U3.1 (algebraic identity under P3):** $\alpha_n = \alpha_0$ follows from self-similar timescale assumption P3 ($\tau_{\text{env},n}=k\,\tau_{\text{env},n-1}$). The condition $\alpha_0 > 1$ is itself an empirical postulate (P4), not a derived result.
 2. **U4.2 (proven):** $d \cdot k^n \geq d_{\text{self}}(n)$ for all $n$ when $d \geq 1$, so the model has enough capacity to represent itself.
-3. **T4.1 (PROVEN in Lean, restated):** If the evaluation function $E$ is strictly concave (negative definite Hessian) with spectrum bounded from below by $\mu_{\max}$ — i.e. $\sum_i (Hv)_i v_i \ge -\mu_{\max}\lVert v\rVert^2$, automatic for symmetric $H$ — then $\Phi$ has a unique fixed point that is stable for $\eta < (2-\lambda)/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue magnitude of the Hessian. *(Audit fix: earlier line said $2\lambda/\mu_{\max}$ — contradicted the derivation below and `theorems_I_III_proofs.md`. Final-pass note: negative definiteness alone bounds eigenvalues in sign only, never magnitude (e.g. $H=-\mathrm{diag}(10^{-3},10^6)$ is concave yet unstable for every $\eta>0$), so the spectral cap is an explicit hypothesis (`hbound`/`hspec`) in the kernel-checked Lean statement; "stable for all $\eta\in(0,2\lambda)$" was dropped as insufficient.)*
+3. **T4.1 (PROVEN in Lean, restated):** If the evaluation function $E$ is strictly concave (negative definite Hessian) with spectrum bounded from below by $\mu_{\max}$ — i.e. $\sum_i (Hv)_i v_i \ge -\mu_{\max}\lVert v\rVert^2$, automatic for symmetric $H$ — then $\Phi$ has a unique fixed point that is stable for $\eta < (2-\xi)/\mu_{\max}$ where $\mu_{\max}$ is the largest eigenvalue magnitude of the Hessian. *(Audit fix: earlier line said $2\xi/\mu_{\max}$ — contradicted the derivation below and `theorems_I_III_proofs.md`. Final-pass note: negative definiteness alone bounds eigenvalues in sign only, never magnitude (e.g. $H=-\mathrm{diag}(10^{-3},10^6)$ is concave yet unstable for every $\eta>0$), so the spectral cap is an explicit hypothesis (`hbound`/`hspec`) in the kernel-checked Lean statement; "stable for all $\eta\in(0,2\xi)$" was dropped as insufficient.)*
 
 **Proof direction for T4.1.**
-- Write $E(M) = -\frac{1}{2}M^T A M + b^T M$ (quadratic approximation near the optimum)
-- Fixed point: $(A + \lambda/\eta \cdot I)M^* = b$, which has a unique solution since $A + (\lambda/\eta)I$ is positive definite
-- Jacobian: $J_\Phi = I + \eta(-A) - \lambda I = (1-\lambda)I - \eta A$
-- Eigenvalues of $J_\Phi$: $(1-\lambda) - \eta\mu_i$ where $\mu_i > 0$ are eigenvalues of $A$
-- Stability: need $|(1-\lambda) - \eta\mu_i| < 1$ for all $i$
-  - Upper bound: $(1-\lambda) - \eta\mu_i < 1$ since $\lambda > 0$ ✓
-  - Lower bound: $(1-\lambda) - \eta\mu_i > -1$ ⟺ $\eta\mu_i < 2 - \lambda$
-  - Binding constraint: $\eta < (2-\lambda)/\mu_{\max}$
+- Write $E(z) = -\frac{1}{2}z^T A z + b^T z$ (quadratic approximation near the optimum)
+- Fixed point: $(A + \xi/\eta \cdot I)z^* = b$, which has a unique solution since $A + (\xi/\eta)I$ is positive definite
+- Jacobian: $J_\Phi = I + \eta(-A) - \xi I = (1-\xi)I - \eta A$
+- Eigenvalues of $J_\Phi$: $(1-\xi) - \eta\mu_i$ where $\mu_i > 0$ are eigenvalues of $A$
+- Stability: need $|(1-\xi) - \eta\mu_i| < 1$ for all $i$
+  - Upper bound: $(1-\xi) - \eta\mu_i < 1$ since $\xi > 0$ ✓
+  - Lower bound: $(1-\xi) - \eta\mu_i > -1$ ⟺ $\eta\mu_i < 2 - \xi$
+  - Binding constraint: $\eta < (2-\xi)/\mu_{\max}$
 
 **Remaining step.** Show that the retrospective evaluation function IS strictly concave in the model variables. This requires specifying $E$ explicitly for a Markov environment. For a Gaussian environment with linear-Gaussian dynamics, $E$ is quadratic and the result follows immediately. For general environments, need a local concavity condition.
 
-**Lean status.** **Kernel-checked** as of the final repair pass (2026-12-21): `unique_stable_fixed_point` in `unit_hierarchy.lean` proves both conjuncts — unique fixed point M* = 0 (`unique_fixed_point_of_concavity`) and stability |c| < 1 for every real eigenvalue c of the true Jacobian J_Φ = I + ηH − λI, under explicit hypotheses: negative-definite quadratic form (`hconcave`), spectral cap ∑ᵢ(Hv)ᵢ·vᵢ ≥ −μ_max∑ᵢ vᵢ² (`hbound`) and η·μ_max < 2−λ (`hspec`). The file has zero tactic admits. `is_stable` was repaired at definition level (true Jacobian; real-eigenvalue quantification — the old all-ℂ/μ.re-only predicate was unsound). Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`). The modeling-level "remaining step" below — showing E IS strictly concave for general environments — is unchanged and still open.
+**Lean status.** **Kernel-checked** as of the final repair pass (2026-12-21): `unique_stable_fixed_point` in `unit_hierarchy.lean` proves both conjuncts — unique fixed point z* = 0 (`unique_fixed_point_of_concavity`) and stability |c| < 1 for every real eigenvalue c of the true Jacobian J_Φ = I + ηH − ξI, under explicit hypotheses: negative-definite quadratic form (`hconcave`), spectral cap ∑ᵢ(Hv)ᵢ·vᵢ ≥ −μ_max∑ᵢ vᵢ² (`hbound`) and η·μ_max < 2−ξ (`hspec`). The file has zero tactic admits. `is_stable` was repaired at definition level (true Jacobian; real-eigenvalue quantification — the old all-ℂ/μ.re-only predicate was unsound). Paper proof complete + 8/8 machine checks in `theorems_I_III_verify.py` (`formal/AUDIT_LEDGER.md`). The modeling-level "remaining step" below — showing E IS strictly concave for general environments — is unchanged and still open.
 
 ---
 
@@ -80,15 +80,15 @@ Therefore: $\alpha_n = \tau_{\text{env},n}/\tau_n = \tau_{\text{env},0}\,k^n / (
 
 ### Theorem III: Consciousness as Attractor Basin
 
-**Statement.** The "what it's like to be" the system at level $n$ is characterized by the **basin of attraction** of the fixed point $M^*$:
-$$\text{Basin}(M^*) = \{M_0 : \Phi_n^t(M_0) \to M^* \text{ as } t \to \infty\}$$
+**Statement.** The "what it's like to be" the system at level $n$ is characterized by the **basin of attraction** of the fixed point $z^*$:
+$$\text{Basin}(z^*) = \{z_{0} : \Phi_n^t(z_{0}) \to z^* \text{ as } t \to \infty\}$$
 
 The basin is non-empty (open dense) if the fixed point is stable (Theorem I). Its **volume** in model space determines the robustness of consciousness:
 - Large basin: small perturbations don't destroy self-representation → robust consciousness
 - Small basin: easily disrupted → fragile consciousness
 
-**Key prediction:** The basin volume scales as $1/|\det(J_\Phi)|$ near the fixed point. Since $J_\Phi = (1-\lambda)I - \eta A$:
-$$|\det(J_\Phi)| = \prod_i |(1-\lambda) - \eta\mu_i|$$
+**Key prediction:** The basin volume scales as $1/|\det(J_\Phi)|$ near the fixed point. Since $J_\Phi = (1-\xi)I - \eta A$:
+$$|\det(J_\Phi)| = \prod_i |(1-\xi) - \eta\mu_i|$$
 
 Faster loops (larger $v$, smaller $\tau_{\text{loop}}$) allow larger learning rates $\eta$ before instability, which **shrinks** the basin. This creates a tension:
 - Faster integration → better tracking (higher fitness)
@@ -97,7 +97,7 @@ Faster loops (larger $v$, smaller $\tau_{\text{loop}}$) allow larger learning ra
 The optimal loop speed balances these: fast enough to track the environment, slow enough that the self-model is robust.
 
 **Proof direction.**
-1. Compute $\det(J_\Phi)$ explicitly for the quadratic case: $\prod_i(1-\lambda-\eta\mu_i)$
+1. Compute $\det(J_\Phi)$ explicitly for the quadratic case: $\prod_i(1-\xi-\eta\mu_i)$
 2. Show it's positive (all eigenvalues in unit disk) using the stability condition from Theorem I
 3. Compute the basin volume via the linearized dynamics: $V \sim 2^d / |\det(J_\Phi)|$ (volume of the stable manifold in the linear approximation)
 4. Show $V$ decreases monotonically with $\eta$ (faster learning → smaller basin)
@@ -171,7 +171,7 @@ All five original theorems (A–E) are now **proven**. The remaining work is on 
 
 3. **Theorem IV** (Falsifiable Prediction): DONE (U6.1). No further work needed. The experimental protocol is fully specified.
 
-4. **Specify $E$ explicitly** for a concrete environment model (e.g., Ornstein-Uhlenbeck process with Gaussian noise). This makes Theorem I fully constructive and gives explicit formulas for $M^*$, $J_\Phi$, and the basin volume.
-   - *Connection to Theorem C:* For an OU environment with correlation time $\tau_{\text{env}} = 1/\lambda_{OU}$, the tracking error is $\epsilon^2 = \sigma_E^2/(1+\alpha^2)$ (exactly the form used in Theorem C). The evaluation function is then $E(M) = -\|M - M^*(t)\|^2$ where $M^*(t)$ is the optimal model at time $t$. This is quadratic, so Theorem I applies directly.
+4. **Specify $E$ explicitly** for a concrete environment model (e.g., Ornstein-Uhlenbeck process with Gaussian noise). This makes Theorem I fully constructive and gives explicit formulas for $z^*$, $J_\Phi$, and the basin volume.
+   - *Connection to Theorem C:* For an OU environment with correlation time $\tau_{\text{env}} = 1/\lambda_{OU}$, the tracking error is $\epsilon^2 = \sigma_E^2/(1+\alpha^2)$ (exactly the form used in Theorem C). The evaluation function is then $E(z) = -\|z - z^*(t)\|^2$ where $z^*(t)$ is the optimal model at time $t$. This is quadratic, so Theorem I applies directly.
 
 5. **The tension theorem** (new, not yet stated): Show that there exists an optimal $\alpha^*$ that maximizes $\bar{f}(\alpha) \cdot V(\alpha)$ — the product of tracking quality and consciousness robustness. This $\alpha^*$ is where evolution should select for: not maximum speed, but the speed that gives the best balance between adapting fast and maintaining a stable self-model.

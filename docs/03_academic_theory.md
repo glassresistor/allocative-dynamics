@@ -101,12 +101,12 @@ Net utility $U_{net} = U(\alpha) - \lambda \cdot C(L, m)$ with per-mechanism cos
 
 ### 4.4 Self-model existence and robustness (Theorems I & III — proven on paper; algebra + numerics machine-checked)
 
-**Theorem I (self-model existence).** Let $\mathcal{U}$ have model capacity $d \ge 1$ and hierarchy depth $n$, branching $k \ge 2$. If $\alpha_0 > 1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $M^*$ in the self-representation subspace. Three ingredients combine: U3.1 ($\alpha_n = \alpha_0 > 1$), U4.2 (enough capacity to represent itself), and concavity of evaluation $E$ — **assumed, not derived** for general environments (quadratic case is exact; the general-concavity step is the open remainder, flagged in `formal/UNIT_HIERARCHY_PROOFS.md`). Quadratic-case stability: with $E(M) = -\tfrac12 M^T A M + b^T M$, $A \succ 0$, the fixed point is unique and stable for
-$$\eta < \frac{2-\lambda}{\mu_{max}}.$$
+**Theorem I (self-model existence).** Let $\mathcal{U}$ have model capacity $d \ge 1$ and hierarchy depth $n$, branching $k \ge 2$. If $\alpha_0 > 1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $z^*$ in the self-representation subspace. Three ingredients combine: U3.1 ($\alpha_n = \alpha_0 > 1$), U4.2 (enough capacity to represent itself), and concavity of evaluation $E$ — **assumed, not derived** for general environments (quadratic case is exact; the general-concavity step is the open remainder, flagged in `formal/UNIT_HIERARCHY_PROOFS.md`). Quadratic-case stability: with $E(z) = -\tfrac12 z^T A z + b^T z$, $A \succ 0$, the fixed point is unique and stable for
+$$\eta < \frac{2-\xi}{\mu_{max}}.$$
 A stable self-map fixed point is a *persistent self*: the system tracks *itself tracking the environment*, and that representation converges — the structural seed of “there is something it is like to be this system.” (Structural claim, not a consciousness claim.)
 
-**Theorem III (basin robustness).** The basin of attraction of $M^*$ is nonempty and open; its *local linearized scale* — the one-step preimage volume of a unit region — is
-$$V_{\text{local}}(\eta) = \frac{2^d}{|\det J_\Phi(M^*)|} = \frac{2^d}{\prod_i |(1-\lambda)-\eta\mu_i|},$$
+**Theorem III (basin robustness).** The basin of attraction of $z^*$ is nonempty and open; its *local linearized scale* — the one-step preimage volume of a unit region — is
+$$V_{\text{local}}(\eta) = \frac{2^d}{|\det J_\Phi(z^*)|} = \frac{2^d}{\prod_i |(1-\xi)-\eta\mu_i|},$$
 which is an estimate for the true nonlinear basin, not its full measure (global analysis not claimed). **Correction to an earlier draft:** "a larger $\eta$ shrinks the basin" is *false* under this measure — stronger local contraction makes the one-step preimage *larger*. The genuine trade-off is the tracking bias / misadjustment-variance tension: steady-state cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$ (more noise → slower/stabler; more drift → faster/less-lag), rigorous in the scalar case and numerically verified for $d=2,3,5$. Evolution should select for **robustness-weighted speed**, not raw speed (`formal/theorems_I_III_proofs.md`, 8/8 checks).
 
 ---

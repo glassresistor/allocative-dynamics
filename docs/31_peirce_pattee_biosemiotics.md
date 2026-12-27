@@ -38,17 +38,17 @@ SCAD has been argued almost entirely against ML-side objections (reservoir compu
 Pattee's program asks how living systems keep the epistemic cut *inside* themselves — how material constraints (DNA, and by extension any symbol) are both physically governed and semiotically open without an external interpreter closing the loop. SCAD's architecture is that question in dynamical-systems form:
 
 - **The gap floor $G^*>0$** (doc 03 §3.2: computational irreducibility + drift + reflexivity ⇒ no finite self-contained system closes its own control gap) *is* Pattee's thesis formalized: the cut is structural, not an engineering limitation. A reservoir computer has gap = 0 by construction (doc 29); a living allocator cannot.
-- **Theorem I** (unique locally asymptotically stable fixed point $M^*$ for $\eta<(2-\lambda)/\mu_{\max}$) is the stability condition on *internal interpretation*: under what parameters does the system contain an interpreter of its own dynamics rather than needing one outside? Pattee asserts life requires this; SCAD says when, quantitatively — a basin (Theorem III), a rate ($\rho^*$), and a noise-speed tradeoff (the Tension theorem).
+- **Theorem I** (unique locally asymptotically stable fixed point $z^*$ for $\eta<(2-\xi)/\mu_{\max}$) is the stability condition on *internal interpretation*: under what parameters does the system contain an interpreter of its own dynamics rather than needing one outside? Pattee asserts life requires this; SCAD says when, quantitatively — a basin (Theorem III), a rate ($\rho^*$), and a noise-speed tradeoff (the Tension theorem).
 - **Retrospective Eval against a body with independent dynamics** is the material constraint *in use*: meaning constituted by physical consequence, exactly Pattee's "constraints as symbols" reading.
 
-### 1.2 The pressure point: $M^*$ must not be reified as an absolute interpreter
+### 1.2 The pressure point: $z^*$ must not be reified as an absolute interpreter
 
 Pattee insists the cut is *constitutive of* semiosis — fully bridging it destroys meaning rather than completing it. Two SCAD results flirt with that error:
 
-1. Theorem I's language of a **unique persistent self** invites reading $M^*$ as *the* interpreter, i.e. a terminus.
+1. Theorem I's language of a **unique persistent self** invites reading $z^*$ as *the* interpreter, i.e. a terminus.
 2. Scale invariance ($\alpha_n=\alpha_0$) could be misread as meaning being anchored at some top level where the regress stops.
 
-**Resolution (to be stated in doc 20 §6):** $M^*$ is a *local closure* of semiosis — a stable truncation, valid within budget $\alpha$, not an absolute interpretant. Semiosis does not terminate; it becomes **scale-invariant**: the regress runs forever but each rung interprets the one below at identical fidelity, so no level needs to be final for meaning to function (see §3.2). This is consistent with doc 20 §6's existing structural-not-phenomenal clause and should be added there explicitly.
+**Resolution (to be stated in doc 20 §6):** $z^*$ is a *local closure* of semiosis — a stable truncation, valid within budget $\alpha$, not an absolute interpretant. Semiosis does not terminate; it becomes **scale-invariant**: the regress runs forever but each rung interprets the one below at identical fidelity, so no level needs to be final for meaning to function (see §3.2). This is consistent with doc 20 §6's existing structural-not-phenomenal clause and should be added there explicitly.
 
 ---
 
@@ -103,7 +103,7 @@ A discrete all-or-nothing decision under deadline (docs 20 §3, from swallowing/
 
 | Work | Effect on SCAD | Action |
 |:---|:---|:---|
-| **Pattee (2001)** | Strongly confirmatory; supplies vocabulary for why $G^*>0$ is structural; Theorem I = stability condition on internal interpretation | Cite in docs 03/20 §6; add the "$M^*$ is local closure, not absolute interpreter" caveat there |
+| **Pattee (2001)** | Strongly confirmatory; supplies vocabulary for why $G^*>0$ is structural; Theorem I = stability condition on internal interpretation | Cite in docs 03/20 §6; add the "$z^*$ is local closure, not absolute interpreter" caveat there |
 | **Peirce (triads)** | Confirmatory against dyadic reductionism (esp. doc 29); infinite-interpretant regress answered by nesting + scale invariance — make that answer explicit | This doc §2.2; cross-reference from docs 03/29 |
 | **Hoffmeyer & Emmeche (1991)** | Most generative: indexicality of MAP traces, $\kappa$-as-polysemy-absorption, W4 as timed sign; yields P-SEM-1 | Add P-SEM-1 to docs 20 §5 falsifiable list |
 

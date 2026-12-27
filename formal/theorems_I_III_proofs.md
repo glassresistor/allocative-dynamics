@@ -13,81 +13,81 @@
 
 Let $E:\mathcal{D}\to\mathbb{R}$ be the retrospective evaluation function on an open convex set $\mathcal{D}\subset\mathbb{R}^d$. The self-map is **damped gradient ascent** on $E$:
 
-$$\Phi(M) \;=\; (1-\lambda)\,M \;+\; \eta\,\nabla E(M), \qquad \lambda\in[0,1),\ \eta>0,$$
+$$\Phi(z) \;=\; (1-\xi) z \;+\; \eta\,\nabla E(z), \qquad \xi\in[0,1),\ \eta>0,$$
 
-which is exactly the quadratic-case update from `docs/07` ($J_\Phi=(1-\lambda)I-\eta A$) written in general form. The damped fixed point satisfies $M=(1-\lambda)M+\eta\nabla E(M)$, i.e. $\nabla E(M)=\tfrac{\lambda}{\eta}M$ — the maximizer of the regularized concave functional $E(M)-\tfrac{\lambda}{2\eta}\|M\|^2$.
+which is exactly the quadratic-case update from `docs/07` ($J_\Phi=(1-\xi)I-\eta A$) written in general form. The damped fixed point satisfies $z=(1-\xi)z+\eta\nabla E(z)$, i.e. $\nabla E(z)=\tfrac{\xi}{\eta}z$ — the maximizer of the regularized concave functional $E(z)-\tfrac{\xi}{2\eta}\\|z\\|^2$.
 
 **Assumptions (stated, not hidden):**
-- **(A1) Strong concavity with uniform Hessian bounds.** $E\in C^2$, and $\exists\ 0<\mu_{\min}\le\mu_{\max}$ such that for all $M\in\mathcal{D}$:
-$$-\mu_{\max}\,I \;\preceq\; \nabla^2 E(M) \;\preceq\; -\mu_{\min}\,I .$$
+- **(A1) Strong concavity with uniform Hessian bounds.** $E\in C^2$, and $\exists\ 0<\mu_{\min}\le\mu_{\max}$ such that for all $z\in\mathcal{D}$:
+$$-\mu_{\max}\,I \;\preceq\; \nabla^2 E(z) \;\preceq\; -\mu_{\min}\,I .$$
 (Eigenvalues of $-\nabla^2E$ lie in $[\mu_{\min},\mu_{\max}]$. This is the "local concavity of evaluation" condition from Theorem I's original statement, made uniform.)
-- **(A2) Interior maximizer exists.** $\mathcal{D}$ is bounded and $E$ attains its maximum at an interior point $M^*\in\mathcal{D}$. (For the quadratic case this holds automatically when $A\succ0$; in general it is a compactness/coercivity condition we assume rather than derive.)
+- **(A2) Interior maximizer exists.** $\mathcal{D}$ is bounded and $E$ attains its maximum at an interior point $z^*\in\mathcal{D}$. (For the quadratic case this holds automatically when $A\succ0$; in general it is a compactness/coercivity condition we assume rather than derive.)
 - **(A3) Loop runs.** $\alpha_0>1$ (U3.1), so the self-map is actually iterated — the fixed point, if stable, is reached.
 
-Write $\kappa=\mu_{\max}/\mu_{\min}\ge1$ (condition number of $-\nabla^2E$ at $M^*$).
+Write $\kappa=\mu_{\max}/\mu_{\min}\ge1$ (condition number of $-\nabla^2E$ at $z^*$).
 
 ---
 
 ## 1. Theorem I — Self-model existence: unique stable fixed point
 
-**Statement.** Under (A1)–(A3), the self-map $\Phi$ has **exactly one** fixed point $M^*$ in $\mathcal{D}$. It is locally asymptotically stable **if and only if**
-$$0<\eta<\frac{2-\lambda}{\mu_{\max}},$$
-and in a neighborhood of $M^*$ the iterates contract at rate
-$$\rho(\eta)\;=\;\max_{i}\,\big|(1-\lambda)-\eta\,\mu_i\big|\;<\;1,$$
-where $\mu_i$ are the eigenvalues of $-\nabla^2E(M^*)$. The **speed-optimal** step is
-$$\eta^{*}_{\text{speed}}=\frac{2(1-\lambda)}{\mu_{\max}+\mu_{\min}}, \qquad \rho^{*}=\frac{(1-\lambda)(\kappa-1)}{\kappa+1} .$$
+**Statement.** Under (A1)–(A3), the self-map $\Phi$ has **exactly one** fixed point $z^*$ in $\mathcal{D}$. It is locally asymptotically stable **if and only if**
+$$0<\eta<\frac{2-\xi}{\mu_{\max}},$$
+and in a neighborhood of $z^*$ the iterates contract at rate
+$$\rho(\eta)\;=\;\max_{i}\,\big|(1-\xi)-\eta\,\mu_i\big|\;<\;1,$$
+where $\mu_i$ are the eigenvalues of $-\nabla^2E(z^*)$. The **speed-optimal** step is
+$$\eta^{*}_{\text{speed}}=\frac{2(1-\xi)}{\mu_{\max}+\mu_{\min}}, \qquad \rho^{*}=\frac{(1-\xi)(\kappa-1)}{\kappa+1} .$$
 
 ### 1.1 Uniqueness
 
-**Proof.** A fixed point of $\Phi$ satisfies $M=(1-\lambda)M+\eta\nabla E(M)$, i.e. $\nabla E(M)=\tfrac{\lambda}{\eta}M$, so $M$ maximizes
-$$\widetilde E(M)\;=\;E(M)-\tfrac{\lambda}{2\eta}\|M\|^2 .$$
-$E$ is strictly concave (A1) and $-\tfrac{\lambda}{2\eta}\|M\|^2$ is concave (strictly, if $\lambda>0$); a sum of a strictly concave and a concave function is strictly concave. Hence $\widetilde E$ is **strictly concave** on the convex set $\mathcal{D}$, so it has **at most one** maximizer: if $M_1\ne M_2$ both maximized $\widetilde E$, strict concavity gives $\widetilde E(\tfrac{M_1+M_2}{2})>\tfrac12(\widetilde E(M_1)+\widetilde E(M_2))=\max$, a contradiction. Existence is (A2). Therefore $\Phi$ has exactly one fixed point, $M^*$. ∎
+**Proof.** A fixed point of $\Phi$ satisfies $z=(1-\xi)z+\eta\nabla E(z)$, i.e. $\nabla E(z)=\tfrac{\xi}{\eta}z$, so $z$ maximizes
+$$\widetilde E(z)\;=\;E(z)-\tfrac{\xi}{2\eta}\\|z\\|^2 .$$
+$E$ is strictly concave (A1) and $-\tfrac{\xi}{2\eta}\\|z\\|^2$ is concave (strictly, if $\xi>0$); a sum of a strictly concave and a concave function is strictly concave. Hence $\widetilde E$ is **strictly concave** on the convex set $\mathcal{D}$, so it has **at most one** maximizer: if $M_1\ne M_2$ both maximized $\widetilde E$, strict concavity gives $\widetilde E(\tfrac{M_1+M_2}{2})>\tfrac12(\widetilde E(M_1)+\widetilde E(M_2))=\max$, a contradiction. Existence is (A2). Therefore $\Phi$ has exactly one fixed point, $z^*$. ∎
 
-*(Quadratic special case: $E(M)=-\tfrac12 M^{\!T}AM+b^{\!T}M$, $A\succ0$. Fixed point $(A+\tfrac{\lambda}{\eta}I)M^*=b$; the matrix is positive definite, so the solution is unique. This is exactly `open_theorems.py`.)*
+*(Quadratic special case: $E(z)=-\tfrac12 z^{\!T}Az+b^{\!T}z$, $A\succ0$. Fixed point $(A+\tfrac{\xi}{\eta}I)z^*=b$; the matrix is positive definite, so the solution is unique. This is exactly `open_theorems.py`.)*
 
 ### 1.2 Stability bound
 
-**Proof.** The Jacobian of $\Phi$ at any $M$ is $J_\Phi(M)=(1-\lambda)I+\eta\,\nabla^2E(M)$. At $M^*$, the eigenvalues of $\nabla^2E(M^*)$ are $-\mu_i$ with $\mu_i\in[\mu_{\min},\mu_{\max}]$ (A1), so the eigenvalues of $J_\Phi(M^*)$ are
-$$\sigma_i(\eta)=(1-\lambda)-\eta\,\mu_i .$$
-By the discrete-time linearization theorem, $M^*$ is locally asymptotically stable $\iff$ the spectral radius $\max_i|\sigma_i(\eta)|<1$. We bound this:
-- **Upper side:** $\sigma_{\min}=(1-\lambda)-\eta\mu_{\min}<1$ since $\lambda+\eta\mu_{\min}>0$. Always satisfied.
-- **Lower side:** need $\sigma_{\max}=(1-\lambda)-\eta\mu_{\max}>-1\iff \eta\mu_{\max}<2-\lambda\iff \boxed{\eta<\tfrac{2-\lambda}{\mu_{\max}}}$.
+**Proof.** The Jacobian of $\Phi$ at any $z$ is $J_\Phi(z)=(1-\xi)I+\eta\,\nabla^2E(z)$. At $z^*$, the eigenvalues of $\nabla^2E(z^*)$ are $-\mu_i$ with $\mu_i\in[\mu_{\min},\mu_{\max}]$ (A1), so the eigenvalues of $J_\Phi(z^*)$ are
+$$\sigma_i(\eta)=(1-\xi)-\eta\,\mu_i .$$
+By the discrete-time linearization theorem, $z^*$ is locally asymptotically stable $\iff$ the spectral radius $\max_i|\sigma_i(\eta)|<1$. We bound this:
+- **Upper side:** $\sigma_{\min}=(1-\xi)-\eta\mu_{\min}<1$ since $\xi+\eta\mu_{\min}>0$. Always satisfied.
+- **Lower side:** need $\sigma_{\max}=(1-\xi)-\eta\mu_{\max}>-1\iff \eta\mu_{\max}<2-\xi\iff \boxed{\eta<\tfrac{2-\xi}{\mu_{\max}}}$.
 
-Both hold $\iff 0<\eta<(2-\lambda)/\mu_{\max}$. ∎
+Both hold $\iff 0<\eta<(2-\xi)/\mu_{\max}$. ∎
 
 ### 1.3 Convergence rate and speed-optimal step
 
-**Proof.** In a neighborhood of $M^*$, $\|M_{t+1}-M^*\le\rho(\eta)\|M_t-M^*\|$ with $\rho(\eta)=\max_i|(1-\lambda)-\eta\mu_i|$ (spectral radius of the symmetric $J_\Phi(M^*)$). The two binding extremes are $\mu_{\min}$ and $\mu_{\max}$. For $\eta>(1-\lambda)/\mu_{\max}$, $\sigma_{\max}<0$ and
-$$\rho(\eta)=\max\big((1-\lambda)-\eta\mu_{\min},\ \eta\mu_{\max}-(1-\lambda)\big).$$
+**Proof.** In a neighborhood of $z^*$, $\|M_{t+1}-z^*\le\rho(\eta)\|M_t-z^*\|$ with $\rho(\eta)=\max_i|(1-\xi)-\eta\mu_i|$ (spectral radius of the symmetric $J_\Phi(z^*)$). The two binding extremes are $\mu_{\min}$ and $\mu_{\max}$. For $\eta>(1-\xi)/\mu_{\max}$, $\sigma_{\max}<0$ and
+$$\rho(\eta)=\max\big((1-\xi)-\eta\mu_{\min},\ \eta\mu_{\max}-(1-\xi)\big).$$
 This is minimized when the two terms are equal:
-$$(1-\lambda)-\eta\mu_{\min}=\eta\mu_{\max}-(1-\lambda)\iff \eta^{*}_{\text{speed}}=\frac{2(1-\lambda)}{\mu_{\max}+\mu_{\min}},$$
-giving $\rho^{*}=(1-\lambda)-\eta^{*}\mu_{\min}=\dfrac{(1-\lambda)(\mu_{\max}-\mu_{\min})}{\mu_{\max}+\mu_{\min}}=\dfrac{(1-\lambda)(\kappa-1)}{\kappa+1}$. One checks $\eta^{*}_{\text{speed}}>(1-\lambda)/\mu_{\max}$ (since $\mu_{\max}>\mu_{\min}$), so the balance point is in the oscillatory regime where both terms are positive. This is the classical Chebyshev/optimal-gradient-descent rate, recovered here for the damped self-map. ∎
+$$(1-\xi)-\eta\mu_{\min}=\eta\mu_{\max}-(1-\xi)\iff \eta^{*}_{\text{speed}}=\frac{2(1-\xi)}{\mu_{\max}+\mu_{\min}},$$
+giving $\rho^{*}=(1-\xi)-\eta^{*}\mu_{\min}=\dfrac{(1-\xi)(\mu_{\max}-\mu_{\min})}{\mu_{\max}+\mu_{\min}}=\dfrac{(1-\xi)(\kappa-1)}{\kappa+1}$. One checks $\eta^{*}_{\text{speed}}>(1-\xi)/\mu_{\max}$ (since $\mu_{\max}>\mu_{\min}$), so the balance point is in the oscillatory regime where both terms are positive. This is the classical Chebyshev/optimal-gradient-descent rate, recovered here for the damped self-map. ∎
 
-**Interpretation (why this is a *self-model*, not just convergence).** $M^*$ is the unique persistent fixed point of a **self-referential** map — $E$ scores $M$ against the outcome of $M$'s own action, so the update depends on $M$ through both the gradient and the evaluated outcome. A stable, *unique* such fixed point is a **persistent self**: the representation converges to "the best model of myself acting on this body," and no other attractor competes with it. That uniqueness + stability is precisely the structural seed the theory calls a self-model (Theorem I's role in `docs/07` §4).
+**Interpretation (why this is a *self-model*, not just convergence).** $z^*$ is the unique persistent fixed point of a **self-referential** map — $E$ scores $z$ against the outcome of $z$'s own action, so the update depends on $z$ through both the gradient and the evaluated outcome. A stable, *unique* such fixed point is a **persistent self**: the representation converges to "the best model of myself acting on this body," and no other attractor competes with it. That uniqueness + stability is precisely the structural seed the theory calls a self-model (Theorem I's role in `docs/07` §4).
 
 ---
 
 ## 2. Theorem III — Basin of attraction: nonempty, open, and its local scale
 
 **Statement.** Under (A1)–(A3) with $\eta$ in the stable range of Theorem I:
-- **(III-a)** The basin $\mathcal{B}(M^*)=\{M_0:\Phi^{t}(M_0)\to M^*\}$ is **nonempty and open** (it contains an open neighborhood of $M^*$).
+- **(III-a)** The basin $\mathcal{B}(z^*)=\{z_{0}:\Phi^{t}(z_{0})\to z^*\}$ is **nonempty and open** (it contains an open neighborhood of $z^*$).
 - **(III-b)** The Jacobian determinant at the fixed point is exactly
-$$|\det J_\Phi(M^*)|\;=\;\prod_{i=1}^{d}\big|(1-\lambda)-\eta\,\mu_i\big| ,$$
-and the **one-step preimage** of any region $R$ under the linearized map has volume $\operatorname{vol}(R)/|\det J_\Phi(M^*)|$. In particular the preimage of the unit cube $[-1,1]^d$ (volume $2^d$) has local scale
-$$V_{\text{local}}(\eta)\;=\;\frac{2^{d}}{\prod_i|(1-\lambda)-\eta\mu_i|} .$$
+$$|\det J_\Phi(z^*)|\;=\;\prod_{i=1}^{d}\big|(1-\xi)-\eta\,\mu_i\big| ,$$
+and the **one-step preimage** of any region $R$ under the linearized map has volume $\operatorname{vol}(R)/|\det J_\Phi(z^*)|$. In particular the preimage of the unit cube $[-1,1]^d$ (volume $2^d$) has local scale
+$$V_{\text{local}}(\eta)\;=\;\frac{2^{d}}{\prod_i|(1-\xi)-\eta\mu_i|} .$$
 This is a rigorous statement about the *linearized* dynamics; it is an **estimate** for the true nonlinear basin, which we do not fully compute.
 
 ### 2.1 (III-a) Nonempty and open
 
-**Proof.** Local asymptotic stability (Theorem I.2) gives an open neighborhood $U$ of $M^*$ such that $\forall M_0\in U$, $\Phi^t(M_0)\to M^*$. Thus $U\subseteq\mathcal{B}(M^*)$, so $\mathcal{B}$ is **nonempty**. For openness: take any $M_0\in\mathcal{B}$. Then $\exists t$ with $\Phi^t(M_0)\in U$. The map $\Phi^t$ is continuous (composition of $C^1$ maps), so $U$'s preimage under $\Phi^t$ is an open neighborhood $W$ of $M_0$ with $\Phi^t(W)\subseteq U$; hence $W\subseteq\mathcal{B}$. So every point of $\mathcal{B}$ has a neighborhood in $\mathcal{B}$ — $\mathcal{B}$ is **open**. ∎
+**Proof.** Local asymptotic stability (Theorem I.2) gives an open neighborhood $U$ of $z^*$ such that $\forall z_{0}\in U$, $\Phi^t(z_{0})\to z^*$. Thus $U\subseteq\mathcal{B}(z^*)$, so $\mathcal{B}$ is **nonempty**. For openness: take any $z_{0}\in\mathcal{B}$. Then $\exists t$ with $\Phi^t(z_{0})\in U$. The map $\Phi^t$ is continuous (composition of $C^1$ maps), so $U$'s preimage under $\Phi^t$ is an open neighborhood $W$ of $z_{0}$ with $\Phi^t(W)\subseteq U$; hence $W\subseteq\mathcal{B}$. So every point of $\mathcal{B}$ has a neighborhood in $\mathcal{B}$ — $\mathcal{B}$ is **open**. ∎
 
 *(Honest scope: we do **not** claim $\mathcal{B}$ is dense or all of $\mathcal{D}$; that requires global contraction, which strong concavity on a convex domain gives only under additional one-sided Lipschitz conditions. The nonempty+open result is what the stability theorem licenses.)*
 
 ### 2.2 (III-b) Determinant and local volume identity
 
-**Proof.** $J_\Phi(M^*)=(1-\lambda)I+\eta\nabla^2E(M^*)$ is symmetric with eigenvalues $(1-\lambda)-\eta\mu_i$, so $|\det J_\Phi|=\prod_i|(1-\lambda)-\eta\mu_i|$ (product of eigenvalues). For an invertible linear map $J$, the change-of-variables formula gives $\operatorname{vol}(J^{-1}R)=\operatorname{vol}(R)/|\det J|$; with $R=[-1,1]^d$, $\operatorname{vol}(R)=2^d$. ∎
+**Proof.** $J_\Phi(z^*)=(1-\xi)I+\eta\nabla^2E(z^*)$ is symmetric with eigenvalues $(1-\xi)-\eta\mu_i$, so $|\det J_\Phi|=\prod_i|(1-\xi)-\eta\mu_i|$ (product of eigenvalues). For an invertible linear map $J$, the change-of-variables formula gives $\operatorname{vol}(J^{-1}R)=\operatorname{vol}(R)/|\det J|$; with $R=[-1,1]^d$, $\operatorname{vol}(R)=2^d$. ∎
 
-**Why this is *not* the robustness measure (correction to the sketch).** Note $V_{\text{local}}$ **increases** as $\eta\to(1-\lambda)/\mu_{\max}$ (a factor hits $0$, $|\det J|\to0$, preimage $\to\infty$): *stronger* local contraction makes the one-step preimage *larger*. So "larger $\eta$ shrinks the basin" is **false** under this measure. Robustness of a *maintained* self against ongoing perturbation is governed instead by the steady-state variance of the perturbed fixed point, which is handled correctly in §3 (Tension). The corpus's earlier one-line "$V\sim2^d/|\det J|$" is retained only as this local scale, explicitly labeled.
+**Why this is *not* the robustness measure (correction to the sketch).** Note $V_{\text{local}}$ **increases** as $\eta\to(1-\xi)/\mu_{\max}$ (a factor hits $0$, $|\det J|\to0$, preimage $\to\infty$): *stronger* local contraction makes the one-step preimage *larger*. So "larger $\eta$ shrinks the basin" is **false** under this measure. Robustness of a *maintained* self against ongoing perturbation is governed instead by the steady-state variance of the perturbed fixed point, which is handled correctly in §3 (Tension). The corpus's earlier one-line "$V\sim2^d/|\det J|$" is retained only as this local scale, explicitly labeled.
 
 ---
 
@@ -126,12 +126,12 @@ For the full $d$-dimensional map with a drifting target, the per-mode costs sum:
 
 | # | Claim | Method | Result |
 |:--|:-------|:--------|:--------|
-| I-1 | Unique fixed point $M^*$ (quadratic) | sympy: $(A+\tfrac{\lambda}{\eta}I)$ positive definite ⇒ unique solve | PASS |
-| I-2 | Stability $\iff\eta<(2-\lambda)/\mu_{\max}$ | eigenvalue bound + numeric converge/diverge at $0.9\times$ and $1.1\times$ the bound | PASS |
-| I-3 | Rate $\rho(\eta)=\max_i|(1-\lambda)-\eta\mu_i|$ | spectral radius of symmetric $J_\Phi$ vs measured contraction | PASS |
-| I-4 | Speed-optimal $\eta^{*}=2(1-\lambda)/(\mu_{\max}+\mu_{\min})$, $\rho^{*}=(1-\lambda)(\kappa-1)/(\kappa+1)$ | grid argmin of $\rho$ matches closed form (d=2,3,5; λ=0,0.3) | PASS |
+| I-1 | Unique fixed point $z^*$ (quadratic) | sympy: $(A+\tfrac{\xi}{\eta}I)$ positive definite ⇒ unique solve | PASS |
+| I-2 | Stability $\iff\eta<(2-\xi)/\mu_{\max}$ | eigenvalue bound + numeric converge/diverge at $0.9\times$ and $1.1\times$ the bound | PASS |
+| I-3 | Rate $\rho(\eta)=\max_i|(1-\xi)-\eta\mu_i|$ | spectral radius of symmetric $J_\Phi$ vs measured contraction | PASS |
+| I-4 | Speed-optimal $\eta^{*}=2(1-\xi)/(\mu_{\max}+\mu_{\min})$, $\rho^{*}=(1-\xi)(\kappa-1)/(\kappa+1)$ | grid argmin of $\rho$ matches closed form (d=2,3,5; ξ=0,0.3) | PASS |
 | III-a | Basin nonempty + open | local stability ⇒ neighborhood ⊂ basin (numeric: random starts in a ball converge) | PASS |
-| III-b | $|\det J_\Phi|=\prod_i|(1-\lambda)-\eta\mu_i|$; preimage volume $2^d/|\det J|$ | sympy determinant + change-of-variables (numeric volume ratio) | PASS |
+| III-b | $|\det J_\Phi|=\prod_i|(1-\xi)-\eta\mu_i|$; preimage volume $2^d/|\det J|$ | sympy determinant + change-of-variables (numeric volume ratio) | PASS |
 | T-1 | Interior min of $C(\eta)$; $C\to\infty$ at both ends | IVT + numeric argmin in $(0,2/\mu)$ | PASS |
 | T-2 | $\eta^{*}\downarrow$ in $\sigma$, $\uparrow$ in $\delta$ | numeric sweep | PASS |
 | T-3 | Multivariate interior optimum tracks scalar band | numeric d=2,3,5 | PASS |

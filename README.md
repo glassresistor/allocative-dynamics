@@ -42,7 +42,7 @@
 
 ## The math in one block
 
-Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Every symbol below is defined plainly — including the letters doing double duty ($\kappa$, $M$, $\lambda$) — and every equation here is walked through sentence by sentence, in [docs/42 — Notation & Status](docs/42_notation_and_status.md).
+Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Every symbol below is defined plainly in [docs/42 — Notation & Status](docs/42_notation_and_status.md), where the two historical letter collisions are resolved by rename ($M_i$ keeps trace mass alone; self-state is $z$; damping is $\xi$; metabolic cost weight keeps $\lambda$) and every equation here is walked through sentence by sentence.
 
 **1 · The loop.** A unit runs one composite operator on a substrate of length $L$ at transport speed $v$:
 
@@ -182,7 +182,7 @@ One-sentence version of N5: *a neural network fails to scale because depth in a 
 - **Metabolic crossover $\lambda^* > 0$** (proven): below critical scarcity pay for speed; above it, save cost — the mechanism ranking inverts with energy economics.
 - **Theorems A–E (comparative mechanism fitness):** crossover shift; quantum hitting time ($O(\sqrt{N}/t)$ below $\gamma_c$, $\Omega(N^2/4t)$ above); rate hierarchy (mean fitness *increases* with $\alpha$ while Fisher speed *decreases* — the evolutionary metric is ceiling × timescale, not instantaneous rate); $N_{crit}$ transition ($\sim 40{,}000 \to \sim 40$); and a two-boundary phase diagram with one triple point (verified on a 40k-point grid).
 - **U1–U7 unit-hierarchy results:** size-independent sampling threshold; self-representation dimension $(k^n-1)/(k-1)$ with $d_{min} < 1$ for all $k \ge 2$; retrospective bonus $\tfrac{1}{2}\ln(1+\rho^2\,\text{SNR}) > 0$ in correlated environments; and a falsifiable **6× discriminator** between sampling and computation models.
-- **Theorems I & III (proven):** the self-model as a unique stable fixed point of the self-map under local concavity ($\eta < (2-\lambda)/\mu_{max}$), with basin volume $V \sim 2^d/|\det J_\Phi|$ — yielding the fitness-vs-robustness tension and an interior optimum $\eta^*$ (not maximum speed).
+- **Theorems I & III (proven):** the self-model as a unique stable fixed point of the self-map under local concavity ($\eta < (2-\xi)/\mu_{max}$), with basin volume $V \sim 2^d/|\det J_\Phi|$ — yielding the fitness-vs-robustness tension and an interior optimum $\eta^*$ (not maximum speed).
 
 ### 3.2 Verified in controlled simulation (`digital_maps.py`)
 

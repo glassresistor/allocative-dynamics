@@ -113,17 +113,17 @@ The **axe test**: damage the cerebellum and the system does not die; it reorgani
 
 ## 4. The self-model at scale (Theorem I)
 
-**Statement.** Let $\mathcal{U}$ have model capacity $d\ge1$ and the hierarchy depth $n$, branching $k\ge2$. If $\alpha_0>1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $M^*$ in the self-representation subspace.
+**Statement.** Let $\mathcal{U}$ have model capacity $d\ge1$ and the hierarchy depth $n$, branching $k\ge2$. If $\alpha_0>1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $z^*$ in the self-representation subspace.
 
 Three ingredients combine:
 1. **U3.1 (proven):** $\alpha_n = \alpha_0 > 1$ for all $n$ — the loop runs at every level.
 2. **U4.2 (proven):** the self-representation dimension is $d_{\text{self}}(n) = (k^n-1)/(k-1)$, and $d\cdot k^n \ge d_{\text{self}}(n)$ for all $n$ when $d\ge1$ — i.e. $d_{\min}<1$ for all $k\ge2$: **the model always has enough capacity to represent itself.**
-3. **T4.1 (proof direction):** if the evaluation function $E$ is strictly concave, $\Phi$ has a unique stable fixed point for $\eta < (2-\lambda)/\mu_{\max}$.
+3. **T4.1 (proof direction):** if the evaluation function $E$ is strictly concave, $\Phi$ has a unique stable fixed point for $\eta < (2-\xi)/\mu_{\max}$.
 
-**The stability computation (quadratic case).** Write $E(M) = -\tfrac12 M^T A M + b^T M$ with $A$ positive definite. The fixed point $(A + \tfrac{\lambda}{\eta}I)M^* = b$ is unique since the matrix is positive definite. The Jacobian:
-$$J_\Phi \;=\; (1-\lambda)I - \eta A, \qquad \text{eigenvalues } (1-\lambda) - \eta\mu_i,\; \mu_i>0.$$
-Stability requires $|(1-\lambda)-\eta\mu_i|<1$ for all $i$; the binding constraint is
-$$\boxed{\eta \;<\; \frac{2-\lambda}{\mu_{\max}}}.$$
+**The stability computation (quadratic case).** Write $E(z) = -\tfrac12 z^T A z + b^T z$ with $A$ positive definite. The fixed point $(A + \tfrac{\lambda}{\eta}I)z^* = b$ is unique since the matrix is positive definite. The Jacobian:
+$$J_\Phi \;=\; (1-\xi)I - \eta A, \qquad \text{eigenvalues } (1-\xi) - \eta\mu_i,\; \mu_i>0.$$
+Stability requires $|(1-\xi)-\eta\mu_i|<1$ for all $i$; the binding constraint is
+$$\boxed{\eta \;<\; \frac{2-\xi}{\mu_{\max}}}.$$
 
 **Why this is intelligence, not just learning:** a stable self-map fixed point is a *persistent self*. The system doesn't just track the environment; it tracks *itself tracking the environment*, and that representation converges. That is the structural seed of "there is something it is like to be this system." (The theory is explicit that this is a structural claim, not a consciousness claim — see §6.)
 
@@ -131,10 +131,10 @@ $$\boxed{\eta \;<\; \frac{2-\lambda}{\mu_{\max}}}.$$
 
 ## 5. Robustness at scale (Theorem III) and the fundamental tension
 
-**Statement.** The basin of attraction of $M^*$,
-$$\text{Basin}(M^*) = \{M_0 : \Phi_n^t(M_0)\to M^*\},$$
+**Statement.** The basin of attraction of $z^*$,
+$$\text{Basin}(z^*) = \{z_{0} : \Phi_n^t(z_{0})\to z^*\},$$
 is non-empty (open dense) if the fixed point is stable. Its volume sets robustness:
-$$V \;\sim\; \frac{2^d}{|\det J_\Phi|} \;=\; \frac{2^d}{\prod_i |(1-\lambda)-\eta\mu_i|}.$$
+$$V \;\sim\; \frac{2^d}{|\det J_\Phi|} \;=\; \frac{2^d}{\prod_i |(1-\xi)-\eta\mu_i|}.$$
 
 **The tension (this is the deep result).** Faster loops (larger $v$, smaller $\tau_{\text{loop}}$) permit a larger learning rate $\eta$ before instability — but higher $\eta$ raises tracking variance while lowering lag. So:
 - faster integration → better tracking → higher mean fitness $\bar f$;

@@ -2,7 +2,7 @@
 ## Comparative Evolutionary Fitness of Life's Integration Mechanisms
 
 **Date:** 2026-12-11
-**Status (rev. 2026-12-21 final pass):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization is now **complete at the tactic level**: all three files compile with ZERO admits. The last open item — T4.1's stability conjunct — is kernel-checked in restated `unique_stable_fixed_point`, which carries the explicit spectral bound η·μ_max < 2−λ that negative definiteness alone cannot supply (see its docstring; `formal/AUDIT_LEDGER.md` §6); `is_stable` was also repaired at definition level (true Jacobian I + ηH − λI, sound real-eigenvalue quantification). What remains open is modeling-level only: showing E IS strictly concave for general environments (`UNIT_HIERARCHY_PROOFS.md`, "remaining step"). See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
+**Status (rev. 2026-12-21 final pass):** all results below are mathematically established — algebraically verified (sympy) and/or simulation-verified; Theorems I, III and Tension have complete paper proofs with 8/8 machine checks (`theorems_I_III_verify.py`). Lean formalization is now **complete at the tactic level**: all three files compile with ZERO admits. The last open item — T4.1's stability conjunct — is kernel-checked in restated `unique_stable_fixed_point`, which carries the explicit spectral bound η·μ_max < 2−ξ that negative definiteness alone cannot supply (see its docstring; `formal/AUDIT_LEDGER.md` §6); `is_stable` was also repaired at definition level (true Jacobian I + ηH − ξI, sound real-eigenvalue quantification). What remains open is modeling-level only: showing E IS strictly concave for general environments (`UNIT_HIERARCHY_PROOFS.md`, "remaining step"). See `formal/AUDIT_LEDGER.md` §1 for current ground truth.
 
 ---
 
@@ -64,9 +64,9 @@ $$N_{\text{crit}}(\alpha) = \frac{2(1+\alpha)}{s_0 \Delta q_{\max} \cdot \alpha}
 ### Proven Results: Open Theorems (Now Resolved)
 
 **Theorem I** (Self-Model Existence):
-$$M^* = (\lambda I + \eta A)^{-1}\eta b \quad \text{(unique, stable iff } \eta < (2-\lambda)/\mu_{\max}\text{)}$$
+$$z^* = (\xi I + \eta A)^{-1}\eta b \quad \text{(unique, stable iff } \eta < (2-\xi)/\mu_{\max}\text{)}$$
 
-**Theorem III** (Basin Robustness): At $\eta_{\text{opt}} = (1-\lambda)/\mu_{\max}$: $\rho = 0$ (one-step convergence). Robustness $R = 1 - \rho \in [0, 1]$.
+**Theorem III** (Basin Robustness): At $\eta_{\text{opt}} = (1-\xi)/\mu_{\max}$: $\rho = 0$ (one-step convergence). Robustness $R = 1 - \rho \in [0, 1]$.
 
 **Tension Theorem (proven form):** the steady-state tracking cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$: more noise → slower/stabler optimum, more drift → faster/less-lag optimum. Rigorous scalar; numerics for $d=2,3,5$.
 *(Audit note: an earlier draft claimed $J(\alpha)=\bar f\cdot R$ peaks at $\alpha^*\approx 3.5$ with organisms operating at $\alpha\sim3$–5. That claim had no derivation anywhere in the corpus and conflated $\eta^*$ (step size) with $\alpha$; it is removed pending a real derivation.)*

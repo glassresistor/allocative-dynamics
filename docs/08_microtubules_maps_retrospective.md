@@ -151,12 +151,12 @@ The key: **the evaluation function scores the model against a known target, not 
 
 The retrospective loop is what creates the **self-map** with a stable fixed point (Theorem I). Here's why:
 
-- In the predictive loop, the model $M$ is updated to match an *external* target. The fixed point is "the best predictor of the data." There is no self-reference: the model does not predict itself.
-- In the retrospective loop, the model $M$ is updated based on how well its *own actions* produced outcomes in a body it cannot fully control. The evaluation is **self-referential**: the model scores itself against the consequences of its own behavior. This self-reference is what creates the fixed point $M^*$ — the model converges to "the best representation of myself acting on this body." That *is* the self-model.
+- In the predictive loop, the model $z$ is updated to match an *external* target. The fixed point is "the best predictor of the data." There is no self-reference: the model does not predict itself.
+- In the retrospective loop, the model $z$ is updated based on how well its *own actions* produced outcomes in a body it cannot fully control. The evaluation is **self-referential**: the model scores itself against the consequences of its own behavior. This self-reference is what creates the fixed point $z^*$ — the model converges to "the best representation of myself acting on this body." That *is* the self-model.
 
-$$\Phi(M) = M + \eta \cdot G(M) \cdot E'(M, \text{outcome}(M))$$
+$$\Phi(z) = z + \eta \cdot G(z) \cdot E'(z, \text{outcome}(z))$$
 
-The outcome depends on $M$ (through the action), and the evaluation scores $M$ against that outcome. This is a **functional equation in $M$**, not a regression problem. Its fixed point is a *persistent self*, not a predictor.
+The outcome depends on $z$ (through the action), and the evaluation scores $z$ against that outcome. This is a **functional equation in $z$**, not a regression problem. Its fixed point is a *persistent self*, not a predictor.
 
 ### 3.5 The JEPA corollary, restated precisely
 
@@ -178,7 +178,7 @@ Remove any one of the three, and you get a specific failure mode:
 |:---|:---|:---|
 | **Microtubules** (independent dynamics) | Brain + predictive loop on a passive substrate | "Metabolically alive, generatively dead" — moves but doesn't generate novelty (consistent with an early-work “puppet” observation) |
 | **MAPs** (eligibility trace) | Lattice + retrospective loop but global updates | Learning is not local; no path memory; the self-map has no persistent structure to converge to (Theorem III basin empty) |
-| **Retrospective loop** (replace with predictive) | Lattice + MAPs but forward-predictive training | The model predicts data, not itself; no self-reference in the evaluation → no fixed point $M^*$ → no persistent self (R11: report is motor-level, not goal-level) |
+| **Retrospective loop** (replace with predictive) | Lattice + MAPs but forward-predictive training | The model predicts data, not itself; no self-reference in the evaluation → no fixed point $z^*$ → no persistent self (R11: report is motor-level, not goal-level) |
 
 All three together produce:
 - A **gap with a floor** ($G^* > 0$) — from microtubule independence.
@@ -195,7 +195,7 @@ And that convergence *is* the Allocative Dynamics: the continuous solution to "h
 |:---|:---|:---|:---|
 | Substrate | Microtubule lattice with independent dynamics ($f_{\text{lattice}}$ not determined by brain) | Weight matrix $W$ (fully under controller's control; no independent component) | $G = 0$ by construction → no generativity |
 | Memory | MAPs: local, propagating, decaying eligibility trace | Backprop: global, path-independent, no structural forgetting | No path dependence → no persistent self structure |
-| Evaluation | Retrospective: score $M$ against outcome of $M$'s own action on a body | Predictive: score $f_W(x)$ against external target | No self-reference → no fixed point $M^*$ → no self-model |
+| Evaluation | Retrospective: score $z$ against outcome of $z$'s own action on a body | Predictive: score $f_W(x)$ against external target | No self-reference → no fixed point $z^*$ → no self-model |
 | **Combined** | Self-referential loop on a resistant substrate with path memory → stable self, drive, novelty | Forward pass on a compliant parameter set with global updates → pattern matcher, no drive, no novelty | **The structural gap between "intelligence" and "pattern matching" is exactly these three absences.** |
 
 ---

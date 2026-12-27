@@ -117,7 +117,7 @@ Also noted for citation hygiene: arXiv:2612.26987 (Lean-verified impossibility c
 
 | Dimension | Reservoir Computing (Jaeger/Maass lineage) | SCAD / SCAD+ / NSN |
 |:---|:---|:---|
-| **Core object** | Fixed random recurrent map; state trajectory `x(t)` used as features for a trained readout | Goal-seeking allocation manifold $\arg\max_p F_{complete}(p)$, with self-map fixed point $M^*$ (Theorem I) |
+| **Core object** | Fixed random recurrent map; state trajectory `x(t)` used as features for a trained readout | Goal-seeking allocation manifold $\arg\max_p F_{complete}(p)$, with self-map fixed point $z^*$ (Theorem I) |
 | **What learns** | Only the readout; reservoir never adapts | Plasticity inside the loop — path-gated eligibility traces ($M_i \leftarrow \beta M_{i-1} - \kappa M_i$, N3/N6); learning reshapes the substrate, not just a head on top |
 | **Timescale theory** | Echo state property / spectral-radius conditions; fading memory is an *assumed* contract with the data | $\alpha = \tau_{env}/\tau_{loop}$ as derived budget with hard threshold ($\alpha<1$ ⇒ channel closes, W1) and proven scale invariance (U3.1, $k^n$ cancellation); no nesting theorem exists for RC |
 | **Conditioning** | Not formalized; spectral radius proxies stability only | $\kappa_{crit}(\alpha,\varepsilon)$ as the second wall; $R(\alpha,\kappa)$ unifies both into one sustainable information rate (doc 21) — this is SCAD+'s actual contribution relative to RC |
@@ -140,7 +140,7 @@ Also noted for citation hygiene: arXiv:2612.26987 (Lean-verified impossibility c
 | # | Claim RC cannot make | Corpus anchor |
 |:---:|:---|:---|
 | **D1** | *Scale invariance.* RC has zero results about composition across scales; U3/U3′ + doc 17 simulations are the direct counterpoint ("flat stacks add capacity, not scope" — a reservoir is one flat stack) | docs 07/17/20 |
-| **D2** | *Self-model.* Theorem I (unique stable $M^*$, nonempty basin) has no RC analogue; RC systems have state trajectories but no persistent internal model of themselves | docs 03 §4, formal/theorems_I_III_proofs.md |
+| **D2** | *Self-model.* Theorem I (unique stable $z^*$, nonempty basin) has no RC analogue; RC systems have state trajectories but no persistent internal model of themselves | docs 03 §4, formal/theorems_I_III_proofs.md |
 | **D3** | *Informative evaluation.* RC readouts are trained against ground truth offline — there is no retrospective eval against an independent body, so the $\Delta I$ bonus (U5) and requirement (ii) of doc 21 §2 do not exist in RC. Cleanest discriminator: **RC maintains; SCAD grows** | docs 07/21 |
 | **D4** | *Cost layer.* No account of operating at interior $\eta^*$ rather than a failure endpoint (Tension theorem) | docs 03 §5, formal/metabolic_plasticity.lean |
 

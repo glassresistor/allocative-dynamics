@@ -17,11 +17,11 @@
 | $r_i$ | loop-time ratio (level $i$) | $\tau_{\text{loop},i}/\tau_{\text{loop},i-1}$ — how much slower the loop gets going one level up | – |
 | $s_i$ | env-timescale ratio (level $i$) | $\tau_{\text{env},i}/\tau_{\text{env},i-1}$ | – |
 | $m_i$ | per-level mismatch | $s_i/r_i$; the cancellation $\alpha_n=\alpha_0$ holds **iff** $m_i=1$ at every level | – |
-| $\kappa$ (kappa) | condition number | $\mu_{\max}/\mu_{\min}$ — anisotropy of the evaluation landscape $-\nabla^2E(M^*)$; higher = more ill-conditioned = slower convergence | – |
-| $\mu_{\max},\mu_{\min}$ | curvature bounds | largest / smallest eigenvalue magnitude of $-\nabla^2E(M^*)$ at the fixed point | – |
-| $\lambda$ | damping | coefficient in the self-map $\Phi(M)=(1-\lambda)M+\eta\nabla E(M)$; keeps updates from overshooting; $\in[0,1)$ | – |
+| $\kappa$ (kappa) | condition number | $\mu_{\max}/\mu_{\min}$ — anisotropy of the evaluation landscape $-\nabla^2E(z^*)$; higher = more ill-conditioned = slower convergence | – |
+| $\mu_{\max},\mu_{\min}$ | curvature bounds | largest / smallest eigenvalue magnitude of $-\nabla^2E(z^*)$ at the fixed point | – |
+| $\xi$ | damping | coefficient in the self-map $\Phi(z)=(1-\xi)z+\eta\nabla E(z)$; keeps updates from overshooting; $\in[0,1)$ | – |
 | $\eta$ | step size | learning rate of the self-map update | – |
-| $\rho(\eta)$ | contraction rate | per-step error reduction near $M^* = \max_i\lvert(1-\lambda)-\eta\mu_i\rvert$; speed-optimal $\rho^*=(1-\lambda)(\kappa-1)/(\kappa+1)$ | – |
+| $\rho(\eta)$ | contraction rate | per-step error reduction near $z^* = \max_i\lvert(1-\xi)-\eta\mu_i\rvert$; speed-optimal $\rho^*=(1-\xi)(\kappa-1)/(\kappa+1)$ | – |
 | $\varepsilon_{\text{floor}}$ | convergence floor | residual self-model error below which tracking quality no longer improves (set by SNR) | – |
 | $q$ | intermediate | $\varepsilon_{\text{floor}}^{1/\alpha_0}$; appears in the $\kappa_{\text{crit}}$ formula | – |
 | $n_{\text{crit}}$ | critical depth | first level where $\alpha_n<1$ (the loop stops running) | levels |
@@ -37,7 +37,7 @@ The scale-invariance proof (docs 07 §2) uses two premises, both with a *single*
 1. **Loop-time ratio:** $\tau_n = k\,\tau_{n-1}$ → $\tau_n = \tau_0\,k^n$.
 2. **Env-timescale ratio:** $\tau_{\text{env},n} = k\,\tau_{\text{env},n-1}$ → $\tau_{\text{env},n}=\tau_{\text{env},0}\,k^n$ — the *same* $k$.
 
-The cancellation $\alpha_n=\tau_{\text{env},n}/\tau_n=\alpha_0$ requires premise 2's ratio to equal premise 1's ratio **at every level**. Separately, Theorem I gives per-level convergence rate $\rho^*=(1-\lambda)(\kappa-1)/(\kappa+1)$ and stability window $\eta<(2-\lambda)/\mu_{\max}$ — both set by the condition number $\kappa=\mu_{\max}/\mu_{\min}$ of that level's evaluation landscape. Nothing in the corpus says $\kappa$ is the same at every level. It almost certainly isn't: bigger, more interconnected structures are typically more ill-conditioned.
+The cancellation $\alpha_n=\tau_{\text{env},n}/\tau_n=\alpha_0$ requires premise 2's ratio to equal premise 1's ratio **at every level**. Separately, Theorem I gives per-level convergence rate $\rho^*=(1-\xi)(\kappa-1)/(\kappa+1)$ and stability window $\eta<(2-\xi)/\mu_{\max}$ — both set by the condition number $\kappa=\mu_{\max}/\mu_{\min}$ of that level's evaluation landscape. Nothing in the corpus says $\kappa$ is the same at every level. It almost certainly isn't: bigger, more interconnected structures are typically more ill-conditioned.
 
 We therefore treat **two quantities as curves by depth** $n$: the per-level ratio mismatch (Part 1) and the condition number $\kappa_n$ (Part 2).
 
@@ -77,13 +77,13 @@ Even a *constant* 5% per-level mismatch ($m_i=0.95$) kills the loop by depth 32;
 
 This is the deeper result. Suppose Part 1's premise holds ($\alpha_n=\alpha_0$, loop runs everywhere). That still does **not** guarantee each level *converges within its env window*, because convergence speed depends on $\kappa_n$.
 
-**Setup.** At level $n$, the speed-optimal per-step contraction is $\rho_n=(1-\lambda)(\kappa_n-1)/(\kappa_n+1)$. The environment changes once per $\alpha_0$ loop cycles, so the step budget before the target moves is $T\approx\alpha_0$ (constant across levels — that's exactly what invariance gives). Residual error after the budget:
+**Setup.** At level $n$, the speed-optimal per-step contraction is $\rho_n=(1-\xi)(\kappa_n-1)/(\kappa_n+1)$. The environment changes once per $\alpha_0$ loop cycles, so the step budget before the target moves is $T\approx\alpha_0$ (constant across levels — that's exactly what invariance gives). Residual error after the budget:
 $$\varepsilon_n \;=\; \rho_n^{\,\alpha_0}.\tag{P2}
 $$
 A level **converges in time** iff $\varepsilon_n < \varepsilon_{\text{floor}}$.
 
 **Closed-form maximal tolerable condition number.** Setting $\varepsilon_n=\varepsilon_{\text{floor}}$ and solving for $\kappa$:
-$$\boxed{\;\kappa_{\text{crit}}(\alpha_0,\,\varepsilon_{\text{floor}}) \;=\; \frac{(1-\lambda)+q}{(1-\lambda)-q},\qquad q = \varepsilon_{\text{floor}}^{\,1/\alpha_0}\;}\tag{P3}
+$$\boxed{\;\kappa_{\text{crit}}(\alpha_0,\,\varepsilon_{\text{floor}}) \;=\; \frac{(1-\xi)+q}{(1-\xi)-q},\qquad q = \varepsilon_{\text{floor}}^{\,1/\alpha_0}\;}\tag{P3}
 $$
 If **any** level has $\kappa_n > \kappa_{\text{crit}}$, that level cannot converge within its env window — a **quality wall** that exists even though $\alpha$ is perfectly invariant. This is the precise sense in which $\alpha_n=\alpha_0$ is *necessary but not sufficient*: it fixes the *budget*, not the *speed of using it*.
 

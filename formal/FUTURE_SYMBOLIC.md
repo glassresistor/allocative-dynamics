@@ -19,13 +19,13 @@
 **Effort:** Days-to-a-week; standard gradient-descent estimates, and the pieces plausibly exist in Mathlib (inner-product bounds on `Fin d → ℝ`).
 
 ### 1.3 Instantiate T4.1 as `self_model_existence`
-**Current state:** Theorem I is a design axiom fixed to schematic placeholders (η = 0.1, λ = 0.5, zero Hessian matrix) so it type-checks without content.
-**What's needed:** Now that `unique_stable_fixed_point` is kernel-checked, derive the concrete instance: for E with negative-definite Hessian bounded below by M and η·M < 2−λ, there exists a unique stable fixed point; pair it with the dimension condition (`consciousness_emergence`) and the loop-run condition (α > 1) to discharge the axiom's three hypotheses.
+**Current state:** Theorem I is a design axiom fixed to schematic placeholders (η = 0.1, ξ = 0.5, zero Hessian matrix) so it type-checks without content.
+**What's needed:** Now that `unique_stable_fixed_point` is kernel-checked, derive the concrete instance: for E with negative-definite Hessian bounded below by μ_max and η·μ_max < 2−ξ, there exists a unique stable fixed point; pair it with the dimension condition (`consciousness_emergence`) and the loop-run condition (α > 1) to discharge the axiom's three hypotheses.
 **Effort:** Hours-to-days.
 
 ### 1.4 Derive `consciousness_as_basin` in Finite Dimensions
 **Current state:** Design axiom over an opaque positive-real predicate (`basin_volume`).
-**What's needed:** With J_Φ = I + ηH − λI from `unique_stable_fixed_point`, the local basin volume scales as 1/|det J_Φ| (UNIT_HIERARCHY_PROOFS.md Theorem III); Mathlib has `Matrix.det` for finite dimensions. State and prove a concrete corollary: explicit ball radius + determinant formula under the spectral cap.
+**What's needed:** With J_Φ = I + ηH − ξI from `unique_stable_fixed_point`, the local basin volume scales as 1/|det J_Φ| (UNIT_HIERARCHY_PROOFS.md Theorem III); Mathlib has `Matrix.det` for finite dimensions. State and prove a concrete corollary: explicit ball radius + determinant formula under the spectral cap.
 **Effort:** Days-to-weeks (the nonlinear global basin is Tier 2.2 below; this is the linear/local version).
 
 ---
@@ -36,22 +36,22 @@
 ### 2.1 The Non-Quadratic Self-Map
 **Problem:** Theorem I assumes E is quadratic. For general environments, E is not exactly quadratic — it's quadratic to leading order but has higher-order corrections.
 
-**Base case now kernel-checked:** `unique_stable_fixed_point` proves the concave/quadratic case under an explicit spectral cap η·μ_max < 2−λ; this item extends that result with remainder-term corrections rather than starting from scratch.
+**Base case now kernel-checked:** `unique_stable_fixed_point` proves the concave/quadratic case under an explicit spectral cap η·μ_max < 2−ξ; this item extends that result with remainder-term corrections rather than starting from scratch.
 
-**What to prove:** If E = -1/2 M^T A M + b^T M + R(M) where |R(M)| <= C|M|^3 for |M| < epsilon, then:
+**What to prove:** If E = -1/2 z^T A z + b^T z + R(z) where |R(z)| <= C|z|^3 for |z| < epsilon, then:
 - The fixed point still exists and is unique (by Banach fixed point theorem, since the map is a contraction for small enough eta)
 - The fixed point is perturbed from the quadratic prediction by O(eta^2 * C / lambda^2)
 - Stability is preserved for eta < (2-lambda)/(mu_max + 3*C*epsilon)
 
 **Tools needed:** Banach fixed point theorem (in Mathlib as `MetricSpace.Complete.banachFixedPoint`), contraction mapping estimates.
-**Effort:** 1-2 weeks. The analysis is standard but the formalization of the remainder term R(M) requires care.
+**Effort:** 1-2 weeks. The analysis is standard but the formalization of the remainder term R(z) requires care.
 
 ### 2.2 The Basin Volume Formula
 **Problem:** Theorem III gives the convergence rate rho but not the actual basin volume in the nonlinear system.
 
-**What to prove:** For the self-map Phi with a hyperbolic fixed point M* (all |eigenvalues of J| < 1), the local basin of attraction contains an open ball of radius:
+**What to prove:** For the self-map Phi with a hyperbolic fixed point z* (all |eigenvalues of J| < 1), the local basin of attraction contains an open ball of radius:
 ```r_min >= epsilon / (1 + L/(1-rho))```
-where L is the Lipschitz constant of Phi - J on a neighborhood of M*, and epsilon is the radius where the linear approximation holds.
+where L is the Lipschitz constant of Phi - J on a neighborhood of z*, and epsilon is the radius where the linear approximation holds.
 
 **Tools needed:** Mean value theorem for vector fields, contraction mapping on balls. Mathlib has the pieces but not this specific corollary.
 **Effort:** 2-3 weeks.
@@ -114,7 +114,7 @@ where L is the Lipschitz constant of Phi - J on a neighborhood of M*, and epsilo
 **Problem:** All current results are for finite-dimensional model spaces (d < infinity). But a real organism's "model" of itself is effectively infinite-dimensional (it has to represent all its sub-parts at all scales). What happens in the limit d -> infinity?
 
 **What to prove:**
-- Does the fixed point M* exist in the Hilbert space l^2?
+- Does the fixed point z* exist in the Hilbert space l^2?
 - Is it stable? (The spectral radius condition becomes: sup_i |(1-lambda) - eta*mu_i| < 1, which requires eta*sup(mu_i) < 2-lambda — the finite-dimensional version of exactly this bound is now kernel-checked as `unique_stable_fixed_point`. If mu_i is unbounded, no finite eta works!)
 - What does this mean physically? It means: if the evaluation function has arbitrarily stiff directions (large curvature), NO learning rate gives a stable self-model. The organism MUST regularize.
 

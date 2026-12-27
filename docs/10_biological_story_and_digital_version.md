@@ -35,7 +35,7 @@ Because $f_{\text{lattice}}$ is independent, the actual outcome drifts from the 
 
 ## 5. Evaluate retrospectively (not predictively)
 
-The neuron does not ask “did I *predict* the label correctly?” It asks **“did what I just *do* produce the outcome I needed?”** The evaluation scores the model $M$ against the *consequence of its own action on a body it cannot fully control*:
+The neuron does not ask “did I *predict* the label correctly?” It asks **“did what I just *do* produce the outcome I needed?”** The evaluation scores the model $z$ against the *consequence of its own action on a body it cannot fully control*:
 
 $$E(M,\text{outcome}) \;=\; -\lvert M - E_{\text{opt}}\rvert^{2}, \qquad G = 1-\lvert\cos(\hat u,\hat v)\rvert,$$
 

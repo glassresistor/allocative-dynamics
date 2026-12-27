@@ -20,10 +20,10 @@ Learning a new task overwrites an old one because both tasks share weights: the 
 
 ### 1.2 Model collapse
 The persistent structure is destroyed by the system's *own* updates. Two readings, both real:
-- **Corpus-native:** the self-model — the stable fixed point $M^*$ of the self-map $\Phi$ (Theorem I) — is ejected from its basin of attraction by the system's own learning. Theorem III says the basin volume $V \sim 2^d/|\det J_\Phi|$ **shrinks** as the learning rate grows: learn faster, and the self becomes *less robust* to its own updates.
+- **Corpus-native:** the self-model — the stable fixed point $z^*$ of the self-map $\Phi$ (Theorem I) — is ejected from its basin of attraction by the system's own learning. Theorem III says the basin volume $V \sim 2^d/|\det J_\Phi|$ **shrinks** as the learning rate grows: learn faster, and the self becomes *less robust* to its own updates.
 - **AI sense:** self-consuming feedback — a system that trains on its own outputs drifts distribution over generations and degrades. The model collapses onto its own image.
 
-Both are “the state left the region where it should be.” Both are, in this framework, **basin-loss** events: catastrophic forgetting is loss of *stored knowledge* (off the memory manifold); model collapse is loss of the *persistent self* (out of $M^*$'s basin).
+Both are “the state left the region where it should be.” Both are, in this framework, **basin-loss** events: catastrophic forgetting is loss of *stored knowledge* (off the memory manifold); model collapse is loss of the *persistent self* (out of $z^*$'s basin).
 
 ---
 
@@ -46,7 +46,7 @@ Within the twin this is interference blocked **by route separation** — no EWC 
 Consolidation — making a memory stable so it won't be clobbered — is not a separate step here; it **is** the tag decay. While a path is hot ($M_i$ high) it is plastic; as it cools ($-\kappa M_i$), it becomes inert and frozen *in real time*, with no dedicated “write” phase. An old memory is protected precisely because its tag has faded, so new learning cannot touch it; **reactivation** (the path being used again) re-deposits the tag and reopens the plasticity window. This is the eligibility-trace mechanism of biological LTP (tag + neuromodulator → consolidation), running continuously.
 
 ### 2.3 Why this also prevents model collapse
-- **Basin preservation (Theorem III, decoupled).** The robustness–speed tension says a larger $\eta$ shrinks the basin. But that tension is about *global* disruption per step. Locality decouples **local speed** from **global disruption**: you can run a high learning rate on the active path while only a small fraction of the state moves per step, so the trajectory stays inside $M^*$'s basin even when each touched site updates fast. The self does not get ejected by its own learning because no single step is a large push to the whole state.
+- **Basin preservation (Theorem III, decoupled).** The robustness–speed tension says a larger $\eta$ shrinks the basin. But that tension is about *global* disruption per step. Locality decouples **local speed** from **global disruption**: you can run a high learning rate on the active path while only a small fraction of the state moves per step, so the trajectory stays inside $z^*$'s basin even when each touched site updates fast. The self does not get ejected by its own learning because no single step is a large push to the whole state.
 - **Grounding (no self-consuming drift).** The retrospective loop scores the model against the **outcome of its own action on a body with independent dynamics** — not against its own prior outputs. The feedback signal stays anchored to reality, so the system cannot collapse onto its own image the way a self-consuming generator does. Old grounded memory is additionally protected by locality (§2.1), so newer self-generated behavior cannot overwrite it.
 
 **Both collapse modes reduce to one statement: grounded, local, time-gated plasticity keeps the state where it should be — inside the basin, on the memory manifold — without ever needing to stop.**
