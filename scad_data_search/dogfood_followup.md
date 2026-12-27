@@ -30,3 +30,12 @@ Two independent rounds with different phrasings ("DARCHE chemostat multi-omics",
 - D1 lineage tracing: **partially done** — scLTdb catalogued; morphokinetic-timescale datasets remain the open half.
 - D1 DARCHE: **closed negative** (two rounds).
 - D2 resource catalog in docs/46 §3 WS-D stands as written, now with two entries upgraded from "unlocated" to located/partially-located.
+
+## Study 13c readiness probe — PXD019952 (Dec 2026, executed via PRIDE API)
+
+Metadata fetched from the live PRIDE archive (`pride/ws/archive/v3/projects/PXD019952/files`); artifacts kept in `scad_data_search/pride_*`:
+
+- **Inventory:** 28 files, ~21.3 GB total — 9 raw `.raw` (~706 MB each), 9 converted `.mzML`, **9 identification tables `.mzid.gz` (~104–122 MB each, ≈1 GB combined)**, 1 TSV. Samples named `Tom_180605_P0644_MR_NG_sample{1..9}` (R1/R11 runs).
+- **Access:** public, no DAC; per-file checksums + Aspera/FTP locations listed in the API response. The analytically useful subset for Study 13c is the mzid.gz identification tables alone (~1 GB), not the raw data.
+- **Sandbox feasibility:** bulk download blocked by the sandbox egress proxy (502 on the FTP host); metadata-level probe succeeded. Acquisition needs an unrestricted environment or manual transfer — recorded so nobody re-probes blindly.
+- **Verdict for docs/46 WS-D:** Study 13c remains BLOCKED ON DATA ACQUISITION, now with verified specifics: what to fetch (9 mzid.gz), how much (~1 GB), from where (PRIDE archive path `2023/02/PXD019952/`), and that the schema question ("do peptide-level tables carry species-resolved intensities for yeast vs L. lactis?") is the first thing to check on arrival — it decides whether S3's argmax-distance statistic is computable at all.
