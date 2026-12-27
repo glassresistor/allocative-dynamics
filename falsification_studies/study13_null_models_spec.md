@@ -28,7 +28,7 @@
 
 ### N-LV — competitive dynamics without allocation optimization
 **Calibration:** Lotka–Volterra-style abundance dynamics with exchange terms for cross-feeding communities; members carry no objective, only growth-rate responses to metabolite concentrations.
-**Unique predictions vs SCAD:** community-level allocation ratios emerge from abundance trajectories off any argmax manifold; per-member proteome/allocation states sit systematically *off* the self-objective optimum that Study 11's bridging framework (docs/37 Entry 7) computes for isolated cells.
+**Unique predictions vs SCAD:** community-level allocation ratios emerge from abundance trajectories off any argmax manifold; per-member proteome/allocation states sit systematically *off* the self-objective optimum that Study 11's bridging framework (docs/37 Entry 9) computes for isolated cells.
 
 ## 2. Separating statistics (pre-registered before data)
 
