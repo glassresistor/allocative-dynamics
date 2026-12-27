@@ -4,7 +4,7 @@
 Extracts machine-readable claim statuses from the two structured sources and
 writes /claims.yaml (repo root):
 
-  * hypotheses        — README.md hypothesis-ledger table (N1–N6, glyph + label)
+  * hypotheses        — docs/45_bookkeeping.md hypothesis ledger (N1–N6, glyph + label)
   * external_verdicts — docs/37_external_evidence_log.md verdict tables
                         (per entry: claim → SUPPORTED / INCONCLUSIVE / PASS …)
 
@@ -16,7 +16,7 @@ Modes:
                                             non-failing adjudication queue: lines
                                             elsewhere in the corpus whose glyph for
                                             an N-id disagrees with the canonical
-                                            README §2 status (human decision needed;
+                                            bookkeeping-page ledger status (human decision needed;
                                             core claim statuses are frozen outside
                                             review cycles — this tool never edits them).
 """
@@ -50,11 +50,11 @@ def corpus_files():
 
 # ---------------------------------------------------------------- extraction
 def extract_hypotheses():
-    """README hypothesis ledger: | **N#** | hypothesis | extends prior → delta | status |."""
+    """Bookkeeping-page ledger: | **N#** | hypothesis | extends prior → delta | status |."""
     out = []
     in_table = False
-    for line in open("README.md", encoding="utf-8"):
-        if line.startswith("## 2. Hypotheses") or line.startswith("## The hypothesis ledger"):
+    for line in open("docs/45_bookkeeping.md", encoding="utf-8"):
+        if line.startswith("## Hypothesis ledger") or line.startswith("## 2. Hypotheses") or line.startswith("## The hypothesis ledger"):
             in_table = True; continue
         if in_table and line.startswith("## "):
             break
@@ -70,9 +70,9 @@ def extract_hypotheses():
         out.append({"id": m.group(1), "name": c[1], "extends_prior": c[2],
                     "glyph": glyph, "status_key": key,
                     "raw_status": re.sub(rf"^{re.escape(glyph)}\s*", "", c[-1]),
-                    "source": "README.md (hypothesis ledger)"})
+                    "source": "docs/45_bookkeeping.md (hypothesis ledger)"})
     if not out:
-        raise SystemExit("build_claims: no hypothesis rows found in README §2")
+        raise SystemExit("build_claims: no hypothesis rows found in docs/45_bookkeeping.md")
     return out
 
 def extract_verdicts():
