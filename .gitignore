@@ -111,3 +111,6 @@ theory_*.png
 p_*.png
 
 # --- Company-specific interview/pitch docs (kept on disk, never in repo) ---
+
+# citizen-scad/ is its own git repo (PR-based intake scaffold); tracked separately
+citizen-scad/

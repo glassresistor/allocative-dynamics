@@ -398,7 +398,17 @@ def main():
         files += glob.glob(os.path.join(p,"**","*.csv"), recursive=True) if os.path.isdir(p) else [p]
     exps = ["cs1","cs2","cs3","cs4","cs5","cs6"] if args.exp=="all" else [args.exp]
     for e in exps:
-        sub=[f for f in files if f.lower().startswith(e)]
+        if args.exp == "all":
+            # mixed-directory mode: match by basename prefix OR any directory segment
+            # (e.g. submissions/cs2-patches/siteA.csv matches cs2). Full paths never start
+            # with the code, so path-prefix matching alone silently finds nothing.
+            sub=[f for f in files
+                 if os.path.basename(f).lower().startswith(e)
+                 or any(seg.lower().startswith(e) for seg in f.replace(os.sep,"/").split("/")[:-1])]
+        else:
+            # explicit single experiment: trust the caller's paths, no name filtering
+            # (submissions/cs2-patches/ etc. may contain arbitrarily-named participant CSVs)
+            sub=files
         if not sub: print(f"[{e}] no matching CSVs found in {args.paths}"); continue
         df = load_csvs(sub)
         globals()[f"analyze_{e}"](df, demo=False)

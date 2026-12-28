@@ -41,11 +41,15 @@ def check(path):
     msg = f"{kind} OK" if ok else f"{kind}: MISSING {missing}"
     return path, ok, msg, set(head)
 
+# Coordinator-side bookkeeping (not participant data): skip schema validation.
+SKIP = {"submission_log.csv"}
+
 def main():
     targets = sys.argv[1:] or ["submission_templates"]
     files = []
     for t in targets:
-        files += glob.glob(os.path.join(t, "**", "*.csv"), recursive=True) if os.path.isdir(t) else ([t] if t.endswith(".csv") else [])
+        found = glob.glob(os.path.join(t, "**", "*.csv"), recursive=True) if os.path.isdir(t) else ([t] if t.endswith(".csv") else [])
+        files += [f for f in found if os.path.basename(f) not in SKIP]
     if not files: print("no CSVs found"); sys.exit(1)
     fails = 0
     for f in sorted(files):
