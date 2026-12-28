@@ -1,0 +1,2 @@
+participant_id,distance_m,speed_bucket,trial_number,caught_0_or_1,rt_ms
+P1,2,gentle,1,- DELETE THIS ROW (speed_bucket: gentle/normal/hard; rt_ms optional from tap task)

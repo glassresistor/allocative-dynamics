@@ -1,0 +1,2 @@
+site_id,week_block,refresh_interval_h,hour_index,dot_distance_cm,ant_count_per_photo
+S1,1,6,0,,e.g. "near dot = 20 cm from nest" - DELETE THIS ROW

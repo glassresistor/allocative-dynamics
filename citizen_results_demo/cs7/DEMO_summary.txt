@@ -1,0 +1,31 @@
+CS7 · Classroom Patch-Foraging Simulation — DEMO SUMMARY
+================================================================
+SYNTHETIC DATA ONLY. No humans involved. Labeled DEMO; never mix with real submissions.
+Dry run of the W1 prediction shape (docs/20, docs/47 CS-1 analog) on a simulated
+substrate — validates the pipeline and analysis conventions, NOT evidence for SCAD.
+
+Design constants (organism held constant; only R varies):
+  tau_loop = 8 ticks (= belief window W); sigma_obs=0.25; sigma_act=0.25
+  tau_s=0.5; theta_pred=0.28; rel_slope=4.0; surprise_floor=0.3; nudge_max=0.15; children/group=12; seeds=8
+  (v2: commitment threshold scaled by sustained surprise above floor —
+   docs/47 CS-7 pre-registration; replaces v1.3 binary reliability gate)
+
+Pre-registered expectations vs observed:
+  alpha=0.25  R= 2 ticks | switches/child (mean)=0.08 | tracking accuracy=0.315 | FROZEN/sparse (3 intervals; CV not reportable)
+  alpha=0.67  R= 5 ticks | switches/child (mean)=0.35 | tracking accuracy=0.465 | CV=1.19 over 22 intervals
+  alpha=1.3   R=10 ticks | switches/child (mean)=0.38 | tracking accuracy=0.397 | CV=1.01 over 24 intervals
+  alpha=2.7   R=22 ticks | switches/child (mean)=0.31 | tracking accuracy=0.479 | CV=0.32 over 18 intervals
+
+Power rule: inter-switch-interval CV is reported only when >=10 pooled intervals;
+below that, timing statistics are not meaningful (sparse regimes).
+Expected: FROZEN/sparse at alpha=0.25; variability peak near alpha~1 (band 0.6-1.4);
+tight tracking at alpha=2.7. A mismatch localizes the simulation/analysis,
+not biology — per docs/32 epistemic stance, report whichever way it comes.
+
+Reproduce: python scripts/cs7_classroom_sim.py --seed 42
+Outputs: citizen_demo_data/cs7_classroom_sim.csv (+ cs7_switch_events.csv),
+         this folder (DEMO_*.png, DEMO_summary.txt).
+
+Listed extensions (v2): patch depletion coupling (children share patches -> body
+pushes back through resources); school-level nested loop with slower tau_env;
+hookup to scripts/citizen_analyses.py conventions for real submissions.

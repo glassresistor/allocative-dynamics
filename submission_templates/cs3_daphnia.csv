@@ -1,0 +1,2 @@
+session_date,animal_id,flicker_rate_hz,trial_number,responded_0_or_1
+2026-01-05,A1,4.0,1,- DELETE THIS ROW (responded: 1 if animal moved within 2s of flash)

@@ -265,6 +265,7 @@ The corpus is numbered historically (gaps were never reused); read it in this or
 | [`docs/46_nesting_identity_workplan.md`](docs/46_nesting_identity_workplan.md) | Formal work plan for testing the nesting identity: consolidates all P3 tracks, specifies calibrated null models (WBE-geometry, independent-local-allocation), and catalogs data sources located by an external deep-research review |
 | [`docs/28_u6_discriminator_spec.md`](docs/28_u6_discriminator_spec.md) | The 6× sampling-vs-computation discriminator, specified as a runnable protocol |
 | [`docs/30_wetlab_onepager.md`](docs/30_wetlab_onepager.md) | One page: the measurements worth doing and what each would settle |
+| [`docs/47_citizen_scad_experiments.md`](docs/47_citizen_scad_experiments.md) | Collection-side counterpart to docs/35 & 30: household/backyard protocols CS-1..6 with falsifiers stated up front, plus the CS-7 synthetic dry run of the W1 shape (`scripts/cs7_classroom_sim.py`) — analysis conventions validated end-to-end; seed-stability audit localizes freezing as an open theory question |
 
 <details>
 <summary>Pitch & audience-specific materials (click to expand)</summary>
@@ -301,6 +302,8 @@ docs/45_bookkeeping.md                 ← claim-status ledger + study log (book
 build.sh / Makefile                    ← one-command autobuild (+ watch mode); `make site` builds _site/ for GitHub Pages
 digital_maps.py                        ← runnable digital twin of the cell's loop (Makefile `twin` target)
 falsification_studies/                 ← pre-registered stress tests; each writes its verdict to results/falsification/<study>/REPORT.md
+citizen_demo_data/                     ← tidy CSV submissions for docs/47 protocols (*_demo.csv files are synthetic, labeled DEMO)
+citizen_results_demo/                  ← per-experiment analysis output from `citizen_analyses.py --demo` (never mix with real results/)
 archive/                               ← local-only, gitignored: superseded_docs/, personal_docs/, screenshots/
                                           — never part of the corpus; history preserved in git
 ```
