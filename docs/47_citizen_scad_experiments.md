@@ -175,6 +175,12 @@
 
 **Relation to CS-5:** CS-8 keeps CS-5's speed ladder and binary readout but deletes the sighted-catcher assumption and adds a second agent plus an action-gating condition. A pair that runs both protocols gets the cleanest dissociation available at household scale: same arms, same balls — only the sensing channel and the presence of a signaling partner change.
 
+**Power (simulation-backed, run before recruitment):** trials are nested in pairs, so *pair count* is the effective sample size; analysis aggregates to one pair-mean per condition and uses paired tests. Monte Carlo (4000 reps/cell, α=0.05 two-sided): information gain Δ=0.15 reaches 78% power at 6 pairs with only 40 trials/condition/pair, 98% at 10 pairs; Δ=0.20 is ≥96% power from 6 pairs up. The feint arm (hold accuracy vs chance) needs ~8–12 pairs for ≥82–97% power at a true rate of 0.65–0.75 with 40 hold trials/pair. Block-wise learning slopes over only 4–6 points are underpowered by construction — report them descriptively or as a mixed-effects block trend, never as standalone verdicts. **Recruitment target: ≥10 pairs** (matches the CS-5 pooling discipline); below that, every line is descriptive.
+
+**Operational scoring for feints (the one subjective cell):** a "flinch" = the blindfolded catcher's free hand or torso crosses toward the ball path *before* B's release; score from slow-mo video when available, otherwise two independent scorers watching live and disagreeing trials go to video review. Define this before session 1 runs — pre-committing the criterion is what keeps the inhibition arm honest.
+
+**Novelty positioning (honest):** touch-only guidance itself has prior art (vibrotactile sensory substitution, haptic teleoperation cues, blindfolded catching with auditory feedback), so CS-8 claims no new phenomenon. What it adds: (1) an *inhibition* condition — measured learned non-response through a bandwidth-starved tactile channel, where the literature mostly measures detection/recognition accuracy; (2) zero-equipment citizen scale with a pre-registered falsifier tied to docs/18's quality wall under degraded sensing; (3) role-swap direction control. A null Δ is itself publishable-adjacent: it would localize peripheral audition as dominating the loop and indict "more signals = better coupling" as a design premise.
+
 ---
 
 ## Coordination & data submission
