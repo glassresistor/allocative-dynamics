@@ -40,13 +40,13 @@ This keeps every participant interaction inside free Google tooling, puts all sc
 ```
 Drive root:
   SCAD-Citizen/
-    templates/                     ← the 8 submission_templates CSVs uploaded here,
+    templates/                     ← the 9 submission_templates CSVs uploaded here (cs1–cs6 + cs8),
                                       each also shared as "Google Sheets template" for Make-a-copy
     forms/                         ← links to published forms (notes doc with URLs)
     registrations/                  ← auto-created response spreadsheets, one per form:
         SCAD-CS1-Registrations     etc.
     raw-submissions/               ← coordinator downloads attachments into here,
-        cs1/  cs2-patches/  cs2-maze/  cs3/  cs4/  cs5/  cs6-counts/  cs6-trips/
+        cs1/  cs2-patches/  cs2-maze/  cs3/  cs4/  cs5/  cs6-counts/  cs6-trips/  cs8/
     processed/                     ← analyzer output (citizen_results/ lives in the repo;
                                       this Drive folder is just for sharing plots back)
 ```
@@ -105,6 +105,9 @@ Each experiment gets **one published form** named `SCAD-CS<n>-<short>`. Field li
 - Counts extra fields: "Refresh intervals used" (checkboxes 6/24/72 h), "Approximate trail location type" (radio sidewalk/garden/park).
 - Trips extra field: none beyond common.
 - Ethics note text: sugar water only; paper not plastic; don't disturb nest entrances.
+
+### CS-8 Tactile Catch Duo → `submission_templates/cs8_tactile_catch.csv` — NO form needed
+Pair-run protocol (blindfolded catcher + tap-coded guide), so there is nothing for a registration form to collect beyond what the CSV already carries. Intake path: participants drop filled templates into `submissions/cs8/` on their fork and open a PR (scaffold track), or email the CSV to the coordinator who files it under `raw-submissions/cs8/`. Downstream validation (`check_submission_templates.py`) and analysis (`citizen_analyses.py cs8`) are identical either way. Reminder for scorers: `caught_0_or_1` is dual-purpose — catch on throws, correctly-withheld on hold feints (one-pager "What you submit" box).
 
 ---
 

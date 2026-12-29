@@ -243,7 +243,6 @@ def analyze_cs8(df, demo=False):
     # left: success rate per cue type
     by_cue = df.groupby("cue_type")["caught_0_or_1"].agg(["mean", "count"])
     order = [c for c in CUES_CS8 if c in by_cue.index]
-    ax_l = axes[0]
     colors = {"blind": "#9aa0a6", "gentle": "#4c9f70", "normal": "#e8a33d", "hard": "#c0504d", "hold": "#7b5ea7"}
     ax_l.bar(order, by_cue.loc[order, "mean"], color=[colors[c] for c in order])
     n = by_cue.loc[order, "count"]

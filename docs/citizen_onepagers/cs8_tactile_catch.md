@@ -37,3 +37,6 @@ We're testing three things, and all outcomes are interesting:
 - **Does it get easier with practice — and symmetrically?** Both of you should improve as blocks go on; if one direction learns much faster than the other, tell us in notes.
 
 **Safety:** underhand throws at chest height max; blindfolded catcher stands still while signals are given (no ball thrown during a tap code); paper/beanbag balls only indoors. Stop if either player gets dizzy or the space is crowded.
+
+---
+*Protocol source, pre-registration and falsifier: [docs/47 § CS-8](../47_citizen_scad_experiments.md) — including the simulation-backed power analysis (recruit ≥10 pairs) and the operational flinch criterion.*
