@@ -1,0 +1,2 @@
+date_time,pair_id,block_number,cue_type,caught_0_or_1
+2026-04-01 17:30,P1,1,hold,- DELETE THIS ROW (cue_type: blind/gentle/normal/hard/hold; caught_0_or_1 = catch on throws, correctly-withheld on hold feints)

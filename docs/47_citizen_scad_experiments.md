@@ -155,12 +155,34 @@
 
 ---
 
+## CS-8 · Tactile Catch Duo — *a touch-only channel inside a coupled loop* (CS-5's successor: two people, no sighted catcher)
+
+**Theory tested:** the same W2 quality wall as CS-5 (docs/18), but with vision removed from the catching side and replaced by a deliberately bandwidth-starved **tactile communication channel**: one partner guides the other using only tap codes on their hand. This is the corpus's first human-pair protocol that measures *communication allocation* rather than single-agent budget compression: two coupled loops sharing one noisy, low-bandwidth evidence stream.
+
+**What it tests concretely:** (1) whether a touch-only signal carries decision-relevant information at all — do cued throws beat uncued "blind" throws for the blindfolded catcher?; (2) whether the channel supports **inhibition**, not just speed — on feint trials (sustained press = hold), does the catcher learn to withhold response, and how fast?; (3) whether CS-5's arrival-margin ceiling structure survives degraded sensing, where margin is set by auditory/tactile latency instead of vision.
+
+**Tooling:** one soft ball per pair (beanbag or crumpled paper — standardize across pairs), a blindfold or scarf, an open space. No electronics required beyond the phone used to record trials; slow-mo video optional for speed verification exactly as in CS-5.
+
+**Procedure (pre-registered tap code):**
+1. Catcher A is blindfolded and stands facing thrower-guide B at ~2 m, one hand raised palm-up toward B as a shared "signal pad." B may see everything; A sees nothing.
+2. Before each trial B touches A's raised hand with exactly one of five pre-registered patterns: **no touch** = blind throw (A gets zero information); **1 tap** = gentle (~3 m/s underhand); **2 taps** = normal (~6 m/s); **3 taps** = hard (~9 m/s); **sustained press ~1 s, then release without throwing** = HOLD feint — A must not react or reach.
+3. 20 trials per condition in randomized order (100 total) per pair-session; run 4–6 sessions across days as blocks so learning curves exist. Swap roles mid-study and record which direction each block ran (`role_block`), to check the channel works symmetrically — a guide who can only signal well in one body orientation is itself a finding.
+4. Scoring per trial is binary: `caught_0_or_1` = ball caught on throw trials; **correctly withheld** (no reach/flinch before B's release) on HOLD trials. One row per trial, submitted as CSV — schema identical in spirit to CS-5's.
+
+**Analysis:** catch rate by cue type with block-wise learning slopes; information gain Δ = mean(cued gentle/normal/hard catch rate) − mean(blind catch rate); hold-withholding accuracy vs chance (0.5). `scripts/citizen_analyses.py cs8` prints the verdict lines.
+
+**Falsifier:** if blind throws are caught at least as often as cued ones (Δ indistinguishable from zero with overlapping intervals), or HOLD withholding sits near 0.5 regardless of practice, then a bandwidth-starved touch channel contributes nothing measurable to this coordination loop — either the catcher's peripheral audition already dominates and taps are noise by comparison, or communication allocation is not where this task's bottleneck lives. Both outcomes localize: first indicts "more signals = better coupling" as a design premise; second says inhibition here is sensory-latency-bound, not evidence-bound. Pool ≥10 pairs before any verdict line means anything — per-pair data alone is noise (same discipline as CS-5).
+
+**Relation to CS-5:** CS-8 keeps CS-5's speed ladder and binary readout but deletes the sighted-catcher assumption and adds a second agent plus an action-gating condition. A pair that runs both protocols gets the cleanest dissociation available at household scale: same arms, same balls — only the sensing channel and the presence of a signaling partner change.
+
+---
+
 ## Coordination & data submission
 
 - **Format:** CSV of raw counts/timestamps + protocol ID (CS-n) + environmental notes (temperature, weather for CS-4/6). One shared spreadsheet or GitHub issue per experiment; we can supply analysis notebooks so participants only submit tidy data.
-- **Recruitment:** mycology groups (CS-2), pond-biology clubs (CS-3), anting/garden forums (CS-6), schools and maker clubs for CS-5's participant pool, sourdough communities for CS-1 (they already keep fermentation logs — the yeast ladder slots into existing practice).
+- **Recruitment:** mycology groups (CS-2), pond-biology clubs (CS-3), anting/garden forums (CS-6), schools and maker clubs for CS-5's participant pool, sourdough communities for CS-1 (they already keep fermentation logs — the yeast ladder slots into existing practice). CS-8 recruits from the same two-person pools as CS-5 (partners/friends who will run sessions together) but needs no equipment beyond a ball and a blindfold.
 - **Ethics/safety:** all four organisms are common non-hazardous species; release pond water/aphids after study where local rules require; no wild vertebrates involved anywhere. State plainly in any public writeup that these are *pilot-scale regime probes*, not validation — the corpus's own honesty standard (docs/32) applies to our outreach too.
-- **Priority order:** CS-1 first (strongest existing anchor, cheapest), then CS-6 (highest theoretical payoff: it measures a number the theory currently lacks entirely), CS-5 in parallel (needs people, not equipment). CS-7's simulation harness runs anytime at zero cost and needs no recruitment — use it to rehearse analysis before any real submission lands.
+- **Priority order:** CS-1 first (strongest existing anchor, cheapest), then CS-6 (highest theoretical payoff: it measures a number the theory currently lacks entirely), CS-5 in parallel (needs people, not equipment), CS-8 right behind CS-5 on the same recruited pairs (zero extra recruitment cost — one session can run both protocols). CS-7's simulation harness runs anytime at zero cost and needs no recruitment — use it to rehearse analysis before any real submission lands.
 
 ## Honest caveats
 

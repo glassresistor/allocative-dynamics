@@ -230,6 +230,74 @@ def analyze_cs5(df, demo=False):
     else:
         print("  VERDICT: no margin-threshold structure in this pool; report as null (check RT-dominance instead).")
 
+# ---------------------------------------------------------------- CS-8 tactile catch duo
+CUES_CS8 = ["blind", "gentle", "normal", "hard", "hold"]
+# blind = no touch (zero-information control); gentle/normal/hard = 1/2/3 taps;
+# hold = sustained press feint, where caught_0_or_1 means the catcher correctly withheld.
+def analyze_cs8(df, demo=False):
+    need = {"pair_id", "block_number", "cue_type", "caught_0_or_1"}
+    if missing := need - set(df.columns): sys.exit(f"CS-8 CSV missing: {missing}. Expected schema in docs/citizen_onepagers/cs8_tactile_catch.md")
+    bad = set(df.cue_type.unique()) - set(CUES_CS8)
+    if bad: sys.exit(f"CS-8 unknown cue_type values: {bad}; expected one of {CUES_CS8}")
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4)); ax_l, ax_r = axes
+    # left: success rate per cue type
+    by_cue = df.groupby("cue_type")["caught_0_or_1"].agg(["mean", "count"])
+    order = [c for c in CUES_CS8 if c in by_cue.index]
+    ax_l = axes[0]
+    colors = {"blind": "#9aa0a6", "gentle": "#4c9f70", "normal": "#e8a33d", "hard": "#c0504d", "hold": "#7b5ea7"}
+    ax_l.bar(order, by_cue.loc[order, "mean"], color=[colors[c] for c in order])
+    n = by_cue.loc[order, "count"]
+    z = 1.96
+    err = z * np.sqrt(by_cue.loc[order, "mean"] * (1 - by_cue.loc[order, "mean"]) / n)
+    ax_l.errorbar(order, by_cue.loc[order, "mean"], yerr=err, fmt="none", capsize=4, color="#333")
+    ax_l.set_ylim(0, 1.05); ax_l.set_ylabel("success rate (catch / correctly-withheld)")
+    ax_l.set_title("CS-8: touch-only channel — success by cue type")
+    # right: learning curves per block, cued throws vs blind
+    throw_df = df[df.cue_type != "hold"]
+    for label, sub in [("cued (gentle/normal/hard)", throw_df[throw_df.cue_type != "blind"]),
+                       ("blind (no touch)", throw_df[throw_df.cue_type == "blind"])]:
+        if len(sub):
+            g = sub.groupby("block_number")["caught_0_or_1"].mean()
+            ax_r.plot(g.index, g.values, marker="o", label=label)
+    ax_r.set_xlabel("session block (practice)"); ax_r.set_ylabel("catch rate")
+    ax_r.set_ylim(0, 1.05); ax_r.legend(loc="lower right", fontsize=8)
+    ax_r.set_title("CS-8: does practice teach the channel?")
+    fig.tight_layout(); p = os.path.join(outdir("cs8", demo), ("DEMO_" if demo else "") + "cs8_tactile.png")
+    fig.savefig(p, dpi=140)
+    # verdict lines (pre-registered rules from docs/47 CS-8)
+    cued = throw_df[throw_df.cue_type != "blind"]
+    blind = throw_df[throw_df.cue_type == "blind"]
+    holds = df[df.cue_type == "hold"]
+    print("\n== CS-8 verdict lines ==")
+    if len(cued) and len(blind):
+        d = cued.caught_0_or_1.mean() - blind.caught_0_or_1.mean()
+        se = np.sqrt(cued.caught_0_or_1.var(ddof=1)/len(cued) + blind.caught_0_or_1.var(ddof=1)/max(len(blind), 2))
+        lo, hi = d - 1.96*se, d + 1.96*se
+        print(f"  information gain Δ (cued − blind catch rate): {d:+.3f} [95% CI {lo:+.3f}..{hi:+.3f}]")
+        if lo > 0:
+            print("  VERDICT: touch channel carries decision-relevant information — cued throws beat no-touch controls.")
+        else:
+            print("  VERDICT: Δ interval covers zero — tap cues add nothing measurable over blind throwing (localize: peripheral audition may dominate, or coupling isn't the bottleneck).")
+    else:
+        print("  [skip] need both cued and blind throw trials for the information-gain verdict.")
+    if len(holds):
+        hp = holds.caught_0_or_1.mean()
+        per_block = holds.groupby("block_number")["caught_0_or_1"].mean().reset_index(name="rate")
+        slope = per_block.corr(method="spearman").iloc[0, 1] if len(per_block) > 2 else float("nan")
+        print(f"  hold-withholding accuracy: {hp:.3f} (chance = 0.5); block learning slope (Spearman): {slope:+.3f}")
+        if hp >= 0.75 and (not np.isfinite(slope) or slope > -0.2):
+            print("  VERDICT: inhibition is supported by the touch channel alone.")
+        elif hp < 0.6:
+            print("  VERDICT: feint withholding near chance — action gating is NOT carried by this channel at this resolution.")
+        else:
+            print("  VERDICT: partial inhibition signal; more blocks/pairs needed before calling it either way.")
+    if "role_block" in df.columns and df.role_block.nunique() > 1:
+        asym = {r: round(float(df[df.role_block == r].caught_0_or_1.mean()), 3) for r in sorted(df.role_block.unique())}
+        print(f"  direction check (success by role_block): {asym} — large gaps mean the channel is orientation-dependent.")
+    if not demo:
+        npairs = df.pair_id.nunique()
+        print(f"  pairs pooled: {npairs}" + (" (<10 — per-pair noise; pool more before any verdict means anything)" if npairs < 10 else ""))
+
 # ---------------------------------------------------------------- CS-6 ant m_i measurement
 def analyze_cs6(df, demo=False):
     need = {"site_id","week_block","refresh_interval_h","hour_index","ant_count_per_photo"}
@@ -374,18 +442,38 @@ def make_demo():
         trips.append(dict(trip_id=f"T{i}",round_trip_seconds=int(rng.normal(95,15))))
     df6.to_csv(f"{DEMO_DIR}/cs6_demo.csv", index=False)  # main counts CSV
     pd.DataFrame(trips).to_csv(f"{DEMO_DIR}/cs6_demo_trips.csv", index=False)
+    # CS-8: touch-only channel — cued throws beat blind, feint withholding improves with practice.
+    # Appended last so every earlier RNG draw is unchanged (committed demo artifacts stay reproducible).
+    rows = []
+    for p_i in range(3):
+        base = rng.normal(.50, .05)
+        bonus = {"gentle": .35, "normal": .25, "hard": .12}
+        for blk in range(1, 6):
+            role = "AB" if blk <= 3 else "BA"
+            for cue, ntr in [("blind", 20), ("gentle", 20), ("normal", 20), ("hard", 20), ("hold", 20)]:
+                if cue == "hold":
+                    pr = min(.95, .55 + .07 * blk)
+                elif cue == "blind":
+                    pr = float(np.clip(base, .02, .98))
+                else:
+                    # channel-use skill grows with practice: full bonus only by the last block
+                    pr = float(np.clip(base + bonus[cue] * (0.2 + 0.16 * blk), .02, .98))
+                for t in range(ntr):
+                    rows.append(dict(date_time=f"2026-04-{blk:02d} 17:{t//3:02d}", pair_id=f"P{p_i+1}", block_number=blk,
+                                     cue_type=cue, caught_0_or_1=int(rng.random() < pr), role_block=role))
+    pd.DataFrame(rows).to_csv(f"{DEMO_DIR}/cs8_demo.csv", index=False)
     print(f"demo data written to {DEMO_DIR}/ (SYNTHETIC — labeled DEMO)")
 
 # ---------------------------------------------------------------- CLI
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("exp", nargs="?", choices=["cs1","cs2","cs3","cs4","cs5","cs6","all"])
+    ap.add_argument("exp", nargs="?", choices=["cs1","cs2","cs3","cs4","cs5","cs6","cs8","all"])
     ap.add_argument("paths", nargs="*", help="CSV files or a directory to scan")
     ap.add_argument("--demo", action="store_true", help="generate + analyze synthetic DEMO data end-to-end")
     args = ap.parse_args()
     if args.demo:
         make_demo(); print("\n*** DEMO MODE: all numbers below come from SYNTHETIC data. ***")
-        for exp in ["cs1","cs2","cs3","cs4","cs5","cs6"]:
+        for exp in ["cs1","cs2","cs3","cs4","cs5","cs6","cs8"]:
             df = load_csvs(glob.glob(f"{DEMO_DIR}/{exp}_demo*.csv"))
             globals()[f"analyze_{exp}"](df, demo=True)
         # CS-2 maze is a separate file type (different schema); analyze it on its own
@@ -396,7 +484,7 @@ def main():
     files=[]
     for p in args.paths:
         files += glob.glob(os.path.join(p,"**","*.csv"), recursive=True) if os.path.isdir(p) else [p]
-    exps = ["cs1","cs2","cs3","cs4","cs5","cs6"] if args.exp=="all" else [args.exp]
+    exps = ["cs1","cs2","cs3","cs4","cs5","cs6","cs8"] if args.exp=="all" else [args.exp]
     for e in exps:
         if args.exp == "all":
             # mixed-directory mode: match by basename prefix OR any directory segment

@@ -1,10 +1,10 @@
 # Allocative Dynamics (SCAD): A Structural Theory of Cellular Intelligence
 
-**What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a **Lean-verified algebraic core** (under stated empirical premises), instantiated as a hypothesized mechanism (microtubule lattice with MAP eligibility traces) whose ODE properties are confirmed in simulation, and yielding a structural diagnosis of why flat neural networks lack shared-timescale nesting. It also proposes an architecture class (NSN) that would not fail to scale for this reason.
+**What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a **Lean-verified algebraic core** (under stated empirical premises), instantiated as a hypothesized mechanism (microtubule lattice with MAP eligibility traces) whose ODE properties are confirmed in simulation, and yielding a structural diagnosis of why flat neural networks lack shared-timescale nesting. It also proposes an architecture class — **Nested Self-Modeling Networks (NSN)** — that would not fail to scale for this reason.
 
 > **Notation & status ownership.** One canonical symbol table, identifier-family pointers, and the retired argmax formulation live in [docs/42 — Notation & Status](docs/42_notation_and_status.md). Claim statuses are owned by a single ledger: [docs/37 — External Evidence Log](docs/37_external_evidence_log.md); no document redefines another's status.
 
-**Two names, two sides.** The biological theory is **SCAD — Scaled Cellular Allocative Dynamics**: one goal-seeking allocation manifold, nested from cell to organism, with quality preserved across scales (synthesis: [docs 20](docs/20_scad_theory.md)). Its information-science extension is **SCAD+ — the Neural Extension**, architecture class **Nested Self-Modeling Networks (NSN)**: the same scaling walls recast as constraints on an achievable *information rate* $R(\alpha,\kappa)$, plus the architecture that would not fail to scale (synthesis: [docs 21](docs/21_scad_plus_neural.md)).
+**Two names.** The biological theory is **SCAD — Scaled Cellular Allocative Dynamics**: one goal-seeking allocation manifold, nested from cell to organism, with quality preserved across scales (synthesis: [docs 20](docs/20_scad_theory.md)). Its architecture class is **NSN — Nested Self-Modeling Networks**: the same scaling walls recast as constraints on an achievable *information rate* $R(\alpha,\kappa)$, plus the architecture that would not fail to scale (synthesis: [docs 21](docs/21_scad_plus_neural.md)).
 
 ---
 
@@ -232,7 +232,7 @@ The corpus is numbered historically (gaps were never reused); read it in this or
 | :--- | :--- |
 | **[`docs/20_scad_theory.md`](docs/20_scad_theory.md)** | **SCAD in one place: core object, postulates, proven theorem stack, biological instantiation** |
 | **[`docs/07_scaling_and_nn_failure.md`](docs/07_scaling_and_nn_failure.md)** | **The centerpiece: $\alpha_n=\alpha_0$, the self-model at scale, and the structural failure of flat networks** |
-| [`docs/21_scad_plus_neural.md`](docs/21_scad_plus_neural.md) | SCAD+: two walls as information-rate constraints, $R(\alpha,\kappa)$, and the NSN architecture spec |
+| [`docs/21_scad_plus_neural.md`](docs/21_scad_plus_neural.md) | **NSN**: two walls as information-rate constraints, $R(\alpha,\kappa)$, and the architecture spec |
 | [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | The full theory, formal core, and the early-work record with honest status |
 | [`docs/17_variable_k_and_kappa_by_scale.md`](docs/17_variable_k_and_kappa_by_scale.md) | What breaks when $k$ or $\kappa$ vary by scale: the two walls, real-world estimates, test protocols |
 | [`docs/08_microtubules_maps_retrospective.md`](docs/08_microtubules_maps_retrospective.md) | The three threads: lattice (where), MAPs (which path), retrospective loop (how) — *one candidate substrate; see its honest-uncertainty section* |
@@ -265,7 +265,7 @@ The corpus is numbered historically (gaps were never reused); read it in this or
 | [`docs/46_nesting_identity_workplan.md`](docs/46_nesting_identity_workplan.md) | Formal work plan for testing the nesting identity: consolidates all P3 tracks, specifies calibrated null models (WBE-geometry, independent-local-allocation), and catalogs data sources located by an external deep-research review |
 | [`docs/28_u6_discriminator_spec.md`](docs/28_u6_discriminator_spec.md) | The 6× sampling-vs-computation discriminator, specified as a runnable protocol |
 | [`docs/30_wetlab_onepager.md`](docs/30_wetlab_onepager.md) | One page: the measurements worth doing and what each would settle |
-| [`docs/47_citizen_scad_experiments.md`](docs/47_citizen_scad_experiments.md) | Collection-side counterpart to docs/35 & 30: household/backyard protocols CS-1..6 with falsifiers stated up front, plus the CS-7 synthetic dry run of the W1 shape (`scripts/cs7_classroom_sim.py`) — analysis conventions validated end-to-end; seed-stability audit localizes freezing as an open theory question |
+| [`docs/47_citizen_scad_experiments.md`](docs/47_citizen_scad_experiments.md) | Collection-side counterpart to docs/35 & 30: household/backyard protocols CS-1..6 with falsifiers stated up front, plus the CS-7 synthetic dry run of the W1 shape (`scripts/cs7_classroom_sim.py`) — analysis conventions validated end-to-end; seed-stability audit localizes freezing as an open theory question. CS-8 extends CS-5's catch protocol to two people with a touch-only tap channel (blindfolded catcher + feint condition) |
 
 <details>
 <summary>Pitch & audience-specific materials (click to expand)</summary>
