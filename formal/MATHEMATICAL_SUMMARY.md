@@ -68,7 +68,7 @@ $$z^* = (\xi I + \eta A)^{-1}\eta b \quad \text{(unique, stable iff } \eta < (2-
 
 **Theorem III** (Basin Robustness): At $\eta_{\text{opt}} = (1-\xi)/\mu_{\max}$ the contraction rate vanishes: $\rho(\eta_{\text{opt}}) = 0$ (one-step convergence). Robustness $R(\eta) = 1 - \rho(\eta) \in [0, 1]$.
 
-**Tension Theorem (proven form):** the steady-state tracking cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$: more noise → slower/stabler optimum, more drift → faster/less-lag optimum. Rigorous scalar; numerics for $d=2,3,5$.
+**Tension Theorem (proven form):** the steady-state tracking cost $C(\eta) = \delta^2/(\eta\mu)^2 + \sigma^2/(\eta\mu(2-\eta\mu))$ has a unique interior minimum $\eta^*$ (for $\delta>0$ and $\sigma^2>0$): more noise → slower/stabler optimum, more drift → faster/less-lag optimum. Rigorous scalar; numerics for $d=2,3,5$.
 *(Audit note: an earlier draft claimed $J(\alpha)=\bar f\cdot R$ peaks at $\alpha^*\approx 3.5$ with organisms operating at $\alpha\sim3$–5. That claim had no derivation anywhere in the corpus and conflated $\eta^*$ (step size) with $\alpha$; it is removed pending a real derivation.)*
 
 ---
@@ -201,3 +201,26 @@ Every arrow is a proven implication. The structure is a DAG; each node verified 
 - The connection to subjective experience (needs additional axioms)
 - Predictions about alien life (parameters unknown)
 - Whether consciousness REQUIRES quantum effects (framework works classically; quantum adds a sampling bonus but isn't strictly necessary for the loop)
+
+---
+
+## Part 5: Nesting Taxonomy Verification (2026-12-30 update)
+
+Harness: `formal/nesting_type_framework.py` — **10/10 checks pass**.
+Lean: `formal/src/AllocativeDynamics/nesting_taxonomy.lean` — compiles standalone with zero warnings (`bash formal/check_lean2.sh src/AllocativeDynamics/nesting_taxonomy.lean`, exit 0).
+
+### What the harness now covers (A–I)
+- **A–C** uniform mismatch algebra; forward first-passage depths for W1 (constant m<1) and W2 (exponential kappa growth), closed form vs brute force.
+- **D–E** finite-range organism-type classifier (`robust-invariant` / `timescale-limited` / `conditioning-limited`) above and below cell level 0, plus random consistency checks.
+- **F** variable per-edge mismatch products telescope: alpha_k = alpha0 * prod(m_i), with additive log drift (worst rel err 7.6e-16).
+- **G** backward nesting closed forms: for m>1 (resp. gamma<0) the closest failing level below cell 0 is -(floor(T)+1); verified against brute force on 300 random cases.
+- **H** strict-threshold boundary: exact equality at a threshold does not count as failure — and exposed a real numerical bug, fixed via `SNAP_EPS` snapping (log/exp round-trips can place exact integer thresholds just below, e.g. `1.9999999999999998`).
+- **I** tie convention: when both walls are first breached at the same |level|, classification resolves to `conditioning-limited`.
+
+### What Lean now proves (beyond A–C)
+- `variable_ratio_product` — telescoping identity for per-edge env/loop ratio mismatches (F).
+- `log_prod_eq_sum`, `alpha_log_drift_additive` — log drifts accumulate additively along a nesting path (F).
+- `geometric_backward_passage_floor_spec` — first failing level below cell 0 for q>1 is -(floor(T)+1), T=log(x0)/log(q) (G). Note: the real-arithmetic version has no snapping issue; SNAP_EPS is only needed for floating-point evaluation.
+
+### Caveats unchanged
+P3/self-similar timescales remains empirical; concavity of E for general environments remains a modeling assumption.
