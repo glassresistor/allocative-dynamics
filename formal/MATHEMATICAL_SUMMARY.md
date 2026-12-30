@@ -222,5 +222,27 @@ Lean: `formal/src/AllocativeDynamics/nesting_taxonomy.lean` — compiles standal
 - `log_prod_eq_sum`, `alpha_log_drift_additive` — log drifts accumulate additively along a nesting path (F).
 - `geometric_backward_passage_floor_spec` — first failing level below cell 0 for q>1 is -(floor(T)+1), T=log(x0)/log(q) (G). Note: the real-arithmetic version has no snapping issue; SNAP_EPS is only needed for floating-point evaluation.
 
+### Classifier port and full build (2026-12-30, second pass)
+- `formal/src/AllocativeDynamics/nesting_classifier.lean` — new module: `NestingType`
+  inductive (DecidableEq), wall-failure predicates, `WallMinimal` + uniqueness of
+  minimal depths (`wall_minimal_natAbs_eq`, `wall_minimal_depths_determined`),
+  noncomputable `classifyNesting` with master reduction lemmas for the three
+  one-sided/none cases, `ne_robust_of_both_fails`, both-breach dichotomy,
+  `robust_iff`, and a genuinely decidable rational timescale wall (`alphaFailsRat`)
+  with soundness/completeness bridges. Compiles standalone (exit 0) AND as part of
+  the full library: **`lake build AllocativeDynamics` now succeeds** (first time;
+  only pre-existing warnings in unit_hierarchy.lean remain).
+- Full constructor-level iff specs under both breaches are tracked as future work:
+  they need plumbing through dependent-if reduction (`split`-based case analysis
+  exposes the structure; the internal `Classical.choose` terms reference binder
+  proofs, so direct rewriting mismatches). The scaffolding lemma pins down that any
+  such spec is well-defined because minimal depths are unique up to natAbs.
+- `formal/audit_threshold_formulas.py` — SNAP_EPS-class audit across formal/*.py,
+  **7/7 pass**: nesting closed forms exact at constructed integer thresholds;
+  walking_model.crossing_age hits the wall exactly and is monotone (continuous
+  formula, not vulnerable); variable_k_by_scale.t_adapt_env_cycles identity holds
+  to 5.6e-17; s1_track_error truncation documented as simulation-only; int(np.ceil)
+  usages in scad_lora_rank_sweep are exact for integer quotients.
+
 ### Caveats unchanged
 P3/self-similar timescales remains empirical; concavity of E for general environments remains a modeling assumption.
