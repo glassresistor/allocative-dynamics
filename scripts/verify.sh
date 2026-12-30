@@ -75,6 +75,10 @@ run_check "ledger: claims.yaml matches its sources"          "$PYTHON" scripts/b
 run_check "notation: one meaning per symbol (docs/42 §1)"    "$PYTHON" scripts/check_notation.py corpus
 run_check "artifacts: committed PDFs carry current notation"  "$PYTHON" scripts/check_notation.py --artifacts
 
+# ------------------------------------------------- formal: nesting/type framework
+run_check "formal: nesting type framework (A–I)"   "$PYTHON" formal/nesting_type_framework.py
+run_check "formal: threshold-formula audit"        "$PYTHON" formal/audit_threshold_formulas.py
+
 # ------------------------------------------------------- cheap deterministic sims
 if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: digital twin (digital_maps.py)"            "$PYTHON" digital_maps.py

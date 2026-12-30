@@ -5,7 +5,7 @@ Checks the integer-level timescale algebra, first-passage wall depths,
 and a finite-range organism-type classifier that works above and below cell level 0.
 Run: python3 formal/nesting_type_framework.py
 """
-import math, random
+import math, random, sys
 
 PASS = []
 FAIL = []
@@ -246,3 +246,4 @@ if __name__ == "__main__":
     print(f"\nRESULT: {len(PASS)} passed, {len(FAIL)} failed")
     if FAIL:
         for f in FAIL: print("-", f)
+        sys.exit(1)
