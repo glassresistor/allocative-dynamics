@@ -46,7 +46,7 @@
 
 ---
 
-## 0. Name and one-line definition
+## The name in one line (§0)
 
 **SCAD = Scaled Cellular Allocative Dynamics.**
 
@@ -59,7 +59,7 @@ The name has three load-bearing words:
 
 ---
 
-## 1. The core object: the Allocative Dynamics manifold
+## §1 · The Loop — the core object on the allocative manifold
 
 **Note on notation.** An earlier version of this document presented Allocative Dynamics as $$\text{Allocative Dynamics} = \underset{\mathbf{p}}{\operatorname{argmax}}\; F_{\text{complete}}(\mathbf{p})$$ with $\mathbf{p}=\{p_B, p_A, p_C\}$. That formulation was misleading: it suggested a well-defined optimization problem over three coordinates when no such objective function or coordinate space had been constructed. The symbols p_B, p_A, p_C are retained below only as **type tags** naming transport mechanisms within the composite operator 𝒰 — they carry no algebraic role and do not constitute an equation to optimize.
 
@@ -96,7 +96,9 @@ Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes th
 
 ---
 
-## 2. Postulates (stated, not hidden)
+## §2 · Postulates — what we ASSUME, stated not hidden
+
+> **Status:** every item in this section is **[ASSUMED]** — postulates, not results. Named: base-unit completeness (P1), nesting composition (P2), self-similar timescales (P3), concavity + budget (P4), single-event sampling boundary (P5), multiplexing pricing (P6). See the naming map in `docs/REWRITE_PLAN_AND_NAMING_MAP_DRAFT.md`.
 
 | # | Postulate | Status |
 |:---:|:---|:---|
@@ -111,7 +113,9 @@ Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes th
 
 ---
 
-## 3. The proven theorem stack (what is established)
+## §3 · Theorem stack — PROVEN given premises, and what that does not settle
+
+> **Status:** every row below carries its own qualifier; "proven" in this document always means *mathematically established within stated premises* — never premise-free. [PROVEN given P1–P5] unless a row says otherwise.
 
 | Result | Statement | Where |
 |:---|:---|:---|
@@ -145,7 +149,7 @@ The SCAD+ rate $R(\alpha,\kappa)$ (docs 21) then orders tasks: tighter $\alpha$ 
 
 ---
 
-## 4. Biological instantiation: the microtubule lattice + MAPs
+## §4 · Biological instantiation — the microtubule lattice and MAP traces **[hypothesized mechanism]**
 
 The cell runs $\mathcal{U}$ on its cytoskeleton:
 - **Integrate** — a signal traverses the microtubule lattice of length $L$ at speed $v$.
@@ -157,7 +161,7 @@ A single neuron is therefore **already a complete intelligent unit with its own 
 
 ---
 
-## 5. What SCAD predicts (falsifiable, across the corpus)
+## §5 · Falsifiable predictions — where SCAD stakes on measurements
 
 - **Scaling:** a real hierarchy should show self-similar timescales — the per-level mismatch $m_i = s_i/r_i \approx 1$, where $s_i$ is each level's environment-timescale ratio and $r_i$ its loop-time ratio — and bounded per-level conditioning $\kappa_n$; a sustained $m_i\lesssim0.8$ or an unbounded $\kappa_n$ locates where nesting stops tracking (docs 17).
 - **Hand-eye coordination** is $\kappa$-reduction, not speed: catching is gated by the quality wall, and there is a predicted max catchable throw speed (docs 18).

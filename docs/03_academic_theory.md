@@ -47,7 +47,7 @@ We also report, with full honesty, an **earlier large-scale simulation** (*parti
 
 ---
 
-## 3. The Theory
+## §3 · The theory — core claims and the unclosable gap **[ASSUMED premises; structural argument]**
 
 ### 3.1 Core claims
 
@@ -65,11 +65,13 @@ The cleanest instance of the separation is within one organism: cerebrum (slow, 
 
 ---
 
-## 4. The Formal Core (Lean) — the proven mathematics
+## §4 · The formal core — PROVEN mathematics
+
+> **Status convention used throughout:** [ASSUMED] = postulate, not result · [PROVEN given premises] = theorem within stated assumptions · [VERIFIED symbolically/simulated] = checked by computation, not proved on paper.
 
 This is the load-bearing result set. Proven in Lean 4 unless marked otherwise.
 
-### 4.1 Comparative mechanism fitness (Theorems A–E)
+### 4.1 Comparative mechanism fitness — Theorems A–E **[PROVEN given premises]**
 
 *Evidence status: each result is algebraically verified (sympy) and/or grid-verified; Lean statements in `fitness_formal.lean` now compile with zero admitted placeholders for Theorems A–E (`formal/AUDIT_LEDGER.md` §1, repair pass 2026-12-21); the self-map/consciousness layer retains one documented open item (the T4.1 stability conjunct); T2.1 was restated and proven unconditionally, and T4.3 was restated via an explicit representation predicate (`RepresentsHierarchy`) and proven by dimension counting, both in the repair passes. "Proven" below means mathematically established; kernel-checked status per claim is tracked in the ledger.*
 
@@ -81,7 +83,7 @@ This is the load-bearing result set. Proven in Lean 4 unless marked otherwise.
 | **D** ($N_{crit}$) | Minimum viable population strictly decreasing in integration speed, with finite floor as $v \to \infty$ | $N_{crit}(\alpha) = 2(1+\alpha)/(s_0\Delta q_{max}\cdot\alpha)$ |
 | **E** (phase diagram) | Two continuous boundaries (diffusion wall $L=\sqrt{2D\tau}$; decoherence curve $\gamma = v_g\sqrt{N}/L$), one triple point, three open regions — verified on a 40k-point grid | — |
 
-### 4.2 Unit-hierarchy modification (U1–U7, symbolically verified)
+### 4.2 Unit hierarchy U1–U7 **[VERIFIED symbolically]** — scale invariance and the two walls
 
 The question shifts from “which mechanism wins at what scale?” to “does one composite unit have a stable self-model when nested inside itself?” The base unit is **a neuron**, which already instantiates the full structure (lattice, eligibility-trace memory, retrospective evaluation, and — by Theorem I — its own self-model); nesting does not create intelligence, it composes units that already have it. (Restated per P6 in docs/20 §2: a unit is a *family* of allocation loops on shared substrate; the scaling algebra tracks the family's aggregate budget α and interference-inflated κ, with disjoint multiplexing costing nothing.) The quantum step is **sampling** (one candidate), not computation (Grover search).
 
@@ -95,7 +97,7 @@ $$\alpha_n = \frac{\tau_{env,n}}{\tau_n} = \frac{\tau_{env,0}\,k^n}{\tau_0\,k^n}
 - **U6.1:** **falsifiable discriminator.** Protocol (script §7): two temperatures where $\gamma$ differs 10×, with $\gamma_1$ below both thresholds and $\gamma_2$ above the computation threshold but below the sampling threshold ($t_s=1$ ps, $\gamma_{crit,comp}=10^{11}$ s⁻¹). Sampling predicts residual advantage $\approx 6\times$ classical at $T_2$ (smooth decay $e^{-\gamma t_s}\sqrt{N}$); computation predicts exactly $1\times$ (advantage vanishes). **The 6× is the ratio of the two models' predictions at $T_2$, not a decay factor.**
 - **U7:** hierarchy spans neuron→organism in 5–7 levels at $k \sim 10$.
 
-### 4.3 Metabolic layer (proven)
+### 4.3 Metabolic cost crossover — λ* proven **[PROVEN]**
 
 Net utility $U_{net} = U(\alpha) - \lambda \cdot C(L, m)$ with per-mechanism costs (diffusion: constant $\epsilon$; lattice: $\gamma_{cost}\cdot L$; quantum: $\delta_{cost}\cdot$ sampling rate). Proven: a critical scarcity $\lambda^* = [U(\alpha_B) - U(\alpha_C)] / (\gamma_{cost}L - \epsilon) > 0$ at which the mechanism ranking inverts — lattice dominates below, diffusion above.
 

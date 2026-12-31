@@ -31,15 +31,17 @@
 
 ## 3. Rewrite priority queue (per-doc actions)
 
-**P0 — DONE this pass:** README.md (full rewrite: named sections, tagged math block, explicit assume-vs-prove table, updated index; original archived).
+> **Tier labels are descriptive words, not IDs.** Earlier drafts used P0–P3 for tiers, which collided with the postulate family P1–P6; tier names now say what they contain, and every ID family (P/U/T/D/N/W) keeps its own meaning.
 
-**P1 — next sweep (highest reader traffic):**
+**Front pages — DONE:** README.md (full rewrite: named sections, tagged math block, explicit assume-vs-prove table, updated index; original archived).
+
+**Core narrative docs — DONE this session** (naming-first headings + status tags; originals archived to `archive/pre_rewrite_2026-12-30/`):
 - docs/20_scad_theory.md → convert headings to names-first ("The Two Walls" style), fold status tags into prose where they currently live in tables only. Content is current; mostly a naming/tagging pass.
 - docs/03_academic_theory.md → same treatment; it carries the U1–U7 derivations, so tag each result line.
 - docs/07_scaling_and_nn_failure.md → name the failure modes ("the diffusion wall", "flat depth is not nesting"); keep proofs intact.
 
-**P2 — consolidation:** promote or archive the five Dec 30 drafts after owner review (canonical-cycle walkthrough is already folded into docs/20 §1); add a names column to docs/42's symbol table; docs/58 stays canonical as-is.
+**Queued next — consolidation & promotion:** promote or archive the five Dec 30 drafts after owner review (canonical-cycle walkthrough is already folded into docs/20 §1); add a names column to docs/42's symbol table; docs/58 stays canonical as-is.
 
-**P3 — applications & outreach:** docs/18/19/22/24/26/27 (task applications) get the naming pass last — they're already narrative-driven; citizen one-pagers/outreach need an IRB-equivalent review gate before any external recruitment (see publishing checklist §6).
+**Last — applications & outreach:** docs/18/19/22/24/26/27 (task applications) get the naming pass last — they're already narrative-driven; citizen one-pagers/outreach need an IRB-equivalent review gate before any external recruitment (see publishing checklist §6).
 
 **Frozen by tooling — append only, never rewrite:** claims.yaml, docs/37 verdict tables, README §2 hypothesis rows that the extractor parses. The N5 glyph queue in docs/56/57 must be adjudicated per the freeze rule before release (checklist §1).

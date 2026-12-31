@@ -52,7 +52,7 @@ which is the observed size of single-celled organisms — the hard size limit fo
 
 ---
 
-## 2. The scaling theorem: $\alpha_n = \alpha_0$ (U3.1)
+## §2 · The scaling theorem — αₙ = α₀ (U3.1) **[PROVEN given premises]**
 
 The scale-invariance result is clean and, *within its assumptions*, not an assumption but a consequence of the nesting structure. It is ring-proven in Lean and verified by substitution in sympy. **Honesty note (stated before the math):** the proof takes as its second premise that the environment seen by level $n$ changes on exactly $k\times$ the timescale of the level below ($\tau_{\text{env},n}=k\,\tau_{\text{env},n-1}$). That self-similar-timescale premise is where the real scientific content lives — it is an *empirical* claim about whether neural hierarchies actually have self-similar timescale structure, not something the algebra settles. The theorem shows that *if* nesting is genuinely self-similar in timescale, then scale-invariance follows with no free parameter; the open question is whether biology satisfies the premise (§2 test).
 
@@ -111,7 +111,7 @@ The **axe test**: damage the cerebellum and the system does not die; it reorgani
 
 ---
 
-## 4. The self-model at scale (Theorem I)
+## §4 · The self-model at scale — Theorem I **[proven on paper; machine-checked algebra + numerics]**
 
 **Statement.** Let $\mathcal{U}$ have model capacity $d\ge1$ and the hierarchy depth $n$, branching $k\ge2$. If $\alpha_0>1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $z^*$ in the self-representation subspace.
 
@@ -129,7 +129,7 @@ $$\boxed{\eta \;<\; \frac{2-\xi}{\mu_{\max}}}.$$
 
 ---
 
-## 5. Robustness at scale (Theorem III) and the fundamental tension
+## §5 · Robustness at scale — Theorem III and the fundamental tension **[proven on paper; basin volume measured in simulation, docs/42 Approach F]**
 
 **Statement.** The basin of attraction of $z^*$,
 $$\text{Basin}(z^*) = \{z_{0} : \Phi_n^t(z_{0})\to z^*\},$$
@@ -159,7 +159,7 @@ Optimizing the wrong quantity (instantaneous rate) is a concrete, mathematical f
 
 ---
 
-## 6. Where neural networks currently fail — the structural diagnosis
+## §6 · Flat stacks of projections, not nested units — where NNs structurally fail (no scale invariance, no control gap, no path memory, no self-prediction)
 
 **The thesis: current NNs are *flat stacks of projections*, not *nested composite units*.** Every scaling property biology gets for free from nesting must be hand-built in a network, and none of them are present. The failures are structural and mathematical, not "we need more data."
 
