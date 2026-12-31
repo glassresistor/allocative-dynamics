@@ -81,8 +81,13 @@ perturbations. No `sorry` hides any of it; the fragment stops where ZFC-level de
 - **Open, in priority order:**
   1. Wire Theorem A′'s geometric-tail condition onto Study 14's fitted CV(α) power law as an
      explicit certificate-vs-fit comparison (WS-A item; needs the mBio dataset fetch from docs/46).
-  2. Use `size_controls_divisibility` to recompute Study 7's tolerance map with organism-level
-     aggregates replacing ASSUMED per-pair entries (WS-B1c candidate).
+  2. ~~Use `size_controls_divisibility` to recompute Study 7's tolerance map~~ **DONE (Dec 30):
+     Study 21** (`falsification_studies/study21_aggregate_substitution.py` →
+     [REPORT](../results/falsification/study21_aggregate_substitution/REPORT.md)) — re-expresses
+     all three ASSUMED-anchor asks from Study 7b's frozen Q2 table as sufficient aggregate-budget
+     conditions (`sum w*c <= 0.3*w_min`; equal-weight sweep `B <= 0.3/n` over n = 2..64), with a
+     500-instance exact-rational mirror check of Theorem B's inequality. Verdict
+     AGGREGATE-SUBSTITUTION-MAP-RECORDED, no new biological estimates; wired into scripts/verify.sh.
   3. ~~Instantiate the bounded fragment on one WS-C null pair (N-IND vs SCAD) as a dry run~~
      **DONE (Dec 30):** Study 20 (`falsification_studies/study20_fragment_separation.py` →
      [REPORT](../results/falsification/study20_fragment_separation/REPORT.md)) — corridor-family

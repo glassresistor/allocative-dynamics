@@ -1,0 +1,76 @@
+{
+ "summary": {
+  "study": "study21_aggregate_substitution",
+  "type": "AGGREGATE-SUBSTITUTION-MAP-RECORDED (no P3 verdict; Study 7 frozen rules unchanged)",
+  "theorem_used": "one_sided_walls.size_controls_divisibility: sum w*c <= B, w >= w_min > 0 => c_v <= B/w_min",
+  "tolerance_R": 0.3,
+  "n_asks_reexpressed": 3,
+  "theorem_B_mirror": {
+   "n_checks": 500,
+   "cap_holds_everywhere": true
+  },
+  "empirical_weight": "NONE \u2014 pure re-expression of frozen Study 7b inversions through a proven theorem; n-sweep is an explicitly labeled unknown-parameter range"
+ },
+ "asks": [
+  {
+   "pair": "L0->L1",
+   "anchor": "L1",
+   "side": "loop",
+   "resolve_window_h_individual_ask": [
+    6.731869017500846,
+    11.668032290471361
+   ],
+   "entire_range_outside_tolerance": false,
+   "substitution_cap_R_on_sum_w_c_over_wmin": 0.3,
+   "equal_weight_sweep_B_max_by_n": {
+    "2": 0.15,
+    "4": 0.075,
+    "8": 0.0375,
+    "16": 0.0187,
+    "32": 0.0094,
+    "64": 0.0047
+   },
+   "substitutable_anchor_type": "per-unit quantity with plausible organism-level aggregate observable (cohort energetics/foraging flux)"
+  },
+  {
+   "pair": "L1->L2",
+   "anchor": "L1",
+   "side": "loop",
+   "resolve_window_h_individual_ask": [
+    1.8346483338096222,
+    3.179909761300916
+   ],
+   "entire_range_outside_tolerance": false,
+   "substitution_cap_R_on_sum_w_c_over_wmin": 0.3,
+   "equal_weight_sweep_B_max_by_n": {
+    "2": 0.15,
+    "4": 0.075,
+    "8": 0.0375,
+    "16": 0.0187,
+    "32": 0.0094,
+    "64": 0.0047
+   },
+   "substitutable_anchor_type": "per-unit quantity with plausible organism-level aggregate observable (cohort energetics/foraging flux)"
+  },
+  {
+   "pair": "L1->L2",
+   "anchor": "L2",
+   "side": "loop",
+   "resolve_window_h_individual_ask": [
+    46.60740663784065,
+    80.78242821001014
+   ],
+   "entire_range_outside_tolerance": false,
+   "substitution_cap_R_on_sum_w_c_over_wmin": 0.3,
+   "equal_weight_sweep_B_max_by_n": {
+    "2": 0.15,
+    "4": 0.075,
+    "8": 0.0375,
+    "16": 0.0187,
+    "32": 0.0094,
+    "64": 0.0047
+   },
+   "substitutable_anchor_type": "per-unit quantity with plausible organism-level aggregate observable (cohort energetics/foraging flux)"
+  }
+ ]
+}
