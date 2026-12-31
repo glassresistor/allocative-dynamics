@@ -83,7 +83,12 @@ perturbations. No `sorry` hides any of it; the fragment stops where ZFC-level de
      explicit certificate-vs-fit comparison (WS-A item; needs the mBio dataset fetch from docs/46).
   2. Use `size_controls_divisibility` to recompute Study 7's tolerance map with organism-level
      aggregates replacing ASSUMED per-pair entries (WS-B1c candidate).
-  3. Instantiate the bounded fragment on one WS-C null pair (N-IND vs SCAD) as a dry run of the
-     pre-registration before any PXD019952 download.
+  3. ~~Instantiate the bounded fragment on one WS-C null pair (N-IND vs SCAD) as a dry run~~
+     **DONE (Dec 30):** Study 20 (`falsification_studies/study20_fragment_separation.py` →
+     [REPORT](../results/falsification/study20_fragment_separation/REPORT.md)) — corridor-family
+     requirement families decide TRUE for every height-bounded profile and FALSE for every
+     over-contracting one, witnesses matching exact-fraction hand computation; wired into
+     scripts/verify.sh. Verdict SUPPORTED (V-S20a), DRYRUN with no empirical weight; ledger entry
+     deferred to the pending bookkeeping pass.
   4. Proposals 1–3 do NOT touch `unit_hierarchy`'s axiom stand-ins; closing those remains separate
      work per UNIT_HIERARCHY_PROOFS.md's attack order.

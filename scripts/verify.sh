@@ -89,6 +89,7 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: study 13a drift-shape testbed (<2 s, fixed seeds)" "$PYTHON" falsification_studies/study13a_drift_shape.py
   run_check "sim: study 13b WBE non-discrimination demo (fixed seed)" "$PYTHON" falsification_studies/study13b_wbe_nondiscrimination.py
   run_check "sim: study 14 alpha joint parametric fit (committed data)" "$PYTHON" falsification_studies/study14_alpha_joint_fit.py
+  run_check "sim: study 20 fragment separation dry run (exact rationals, deterministic)" "$PYTHON" falsification_studies/study20_fragment_separation.py
 fi
 
 # ------------------------------------- regression gate vs committed artifacts ----
