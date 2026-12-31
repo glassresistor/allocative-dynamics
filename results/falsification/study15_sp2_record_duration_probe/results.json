@@ -1,0 +1,139 @@
+{
+  "study": "15",
+  "prediction": "SP-2",
+  "frozen_rules": {
+    "R1_sample_bar": "any SUPPORTED/WEAK label requires n_usable >= 6; below that -> INCONCLUSIVE-SAMPLE regardless of statistics",
+    "R2_directionality": "report Spearman rho on log-log usable pairs with p; no verdict weight below the bar",
+    "R3_constancy": "SUPPORTED additionally requires geometric SD of c <= 3x",
+    "R4_circularity_sensitivity": "recompute excluding TUNED rows; if the directional sign flips, label CIRCULARITY-DEPENDENT and withhold directionality claim"
+  },
+  "rule_application": {
+    "R1_n_usable": 5,
+    "bar": 6,
+    "R2_rho": 0.46169025843831935,
+    "R3_geo_sd_c": 2.9688939009642374,
+    "constancy_bar": 3.0
+  },
+  "dataset": [
+    {
+      "name": "E_coli_chemotaxis_adaptation",
+      "tau_env_s": 300.0,
+      "tau_rec_s": 240.0,
+      "provenance": "lit-typical",
+      "flags": [
+        "receptor-methylation adaptation ~minutes; natural gradient decorrelation while swimming is minutes-scale"
+      ]
+    },
+    {
+      "name": "Stentor_conditioning_window",
+      "tau_env_s": 1800.0,
+      "tau_rec_s": 600.0,
+      "provenance": "corpus-doc44",
+      "flags": [
+        "doc44: conditioning window collapses beyond ~10 min ITI; tau_env proxy = flow/turbulence fluctuation scale"
+      ]
+    },
+    {
+      "name": "Aplysia_sensitization",
+      "tau_env_s": 300.0,
+      "tau_rec_s": 2700.0,
+      "provenance": "lit-typical",
+      "flags": [
+        "short-term sensitization trace ~45 min vs predator-encounter duration seconds-minutes"
+      ]
+    },
+    {
+      "name": "Yeast_pheromone_gradient_adaptation",
+      "tau_env_s": 600.0,
+      "tau_rec_s": 900.0,
+      "provenance": "lit-typical",
+      "flags": [
+        "mating-signaling adaptation ~15 min; gradient change timescale minutes-to-tens-of-minutes"
+      ]
+    },
+    {
+      "name": "Arabidopsis_vernalization",
+      "tau_env_s": 7800000.0,
+      "tau_rec_s": 7800000.0,
+      "provenance": "lit-typical",
+      "flags": [
+        "TUNED",
+        "cold record spans exactly the winter it is read out against; seasonal cycle sets both sides"
+      ]
+    },
+    {
+      "name": "Circadian_light_dark_oscillator",
+      "tau_env_s": 86400.0,
+      "tau_rec_s": 86400.0,
+      "provenance": "degenerate",
+      "flags": [
+        "DEGENERATE",
+        "c=1 by construction \u2014 oscillator matches its own driving cycle"
+      ]
+    },
+    {
+      "name": "Rodent_behavioral_tagging",
+      "tau_env_s": 86400.0,
+      "tau_rec_s": 7200.0,
+      "provenance": "ambiguous",
+      "flags": [
+        "AMBIGUOUS",
+        "tag window 1-3 h; relevant env epoch undefined (daily context vs weeks-long novelty)"
+      ]
+    },
+    {
+      "name": "Immune_memory_heterogeneity",
+      "tau_env_s": 31500000.0,
+      "tau_rec_s": null,
+      "provenance": "heterogeneous",
+      "flags": [
+        "HETEROGENEOUS",
+        "record spans days(influenza)-decades(measles) against annual pathogen seasonality; no single c exists"
+      ]
+    },
+    {
+      "name": "Mammalian_LTP_molecular_vs_behavioral",
+      "tau_env_s": null,
+      "tau_rec_s": null,
+      "provenance": "rung-ambiguous",
+      "flags": [
+        "RUNG-MISMATCH",
+        "molecular trace minutes vs consolidation days \u2014 rung confusion (R2 vs R4), not a pair"
+      ]
+    }
+  ],
+  "primary_stats": {
+    "n": 5,
+    "c_values": [
+      1.25,
+      3.0,
+      0.111,
+      0.667,
+      1.0
+    ],
+    "geometric_mean_c": 0.7739973965005764,
+    "geo_sd_of_c": 2.9688939009642374,
+    "spearman_rho": 0.46169025843831935,
+    "p_value": 0.43376615616902764,
+    "geo_sd_c_median_under_jitter": 6.31130592817251,
+    "sign_flip_rate_under_1decade_jitter": 0.96
+  },
+  "tuned_excluded_stats": {
+    "n": 4,
+    "c_values": [
+      1.25,
+      3.0,
+      0.111,
+      0.667
+    ],
+    "geometric_mean_c": 0.7259795291154771,
+    "geo_sd_of_c": 3.3473682543968595,
+    "spearman_rho": -0.10540925533894598,
+    "p_value": 0.894590744661054,
+    "geo_sd_c_median_under_jitter": 6.043763095517216,
+    "sign_flip_rate_under_1decade_jitter": 0.415
+  },
+  "verdict": "INCONCLUSIVE-SAMPLE",
+  "directionality": 0.46169025843831935,
+  "circularity_dependent": true
+}

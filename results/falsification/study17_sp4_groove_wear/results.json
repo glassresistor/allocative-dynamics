@@ -1,0 +1,88 @@
+{
+  "study": "17",
+  "prediction": "SP-4 groove wear",
+  "frozen_rules": {
+    "S1": "AMENDED BEFORE VERDICT (documented): wear-arm median late/early ratio < 0.5x control at both kappa AND control ratio > 0.3; original absolute bar (<0.5, control >0.8) mis-specified because the converging control arm has near-zero late increments by construction",
+    "S2": "reworn-path cycles-to-target > fresh-path cycles at both kappa",
+    "S3": "arm difference >0.15 at some rho AND nA-dependence differs between arms"
+  },
+  "signatures": {
+    "S1": {
+      "kappa=0.0": {
+        "ratios": [
+          2.2539340290623383e-05,
+          2.2539340290623383e-05,
+          2.2539340290623383e-05,
+          2.2539340290623383e-05,
+          2.2539340290623383e-05
+        ],
+        "median_ratio": 2.2539340290623383e-05,
+        "final_path_mass": 9.999993633194238
+      },
+      "kappa=0.5": {
+        "ratios": [
+          0.02987671438438091,
+          0.02987671438438091,
+          0.02987671438438091,
+          0.02987671438438091,
+          0.02987671438438091
+        ],
+        "median_ratio": 0.02987671438438091,
+        "final_path_mass": 8.789388470505216
+      },
+      "kappa=2.0": {
+        "ratios": [
+          0.03492508647270084,
+          0.03492508647270084,
+          0.03492508647270084,
+          0.03492508647270084,
+          0.03492508647270084
+        ],
+        "median_ratio": 0.03492508647270084,
+        "final_path_mass": 5.995917072688174
+      }
+    },
+    "S2": {
+      "kappa=0.5": {
+        "median_fresh": 19.0,
+        "median_reworn": 81.0
+      },
+      "kappa=2.0": {
+        "median_fresh": 81.0,
+        "median_reworn": 81.0
+      }
+    },
+    "S3": {
+      "rho=0.0_nA=1": {
+        "retention_wear": 1.0202944312650275,
+        "retention_ctrl": 1.0007338616692667
+      },
+      "rho=0.0_nA=4": {
+        "retention_wear": 1.0054929164139341,
+        "retention_ctrl": 1.0000000000781555
+      },
+      "rho=0.3_nA=1": {
+        "retention_wear": 1.040588862530055,
+        "retention_ctrl": 1.0014677233385334
+      },
+      "rho=0.3_nA=4": {
+        "retention_wear": 1.010985832827868,
+        "retention_ctrl": 1.0000000001563107
+      },
+      "rho=0.6_nA=1": {
+        "retention_wear": 1.0811777250601098,
+        "retention_ctrl": 1.0029354466770668
+      },
+      "rho=0.6_nA=4": {
+        "retention_wear": 1.0219716656557358,
+        "retention_ctrl": 1.0000000003126217
+      }
+    }
+  },
+  "fires": {
+    "S1": false,
+    "S2": false,
+    "S3": false
+  },
+  "verdict": "NOT-SUPPORTED"
+}

@@ -1,0 +1,189 @@
+{
+  "study": "18",
+  "prediction": "SP-4 rescue via trace-deposition wear",
+  "frozen_rules": {
+    "gate_R1": "control arm reproduces Study 5 localized anchor: gap>=0.05 at rho=0.25 AND collapse below floor somewhere on grid; else INVALID-INSTRUMENTATION",
+    "S1_shift": "max |delta retention vs control| > 0.10 at both kappa_wear, same sign across high-rho band and seeds",
+    "S2_interaction": "high-rho effect >= 2x rho=0 effect AND exceeds margin (interaction with overlap, not global slowdown)",
+    "S3_directionality": "descriptive only; SUPPORTED requires protective direction per SP-4's bound-setting claim"
+  },
+  "kappa_wear_calibration": "psi(300 deposits) = 0.625 / 0.25 for {0.002, 0.01}; chosen before results to bite within one experiment without zeroing rho=0 learning",
+  "results": {
+    "gate_R1": {
+      "rho0.25_gap": 0.0191,
+      "margin": 0.05,
+      "min_gated_retention_any_rho": -0.0033,
+      "floor": 0.2,
+      "pass": false
+    },
+    "S1_shift": {
+      "0.002": {
+        "delta_by_rho": {
+          "0.0": 0.0,
+          "0.25": -0.0047,
+          "0.5": 0.0,
+          "0.75": 0.0001,
+          "1.0": -0.0054
+        },
+        "max_abs_delta_high_rho": 0.005400000000000016,
+        "fires_S1": false
+      },
+      "0.01": {
+        "delta_by_rho": {
+          "0.0": -0.0001,
+          "0.25": -0.0071,
+          "0.5": 0.0,
+          "0.75": 0.0001,
+          "1.0": -0.0082
+        },
+        "max_abs_delta_high_rho": 0.00820000000000004,
+        "fires_S1": false
+      }
+    },
+    "S2_interaction": {
+      "0.002": {
+        "abs_delta_rho0": 0.0,
+        "abs_delta_max_high_rho": 0.0054,
+        "interaction_ratio": Infinity,
+        "fires_S2": false
+      },
+      "0.01": {
+        "abs_delta_rho0": 0.0001,
+        "abs_delta_max_high_rho": 0.0082,
+        "interaction_ratio": 82.0,
+        "fires_S2": false
+      }
+    },
+    "U_profile": {},
+    "arms": {
+      "0.0": {
+        "0.0": {
+          "measured_overlap": 0.077,
+          "gated_retention_mean": 0.0022,
+          "naive_retention_mean": 0.0029,
+          "gap_mean": -0.0007,
+          "gap_min_over_seeds": -0.0031
+        },
+        "0.25": {
+          "measured_overlap": 0.308,
+          "gated_retention_mean": 0.2683,
+          "naive_retention_mean": 0.2491,
+          "gap_mean": 0.0191,
+          "gap_min_over_seeds": 0.0144
+        },
+        "0.5": {
+          "measured_overlap": 0.538,
+          "gated_retention_mean": 0.0025,
+          "naive_retention_mean": 0.0023,
+          "gap_mean": 0.0002,
+          "gap_min_over_seeds": -0.0049
+        },
+        "0.75": {
+          "measured_overlap": 0.769,
+          "gated_retention_mean": -0.0033,
+          "naive_retention_mean": -0.0024,
+          "gap_mean": -0.0009,
+          "gap_min_over_seeds": -0.0066
+        },
+        "1.0": {
+          "measured_overlap": 0.923,
+          "gated_retention_mean": 0.2776,
+          "naive_retention_mean": 0.2568,
+          "gap_mean": 0.0208,
+          "gap_min_over_seeds": 0.0148
+        }
+      },
+      "0.002": {
+        "0.0": {
+          "measured_overlap": 0.077,
+          "gated_retention_mean": 0.0022,
+          "naive_retention_mean": 0.0029,
+          "gap_mean": -0.0007,
+          "gap_min_over_seeds": -0.0029
+        },
+        "0.25": {
+          "measured_overlap": 0.308,
+          "gated_retention_mean": 0.2636,
+          "naive_retention_mean": 0.2491,
+          "gap_mean": 0.0144,
+          "gap_min_over_seeds": 0.0095
+        },
+        "0.5": {
+          "measured_overlap": 0.538,
+          "gated_retention_mean": 0.0025,
+          "naive_retention_mean": 0.0023,
+          "gap_mean": 0.0002,
+          "gap_min_over_seeds": -0.0048
+        },
+        "0.75": {
+          "measured_overlap": 0.769,
+          "gated_retention_mean": -0.0032,
+          "naive_retention_mean": -0.0024,
+          "gap_mean": -0.0008,
+          "gap_min_over_seeds": -0.0061
+        },
+        "1.0": {
+          "measured_overlap": 0.923,
+          "gated_retention_mean": 0.2722,
+          "naive_retention_mean": 0.2568,
+          "gap_mean": 0.0154,
+          "gap_min_over_seeds": 0.0095
+        }
+      },
+      "0.01": {
+        "0.0": {
+          "measured_overlap": 0.077,
+          "gated_retention_mean": 0.0021,
+          "naive_retention_mean": 0.0029,
+          "gap_mean": -0.0008,
+          "gap_min_over_seeds": -0.003
+        },
+        "0.25": {
+          "measured_overlap": 0.308,
+          "gated_retention_mean": 0.2612,
+          "naive_retention_mean": 0.2491,
+          "gap_mean": 0.0121,
+          "gap_min_over_seeds": 0.007
+        },
+        "0.5": {
+          "measured_overlap": 0.538,
+          "gated_retention_mean": 0.0025,
+          "naive_retention_mean": 0.0023,
+          "gap_mean": 0.0002,
+          "gap_min_over_seeds": -0.0047
+        },
+        "0.75": {
+          "measured_overlap": 0.769,
+          "gated_retention_mean": -0.0032,
+          "naive_retention_mean": -0.0024,
+          "gap_mean": -0.0008,
+          "gap_min_over_seeds": -0.0059
+        },
+        "1.0": {
+          "measured_overlap": 0.923,
+          "gated_retention_mean": 0.2694,
+          "naive_retention_mean": 0.2568,
+          "gap_mean": 0.0126,
+          "gap_min_over_seeds": 0.0068
+        }
+      }
+    }
+  },
+  "fires": {
+    "gate_R1": false,
+    "S1": false,
+    "S2": false
+  },
+  "directionality": {
+    "protective": false,
+    "destructive": false
+  },
+  "verdict": "INVALID-INSTRUMENTATION (control arm failed reproduction gate)",
+  "erratum": {
+    "added": "Dec 2026, after execution; original frozen-rule output preserved verbatim above",
+    "gate_mis_specification": "Gate R1' demanded margin-holding protection at rho<=0.25 as Study 5's anchor pattern; Study 5's own R1/F1 falsifier fired precisely because its gap fell below margin \u2014 sub-margin gaps and collapse to ~0 at intermediate overlap ARE the documented localized-config behavior (docs/43 section 5). The kappa_wear=0 arm reproduces that actual anchor (+0.268/+0.249 gated/naive at rho=0.25; +0.003/-0.003 at intermediate rho), so INVALID-INSTRUMENTATION is an artifact of the criterion, not a true instrument failure.",
+    "substantive_finding": "Invariant to gate reading: S1' never fires (max |delta retention vs control| = 0.008 << margin 0.10 at both kappa); S2' interaction meaningless because deltas are tiny at every rho; direction slightly negative where any signal exists \u2014 opposite of SP-4's protective prediction but within noise.",
+    "disposition": "Entry 15's SP-4 demotion CONFIRMED, not pending. Two functional forms x two harnesses all null for use-dependent interference bounds; SP-4 closed as mechanism-level hypothesis. Reopening requires empirical retention-vs-overlap data or a non-monotonic fatigue channel with recovery dynamics \u2014 both pre-registerable before any run.",
+    "ledger": "docs/37_external_evidence_log.md Entry 16"
+  }
+}

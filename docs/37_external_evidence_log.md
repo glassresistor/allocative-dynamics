@@ -194,3 +194,61 @@
 **Secondary finding:** median t_ind grows sublinearly with T_dep (b=0.54, not ~1) while the lag metric itself plateaus near τ_loop — docs/36's "lag intrinsic" claim stands for the lag metric, not raw induction timing; onset interacts with growth-phase dynamics.
 **Reading:** Entry 1's separation-level α-dependence now has a parametric counterpart: variability scales as a mild power law in α (exponent ≈ −0.34), i.e., degradation is gradual over [0.08, 2.7] rather than a sharp critical divergence — consistent with docs/17's "necessity-not-sufficiency" reading but NOT evidence for the wall mechanism itself; that remains WS-B/WS-C territory.
 **Corpus edits applied (Dec 2026):** the flagged annotation pass was executed — Entry 1 now carries a pointer annotation; docs/36 F1′ gained a parametric-refinement note scoped to shape only. No status changes anywhere: Entry 1's SUPPORTED row and docs/36's F1′ separation verdict stand as written.
+
+## Entry 13 — Study 15 SP-2 probe → record duration vs environment timescale: INCONCLUSIVE-SAMPLE, directionality circularity-dependent (docs/48 §4)
+**Source:** literature/corpus sweep of (τ_env, τ_rec) pairs for five defensible systems + four flagged exclusions; rules frozen in-script before execution. Script: `falsification_studies/study15_sp2_record_duration_probe.py` → `results/falsification/study15_sp2_record_duration_probe/{REPORT.md,results.json}`.
+
+| Frozen rule | Outcome |
+| :--- | :--: |
+| R1 sample bar (n_usable ≥ 6 for any verdict label) | **FIRED** — n=5 → INCONCLUSIVE-SAMPLE regardless of statistics |
+| R2 directionality (Spearman ρ on log-log pairs) | +0.46 (p=0.43), reported without verdict weight per bar |
+| R3 constancy (geometric SD of c ≤ 3× for SUPPORTED) | 2.97× — sits exactly on the bar, blocked by R1 anyway |
+| R4 circularity sensitivity (exclude TUNED rows) | **FIRED** — ρ flips +0.46 → −0.11; directionality labeled CIRCULARITY-DEPENDENT and withheld |
+
+**Robustness:** under ±1-decade jitter on every value, the directional sign flips in 96% of draws (primary set) / 42% (tuned-excluded). The only positive signal comes from vernalization, whose record duration equals its relevant env epoch *by tuning* — precisely the circularity SP-2 must not lean on.
+**Structural finding:** SP-2 inherits P3's measurement bottleneck — no τ_env has ever been directly measured in biology anywhere (README caveat), so cross-system versions cannot reach their sample bar until docs/46 WS-B anchor tables land. Upgrade paths recorded in-report: post-anchor re-run; within-system design (Stentor flow statistics × conditioning decay, extending docs/44 limitation #3); per-rung testing instead of pooling rungs.
+**Qualitative pressure noted (no verdict weight):** the immune-memory row spans days-to-decades of record duration against a single annual env cycle — no fixed multiple holds across that rung ladder; consistent with SP-2 being at best weak-form if ever supported.
+**Corpus edits applied:** docs/45 gained the SP-family ledger section (SP-1…SP-5 registered, glyphs assigned) + Study 15 log entry; docs/48 §4 marks SP-2 executed-inconclusive and points here. No postulate or existing claim status changed.
+
+## Entry 14 — Study 16 population-aggregate T-B retry → CONFIRM-INSTRUMENTED-LIMITATION (docs/44 §5 upgrade path)
+**Source:** Doan et al. public per-cell CSVs (`stentor_data/data/ws_single.csv`, ~330k rows, 978 trajectories across ws/control families). Script: `falsification_studies/study16_stentor_population_TB.py` → `results/falsification/study16_stentor_population_TB/{REPORT.md,results.json}`; rules frozen in-script before execution.
+
+| Frozen rule | Outcome |
+| :--- | :--: |
+| Population gate (bootstrap CI of ws−control pooled diff over weak-tap window [4..20] must exclude zero on the positive side) | **FAILED** — diff = −0.057, 95% CI [−0.114, −0.001]: interval excludes zero on the *wrong* side |
+| Learner-proxy subclass concentration (separation expected in LOW-baseline class per paper's learner restriction) | **ABSENT** — both classes negative; LOW closer to zero but still fails |
+| ISI dissociation replication at population level | Non-significant (ρ=−0.37, p=0.47, n=6 conditions); no verdict weight attached due to gate failure |
+
+**Structural finding:** Study 12's T-B was designed against two live explanations — per-cell noise (H-noise) vs subset mismatch (H-subset). Population aggregation eliminates the per-cell baseline-estimation noise by construction; it did not rescue the contrast. **H-subset is now favored**: the public CSVs genuinely lack the paper's ws>control separation at matched stimulus positions, making this a property of the data rather than the metric.
+**Upgrade paths recorded in-report:** authors' full dataset with published learner labels; within-cell ws-vs-ww comparison across runs instead of between-cell pooling; direct contact for Fig 2B source/processing script. No postulate or existing claim status changed — Entry 8's INCONCLUSIVE-INSTRUMENTED verdict is strengthened, not reversed.
+
+## Entry 15 — Study 17 SP-4 groove-wear simulation → NOT-SUPPORTED at mechanism level (docs/48 §4)
+**Source:** digital_maps lattice mechanism + per-site cumulative-use counter with gain attenuation φ(U)=1/(1+κU); arms κ∈{0, 0.5, 2.0}, five seeds; rules frozen in-script before execution (S1 bar amended pre-verdict and documented — original absolute control-bar mis-specified because converging updates drive late increments to zero). Script: `falsification_studies/study17_sp4_groove_wear.py` → `results/falsification/study17_sp4_groove_wear/{REPORT.md,results.json}`.
+
+| Frozen signature | Outcome |
+| :--- | :--: |
+| S1 diminishing returns (wear < 0.5× control late/early ratio) | **FAILS in opposite direction** — wear arms show weaker diminishing returns than control; but final path mass caps 10.0→8.79→6.0 as κ rises (saturation ceiling exists, not the predicted asymmetry) |
+| S2 relearning cost (reworn > fresh cycles-to-target) | **FAILS asymmetrically** — real asymmetry at κ=0.5 (19 vs 81 censored); high-κ arm censored at MAX_CYC, uninformative rather than negative |
+| S3 use-dependent interference bound (arm diff + nA-dependence) | **FAILS on all counts** — retention ≈1.0 across full ρ×nA grid in both arms; wear adds nothing beyond geometric overlap here |
+
+**Structural finding:** SP-4's strong form is not supported at lattice scale — Study 5's intermediate-overlap collapse stands as the operative interference mechanism, driven by route separation and target conflict rather than cumulative use. Two weaker signals recorded without verdict weight: a fidelity cap under wear (S1 final mass) and a measurable retraining cost at moderate κ (S2). N6's verified-at-mechanism-level status untouched.
+**Upgrade paths:** trace-deposition wear instead of gain attenuation; uncensored S2 statistic; direct test against Study 5's empirical ρ grid rather than the nA-pretraining design. SP-4 should be demoted in docs/48 §4 unless a biological substrate with genuine physical fatigue shows use-dependence this abstract model misses.
+
+## Entry 16 — Study 18 SP-4 rescue via trace-deposition wear → INVALID-INSTRUMENTATION as frozen, substance null under either reading; demotion CONFIRMED (docs/48 §4)
+**Source:** execution of Entry 15's upgrade path verbatim — deposition wear ψ(U)=1/(1+κ_wear·U) replacing gain attenuation, tested on Study 5's empirical ρ grid [0,.25,.5,.75,1] with the harness copied from its localized config (β=0.70, κ_trace=0.60), so the κ_wear=0 arm IS a control re-run of that study. Script: `falsification_studies/study18_sp4_rescue_trace_wear.py` → `results/falsification/study18_sp4_rescue_trace_wear/{REPORT.md,results.json}`; rules frozen pre-execution; κ calibration {0.002, 0.01} documented before results (ψ(300 deposits)=0.625/0.25).
+
+| Frozen signature | Outcome |
+| :--- | :--: |
+| Gate R1' reproduction (control gap ≥ margin at ρ≤0.25) | **FIRED as written** — control gap@ρ=0.25 = +0.019 < 0.05 → INVALID-INSTRUMENTATION per frozen rule |
+| S1' interference-bound shift (>0.10, both κ) | Does not fire under any reading: max \|Δretention vs control\| = **0.008** ≪ margin; deltas slightly negative at ρ=0.25/1.0 — opposite of SP-4's protective prediction but within noise |
+| S2' use-dependence interaction | Meaningless by construction: Δ(ρ≈0) ≈ 0 AND Δ(high ρ) < margin — no interference signal exists for cumulative shared-site use to modulate |
+
+**Erratum (documented, not post-hoc reinterpretation):** the reproduction gate was mis-specified against Study 5's own published verdicts. It demanded margin-holding protection at ρ≤0.25 as the anchor pattern; Study 5's R1/F1 falsifier fired precisely because its gap fell below margin — sub-margin gaps and collapse to ≈0 at intermediate overlap ARE the documented localized-config behavior (docs/43 §5: "path-gated protection 'by construction' … fail"; README: "Study 5 measured collapse to ≈0 at intermediate ρ"). The κ_wear=0 arm reproduces that actual anchor (+0.268/+0.249 gated/naive at ρ=0.25 — sub-margin as published; +0.003/−0.003 at intermediate ρ — collapse as documented). INVALID-INSTRUMENTATION is therefore an artifact of the criterion, not a true instrument failure.
+**Disposition:** frozen-rule label stands in results.json (pre-registration integrity; no silent re-run for a cleaner verdict) with erratum appended to that file and recorded here. Substance invariant to gate reading → Entry 15's SP-4 demotion CONFIRMED, no longer pending: two functional forms of use-dependent saturation × two harnesses all null for interference bounds. SP-4 closed as mechanism-level hypothesis; reopening requires empirical retention-vs-overlap data (docs/26 butterfly anchor) or a non-monotonic fatigue channel with recovery dynamics — both pre-registerable before any run.
+**Corpus edits applied:** docs/45 SP-family row + study log updated; docs/48 §4 SP-4 row closed. No postulate or existing claim status changed.
+
+## Entry 17 — Study 19 SP-6 structure-gated coupling testbed → INVALID-INSTRUMENTATION (model-scale probe; no verdict weight on SP-6) (docs/48 §6.5)
+**Source:** execution of `falsification_studies/study19_sp6_structure_gated_coupling.py` → `results/falsification/study19_sp6_structure_gated_coupling/{REPORT.md,results.json}`; rules frozen pre-execution (R1–R3 + ±0.75 s primary window); four runs documented in the REPORT instrumentation notes, final label from Run 4b under unchanged rules; parameters extracted from Colgren & Burkhardt *Sci Adv* 2025 (event kinetics, 60–90 ms delay, synchrony fractions) with single-cell rate calibrated to the published 0.356/min via a pre-execution gate (θ=2.861 → 0.3560/min, PASS).
+**Findings:** structure-gating signal visible where geometry permits — full-sync ratio A/C = 7.1× at N=8; mid-G event contrast A:B:C ≈ 2.17:1.06:1.00 (corrected per-cell rates ~14.1/6.9/6.5 min⁻¹, both under the refractory cap of ~15.4). Strict frozen criterion unmet everywhere: pooled full-sync fractions ≤0.0086; at N≥16 full-sync is structurally impossible for propagating waves because ring traversal ((N−1)×75 ms = 2.3 s at N=32) exceeds the ±0.75 s per-onset window — a pre-registration design flaw derivable from extracted delay parameters, not evidence against SP-6.
+**Disposition:** V-SP6-INVALID-INSTRUMENTATION; no verdict weight carried on SP-6, which remains 🆕 untested. Upgrade paths recorded in REPORT: episode-based classification matching the paper's own <3 s rapid-async logic, or wet-lab rosette-vs-chain synchrony with bridge/ECM ablation — both pre-registerable before any run. No postulate changed; SP-7 still blocked on its six figure-level inputs (`scad_data_search/king_rosette_params.yaml`).
+**Corpus edits applied:** docs/45 SP-6 row status updated (model-scale probe, INVALID-INSTRUMENTATION, no verdict weight) + study log bullet added. No postulate or existing claim status changed.

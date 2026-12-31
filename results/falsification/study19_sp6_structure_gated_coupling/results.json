@@ -1,0 +1,799 @@
+{
+  "meta": {
+    "study": 19,
+    "prediction": "SP-6",
+    "date": "2026-12-30",
+    "theta": 2.861404882371426,
+    "calibrated_isolated_rate_per_min": 0.35598958333333336,
+    "T_sim_s": 480.0,
+    "seeds": 4,
+    "W_primary_s": 0.75,
+    "frozen_rules": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "params_source": "scad_data_search/king_rosette_params.yaml"
+  },
+  "verdict": {
+    "label": "V-SP6-INVALID-INSTRUMENTATION",
+    "rules": {
+      "R1_structure_sufficiency": true,
+      "R2_ecm_contribution": true,
+      "R3_structure_not_size": false
+    },
+    "pooled_sync_frac": {
+      "A_rosette_intact": 0.008563018464008563,
+      "B_rosette_no_ecm": 0.001353743621784859,
+      "C_chain": 0.0011990407673860913
+    },
+    "per_N_ratios_A_over_C": {
+      "8": {
+        "A": 0.02568905539202569,
+        "C": 0.0035971223021582736,
+        "ratio": 7.141557398983141
+      },
+      "16": {
+        "A": 0.0,
+        "C": 0.0,
+        "ratio": null
+      },
+      "32": {
+        "A": 0.0,
+        "C": 0.0,
+        "ratio": null
+      }
+    }
+  },
+  "descriptive_W1_check": {
+    "tau_loop_s": 3.9,
+    "coordination_delay_ms": 75.0,
+    "delay_over_tau_loop": 0.0192,
+    "note": "coupling delay is ~2% of one event cycle: propagation resolves well inside a single integrate-sample-evaluate loop at colony scale. alpha = tau_env/tau_loop with ecological-timescale tau_env (hours; rosette induction persists over many division cycles) gives alpha >> 1 \u2014 W1 not binding at this level. Same tau_env measurement bottleneck as SP-2/P3: no direct field measurement exists; flagged, not claimed."
+  },
+  "configs": {
+    "A_G15.0_N8": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 227,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.2643171806167401,
+          "async": 0.73568281938326
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.1145374449339207,
+          "async": 0.8854625550660793
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.7092511013215859,
+          "async": 0.2907488986784141
+        }
+      }
+    },
+    "A_G15.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 409,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.31784841075794623,
+          "async": 0.6821515892420538
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.17359413202933985,
+          "async": 0.8264058679706602
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.7506112469437652,
+          "async": 0.24938875305623473
+        }
+      }
+    },
+    "A_G15.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 685,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.5036496350364964,
+          "async": 0.49635036496350365
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.3007299270072993,
+          "async": 0.6992700729927007
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.8204379562043795,
+          "async": 0.17956204379562044
+        }
+      }
+    },
+    "A_G49.0_N8": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 3604,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9425638179800222,
+          "async": 0.0574361820199778
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.7688679245283019,
+          "async": 0.23113207547169812
+        },
+        "2.0": {
+          "sync": 0.8890122086570478,
+          "partial": 0.11098779134295228,
+          "async": 0.0
+        }
+      }
+    },
+    "A_G49.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 7100,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9983098591549295,
+          "async": 0.0016901408450704226
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9643661971830986,
+          "async": 0.03563380281690141
+        },
+        "2.0": {
+          "sync": 0.6874647887323944,
+          "partial": 0.31253521126760564,
+          "async": 0.0
+        }
+      }
+    },
+    "A_G49.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 14495,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9997240427733701,
+          "async": 0.0002759572266298724
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9991721283201104,
+          "async": 0.0008278716798896171
+        },
+        "2.0": {
+          "sync": 0.3934460158675405,
+          "partial": 0.6065539841324594,
+          "async": 0.0
+        }
+      }
+    },
+    "A_G123.0_N8": {
+      "pooled_sync_frac": 0.07706716617607706,
+      "per_seed_sync": [
+        0.1663135593220339,
+        0.026455026455026454,
+        0.08482142857142858,
+        0.031512605042016806
+      ],
+      "total_events": 3737,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.07706716617607706,
+          "partial": 0.8926946748728927,
+          "async": 0.03023815895103024
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.8782445812148783,
+          "async": 0.12175541878512175
+        },
+        "2.0": {
+          "sync": 0.9997324056729997,
+          "partial": 0.0002675943270002676,
+          "async": 0.0
+        }
+      }
+    },
+    "A_G123.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 7481,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9943857773024997,
+          "async": 0.005614222697500334
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9381098783585082,
+          "async": 0.06189012164149178
+        },
+        "2.0": {
+          "sync": 0.9889052265739874,
+          "partial": 0.011094773426012566,
+          "async": 0.0
+        }
+      }
+    },
+    "A_G123.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 14915,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 1.0,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9998659068052297,
+          "async": 0.0001340931947703654
+        },
+        "2.0": {
+          "sync": 0.9591015755950385,
+          "partial": 0.04089842440496145,
+          "async": 0.0
+        }
+      }
+    },
+    "B_G15.0_N8": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 277,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.33212996389891697,
+          "async": 0.6678700361010831
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.1552346570397112,
+          "async": 0.8447653429602888
+        },
+        "2.0": {
+          "sync": 0.0036101083032490976,
+          "partial": 0.8592057761732852,
+          "async": 0.1371841155234657
+        }
+      }
+    },
+    "B_G15.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 701,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.5135520684736091,
+          "async": 0.4864479315263909
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.34807417974322397,
+          "async": 0.651925820256776
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.9186875891583453,
+          "async": 0.08131241084165478
+        }
+      }
+    },
+    "B_G15.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 1162,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.6506024096385542,
+          "async": 0.3493975903614458
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.4604130808950086,
+          "async": 0.5395869191049913
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.9526678141135972,
+          "async": 0.047332185886402756
+        }
+      }
+    },
+    "B_G49.0_N8": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 734,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9673024523160763,
+          "async": 0.0326975476839237
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.7724795640326976,
+          "async": 0.22752043596730245
+        },
+        "2.0": {
+          "sync": 0.4986376021798365,
+          "partial": 0.5013623978201635,
+          "async": 0.0
+        }
+      }
+    },
+    "B_G49.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 3222,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9882060831781502,
+          "async": 0.011793916821849782
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9295468653010552,
+          "async": 0.07045313469894475
+        },
+        "2.0": {
+          "sync": 0.16573556797020483,
+          "partial": 0.8342644320297952,
+          "async": 0.0
+        }
+      }
+    },
+    "B_G49.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 8393,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9985702371023472,
+          "async": 0.0014297628976528058
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9872512808292625,
+          "async": 0.01274871917073752
+        },
+        "2.0": {
+          "sync": 0.019659239842726082,
+          "partial": 0.9803407601572739,
+          "async": 0.0
+        }
+      }
+    },
+    "B_G123.0_N8": {
+      "pooled_sync_frac": 0.01218369259606373,
+      "per_seed_sync": [
+        0.009615384615384616,
+        0.0149812734082397,
+        0.011363636363636364,
+        0.013392857142857142
+      ],
+      "total_events": 1067,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.01218369259606373,
+          "partial": 0.9878163074039362,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9212746016869728,
+          "async": 0.07872539831302718
+        },
+        "2.0": {
+          "sync": 0.9971883786316776,
+          "partial": 0.0028116213683223993,
+          "async": 0.0
+        }
+      }
+    },
+    "B_G123.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 3625,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 1.0,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9735172413793104,
+          "async": 0.026482758620689655
+        },
+        "2.0": {
+          "sync": 0.43586206896551727,
+          "partial": 0.5641379310344827,
+          "async": 0.0
+        }
+      }
+    },
+    "B_G123.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 9779,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 1.0,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9949892627057981,
+          "async": 0.005010737294201861
+        },
+        "2.0": {
+          "sync": 0.15461703650680028,
+          "partial": 0.8453829634931997,
+          "async": 0.0
+        }
+      }
+    },
+    "C_G15.0_N8": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 302,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.39072847682119205,
+          "async": 0.609271523178808
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.18211920529801323,
+          "async": 0.8178807947019867
+        },
+        "2.0": {
+          "sync": 0.023178807947019868,
+          "partial": 0.8874172185430463,
+          "async": 0.08940397350993377
+        }
+      }
+    },
+    "C_G15.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 600,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.42333333333333334,
+          "async": 0.5766666666666667
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.24333333333333335,
+          "async": 0.7566666666666667
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.91,
+          "async": 0.09
+        }
+      }
+    },
+    "C_G15.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 1174,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.6226575809199318,
+          "async": 0.37734241908006816
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.39267461669505965,
+          "async": 0.6073253833049403
+        },
+        "2.0": {
+          "sync": 0.0,
+          "partial": 0.959114139693356,
+          "async": 0.04088586030664395
+        }
+      }
+    },
+    "C_G49.0_N8": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 833,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9123649459783914,
+          "async": 0.08763505402160865
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.4765906362545018,
+          "async": 0.5234093637454982
+        },
+        "2.0": {
+          "sync": 0.39615846338535415,
+          "partial": 0.6038415366146459,
+          "async": 0.0
+        }
+      }
+    },
+    "C_G49.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 2815,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9378330373001776,
+          "async": 0.06216696269982238
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.7563055062166962,
+          "async": 0.24369449378330374
+        },
+        "2.0": {
+          "sync": 0.09165186500888099,
+          "partial": 0.908348134991119,
+          "async": 0.0
+        }
+      }
+    },
+    "C_G49.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 7943,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 0.9892987536195392,
+          "async": 0.010701246380460784
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9595870577867305,
+          "async": 0.04041294221326955
+        },
+        "2.0": {
+          "sync": 0.013974568802719375,
+          "partial": 0.9860254311972806,
+          "async": 0.0
+        }
+      }
+    },
+    "C_G123.0_N8": {
+      "pooled_sync_frac": 0.01079136690647482,
+      "per_seed_sync": [
+        0.004629629629629629,
+        0.003289473684210526,
+        0.01644736842105263,
+        0.017361111111111112
+      ],
+      "total_events": 1112,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.01079136690647482,
+          "partial": 0.9892086330935251,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.8039568345323741,
+          "async": 0.1960431654676259
+        },
+        "2.0": {
+          "sync": 0.783273381294964,
+          "partial": 0.21672661870503598,
+          "async": 0.0
+        }
+      }
+    },
+    "C_G123.0_N16": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 3672,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 1.0,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.8022875816993464,
+          "async": 0.1977124183006536
+        },
+        "2.0": {
+          "sync": 0.39161220043572986,
+          "partial": 0.6083877995642701,
+          "async": 0.0
+        }
+      }
+    },
+    "C_G123.0_N32": {
+      "pooled_sync_frac": 0.0,
+      "per_seed_sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_events": 10075,
+      "sensitivity": {
+        "0.75": {
+          "sync": 0.0,
+          "partial": 1.0,
+          "async": 0.0
+        },
+        "0.375": {
+          "sync": 0.0,
+          "partial": 0.9512655086848635,
+          "async": 0.04873449131513648
+        },
+        "2.0": {
+          "sync": 0.13925558312655087,
+          "partial": 0.8607444168734492,
+          "async": 0.0
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "A": {
+      "mid_G_total_events_pooled_over_N": 25199,
+      "events_per_cell_min": 87.497
+    },
+    "B": {
+      "mid_G_total_events_pooled_over_N": 12349,
+      "events_per_cell_min": 42.878
+    },
+    "C": {
+      "mid_G_total_events_pooled_over_N": 11591,
+      "events_per_cell_min": 40.247
+    }
+  }
+}

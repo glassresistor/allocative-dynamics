@@ -1,0 +1,45 @@
+# King rosette system — extracted parameters for SCAD testing (SP-6, SP-7)
+# Sweep date: 2026-12-30. Companion to docs/48 §6.5. Status discipline: values marked
+# status=extracted were read from open-access full texts/abstracts; status=needed means
+# figure/supplement-level and NOT yet extracted — do not use in frozen rules until pulled.
+
+signal_chemistry:  # King lab (Berkeley)
+  rif1_potency_M: {value: 1e-15, units: M, note: "femtomolar induction potency", status: extracted}
+  response_dynamic_range_decades: {value: 9, note: "response down to <=1e-17 M", status: extracted}
+  inducer_specificity: {note: "all 15 Algoriphagus spp. positive; non-Bacteroidetes mostly negative (~40 species screened)", status: extracted}
+  combinatorial_logic: {note: "activator + synergist(s) + inhibitor lipid classes; RIFs alone give size-restricted rosettes", status: extracted}
+  ior1_inhibition_constants: {status: needed, note: "competitive-shift magnitudes from JACS 2016 / Angew 2022 supplements"}
+  red_algal_polysaccharide_conc: {status: needed, note: "Porphyra umbilicalis inducing concentration (Curr Biol Aug 2025)"}
+
+signaling_dynamics:  # Colgren & Burkhardt, Sci Adv Jan 2025 (Bergen — NOT King lab)
+  event_rate_per_min_per_cell: {no_bacteria: 0.027, high_bacteria: 0.356, ratio: 13.2, status: extracted}
+  vgcc_dependence: {gd3plus_uM: 5, verapamil_uM: 10, note: "Gd3+/Ca-free ablate; verapamil partial -> mixed channel populations", status: extracted}
+  depolarization_triggers: {K_plus_mM: 25, electric_field_V: [10, 50], status: extracted}
+  event_kinetics_ms: {rise_to_peak: 1000, plateau: 400, decay: 2500, total_approx_s: 3.9, max_event_s: 8, status: extracted}
+  ciliary_arrest_onset_after_ca_rise_ms: {figure_4D_range: [600, 900], highspeed_latency: [30, 60], note: "tension between figures; different event classes — do not average", status: extracted_unresolved}
+  apical_basal_contraction: {onset_after_arrest_ms: 500, duration_ms: [2000, 3000], status: extracted}
+  transient_classes_kshape: {n_classes: 6, vgcc_dependent_clusters: [4, 5], status: extracted}
+  colony_synchrony_fractions:
+    rosettes: {full_sync: 0.6293, partial_sync: 0.336, rapid_async_lt3s: 0.0345, status: extracted}
+    chains: {async: 0.7788, partial_sync: 0.0885, full_sync: 0.1327, status: extracted}
+  intercell_propagation_delay_ms: {value_range: [60, 90], note: "all visible flagella arrest within this of first cell's rise; no distance calibration", status: extracted}
+
+developmental_feedback:  # Combredet et al., Cell Reports 2025 (Institut Pasteur)
+  warts_ko_rosette_size: {direction: larger_than_WT, consistency: consistent, status: extracted_qualitative}
+  ecm_regulation: {note: "Warts/Yorkie regulate ECM genes incl. couscous (RNA-seq); signaling sets secreted-ECM quantity", status: extracted}
+  knockout_method: {status: available, note: "selection-based KO works in S. rosetta; rtls/couscous/jumble KOs reproduce known phenotypes"}
+
+needed_for_frozen_rules:  # blockers before SP-6/SP-7 execution
+  - rif1_dose_response_curve_and_strain_spread   # SP-7a reproducibility band
+  - ior1a_ic50_competitive_shifts                # SP-7a competitive logic
+  - red_algal_polysaccharide_conc               # cross-kingdom convergence test
+  - warts_ko_rosette_diameter_distribution_um   # SP-7b dose-response fit
+  - ecm_secretion_quantification_curves         # SP-7b record-quantity axis
+  - bridge_permeability_measurements             # medium characterization (SP-6)
+
+sources:
+  - {ref: "Alegado et al. 2012, eLife", doi: "10.7554/eLife.00013", pmc: PMC3463246}
+  - {ref: "Machidon et al. 2016, PNAS", doi: "10.1073/pnas.1605015113"}
+  - {ref: "Colgren & Burkhardt 2025, Sci Adv", doi: "10.1126/sciadv.adr7434", pmc: PMC11708886}
+  - {ref: "Combredet et al. 2025, Cell Reports", pii: "S2211-1247(25)01116-7", article_no: "116345"}
+  - {ref: "Current Biology Aug 2025 (red algae)", pii: "S096098222500819X"}

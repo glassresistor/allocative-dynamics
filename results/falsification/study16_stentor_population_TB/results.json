@@ -1,0 +1,41 @@
+{
+  "study": "16",
+  "prediction": "T-B-retry (population aggregate)",
+  "frozen_rules": {
+    "metric": "pooled mean contraction rate by stimulus position within condition family",
+    "gate": "bootstrap 95% CI of (ws_pooled \u2212 control_pooled) over learning window [4..20] must exclude zero AND be positive \u2192 PASS; else FAIL",
+    "learner_proxy": "baseline = mean(contract, first 3 weak taps); LOW < 0.15, HIGH >= 0.15 (frozen threshold from pooled distribution median)",
+    "ISI_dissociation": "Spearman rho of per-condition pooled enhancement vs log2(ISI); paper predicts ITI\u2192probability not ISI\u2192strength; we test whether population metric replicates the v3 single-cell finding (negative slope)",
+    "verdict_upgrade": "gate PASS + learner-proxy shows separation concentrated in LOW class \u2192 UPGRADE from INCONCLUSIVE-INSTRUMENTED to SUPPORTED-POPULATION (with proxy caveat); gate FAIL regardless of subclass \u2192 CONFIRM-INSTRUMENTED-LIMITATION"
+  },
+  "gate": {
+    "diff_mean": -0.05728096273398051,
+    "ci_lo": -0.1138159722734336,
+    "ci_hi": -0.0005681536316081285,
+    "pass": false
+  },
+  "learner_proxy": {
+    "LOW": {
+      "diff": -0.027452262591189273,
+      "ci_lo": -0.03474769893921545,
+      "ci_hi": -0.019980223243212917,
+      "pass": false,
+      "n_ws": 99,
+      "n_ctrl": 145
+    },
+    "HIGH": {
+      "diff": -0.07724863559805505,
+      "ci_lo": -0.14845762934801696,
+      "ci_hi": -0.008857419422597261,
+      "pass": false,
+      "n_ws": 388,
+      "n_ctrl": 346
+    }
+  },
+  "ISI_dissociation": {
+    "spearman_rho": -0.37032803990902063,
+    "p_value": 0.4699018628730875,
+    "n_conditions": 6
+  },
+  "verdict": "CONFIRM-INSTRUMENTED-LIMITATION"
+}
