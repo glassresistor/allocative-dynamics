@@ -91,6 +91,7 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: study 14 alpha joint parametric fit (committed data)" "$PYTHON" falsification_studies/study14_alpha_joint_fit.py
   run_check "sim: study 20 fragment separation dry run (exact rationals, deterministic)" "$PYTHON" falsification_studies/study20_fragment_separation.py
   run_check "sim: study 21 aggregate-substitution map (Theorem B inversion, deterministic)" "$PYTHON" falsification_studies/study21_aggregate_substitution.py
+  run_check "sim: study 23 RG fixed-ray + defect-mass invariants (<1 s, deterministic)" "$PYTHON" falsification_studies/study23_rg_fixed_ray_defect_class.py
 fi
 
 # ------------------------------------- regression gate vs committed artifacts ----

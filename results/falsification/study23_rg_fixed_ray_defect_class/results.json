@@ -1,0 +1,172 @@
+{
+ "summary": {
+  "study": "study23_rg_fixed_ray_defect_class",
+  "type": "FORMAL-INVARIANT PRE-REGISTRATION (Program A, docs/52)",
+  "seed": 20261231,
+  "n_profiles": 3000,
+  "L": 8,
+  "place_weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "verdict_rules": {
+   "V-S23a": true,
+   "V-S23b": true,
+   "V-S23c": true
+  },
+  "verdict": "SUPPORTED",
+  "invariant_definitions": {
+   "D_d": "sum_i |t_{i+1} - t_i| per profile; gauge-invariant under common re-anchoring",
+   "tail_exponent_phat": "log-linear slope of ensemble-mean |d_i| (descriptive)"
+  },
+  "empirical_weight": "synthetic ensembles calibrated to Study 7 frozen tolerance bands; no new biology"
+ },
+ "ensembles": {
+  "E-p3": {
+   "params": {
+    "mu": 0.0,
+    "tau": 0.15,
+    "beta": null
+   },
+   "part1": {
+    "ensemble": "E-p3",
+    "mean_profile": [
+     0.0004,
+     0.0041,
+     0.0022,
+     0.0026,
+     0.0022,
+     0.0008,
+     0.001,
+     0.0009
+    ],
+    "slope_mean": -0.00019766539105385688,
+    "slope_merged": -0.00048242231086951224,
+    "slope_growth_factor": 2.440600796616283,
+    "fluct_contraction_pooled": 0.7072969473977965
+   },
+   "part2": {
+    "D_d_median": 0.6772064008122917,
+    "D_d_iqr": [
+     0.5310559915369003,
+     0.8369449488482685
+    ],
+    "ensemble_mean_D_d": 0.008171312728787086,
+    "tail_exponent_phat": -0.4626624342314772,
+    "n_profiles": 3000,
+    "B_noise_bound": 0.8721955056063979
+   }
+  },
+  "E-marginal": {
+   "params": {
+    "mu": 0.0,
+    "tau": 0.45,
+    "beta": null
+   },
+   "part1": {
+    "ensemble": "E-marginal",
+    "mean_profile": [
+     -0.004,
+     -0.0071,
+     -0.0053,
+     -0.0042,
+     0.0033,
+     0.0022,
+     -0.0094,
+     -0.0032
+    ],
+    "slope_mean": 0.00028472560066644784,
+    "slope_merged": 0.0005198089195138794,
+    "slope_growth_factor": 1.8256486887627237,
+    "fluct_contraction_pooled": 0.7071532579092811
+   },
+   "part2": {
+    "D_d_median": 2.0263522399684857,
+    "D_d_iqr": [
+     1.6023085969940138,
+     2.5199405395003214
+    ],
+    "ensemble_mean_D_d": 0.03225674304621268,
+    "tail_exponent_phat": 0.21040112248257756,
+    "n_profiles": 3000,
+    "B_noise_bound": 2.6165865168191935
+   }
+  },
+  "E-drift": {
+   "params": {
+    "mu": 0.25,
+    "tau": 0.15,
+    "beta": null
+   },
+   "part1": {
+    "ensemble": "E-drift",
+    "mean_profile": [
+     -0.0027,
+     0.253,
+     0.5029,
+     0.7531,
+     0.9935,
+     1.2474,
+     1.4979,
+     1.7503
+    ],
+    "slope_mean": 0.24963193012183899,
+    "slope_merged": 0.49892131757680164,
+    "slope_growth_factor": 1.9986278090839216,
+    "fluct_contraction_pooled": 0.7019193560902731
+   },
+   "part2": {
+    "D_d_median": 1.7622803848504867,
+    "D_d_iqr": [
+     1.6820136010383941,
+     1.8547759347574584
+    ],
+    "ensemble_mean_D_d": 1.752968204131597,
+    "tail_exponent_phat": -0.000689832152151285,
+    "n_profiles": 3000,
+    "B_noise_bound": 0.8721955056063979
+   }
+  },
+  "E-place-biased": {
+   "params": {
+    "mu": 0.0,
+    "tau": 0.15,
+    "beta": [
+     0.5,
+     -0.1,
+     -0.66
+    ]
+   },
+   "part1": {
+    "ensemble": "E-place-biased",
+    "mean_profile": [
+     0.0032,
+     0.0051,
+     -0.0036,
+     0.0024,
+     0.0018,
+     0.0009,
+     -0.0026,
+     -0.0034
+    ],
+    "slope_mean": -0.0008543479346700623,
+    "slope_merged": -0.0019509260703853234,
+    "slope_growth_factor": 2.2835264079367676,
+    "fluct_contraction_pooled": 0.7015087641138384
+   },
+   "part2": {
+    "D_d_median": 0.6712853200143107,
+    "D_d_iqr": [
+     0.5266081440459278,
+     0.8293830427683693
+    ],
+    "ensemble_mean_D_d": 0.022743542329692737,
+    "tail_exponent_phat": -0.2240170437138292,
+    "n_profiles": 3000,
+    "place_spread_log": 1.1600000000000001,
+    "B_noise_bound": 0.8721955056063979
+   }
+  }
+ }
+}
