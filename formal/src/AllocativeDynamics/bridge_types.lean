@@ -116,4 +116,24 @@ example {α₀ m : ℝ} (k d : ℕ) :
       scadScorer.score ⟨α₀, fun _ => m⟩ (k + d) :=
   scadScorer.equivariant k d ⟨α₀, fun _ => m⟩
 
+/-! ## 4. Stream-level naturality — the coherence condition Phase B asked for, discharged ------------------ -/
+
+/-- The verdict-level equivariance of `RetrospectiveScorer` is a shadow of something stronger: an
+    EQUALITY OF OBSERVATION STREAMS under re-anchoring. Stating it at stream level (not just as an
+    iff on scores) is exactly the coherence condition Phase B's operad program wanted — and it costs
+    one line over Theorem C, because 𝒰's stages were already composed coherently enough for this to
+    be immediate. This is why no separate operad module was built: the demanded structure exists,
+    kernel-checked, in the minimal form where it carries content (see docs/55 §1). -/
+theorem eval_stream_naturality {α₀ : ℝ} {M : ℕ → ℝ} (j : ℕ) :
+    (fun d => alphaAt (alphaAt α₀ M j) (shiftAction j M) d)
+      = fun d => alphaAt α₀ M (j + d) := by
+  funext d
+  exact eval_equivariance j d
+
+/-- Corollary form: the rebased observer's entire budget stream is the original stream shifted —
+    re-anchoring is index translation on observations, never a rewrite of them. -/
+theorem reanchor_stream_shift {α₀ : ℝ} {M : ℕ → ℝ} (j d : ℕ) :
+    alphaAt (alphaAt α₀ M j) (fun i => M (j + i)) d = alphaAt α₀ M (j + d) :=
+  eval_equivariance j d
+
 end Bridge
