@@ -1,0 +1,91 @@
+{
+ "summary": {
+  "study": "study25_reflection_error",
+  "type": "DECIDABILITY INFRASTRUCTURE SWEEP (Program E, docs/52)",
+  "seed": 20261231,
+  "n_profiles": 200,
+  "k_levels": 8,
+  "truncation_semantics": "pad unknown levels with 1 (neutral); padded obs >= full obs once padding engages",
+  "verdict_rules": {
+   "V-S25a": true,
+   "V-S25b": true
+  },
+  "sensitivity": "descriptive only \u2014 no frozen threshold on corridor resolution vs depth (Study 35 discipline)",
+  "verdict": "SUPPORTED",
+  "empirical_weight": "model-scale; biological reflection question remains open measurement"
+ },
+ "epsilon_curve": [
+  {
+   "k": 0,
+   "epsilon": 0.669444,
+   "flips": 2410,
+   "crossings": 3600,
+   "crossing_flip_rate": 0.6694,
+   "fragment_agreement_rate": 0.635
+  },
+  {
+   "k": 1,
+   "epsilon": 0.61,
+   "flips": 2196,
+   "crossings": 3400,
+   "crossing_flip_rate": 0.6459,
+   "fragment_agreement_rate": 0.635
+  },
+  {
+   "k": 2,
+   "epsilon": 0.534444,
+   "flips": 1924,
+   "crossings": 3000,
+   "crossing_flip_rate": 0.6413,
+   "fragment_agreement_rate": 0.635
+  },
+  {
+   "k": 3,
+   "epsilon": 0.432778,
+   "flips": 1558,
+   "crossings": 2400,
+   "crossing_flip_rate": 0.6492,
+   "fragment_agreement_rate": 0.635
+  },
+  {
+   "k": 4,
+   "epsilon": 0.231111,
+   "flips": 832,
+   "crossings": 1800,
+   "crossing_flip_rate": 0.4622,
+   "fragment_agreement_rate": 0.635
+  },
+  {
+   "k": 5,
+   "epsilon": 0.230556,
+   "flips": 830,
+   "crossings": 1200,
+   "crossing_flip_rate": 0.6917,
+   "fragment_agreement_rate": 0.585
+  },
+  {
+   "k": 6,
+   "epsilon": 0.063056,
+   "flips": 227,
+   "crossings": 600,
+   "crossing_flip_rate": 0.3783,
+   "fragment_agreement_rate": 0.96
+  },
+  {
+   "k": 7,
+   "epsilon": 0.038333,
+   "flips": 138,
+   "crossings": 200,
+   "crossing_flip_rate": 0.69,
+   "fragment_agreement_rate": 0.96
+  },
+  {
+   "k": 8,
+   "epsilon": 0.0,
+   "flips": 0,
+   "crossings": 0,
+   "crossing_flip_rate": null,
+   "fragment_agreement_rate": 1.0
+  }
+ ]
+}

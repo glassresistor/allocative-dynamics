@@ -93,6 +93,7 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: study 21 aggregate-substitution map (Theorem B inversion, deterministic)" "$PYTHON" falsification_studies/study21_aggregate_substitution.py
   run_check "sim: study 23 RG fixed-ray + defect-mass invariants (<1 s, deterministic)" "$PYTHON" falsification_studies/study23_rg_fixed_ray_defect_class.py
   run_check "sim: study 24 channel-fidelity identity + DPI under nesting (~1 s, deterministic)" "$PYTHON" falsification_studies/study24_channel_fidelity.py
+  run_check "sim: study 25 reflection-error sweep on truncated hierarchies (<1 s, exact rationals)" "$PYTHON" falsification_studies/study25_reflection_error.py
 fi
 
 # ------------------------------------- regression gate vs committed artifacts ----
