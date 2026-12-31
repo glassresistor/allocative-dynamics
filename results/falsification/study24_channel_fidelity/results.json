@@ -1,0 +1,188 @@
+{
+ "summary": {
+  "study": "study24_channel_fidelity",
+  "type": "IDENTITY+DPI LINK VALIDATION (Program D, docs/52)",
+  "seed": 20261231,
+  "n_samples": 300000,
+  "k_bins": 48,
+  "corpus_baseline": {
+   "P": 1.0,
+   "rho_env": 0.8,
+   "sigma_obs": 1.0
+  },
+  "verdict_rules": {
+   "V-S24a": true,
+   "V-S24b": true
+  },
+  "bands_nats": {
+   "mi_band": 0.15,
+   "mono_tol_per_step": 0.1
+  },
+  "verdict": "SUPPORTED",
+  "empirical_weight": "model-scale identity validation on docs/21's own channel model; no new biology"
+ },
+ "part1_rows": [
+  {
+   "sigma_obs": 1.0,
+   "snr_y": 1.0,
+   "rho": 0.3,
+   "mi_empirical": 0.04358,
+   "mi_closed_form": 0.04309,
+   "abs_deviation_nats": 0.00049,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 1.0,
+   "snr_y": 1.0,
+   "rho": 0.6,
+   "mi_empirical": 0.15327,
+   "mi_closed_form": 0.15374,
+   "abs_deviation_nats": 0.00047,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 1.0,
+   "snr_y": 1.0,
+   "rho": 0.8,
+   "mi_empirical": 0.24258,
+   "mi_closed_form": 0.24735,
+   "abs_deviation_nats": 0.00476,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 1.0,
+   "snr_y": 1.0,
+   "rho": 0.9,
+   "mi_empirical": 0.29518,
+   "mi_closed_form": 0.29666,
+   "abs_deviation_nats": 0.00149,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 0.5,
+   "snr_y": 4.0,
+   "rho": 0.3,
+   "mi_empirical": 0.15206,
+   "mi_closed_form": 0.15374,
+   "abs_deviation_nats": 0.00169,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 0.5,
+   "snr_y": 4.0,
+   "rho": 0.6,
+   "mi_empirical": 0.43977,
+   "mi_closed_form": 0.446,
+   "abs_deviation_nats": 0.00622,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 0.5,
+   "snr_y": 4.0,
+   "rho": 0.8,
+   "mi_empirical": 0.6248,
+   "mi_closed_form": 0.63488,
+   "abs_deviation_nats": 0.01008,
+   "within_band": true
+  },
+  {
+   "sigma_obs": 0.5,
+   "snr_y": 4.0,
+   "rho": 0.9,
+   "mi_empirical": 0.71354,
+   "mi_closed_form": 0.72228,
+   "abs_deviation_nats": 0.00874,
+   "within_band": true
+  }
+ ],
+ "part2_rows": [
+  {
+   "g": 0.9,
+   "sequence": [
+    {
+     "L": 0,
+     "mi_empirical": 0.24299,
+     "closed_form": 0.24735,
+     "abs_deviation_nats": 0.00436
+    },
+    {
+     "L": 1,
+     "mi_empirical": 0.12358,
+     "closed_form": 0.12593,
+     "abs_deviation_nats": 0.00235
+    },
+    {
+     "L": 2,
+     "mi_empirical": 0.0778,
+     "closed_form": 0.07862,
+     "abs_deviation_nats": 0.00082
+    },
+    {
+     "L": 3,
+     "mi_empirical": 0.05357,
+     "closed_form": 0.05374,
+     "abs_deviation_nats": 0.00017
+    },
+    {
+     "L": 4,
+     "mi_empirical": 0.03858,
+     "closed_form": 0.03865,
+     "abs_deviation_nats": 7e-05
+    }
+   ],
+   "monotonicity_within_tol": true,
+   "closed_form_match_all_depths": true,
+   "retention_ratios": [
+    1.0,
+    0.5086,
+    0.3202,
+    0.2205,
+    0.1588
+   ]
+  },
+  {
+   "g": 0.7,
+   "sequence": [
+    {
+     "L": 0,
+     "mi_empirical": 0.24571,
+     "closed_form": 0.24735,
+     "abs_deviation_nats": 0.00164
+    },
+    {
+     "L": 1,
+     "mi_empirical": 0.09508,
+     "closed_form": 0.0955,
+     "abs_deviation_nats": 0.00042
+    },
+    {
+     "L": 2,
+     "mi_empirical": 0.0441,
+     "closed_form": 0.04255,
+     "abs_deviation_nats": 0.00155
+    },
+    {
+     "L": 3,
+     "mi_empirical": 0.02176,
+     "closed_form": 0.01997,
+     "abs_deviation_nats": 0.00179
+    },
+    {
+     "L": 4,
+     "mi_empirical": 0.01123,
+     "closed_form": 0.00959,
+     "abs_deviation_nats": 0.00164
+    }
+   ],
+   "monotonicity_within_tol": true,
+   "closed_form_match_all_depths": true,
+   "retention_ratios": [
+    1.0,
+    0.387,
+    0.1795,
+    0.0886,
+    0.0457
+   ]
+  }
+ ]
+}
