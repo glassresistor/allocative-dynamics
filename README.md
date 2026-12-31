@@ -1,337 +1,93 @@
 # Allocative Dynamics (SCAD): A Structural Theory of Cellular Intelligence
 
-**What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a **Lean-verified algebraic core** (under stated empirical premises), instantiated as a hypothesized mechanism (microtubule lattice with MAP eligibility traces) whose ODE properties are confirmed in simulation, and yielding a structural diagnosis of why flat neural networks lack shared-timescale nesting. It also proposes an architecture class — **Nested Self-Modeling Networks (NSN)** — that would not fail to scale for this reason.
+**What is this?** A formal theory of how goal-directed behavior (*drive*) and self-modeling arise in embodied systems — built from a Lean-verified algebraic core under stated empirical premises, instantiated as a hypothesized mechanism (microtubule lattice with MAP eligibility traces), and yielding a structural diagnosis of why flat neural networks lack shared-timescale nesting. It also proposes an architecture class — **Nested Self-Modeling Networks (NSN)** — that would not fail to scale for this reason.
 
-> **Notation & status ownership.** One canonical symbol table, identifier-family pointers, and the retired argmax formulation live in [docs/42 — Notation & Status](docs/42_notation_and_status.md). Claim statuses are owned by a single ledger: [docs/37 — External Evidence Log](docs/37_external_evidence_log.md); no document redefines another's status.
+**Two names, used consistently:** the biological theory is **SCAD — Scaled Cellular Allocative Dynamics**; its information-science extension is **SCAD+**; its architecture class is **NSN**. Syntheses: docs/20 (biological), docs/21 (SCAD+/NSN).
 
-**Two names.** The biological theory is **SCAD — Scaled Cellular Allocative Dynamics**: one goal-seeking allocation manifold, nested from cell to organism, with quality preserved across scales (synthesis: [docs 20](docs/20_scad_theory.md)). Its architecture class is **NSN — Nested Self-Modeling Networks**: the same scaling walls recast as constraints on an achievable *information rate* $R(\alpha,\kappa)$, plus the architecture that would not fail to scale (synthesis: [docs 21](docs/21_scad_plus_neural.md)).
+> **Naming convention introduced here (Dec 30).** Sections and theories are led by *names*, with numeric identifiers kept as ledger-compatible aliases — the extractor (`scripts/build_claims.py`) parses glyphs next to N-ids, so numbers stay but never lead a heading. The full map lives in `docs/REWRITE_PLAN_AND_NAMING_MAP_DRAFT.md`. Status is tagged inline everywhere using four labels: **[ASSUMED]** (premise/postulate), **[PROVEN given premises]** (theorem under stated assumptions), **[VERIFIED in simulation]** (mechanism-level only), **[OPEN measurement]** (designated test). What we assume vs what we prove gets its own section below — nothing hides inside a proof.
 
 ---
 
 ## The long view — bodies rotate, cells remember
 
-*(The whole story in one arc. Full version with honest status lines and citations: [docs/43](docs/43_life_cycle_narrative.md).)*
+Life began with a conjunction: noise-driven candidate generation plus retrospective scoring against an environment that persists regardless of any single candidate. Without both, the loop budget α isn't small — it's *undefined*; there is no loop to budget. And the first allocator was already a self: a cell had to score its own actions against outcomes **it** could not fully determine, which means representing something like "this is me acting on this body." Theorem I says that self-referential scoring converges to a stable fixed point — so persistence of self is older than neurons. Nesting never created intelligence; it composed units that already had it (the Asgard archaea record confirms the order: cellular complexity accumulated ~2 billion years before any larger body existed).
 
-**Before there was anyone to have a model.** Life began not with more machinery but with a conjunction: noise-driven candidate generation (Sample) plus retrospective scoring against an environment that persists regardless of any single candidate (Eval). Without both, the loop budget $\alpha$ isn't small — it's undefined; there is no loop to budget. And the first allocator was already a self: a cell had to score its own actions against outcomes *it* could not fully determine, which means representing something like "this is me acting on this body." Theorem I says that self-referential scoring converges to a stable fixed point — so persistence of self is older than neurons. It was done at cellular scale by one complete unit (P1), and the Asgard archaea record confirms the order: cellular complexity accumulated ~2 billion years before any larger body existed, and nesting never created intelligence — it composed units that already had it.
+Experientially, from inside one organism's day: you act; your body does something slightly different (the gap G > 0, floored by logic because you are part of what you control); you don't predict whether it worked — you look back and score yourself against it. The update lands only on the route you actually took, gated by a decaying eligibility trace. Three things follow as structure, not philosophy: **the self is the fixed point** (a nonempty basin — you fail and still keep trying); **drive lives in the unclosable gap**; and **skill is conditioning inside a budget**, because practice doesn't add speed, it lowers κ.
 
-**Experientially, from inside one organism's day.** You act; your body does something slightly different (the gap $G>0$, floored by logic because you are part of what you control). You don't predict whether it worked — you look back and score yourself against it. The update lands only on the route you actually took, gated by a decaying eligibility trace. Three things follow as structure, not philosophy: **the self is the fixed point** (a nonempty basin — you fail and still keep trying); **drive lives in the unclosable gap** between intention and execution; and **the world model is inherited from timescales** — practice doesn't add speed, it lowers $\kappa$, so skill is conditioning inside a budget. Self- and world-models bootstrap together from the bottom: score yourself against an unmodelable body → stable self; nest at slower timescales → richer worlds.
-
-**Then life adds its twist.** Bodies die, dissolve, and rotate — and memory still has somewhere to go. A butterfly's caterpillar liquefies into soup inside a sealed case; wings emerge behaving as if they remember. Motor memories die (the executing plant is digested); odor associations survive — not because traces are immortal, but through **substrate continuity plus circuit availability**: consolidation onto tissue that does not dissolve, whose adult circuits exist by training time ([docs/26](docs/26_scad_applied_butterfly_memory.md), [docs/27](docs/27_scad_voltinism_and_cross_taxa.md)). Across the tree of life — migration, diapause, inheritance — complex organisms routinely outlive the bodies that learned, and evolution repeatedly made memory a property of cellular substrate rather than any one body's runtime state. The loop was already cell-based before bodies were: **life cycles are standing experiments in rotating bodies around cell-borne memory**, which motivates treating learning as something that rotates through bodies rather than accumulating in one. Study 5 (`falsification_studies/study5_rotating_bodies.py`) then falsified the framing's strongest form — path-gated protection "by construction" and decay-matched substrate alone both fail across rotations; what survives is a weakened claim: disjoint-route memory plus active re-consolidation at each body transition, with availability-gated retrieval (the one commitment that passed). See [docs/43 §5](docs/43_life_cycle_narrative.md) for the verdict table.
-
-**Why it matters.** The alternative story — intelligence switching on at brain scale with enough parameters — is historically backwards and architecturally condemned by its own failures. Cells were complete allocators two billion years before nesting; self-models are fixed points of retrospective scoring against unmodelable bodies; drive is the pressure of an unclosable gap; skill is conditioning inside a budget; and memory outlives every body that learned. The interesting unit of learning may never have been the individual at all — it was always the cell: small enough to rotate through bodies, complete enough to keep trying after each one fails.
+Then bodies die, dissolve, and rotate — and memory still has somewhere to go: through substrate continuity plus circuit availability, complex organisms routinely outlive the bodies that learned ([docs/43](docs/43_life_cycle_narrative.md), with Study 5's falsification of the strongest form recorded there).
 
 ---
 
-## The theory in five minutes
+## The theory in five minutes — named sections
 
-*(No math required. This is the whole argument in plain language; every claim links to where it is proven, tested, or falsified. Status glyphs: ✅ proven/verified · 🧭 explored, not confirmed cleanly · ❌ falsified as claimed · 🆕 clean math, untested — all verdicts live in one ledger, [docs/37](docs/37_external_evidence_log.md).)*
+### The Loop (the unit)
+A cell isn't a machine being controlled from above — it runs one composite operator, **𝒰 = Eval ∘ Sample ∘ Integrate**, on its cytoskeleton: integrate signals across the lattice → sample *one* candidate response out of noise → evaluate *retrospectively* against what the world actually did, not against a prediction. Memory is cheap and local: recently-used pathways carry decaying marks (eligibility traces), so learning lands where it just mattered and fades where it didn't ([docs/20](docs/20_scad_theory.md)). The canonical five moves — SENSE → PROPOSE → ACT & WATCH → SCORE → LEARN & FORGET — are stated once in docs/20 §1. That loop has three ingredients flat neural networks lack: an independent substrate that pushes back, path-dependent memory, and outcome-based rather than target-based scoring **[ASSUMED as a mechanism; the diagnosis is structurally clean but empirically untested as a whole]**.
 
-**The unit.** A cell isn't a machine being controlled from above — it's a small goal-seeking loop that keeps trying: integrate signals across its body → sample one candidate response out of noise → evaluate *retrospectively* against what the world actually did, not against a prediction. Memory is cheap and local: recently-used pathways carry decaying marks (eligibility traces), so learning lands where it just mattered and fades where it didn't ([docs/20](docs/20_scad_theory.md)). That loop has three ingredients flat neural networks lack — an independent substrate that pushes back, path-dependent memory, and outcome-based rather than target-based scoring. The diagnosis is structurally clean but empirically untested as a whole (N5 🆕; [docs/07](docs/07_scaling_and_nn_failure.md)).
+### Why nesting could work — and exactly what's proven
+A neuron (~10 µm) already runs that loop complete on its own **[ASSUMED prior P1: dendritic computation, not a theorem here]**. Organs are the same unit nested inside itself. If each level's environment changes on precisely the timescale ratio k that scales its own loop time, those factors cancel and the tracking budget α = τ_env/τ_loop is *identical at every level* — quality composes across scales instead of washing out **[PROVEN given premises: Lean-verified algebra under P3]**. Whether biology satisfies P3 (self-similar timescales) is **[OPEN measurement]** — the designated test, with zero direct τ_env/τ_loop measurements published anywhere yet ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)).
 
-**Why nesting could work — and exactly what's proven.** A neuron (~10 µm) already runs that loop complete on its own (P1: an established prior from dendritic computation, not a theorem here). Organs are the same unit nested inside itself. If each level's environment changes on precisely the timescale ratio $k$ that scales its own loop time, those factors cancel and the tracking budget α = τ_env/τ_loop is *identical at every level* — so quality composes across scales instead of washing out. That cancellation (α_n = α_0) is Lean-verified algebra **given** the timescale premise P3; whether biology satisfies P3 is an open empirical measurement, not something the proof settles ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)).
+### The Two Walls
+Scale-invariance is necessary but *not sufficient* for quality at depth. If timescale ratios drift even slightly per level, α decays to a **finite critical depth** where the loop stops (wall: *loop-stops*, W1); if convergence conditioning κ grows past a threshold with depth, adaptation time blows up before any wall does (wall: *quality*, W2) **[PROVEN given premises + simulated]**. Both are quantified and falsifiable — they say what would have to be true for nesting to work ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)). A third wall (*plant*, W3) is a developmental floor; a fourth (*timing-gate*, W4) makes mistimed discrete decisions fail rather than degrade.
 
-**The negative results matter too.** Scale-invariance is necessary but *not sufficient* for quality at depth. Docs 17 proves and simulates two walls the uniform analysis hides: if the timescale ratios drift even slightly per level, α decays to a **finite critical depth** where the loop stops running; and if convergence conditioning κ grows past a threshold with depth, adaptation time blows up before any wall does. Both are quantified, not hand-waved — they say what would have to be true for nesting to work, and they're falsifiable.
+### Multiplexing: one allocator, or many?
+A unit runs not one loop but a *family* of them on shared substrate **[ASSUMED postulate P6, Dec 30]**. The family's parallelism is priced by interference-driven conditioning, not budget: κ(M,c) = ((1−c)+cM)/(1−c) for M co-hosted loops with pairwise path overlap c, giving a closed form for the maximum number a level can host — at baseline budget α₀=5: unlimited if disjoint, 7 at 30% overlap, 3 at 50%, **one** at 80%. Disjoint multiplexing is free (N6's tag-overlap bound in hard form); slow-tracking levels host far more than fast ones ([docs/20](docs/20_scad_theory.md) §2; `formal/scad_multiplexing.py`).
 
-**Why flat AI doesn't scale (per this theory).** A transformer's layers are depth without nesting: no shared-timescale structure to cancel, no independent dynamics pushing back, no path memory, learning scored against targets rather than consequences. "Deeper" in a flat stack is not the same axis as "bigger nest" ([docs/07](docs/07_scaling_and_nn_failure.md)).
+### The Negentropy Ledger
+A self-model persists iff it holds its error variance inside the convergence floor while evaluation extracts more order per cycle than sampling injects: budget-side ρ*^α₀ < ε_floor (W2) **and** injection-side s² < ε_floor²(1−ρ*²). The two walls are complementary — a system can have all the time it needs and still fail to hold its self-model because noise injects faster than contraction removes order. Given P3, both conditions are identical in form at every nesting level: timescale self-similarity makes *thermodynamic feasibility itself* scale-invariant **[PROVEN algebraically given premises; margin measured by Monte Carlo]** (`formal/scad_negentropy_ledger.py`, `scad_ledger_shock_test.py`: persistence after a noise shock tracks the ledger margin monotonically, 79%→17%).
 
-**The demo worth your time — with its limits stated.** `digital_maps.py` (runs in under a second, deterministic) shows one mechanism: after learning task A on one path then task B on another, **path-gated local updates retain A at 100% vs 30% for global updates** — the only difference is whether the update fires where the trace fired. Read it as a demonstration that locality alone blocks interference *when routes are separable*, not as forgetting solved: tasks here occupy disjoint paths by construction, and Study 5 falsified the stronger claim (path-gated protection "by construction") across body rotations — what survives is route separation plus active re-consolidation at each transition ([docs/43 §5](docs/43_life_cycle_narrative.md)).
+### Why flat AI doesn't scale (per this theory)
+A transformer's layers are depth without nesting: no shared-timescale structure to cancel, no independent dynamics pushing back, no path memory, learning scored against targets rather than consequences. "Deeper" in a flat stack is not the same axis as "bigger nest" **[ASSUMED diagnosis; structurally clean, empirically untested as a whole]** ([docs/07](docs/07_scaling_and_nn_failure.md)).
+---
 
-**Honest caveats, up front.** Scale-invariance assumes P3 (above) — and an independent literature sweep found **no published study that measures τ_env or τ_loop at any biological scale**, so the premise currently has zero direct empirical support anywhere; the α > 1 loop condition it rests on has one external data point in its favor — clean separation at the α = 1 threshold in a galactose-depletion dataset ([ledger Entry 1](docs/37_external_evidence_log.md)) — but remains an empirical premise. Drive-in-the-gap (N1 🧭) and self-model amplification (N2 🧭) passed all six pre-registered signatures in a clean-substrate re-test at model scale ([docs/16](docs/16_n1_n2_clean_substrate_retest.md)) — but that is threshold-location, not biological confirmation. Most pre-registered tests have not been executed yet (Next steps below). Nothing here establishes consciousness (§9).
+## The math in one block — every statement tagged
+
+**1 · The Loop.** 𝒰 = Eval ∘ Sample ∘ Integrate; τ_loop = 2L/v + t_s; α = τ_env/τ_loop. One candidate sampled from noise, scored *retrospectively* against outcomes on a body whose dynamics the controller cannot fully determine **[STRUCTURAL DEFINITION]**; timing verified in simulation; biological substrate hypothesized. The loop only runs when α > 1 — one external data point (galactose-depletion separation at the threshold) but still an empirical premise **[ASSUMED, P4]** ([docs/08](docs/08_microtubules_maps_retrospective.md), [docs/36](docs/36_scad_galactose_alpha_analysis.md)).
+
+**2 · The Trace.** M_i ← βM_{i−1} − νM_i, 0 < β,ν < 1: recently-used pathways carry a decaying, forward-propagating tag; updates fire where the trace fired and nowhere else **[VERIFIED in simulation — mechanism level only]**; traveling-wave solutions confirmed in `digital_maps.py`; in-vivo implementation unproven ([docs/09](docs/09_trace_propagation.md)).
+
+**3 · The Score.** ΔI = ½ln(1+ρ²·SNR) > 0: scoring against outcomes carries strictly more information than scoring against predictions in correlated environments **[PROVEN algebraically; standard Gaussian-channel mutual information applied as a design principle — not a novel theorem]** ([docs/41](docs/41_misc_complaints.md) Part D).
+
+**4 · The Nesting Identity.** τ_n = k^nτ₀, τ_env,n = k^nτ_env,0 ⟹ α_n = α₀: the k^n cancels **[PROVEN given P3 — Lean-verified algebra]**; P3 itself is **[OPEN measurement]** ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)).
+
+**5 · The Minimal Form (new).** Everything above reduces to three numbers per level {α_n, κ_n, m_i} and five checks, unified by one scalar Q(α,κ) = 1 − ρ*^α with ρ* = (1−ξ)(κ−1)/(κ+1): W1 ⟺ Q=0; W2 ⟺ residual ≥ ε_floor. Reproduces docs/17's tables exactly **[PROVEN algebraically + numerically verified]** ([docs/58](docs/58_scad_minimal_formulation.md); `formal/scad_minimal_formulation.py`).
+
+**What follows from the five.** Drive becomes locatable where the body's dynamics outrun the controller (the irreducible gap); interference between memories is bounded by tag overlap — and now provably prices multiplexing; consolidation cost scales with shared-weight structure; flat depth fails because there is nothing for k^n to cancel. Derivations live in [docs/07](docs/07_scaling_and_nn_failure.md).
+
+**Where a skeptic should push first.** Two effective constants (β, ν) and one premise (P3) carry most of the weight; neither constant has been measured independently of simulation, and P3 is untested in biology. The quantum sampling coordinate p_A is flagged internally as the most likely place to be wrong in a way that matters — not because coherence magic is claimed, but because whether single tunneling events contribute functionally at all is unsettled ([docs/32](docs/32_honest_summary.md) §5B). Those are designated measurements — not rhetorical defenses.
 
 ---
 
-## The math in one block
+## What we assume vs what we prove (read this before citing anything)
 
-Everything above reduces to four local statements. They are given here exactly as the corpus states them — each with its honest status tag, because two of the four carry premises that measurement has not yet settled. Every symbol below is defined plainly in [docs/42 — Notation & Status](docs/42_notation_and_status.md), where all three historical letter collisions are resolved ($M_i$ keeps trace mass alone; self-state is $z$; damping is $\xi$; trace fade rate is $\nu$; metabolic cost weight keeps $\lambda$) and every equation here is walked through sentence by sentence.
+| Status | Items |
+|:---|:---|
+| **[ASSUMED]** postulates/premises | P1 cell/neuron is already a complete allocator · P2 organs are nested units · **P3 self-similar timescales** (the load-bearing one) · P4 concave evaluation + α₀>1 · P5 one noisy event per cycle, never sustained coherence · **P6 multiplexing priced by conditioning** |
+| **[PROVEN given premises]** theorems | U3.1 scale invariance α_n=α₀ (Lean 4) · Theorem I self-model existence/stability under concavity · Theorem III basin + tension · Theorem C rate hierarchy · U5 information bonus ΔI · κ_crit closed form and critical-depth walls (docs/17) |
+| **[VERIFIED in simulation]** mechanism level only | N3 traveling eligibility trace · N6 path-gated plasticity bounds interference (disjoint routes; partial-overlap question open per Study 6) · basin robustness measurements (Approaches F/G/shock test) · digital_maps demos with their stated limits |
+| **[OPEN measurement]** designated tests | P3's m_i ≈ 1 across adjacent levels (zero direct data anywhere yet) · α ≥ 1 in biology beyond one dataset · U6 sampling-vs-computation discriminator (wet-lab blocked; sensitivity analysis done) · c_c(M) gluing-failure curve predicted by the sheaf note, untested |
+| **[FALSIFIED as claimed]** demoted or killed by their own rules | drive-in-the-gap in its original strong form (threshold located at model scale instead); path-gated protection "by construction" across body rotations (Study 5) — weakened claim survives; free-energy bridge (failed pre-registered test, dropped without reinterpretation) |
 
-**1 · The loop.** A unit runs one composite operator on a substrate of length $L$ at transport speed $v$:
-
-$$\mathcal{U} = \text{Eval}\circ\text{Sample}_\eta\circ\text{Integrate}, \qquad \tau_{\text{loop}} = 2L/v + t_s, \qquad \alpha = \frac{\tau_{\text{env}}}{\tau_{\text{loop}}}$$
-
-One candidate response is sampled from noise ($t_s$ its duration) and scored *retrospectively* against what actually happened on a body whose dynamics the controller cannot fully determine. The loop only runs when $\alpha > 1$ — at least one full cycle before the world changes meaningfully; that threshold has one external data point in its favor (ledger Entry 1) but remains empirical. *Status: structural definition; timing verified in simulation; biological substrate hypothesized ([docs/08](docs/08_microtubules_maps_retrospective.md), [docs/20](docs/20_scad_theory.md)).*
-
-**2 · The trace.** Recently-used pathways carry a decaying, forward-propagating tag:
-
-$$M_i \leftarrow \beta M_{i-1} - \nu M_i, \qquad 0 < \beta,\,\nu < 1$$
-
-This is the memory that gates learning: updates fire where the trace fired and nowhere else. *Status: verified numerically — traveling wave, locality, mass decay ([docs/09](docs/09_trace_propagation.md)); mechanism-level only; in-vivo implementation unproven.*
-
-**3 · The score.** When the environment has independent dynamics that cannot be fully modeled, scoring against outcomes carries strictly more information than scoring against predictions:
-
-$$\Delta I = \tfrac{1}{2}\ln\!\left(1 + \rho^2\,\text{SNR}\right) > 0$$
-
-*Status: mathematically clean. Honest label: standard Gaussian-channel mutual information applied as a design principle — not a novel theorem ([docs/41](docs/41_misc_complaints.md), Part D).*
-
-**4 · The nesting identity.** Nest the same unit $n$ deep; if each level's environment changes on timescales scaled by exactly the factor that scales its loop time ($m_i = \tau_{\text{env},i}/\tau_{\text{loop},i} \approx 1$, postulate P3), then:
-
-$$\tau_n = k^n\,\tau_0, \quad \tau_{\text{env},n} = k^n\,\tau_{\text{env},0} \;\Longrightarrow\; \alpha_n = \frac{k^n\,\tau_{\text{env},0}}{k^n\,\tau_0} = \alpha_0$$
-
-The $k^n$ cancels: every level tracks with identical fidelity, and a single unit is already the full theory. *Status: proven algebra given P3 (Lean 4); **P3 itself is an open empirical premise** — measuring $m_i$ across adjacent levels is the designated test ([docs/17](docs/17_variable_k_and_kappa_by_scale.md)).*
-
-**What follows from the four.** Drive becomes locatable where the body's dynamics outrun the controller (the irreducible gap); interference between memories is bounded by tag overlap; consolidation cost scales with shared-weight structure; and flat depth fails because there is nothing for $k^n$ to cancel — "deeper" in a stack of point units is not nesting. The corollaries are catalogued under Meaning (§5); the derivations live in [docs/07](docs/07_scaling_and_nn_failure.md). The scaling core reduces further — three numbers per level and five checks, unified by Q(α,κ) = 1 − ρ*^α — in [docs/58](docs/58_scad_minimal_formulation.md).
-
-**Where a skeptic should push first.** Two effective constants ($\beta, \nu$) and one premise (P3) carry most of the weight. Neither constant has been measured independently of simulation, and P3 is untested in biology. Those are designated measurements — not rhetorical defenses.
+Full ledger with verdicts: [docs/37](docs/37_external_evidence_log.md) · notation ownership: [docs/42](docs/42_notation_and_status.md) · running study log: [docs/45](docs/45_bookkeeping.md).
 
 ---
 
-## How to read this corpus
+## The demo worth your time — with its limits stated
 
-| You are… | Read in this order |
-| :--- | :--- |
-| **A skeptic (10 min)** | "The theory in five minutes" (above) → Part B of [docs/41](docs/41_misc_complaints.md) (*"isn't this just reservoir computing?"*) → the ledger ([docs/37](docs/37_external_evidence_log.md)) for what is proven vs assumed |
-| **A builder / implementer** | [docs/20](docs/20_scad_theory.md) (named theory) → [docs/09](docs/09_trace_propagation.md) + `digital_maps.py` (§8) → [docs/21](docs/21_scad_plus_neural.md) (NSN architecture spec) |
-| **A researcher** | [docs/03](docs/03_academic_theory.md) (full record incl. early work) → [docs/07](docs/07_scaling_and_nn_failure.md) (math) → Part A of [docs/41](docs/41_misc_complaints.md) (novelty audit & refutations ranked by threat) → the index in §6 for everything else |
-| **Tracking what's been run** | [docs/45 — Bookkeeping](docs/45_bookkeeping.md): hypothesis-status ledger + per-study next-steps log; verdicts owned by [docs/37](docs/37_external_evidence_log.md) |
+`digital_maps.py` (runs in under a second, deterministic): after learning task A on one path then B on another, **path-gated local updates retain A at 100% vs 30% for global updates**. Read it as a demonstration that locality alone blocks interference *when routes are separable* — not forgetting solved: tasks here occupy disjoint paths by construction, and Study 5 falsified the stronger claim across body rotations ([docs/43](docs/43_life_cycle_narrative.md) §5).
 
-**Status discipline.** Every claim carries a glyph — ✅ proven / verified · 🧭 explored, not confirmed cleanly · ❌ falsified or not demonstrated as claimed · 🆕 mathematically clean, empirically untested (glyph definitions: [docs/42](docs/42_notation_and_status.md)) — and **every verdict lives in one ledger** ([docs/37](docs/37_external_evidence_log.md)). Reviewer-facing defensive material (prior-work sweeps, "isn't this just X?" comparisons) is consolidated in [docs/41 — Misc Complaints](docs/41_misc_complaints.md).
+## At a glance
 
----
+1. **How?** Local models + curiosity-driven research; one person directing AI tools for formalization/simulation/checking — authorship of every claim and kill criterion retained by the human ([docs/32](docs/32_honest_summary.md)).
+2. **Core theory in one paragraph:** a cell is a goal-seeking resource-allocation loop scored against outcomes on an unmodelable body; nesting composes those loops with quality preserved when timescales self-similate; two walls (budget, conditioning) plus injection-side noise feasibility say exactly where each fails — and every claim ships with its kill criterion.
+3. **Why it matters:** intelligence-scaling becomes a measurement problem with named failure modes, one cheap decisive experiment available now, and a theorem-backed spec of what scaling networks would need that flat ones lack.
+4. **Results & meta-analysis:** plain-language scoreboard in §"The math in one block" tags above; falsification studies logged in docs/37/docs/45.
+5. **Next steps:** P3 outreach (macro physiological anchors added to OUTREACH_DRAFT.md), Study 22b corrected FW scheme formalization, c_c(M) gluing test, synthetic three-clause persistence testbed beyond clause (c).
 
-## At a glance — five questions
+## Document index — reading paths
 
-### 1. How are we doing this? Local models + curiosity-driven research
+- **Start here:** this README → [docs/01](docs/01_public_story.md) (~6 min story) → [docs/32](docs/32_honest_summary.md) §5B (skeptic's entry point).
+- **Theory & math:** docs/20 (synthesis), docs/58 (minimal form), docs/07, docs/17, docs/42.
+- **New Dec 30 drafts:** `draft_canonical_cycle_walkthrough.md` · `draft_scad_simplification_and_scale_extensions.md` · `draft_negative_entropy_and_self_models_DRAFT.md` · `draft_sheaf_gluing_and_n6_DRAFT.md` · REWRITE_PLAN_AND_NAMING_MAP + PUBLISHING_CHECKLIST (same folder).
+- **Archive policy:** superseded material is moved to `archive/`, never deleted; originals of any rewritten doc are copied there first.
 
-This work is built by **one researcher with AI assistants**, in weeks rather than career-labs — no lab, no team, no grant cycle ([honest provenance & declared priors](docs/32_honest_summary.md)). The method:
-
-- **Local, controlled models over big noisy ones.** Claims are established where they can be verified cleanly: Lean 4 proofs (`formal/`), small deterministic simulations (the `digital_maps.py` twin; stage A/B/C lifecycle runs in `scad_life/`), and symbolic checks — all reproducible byte-for-byte by a regression gate (`make verify`).
-- **Curiosity-driven literature engagement.** Every cited tradition is treated as a probe, not an authority: references are read for *one specific structural rhyme* with a claim, mapped to a measurable quantity or cut ([docs/41](docs/41_misc_complaints.md) Parts A & D; [docs 31](docs/31_peirce_pattee_biosemiotics.md)). Novelty is claimed only where a sweep found no prior statement — and each such claim ships with its test condition.
-- **Falsification first.** Falsifiers are written before any run (`falsification_studies/`); several claims have already been demoted or dropped by their own rules, without reinterpretation. External datasets (galactose-depletion, connectome, R³-Bench) are re-analyzed against pre-stated predictions instead of waiting for new wet-lab work ([docs 35](docs/35_scad_data_opportunities.md), [docs 37](docs/37_external_evidence_log.md)).
-
-### 2. The core theory, in one paragraph
-
-A cell is a **goal-seeking resource-allocation process**: it integrates signals across its cytoskeleton, samples one candidate response from noise, evaluates that candidate retrospectively against what actually happened on a body that pushes back, and updates locally — $\mathcal{U}=\text{Eval}\circ\text{Sample}\circ\text{Integrate}$ on a microtubule lattice, with MAP eligibility traces as its memory. Larger organs are the **same unit nested inside itself**, and *if* each level's environment timescale scales by the same factor $k$ as its loop time (postulate P3), then tracking quality is preserved across scales ($\alpha_n=\alpha_0$). This cancellation is an algebraic identity verified in Lean; whether biology satisfies P3 is the designated empirical measurement, not something the proof settles. Full statement: [docs 20](docs/20_scad_theory.md); the math: [docs 07](docs/07_scaling_and_nn_failure.md).
-
-### 3. Why does this matter?
-
-- **It turns "AI doesn't scale" into a measurement problem.** Flat networks fail for structural reasons nobody can measure; SCAD names them (loop budget $\alpha$, conditioning $\kappa$), proves one result about nesting, and states disconfirmation conditions *in advance*.
-- **A different route to intelligence at scale.** If nesting preserves quality with no free parameter, architectures that nest self-modeling units (NSN) have a principled path past the walls that stall flat stacks ([docs 21](docs/21_scad_plus_neural.md)).
-- **Biology explains itself mechanically.** Catastrophic forgetting and model collapse solved online by local plasticity; sleep explained as serialization of shared-weight interference — which is why cells and plants don't sleep ([docs 12](docs/12_lattice_against_collapse_and_sleep.md)).
-
-### 4. Results & meta-analysis, in plain language
-
-**Load-bearing (proven or verified):**
-- **Scale invariance proven** — the same unit tracks with identical fidelity at every scale; nesting composes intelligence rather than creating it.
-- **The mechanism works (at mechanism level)** — traveling eligibility traces verified numerically; on disjoint routes (zero overlap by construction), path-gated local updates retain task A at **100% vs 30%** for global updates. That demonstrates locality blocks interference *when routes are separable* — not forgetting solved: Study 5 measured collapse to ≈0 at intermediate route overlap ([docs/43 §5](docs/43_life_cycle_narrative.md)).
-- **No diffusion wall** — linear-vs-quadratic scaling buys ~$10^4$ in viable unit size; the predicted limit matches observed single-cell sizes.
-
-**Honest context:** an early large particle-brain simulation was a *pathfinder* — it motivated the framing and produced two inversions of expectation (drive concentrates where negotiation *succeeds*, $r=-0.793$; bodies with no independent dynamics are "metabolically alive, generatively dead") but is carried as hypotheses to re-test, not results (§4 below).
-
-**Meta-analysis against the literature:** SCAD is distinguished from reservoir computing on four discriminating claims ([docs 41, Part B](docs/41_misc_complaints.md)); structurally rhymes with — and honestly does *not* transfer to — QMC product states, with their tightness construction calibrated in-sandbox ([docs 41, Part C](docs/41_misc_complaints.md)); its $\alpha>1$ functional-loop condition was **reproduced from an external dataset** (perfect CV separation at the threshold; [docs 36](docs/36_scad_galactose_alpha_analysis.md)). Every verdict lives in one ledger: [docs 37](docs/37_external_evidence_log.md).
-
-**New headline finding — Asgard archaea validate P1 historically:** The closest prokaryotic relatives of eukaryotes show that cellular complexity (cytoskeleton, membrane trafficking, ubiquitin tagging) accumulated at single-cell scale *before* any larger body or organelle existed — exactly what SCAD's core premise requires. Dated gene duplications and dominant-contribution phylogenomics (Nature 2025/2026) confirm this as historical fact, not logical consistency. Retrospective evaluation on unmodelable syntrophic partners yields a **4× information advantage** over predictive modeling ($\Delta I \approx 0.84$ vs $0.20$ nats), instantiating U5 in ecology rather than neurobiology. Reach extension via protrusions costs only ~3% of the W1 budget margin because transport is linear-in-L, not quadratic — the same tradeoff neurons exploit via dendrites. Four pre-registered tests (T1–T4) are specified with falsification criteria; none executed yet ([docs 40](docs/40_asgard_archaea_scad_evolution.md)).
-
-### 5. Next steps (summary — full log on the bookkeeping page)
-
-The per-study progress record now lives on its own page: **[docs/45 — Bookkeeping](docs/45_bookkeeping.md)** holds the running next-steps / study log and the canonical hypothesis-status ledger. In priority order, what is open:
-
-1. **The designated measurement:** does real biology nest on self-similar timescales? ([docs 17](docs/17_variable_k_and_kappa_by_scale.md); first cross-scale probes — Study 7 anchor table, particle-brain emergence probe, Study 8c multi-rate testbed — recorded in the [study log](docs/45_bookkeeping.md). The formal program consolidating every P3 track — neural outreach, anchor tables, synthetic probes, null models, data-source sweeps — is [docs 46](docs/46_nesting_identity_workplan.md)).
-2. **Pre-registered discriminators:** sleep-overlap corollaries done at model scale (formally inconclusive); U6 sampling-vs-computation blocked on wet-lab work; N6 repair boundary found with a learn/protect tradeoff — all verdicts in the [study log](docs/45_bookkeeping.md) and `results/falsification/*/REPORT.md`.
-3. **N1/N2 re-test is done at model scale** ([docs 16](docs/16_n1_n2_clean_substrate_retest.md)): all six pre-registered signatures pass; status "threshold located in a minimal model." Next: push past the minimal lattice agent.
-4. **Execute the data-opportunity shortlist** ([docs 35](docs/35_scad_data_opportunities.md)); Studies 10–12 executed so far (galactose bimodality probe, proteome-allocation crossover, GRN memory-resetting meta-analysis — [docs/44](docs/44_meta_analysis_grn_resetting_stentor.md)); verdicts feed [docs 37](docs/37_external_evidence_log.md).
-5. **Execute Asgard tests T1–T4** (dependency chain; falsification criteria in [docs 40](docs/40_asgard_archaea_scad_evolution.md) §3). Any clean falsification triggers corpus revision per docs/25 §3.2 discipline.
-
-
----
-
-**How the rest of this page is organized — priors → hypotheses → clear results → meaning.** §1 lists the established prior work these ideas stand on. §2 states what is genuinely new (status ledger: [docs/45](docs/45_bookkeeping.md)). §3 presents the load-bearing results. §4 notes the early pathfinder work and its honest scorecard. §5 discusses implications. §6 indexes every document by reading path (not by number). §7–9: formal core, repo layout & how to run, epistemic stance.
-
----
-
-## 1. Priors — the established ground these ideas stand on
-
-We did not start from nothing. Every load-bearing idea extends something already known; full sweep with per-claim novelty verdicts and refutation ranking in [docs/41, Part A](docs/41_misc_complaints.md) (former docs/11).
-
-| Prior (established) | What it gives us |
-| :--- | :--- |
-| **Neurons are sophisticated processors** — dendritic nonlinearities let one neuron compute what a network of point units needs ([Poirazi/Mel/Mainen](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7861542/); *Science* 2021) | The base unit of nesting is an already-intelligent cell |
-| **Eligibility traces** — decaying tags on recently used synapses gate plasticity when an outcome arrives (Frontiers Neural Circuits 2018; bioRxiv 2023 "Cellular Substrate of Eligibility Traces"; *Trends Cogn. Sci.* 2025) | The local, gated, forgetting learning mechanism (N3 extends it to the cytoskeleton) |
-| **Scale invariance / self-similarity** as an organizing principle across brain scales (*Sci. Rep.* 2021; arXiv:2506.12117) | The nesting structure that N4 formalizes dynamically |
-| **Drive theory** — motivation from internal states of need; revisions tie drive to consciousness and variational free energy (Solms, *Revision of Drive Theory* 2021) | The phenomenon we explain, plus the closest competing formalization |
-| **Dopamine beyond reward-prediction-error** (*Nat. Neurosci.* 2024; *Nat. Rev. Neurosci.* 2025 reviews) | Directional support for retrospective (outcome-scored) evaluation over purely predictive loops (N5) |
-| **Cerebellar damage → loss of automaticity → increased attentional demand** (*J. Neurophysiol.* 2001 + clinical literature) | Clinical corroboration of the "damaged gap-closer widens the gap" prediction |
-| **Microtubule quantum substrate** — tubulin tunneling; MAP-mediated logic-gate-like pathway selection (Ghosh 2014/2016; Mavromatos, Mershin & Nanopoulos *Eur. Phys. J. Plus* 140:1116, 2025) | Convergent support for the lattice + MAPs substrate (N3) |
-| **Decoherence bounds** — sustained coherence in warm wet tissue is far too short for computation (Tegmark *Phys. Rev. E* 61:4194, 2000) | The hard boundary we respect: the theory needs *one noisy sampling event*, never sustained coherence |
-
----
-
-## 2. Hypotheses — what is new here (labeled, testable, status-marked)
-
-Six novel hypotheses (N1–N6), each extending a known tradition by one structural delta and shipped with its own kill criterion: **drive generated in the intention–execution gap** (N1), **self-model amplification of drive** (N2), **MAPs on the lattice as path-propagating eligibility traces** (N3), **nesting scale invariance $\alpha_n=\alpha_0$** (N4), **retrospective vs predictive scoring as the fundamental loop difference** (N5), and **path-gated plasticity bounding interference by tag overlap** with the sleep-overlap corollary (N6).
-
-The status table, per-hypothesis deltas, and verdict glyphs live on the bookkeeping page: **[docs/45 — Hypothesis ledger N1–N6](docs/45_bookkeeping.md)** (`scripts/build_claims.py` parses it into `claims.yaml`; every glyph verdict is owned by [docs/37](docs/37_external_evidence_log.md)). The load-bearing results are **N3, N4, and N6**, resting on the proven formal core; **N5** is mathematically clean; **N1 and N2** remain open hypotheses (§4).
-
-One-sentence version of N5: *a neural network fails to scale because depth in a flat stack is not nesting* — biology's $k^n$ nestings cancel in $\alpha$; a transformer's 50 layers have no shared timescale structure, so there is nothing to cancel and the intention–execution gap is zero by construction. Full derivation: [docs/07](docs/07_scaling_and_nn_failure.md).
-
----
-
-## 3. The clear results — formal core + verified mechanism
-
-### 3.1 Proven in Lean 4 (the load-bearing mathematics)
-
-- **Scale invariance $\alpha_n = \alpha_0$** for all hierarchy levels (U3.1; ring-proven, sympy-checked). "The same unit at every scale" is a *consequence* of nesting — the $k^n$ factor cancels between loop time and environment time. **Honest boundary:** the proof takes as premise that each level's environment changes on $k\times$ the timescale below; that self-similar-timescale premise is the *empirical* claim, not settled by algebra (designated test: measure the ratio across adjacent levels — [docs 17](docs/17_variable_k_and_kappa_by_scale.md)).
-- **No diffusion wall.** $\tau_{\text{loop}} = 2L/v + t_{\text{sample}}$ degrades tracking only as $1/L$, versus diffusion's $1/L^2$: a ~$10^4$ size advantage, and the predicted diffusion limit $L^* \approx 44.7\,\mu\text{m}$ matches observed single-cell sizes.
-- **Metabolic crossover $\lambda^* > 0$** (proven): below critical scarcity pay for speed; above it, save cost — the mechanism ranking inverts with energy economics.
-- **Theorems A–E (comparative mechanism fitness):** crossover shift; quantum hitting time ($O(\sqrt{N}/t)$ below $\gamma_c$, $\Omega(N^2/4t)$ above); rate hierarchy (mean fitness *increases* with $\alpha$ while Fisher speed *decreases* — the evolutionary metric is ceiling × timescale, not instantaneous rate); $N_{crit}$ transition ($\sim 40{,}000 \to \sim 40$); and a two-boundary phase diagram with one triple point (verified on a 40k-point grid).
-- **U1–U7 unit-hierarchy results:** size-independent sampling threshold; self-representation dimension $(k^n-1)/(k-1)$ with $d_{min} < 1$ for all $k \ge 2$; retrospective bonus $\tfrac{1}{2}\ln(1+\rho^2\,\text{SNR}) > 0$ in correlated environments; and a falsifiable **6× discriminator** between sampling and computation models.
-- **Theorems I & III (proven):** the self-model as a unique stable fixed point of the self-map under local concavity ($\eta < (2-\xi)/\mu_{max}$), with basin volume $V \sim 2^d/|\det J_\Phi|$ — yielding the fitness-vs-robustness tension and an interior optimum $\eta^*$ (not maximum speed).
-
-### 3.2 Verified in controlled simulation (`digital_maps.py`)
-
-Small enough to verify cleanly, without large-system noise:
-
-- **Traveling eligibility wave:** $M_i \leftarrow \beta M_{i-1} - \nu M_i$ advects the "just used" tag forward and fades it — peak travels site 3→12; mass decays 2.0→~0.
-- **Locality:** only tagged sites update; untouched sites are exactly unchanged.
-- **No-downtime consolidation (N6):** learning task B on a disjoint path leaves task A at **100% retention** vs **30%** for a global backprop-style update — the entire difference is the eligibility gate. Disjoint routes are zero-overlap by construction, so this verifies gating correctness, not biological forgetting prevention; Study 5 measured collapse to ≈0 at intermediate overlap ([docs/43 §5](docs/43_life_cycle_narrative.md)).
-- The full retrospective loop (**Sample → Apply → Observe → Evaluate → Update**) runs end to end, scored against the body's actual outcome, not a target.
-
-### 3.3 Specified and falsifiable (not yet run)
-
-The **6× sampling-vs-computation discriminator** (two temperatures, one measurement), and the **sleep-overlap corollaries** (N6): more shared-weight plasticity → more sleep; replay volume tracks pathway overlap; hybrid systems show core-proportional need.
-
----
-
-## 4. Early work: particle-brain (pathfinder) — honest scorecard
-
-Before the mechanism was isolated, we built ~20,000-particle bodies with learning brains that could push on them but never fully control them (74 multi-seed primary tasks, ~300 replications). It **helped us find our way** and produced two inversions of expectation:
-
-- **The body always pushes back.** A *puppet* body — no independent dynamics, moves only when commanded — is "metabolically alive, generatively dead": novelty comes from negotiation between mind that intends and body that resists.
-- **Explore when winning.** We expected struggle → exploration; measured the opposite ($r = -0.793$): drive-like activity concentrates where the gap is *small*. The gap behaves as a confidence gauge — slack goes into exploring new configurations (risk-sensitive policy, inverting "explore under uncertainty").
-
-But as load-bearing evidence it **did not bear much fruit**: physics-dominated noisy substrate, per-seed variance dominating between-condition effects, uninformative homeostatic metric at calibration, and the headline self-model predictions (D1/D2) failed because the instantiated self-model was too crude to hold a goal-level thought. We therefore treat particle-brain as **pathfinder context** — its observations are carried forward as hypotheses to re-test in cleaner settings ([docs 03](docs/03_academic_theory.md), early-work section; [docs 16](docs/16_n1_n2_clean_substrate_retest.md)).
-
----
-
-## 5. Meaning — what the clear results imply
-
-1. **Nesting scales scope without degrading quality.** Because $\alpha_n = \alpha_0$, an already-intelligent neuron nested $k^n$ times tracks with identical fidelity at every scale — why intelligence compounds across levels instead of washing out, and precisely why "deeper nesting" doesn't plateau where "bigger flat model" does.
-2. **Intelligence is a conditional strategy.** The proven crossover $\lambda^*$ makes the right mechanism a function of energy economics and world speed: pay for speed below it, save above; plan when slow, react when fast ([docs 02](docs/02_executive_pitch.md)).
-3. **The NN diagnosis stands.** Flat networks lack all three ingredients — no independent-dynamics substrate ($G = 0$ by construction), no path-dependent updates, predictive rather than retrospective evaluation. Depth in a flat stack is not nesting ([docs 07](docs/07_scaling_and_nn_failure.md)).
-4. **No downtime needed — and why cells don't sleep.** Path-gated plasticity bounds interference when routes are separable (verified at mechanism level: 100% vs 30% on disjoint routes; marginal at intermediate overlap — Study 5, [docs/43 §5](docs/43_life_cycle_narrative.md)), and sleep scales with pathway overlap: large animals serialize shared-weight interference offline; single cells and plants have nothing to serialize ([docs 12](docs/12_lattice_against_collapse_and_sleep.md)).
-5. **What remains open.** N1 (drive in the gap) and N2 (self-model amplification) are now "threshold located" at model scale ([docs 16](docs/16_n1_n2_clean_substrate_retest.md)) — but remain hypotheses biologically; the next step is pushing past the minimal lattice agent, not reinterpretating noisy early data.
-
----
-
-## 6. Document index — reading paths
-
-The corpus is numbered historically (gaps were never reused); read it in this order instead of by number. Claim statuses live only in the ledger ([docs/37](docs/37_external_evidence_log.md)); notation, identifier families, and retired formulations live in [docs/42](docs/42_notation_and_status.md).
-
-### Start here
-
-| Document | What it is |
-| :--- | :--- |
-| **This page** | The theory in five minutes (§ above), the scoreboard, and the index |
-| [`docs/01_public_story.md`](docs/01_public_story.md) | Why cells keep trying — the story, no math required (~6 min read) |
-| [`docs/32_honest_summary.md`](docs/32_honest_summary.md) | The honest one-pager: goals, declared priors and hopes, two entry framings — curious and skeptic |
-| [`docs/43_life_cycle_narrative.md`](docs/43_life_cycle_narrative.md) | **The long view as a narrative**: how self- and world-models bootstrap from the cell up, and why complex life cycles point toward memory that rotates through bodies (additive; rotating-bodies framing labeled a design hypothesis) |
-| [`docs/41_misc_complaints.md`](docs/41_misc_complaints.md) | **Defensive material in one place** (Parts A–D): prior work & refutations · vs. reservoir computing · vs. QMC product states · JEPA/PRH alignment protocol |
-| [`docs/42_notation_and_status.md`](docs/42_notation_and_status.md) | Canonical symbol table, identifier-family pointers, status glyphs, retired formulations |
-
-### Theory & mathematics
-
-| Document | One-line pitch |
-| :--- | :--- |
-| **[`docs/20_scad_theory.md`](docs/20_scad_theory.md)** | **SCAD in one place: core object, postulates, proven theorem stack, biological instantiation** |
-| **[`docs/07_scaling_and_nn_failure.md`](docs/07_scaling_and_nn_failure.md)** | **The centerpiece: $\alpha_n=\alpha_0$, the self-model at scale, and the structural failure of flat networks** |
-| [`docs/21_scad_plus_neural.md`](docs/21_scad_plus_neural.md) | **NSN**: two walls as information-rate constraints, $R(\alpha,\kappa)$, and the architecture spec |
-| [`docs/03_academic_theory.md`](docs/03_academic_theory.md) | The full theory, formal core, and the early-work record with honest status |
-| [`docs/17_variable_k_and_kappa_by_scale.md`](docs/17_variable_k_and_kappa_by_scale.md) | What breaks when $k$ or $\kappa$ vary by scale: the two walls, real-world estimates, test protocols |
-| [`docs/08_microtubules_maps_retrospective.md`](docs/08_microtubules_maps_retrospective.md) | The three threads: lattice (where), MAPs (which path), retrospective loop (how) — *one candidate substrate; see its honest-uncertainty section* |
-| [`docs/12_lattice_against_collapse_and_sleep.md`](docs/12_lattice_against_collapse_and_sleep.md) | Local plasticity ends forgetting & collapse without downtime — and what that makes of sleep |
-
-### Mechanism & applications
-
-| Document | One-line pitch |
-| :--- | :--- |
-| [`docs/09_trace_propagation.md`](docs/09_trace_propagation.md) | What $\beta M_{i-1}$ actually does: the traveling eligibility wave, derived and verified |
-| [`docs/10_biological_story_and_digital_version.md`](docs/10_biological_story_and_digital_version.md) | The cell's loop told twice: wet biology, then a runnable Python twin |
-| [`docs/18_visual_catching_model.md`](docs/18_visual_catching_model.md) / [`19_walking_model.md`](docs/19_walking_model.md) | The walls applied to real tasks: ball catching ($\kappa$-reduction), walking (plant-hardware wall, held-out learning curve) |
-| [`docs/22_scad_applied_three_tasks.md`](docs/22_scad_applied_three_tasks.md) | SCAD blind-applied to eating, whale swim/breathe, bow & arrow; introduces the W4 timing-gate |
-| [`docs/24_scad_applied_cognitive.md`](docs/24_scad_applied_cognitive.md) | General-vs-motor test: reading and conversation juggling — do the walls travel without a body? |
-| [`docs/26_scad_applied_butterfly_memory.md`](docs/26_scad_applied_butterfly_memory.md) | Memory bugs across complex life cycles read through the walls |
-| [`docs/27_scad_voltinism_and_cross_taxa.md`](docs/27_scad_voltinism_and_cross_taxa.md) | Voltinism and cross-taxa allocation compared against SCAD predictions |
-
-### Evidence — external data & falsification
-
-| Document | One-line pitch |
-| :--- | :--- |
-| [`docs/37_external_evidence_log.md`](docs/37_external_evidence_log.md) | **The living ledger** — every external-data verdict, per-claim status, corpus edits applied. The single source of truth for statuses |
-| [`docs/35_scad_data_opportunities.md`](docs/35_scad_data_opportunities.md) | Deep-search sweep: nine verified anchors re-analyzable against SCAD with no new wet-lab work; top-3 shortlist |
-| [`docs/36_scad_galactose_alpha_analysis.md`](docs/36_scad_galactose_alpha_analysis.md) | Analysis #1 executed: $\alpha>1$ condition reproduced from Nguyen-Huu et al. 2015 S1 data — perfect CV separation at the threshold |
-| [`docs/38_scad_connectome_trace_test.md`](docs/38_scad_connectome_trace_test.md) | Shortlist item 2 executed: docs/09 wave mechanics robust across connectome-calibrated heterogeneity (PASS); regularity modulation unmeasurable at twin-class decay |
-| [`docs/39_cross_domain_kappa_pipeline.md`](docs/39_cross_domain_kappa_pipeline.md) | Shortlist item 3 as far as sandbox access allows: allocation-dominance SUPPORTED in both domains; closed-loop PARTIAL-PENDING; threshold alignment INCONCLUSIVE-by-access |
-| [`docs/40_asgard_archaea_scad_evolution.md`](docs/40_asgard_archaea_scad_evolution.md) | Asgard archaea record mapped onto SCAD: P1 validated historically, U5 instantiated in syntrophy ecology; four pre-registered tests T1–T4 with falsification criteria |
-| [`docs/44_meta_analysis_grn_resetting_stentor.md`](docs/44_meta_analysis_grn_resetting_stentor.md) | Study 12 executed: GRN memory-resetting meta-analysis (Pigozzi/Cirrito/Levin × Doan/Stentor) at cellular scale — W1/W2/U5/P1 sweep; all three pre-registered tests inconclusive/instrumented under frozen rules, directional signals recorded |
-| [`docs/45_bookkeeping.md`](docs/45_bookkeeping.md) | **Bookkeeping page** — canonical hypothesis-status ledger (N1–N6, parsed into `claims.yaml`) + the running next-steps / study log |
-| [`docs/46_nesting_identity_workplan.md`](docs/46_nesting_identity_workplan.md) | Formal work plan for testing the nesting identity: consolidates all P3 tracks, specifies calibrated null models (WBE-geometry, independent-local-allocation), and catalogs data sources located by an external deep-research review |
-| [`docs/28_u6_discriminator_spec.md`](docs/28_u6_discriminator_spec.md) | The 6× sampling-vs-computation discriminator, specified as a runnable protocol |
-| [`docs/30_wetlab_onepager.md`](docs/30_wetlab_onepager.md) | One page: the measurements worth doing and what each would settle |
-| [`docs/47_citizen_scad_experiments.md`](docs/47_citizen_scad_experiments.md) | Collection-side counterpart to docs/35 & 30: household/backyard protocols CS-1..6 with falsifiers stated up front, plus the CS-7 synthetic dry run of the W1 shape (`scripts/cs7_classroom_sim.py`) — analysis conventions validated end-to-end; seed-stability audit localizes freezing as an open theory question. CS-8 extends CS-5's catch protocol to two people with a touch-only tap channel ([one-pager](docs/citizen_onepagers/cs8_tactile_catch.md); blindfolded catcher + feint condition, power analysis in docs/47 § CS-8) |
-
-<details>
-<summary>Pitch & audience-specific materials (click to expand)</summary>
-
-| Document | For whom | One-line pitch |
-| :--- | :--- | :--- |
-| [`docs/02_executive_pitch.md`](docs/02_executive_pitch.md) | Executives / strategy | Intelligence is a conditional strategy: when to commit, when to explore, what it costs |
-| [`docs/04_ml_engineering.md`](docs/04_ml_engineering.md) | ML engineers | What to steal: JEPA corollary, confidence-modulated learning, lattice-layer test protocol |
-| [`docs/05_pitch_general.md`](docs/05_pitch_general.md) | General audience / neuro-AI teams | Shareable research pitch: what I built, what it found (as measured), the external-validation ask |
-| [`docs/15_challenge_task_pilot.md`](docs/15_challenge_task_pilot.md) | The external-validation offer | Continual-learning + confidence-gated challenge tasks; disconfirmation conditions stated in advance |
-| [`docs/31_peirce_pattee_biosemiotics.md`](docs/31_peirce_pattee_biosemiotics.md) | Biosemiotics readers | Peirce's triads, Pattee's epistemic cut, code-duality mapped onto SCAD claim by claim; prediction P-SEM-1 |
-
-</details>
-
-*Numbering is historical — gaps were never reused. Former docs 11, 25, 29 and 34 were consolidated into [docs/41](docs/41_misc_complaints.md) (Parts A–D); originals are preserved in git history. Company-specific and personal documents now live in local `archive/personal_docs/` (gitignored), outside the corpus entirely.*
-
----
-
-## 7. The formal core (Lean)
-
-Five original theorems on comparative mechanism fitness (A–E) are **proven in Lean 4**; the unit-hierarchy modification adds symbolically verified results U1–U7, including scale invariance ($\alpha_n = \alpha_0$), the metabolic crossover $\lambda^*$, and the falsifiable 6× sampling-vs-computation discriminator. Sources: [`formal/`](https://github.com/glassresistor/allocative-dynamics/tree/main/formal) (Lean + symbolic verification scripts).
-
----
-
-## 8. Repository layout & how to run
-
-```
-README.md                              ← you are here
-docs/                                  ← the corpus, numbered by depth and audience (§6 index; gaps never reused)
-formal/                                ← Lean 4 proofs + symbolic verification scripts
-scad_life/                             ← simulation package: nested allocative units (world_pupa, body_sim, nsn, plant, …)
-results/                               ← every generated artifact, grouped by experiment (each stage ships a REPORT.md)
-docs/45_bookkeeping.md                 ← claim-status ledger + study log (bookkeeping lives here, not in this page)
-build.sh / Makefile                    ← one-command autobuild (+ watch mode); `make site` builds _site/ for GitHub Pages
-digital_maps.py                        ← runnable digital twin of the cell's loop (Makefile `twin` target)
-falsification_studies/                 ← pre-registered stress tests; each writes its verdict to results/falsification/<study>/REPORT.md
-citizen_demo_data/                     ← tidy CSV submissions for docs/47 protocols (*_demo.csv files are synthetic, labeled DEMO)
-citizen_results_demo/                  ← per-experiment analysis output from `citizen_analyses.py --demo` (never mix with real results/)
-archive/                               ← local-only, gitignored: superseded_docs/, personal_docs/, screenshots/
-                                          — never part of the corpus; history preserved in git
-```
-
-**Running the simulations** (from repo root; deterministic seeds unless noted):
-
-| What it is | Command | Runtime | Output |
-| :--- | :--- | :--- | :--- |
-| Stage A — pupal world under scarcity vs control | `python3 scad_life/experiments/run_stage_a.py` | ~30 s | `results/lifecycle/stage_a/` |
-| Stage B — simulated body + NSN learning arms | `python3 scad_life/experiments/run_stage_b.py` | ~4 s | `results/lifecycle/stage_b/` |
-| Stage C — birth into robotic body / basin porting | `python3 scad_life/experiments/run_stage_c.py` | ~25 s | `results/lifecycle/stage_c/` |
-| Full life cycle (metamorphosis arms) | `python3 scad_life/experiments/run_lifecycle.py` | ~24 s | `results/lifecycle/lifecycle/` |
-| Retention sweep across consolidation strengths | `python3 scad_life/experiments/gen_retention_sweep.py` | 60–90 s | `results/lifecycle/retention_sweep/` |
-| Theorem verification & applied models (Lean-free) | `python3 formal/<script>.py` | varies | model figures → `results/models/` |
-
-**Live site.** [`make site`](https://github.com/glassresistor/allocative-dynamics/blob/main/scripts/build_site.py) builds `_site/`: every corpus doc rendered to standalone HTML — math as server-side MathML (no JavaScript, no CDN), internal cross-links rewritten to page URLs, code/data references pointing at GitHub blob URLs, both compiled PDFs under `downloads/`. `.github/workflows/pages.yml` deploys on every push to main → **https://glassresistor.github.io/allocative-dynamics/**.
-
-**Verification workflow.** `make verify` is the regression gate: checks that every internal markdown link in README/docs/paper resolves (`scripts/check_corpus.py`, also runnable standalone via `make check-links`), builds the Lean proofs (`lake build` — every theorem must still compile), re-runs every cheap deterministic simulation in place (~10 s), then diffs the working tree against HEAD — numerical drift shows up immediately as modified files; data drift **fails**, plot-rendering noise warns. Runs on every push/PR via [`.github/workflows/ci.yml`](https://github.com/glassresistor/allocative-dynamics/blob/main/.github/workflows/ci.yml); `make install-hooks` adds a local pre-push hook.
-
-*The particle-brain Rust/Vulkan simulator and its experiment records live in a companion workspace, not this repo — referenced here only as early pathfinder work.*
-
----
-
-## 9. Epistemic stance (stated once, applied everywhere)
-
-1. **Positive results** on the clean formal + mechanism substrate are the load-bearing evidence for the structural dynamics.
-2. **Early work (particle-brain)** is pathfinder context: it motivated the framing and surfaced observations, but its noisy results are carried as *hypotheses to re-test*, not established facts.
-3. **No result here establishes consciousness.** The claims test where drive-like behavior can exist in parameter space; they do not measure experience.
-4. **Novelty is claimed only where a literature sweep found no prior statement** ([docs/41, Part A](docs/41_misc_complaints.md)) — and every such claim ships with its test condition.
-
-This is the discipline the theory was built to enforce: every claim is either proven, verified in controlled simulation, or explicitly labeled as early-work / speculative.
+*Notation & status ownership: one canonical symbol table in docs/42; claim statuses owned by the single ledger docs/37; no document redefines another's status.*
