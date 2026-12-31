@@ -1,0 +1,194 @@
+{
+ "summary": {
+  "study": "study22_fw_fidelity_wall",
+  "type": "FORMAL-MACHINERY-VALIDATION (Program B, docs/52)",
+  "model": {
+   "lam": 0.7,
+   "mu": 0.5,
+   "c_grid": [
+    0.0,
+    0.3
+   ],
+   "sigma_grid": [
+    0.5,
+    0.8
+   ],
+   "basins": [
+    2.0,
+    2.75,
+    3.5
+   ],
+   "n_traj": 150,
+   "t_max": 60000
+  },
+  "validity_gate_deltaV_eff_min": 3.0,
+  "verdict_rules": {
+   "V-S22a": false,
+   "V-S22b": false
+  },
+  "pooled_slope_ln_tau_vs_dV": 0.400165416628818,
+  "pooled_r2": 0.863556071651144,
+  "per_config_slopes": {
+   "c0.0_sigma0.5": {
+    "n_valid": 3,
+    "slope": 0.3768752265633304,
+    "intercept": 3.9835862805099156,
+    "r2": 0.8715841782442535
+   },
+   "c0.0_sigma0.8": {
+    "n_valid": 2,
+    "slope": null,
+    "intercept": null,
+    "r2": null
+   },
+   "c0.3_sigma0.5": {
+    "n_valid": 3,
+    "slope": 0.34324448447913075,
+    "intercept": 3.3182892862310167,
+    "r2": 0.9326426023339818
+   },
+   "c0.3_sigma0.8": {
+    "n_valid": 2,
+    "slope": null,
+    "intercept": null,
+    "r2": null
+   }
+  },
+  "verdict": "INVALID-INSTRUMENTATION \u2014 V-S22a FAILED; V-S22b FAILED (slope in [0.7,1.4]: False; R2>=0.9: False)",
+  "empirical_weight": "model-scale formal validation; no biology enters"
+ },
+ "a1_checks": [
+  {
+   "sigma": 0.5,
+   "max_rel_dev": 1.3229166666666667,
+   "n_points_compared": 1048,
+   "pass": false
+  },
+  {
+   "sigma": 0.8,
+   "max_rel_dev": 1.3229166666666667,
+   "n_points_compared": 982,
+   "pass": false
+  }
+ ],
+ "asymmetry": [
+  {
+   "c": 0.3,
+   "sigma": 0.5,
+   "A_r": {
+    "1.0": 1.0049999999999997,
+    "2.0": 5.472499999999998
+   }
+  },
+  {
+   "c": 0.3,
+   "sigma": 0.8,
+   "A_r": {
+    "1.0": 0.3925781249999997,
+    "2.0": 2.1376953125
+   }
+  }
+ ],
+ "escape_points": {
+  "c0.0_sigma0.5": {
+   "points": [
+    {
+     "B": 2.0,
+     "deltaV_eff": 4.675000000000001,
+     "tau_mean": 160.91333333333333,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    },
+    {
+     "B": 2.75,
+     "deltaV_eff": 9.83125,
+     "tau_mean": 6528.966666666666,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    },
+    {
+     "B": 3.5,
+     "deltaV_eff": 17.788750000000004,
+     "tau_mean": 28483.333333333332,
+     "n_exited_of_n": 9,
+     "valid_for_verdict": true
+    }
+   ]
+  },
+  "c0.0_sigma0.8": {
+   "points": [
+    {
+     "B": 2.0,
+     "deltaV_eff": 1.8261718750000002,
+     "tau_mean": 10.253333333333334,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": false
+    },
+    {
+     "B": 2.75,
+     "deltaV_eff": 3.84033203125,
+     "tau_mean": 50.74666666666667,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    },
+    {
+     "B": 3.5,
+     "deltaV_eff": 6.94873046875,
+     "tau_mean": 346.06,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    }
+   ]
+  },
+  "c0.3_sigma0.5": {
+   "points": [
+    {
+     "B": 2.0,
+     "deltaV_eff": 4.885000000000001,
+     "tau_mean": 85.1,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    },
+    {
+     "B": 2.75,
+     "deltaV_eff": 10.925000000000002,
+     "tau_mean": 2810.5066666666667,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    },
+    {
+     "B": 3.5,
+     "deltaV_eff": 21.275000000000006,
+     "tau_mean": 29707.133333333335,
+     "n_exited_of_n": 30,
+     "valid_for_verdict": true
+    }
+   ]
+  },
+  "c0.3_sigma0.8": {
+   "points": [
+    {
+     "B": 2.0,
+     "deltaV_eff": 1.908203125,
+     "tau_mean": 9.886666666666667,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": false
+    },
+    {
+     "B": 2.75,
+     "deltaV_eff": 4.267578125,
+     "tau_mean": 33.49333333333333,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    },
+    {
+     "B": 3.5,
+     "deltaV_eff": 8.310546875,
+     "tau_mean": 199.02,
+     "n_exited_of_n": 150,
+     "valid_for_verdict": true
+    }
+   ]
+  }
+ }
+}

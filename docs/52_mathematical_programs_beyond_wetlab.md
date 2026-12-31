@@ -64,8 +64,8 @@
 
 | Program | Deliverable | Status |
 | :--: | :-- | :-- |
-| **B** | Study 22 — FW/Kramers fidelity-wall simulator + frozen rules | 🔄 in progress |
-| **A** | Study 23 — RG fixed-ray operator + P3 defect-class estimator | ⏳ queued |
+| **B** | Study 22 — FW/Kramers fidelity-wall simulator + frozen rules | ⚠️ executed, recorded INVALID-INSTRUMENTATION (uniform-grid scheme defect for contracting maps; root-caused with evidence); Study 22b corrected-scheme spec filed in REPORT, not yet executed |
+| **A** | Study 23 — RG fixed-ray operator + P3 defect-class estimator | 🔄 in progress |
 | **C** | scad_monoid.lean — monoid action, gauge equivariance, functoriality skeleton | ⏳ queued |
 | **D** | Study 24 — ΔI = MI identity check + DPI under truncation | ⏳ queued |
 | **E** | Study 25/spec — reflection error on truncated hierarchies | ⏳ queued |
