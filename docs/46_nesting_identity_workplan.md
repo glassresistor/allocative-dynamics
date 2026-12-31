@@ -70,7 +70,7 @@ The dogfood review's four practical recommendations, mapped onto existing assets
 
 **Question:** do the three unlocated resource classes exist under other names, and are the newly located resources usable?
 
-- **D1. DONE (Dec 2026): second-round queries executed** — full query log and findings in [`scad_data_search/dogfood_followup.md`](../scad_data_search/dogfood_followup.md). Outcomes: *cross-feeding* → **LOCATED**, PXD019952-2 on PRIDE (Gabrielli et al. 2023 MSB, yeast–bacteria co-culture with measured exchange structure; feeds Study 13c); *lineage tracing* → **PARTIALLY LOCATED**, scLTdb catalogued (NAR 2025 D1 + Zenodo record 12176634) as strongest WS-B cell-level anchor candidate, though morphokinetic-timescale datasets remain the open half; *DARCHE* → **CLOSED AS NEGATIVE** after two independent rounds with different phrasings (no evidence it exists under this name in public indexing).
+- **D1. DONE (Dec 2026): second-round queries executed** — full query log and findings in [`scad_data_search/dogfood_followup.md`](../scad_data_search/dogfood_followup.md); ledger entry: [docs/37 Entry 18](37_external_evidence_log.md). Outcomes: *cross-feeding* → **LOCATED**, PXD019952-2 on PRIDE (Gabrielli et al. 2023 MSB, yeast–bacteria co-culture with measured exchange structure; feeds Study 13c); *lineage tracing* → **PARTIALLY LOCATED**, scLTdb catalogued (NAR 2025 D1 + Zenodo record 12176634) as strongest WS-B cell-level anchor candidate, though morphokinetic-timescale datasets remain the open half; *DARCHE* → **CLOSED AS NEGATIVE** after two independent rounds with different phrasings (no evidence it exists under this name in public indexing).
 - **D2.** Catalog newly located resources with access constraints (dogfood findings):
 
 | Resource | What it provides | Access constraint | SCAD use | Verdict on fitness |
@@ -96,6 +96,6 @@ Per docs/32's stance, `DOGFOOD_DEEPRESEARCH.md` enters this corpus as a **stress
 
 1. **WS-C null-model stubs** — cheapest, highest leverage: without calibrated nulls, every WS-A/B result is uninterpretable. One page per null, filed before any analysis runs.
 2. **WS-B1 same-provenance anchor-table pass** — executable in-sandbox; directly sharpens the designated P3 measurement with data that already exists.
-3. **WS-D1 repository queries** — bounded effort; resolves or closes three open questions from the dogfood review.
+3. ~~**WS-D1 repository queries**~~ **DONE (Dec 2026)** — query log in [`scad_data_search/dogfood_followup.md`](../scad_data_search/dogfood_followup.md); outcomes and PRIDE readiness probe recorded in [docs/37 Entry 18](37_external_evidence_log.md).
 4. ~~WS-A2 item 1: joint parametric fit~~ **DONE as Study 14** (ledger Entry 12). Remaining WS-A half: A3 diauxic-dynamics fetch, blocked on data acquisition outside this sandbox's egress.
 5. Outreach follow-ups per [P3_MEASUREMENT_PLAN.md](../P3_MEASUREMENT_PLAN.md) continue on their own schedule; responses feed WS-B1 without changing this plan's structure.
