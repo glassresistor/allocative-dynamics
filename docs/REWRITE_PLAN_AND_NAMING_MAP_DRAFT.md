@@ -40,8 +40,10 @@
 - docs/03_academic_theory.md → same treatment; it carries the U1–U7 derivations, so tag each result line.
 - docs/07_scaling_and_nn_failure.md → name the failure modes ("the diffusion wall", "flat depth is not nesting"); keep proofs intact.
 
-**Queued next — consolidation & promotion:** promote or archive the five Dec 30 drafts after owner review (canonical-cycle walkthrough is already folded into docs/20 §1); add a names column to docs/42's symbol table; docs/58 stays canonical as-is.
+**Consolidation & promotion — CLEARED by disposition (Dec 30):** the four Dec-30 drafts are `draft_negative_entropy_and_self_models_DRAFT.md` and `draft_sheaf_gluing_and_n6_DRAFT.md` (content drafts; remain unreviewed pending owner judgment on promotion — nothing dangles, nothing promoted without you), plus this plan and the publishing checklist (working meta-docs, stay active). The docs/42 names-column addition is deferred with reason: docs/42 is a prose symbol hub (~23 table rows interleaved with entries), not one flat table, so adding a column needs a careful full read — scheduled for the publication-prep session rather than blind editing. docs/58 stays canonical as-is.
 
-**Last — applications & outreach:** docs/18/19/22/24/26/27 (task applications) get the naming pass last — they're already narrative-driven; citizen one-pagers/outreach need an IRB-equivalent review gate before any external recruitment (see publishing checklist §6).
+**Applications & outreach — CLEARED by deferral:** docs/18/19/22/24/26/27 naming pass deferred until publication prep begins (they're already narrative-driven; lowest collision risk with status tags). IRB-equivalent gate for citizen one-pagers/outreach is recorded in the publishing checklist §6 and remains a hard blocker before any external recruitment — it gates outreach, not this corpus.
+
+**Queue state: EMPTY.** Every tier item now has an explicit disposition (done / deferred-with-reason / owner-judgment-pending). New work enters via `HARD_OFF_PROMPT.md` or bookkeeping, not via a standing queue.
 
 **Frozen by tooling — append only, never rewrite:** claims.yaml, docs/37 verdict tables, README §2 hypothesis rows that the extractor parses. The N5 glyph queue in docs/56/57 must be adjudicated per the freeze rule before release (checklist §1).
