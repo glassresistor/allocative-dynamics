@@ -109,7 +109,7 @@ MAPs (Microtubule-Associated Proteins: tau, MAP1B, MAP2) are real molecules that
 
 ### 3.1 The retrospective loop (what a single neuron does)
 
-When we say "the cell," we mean **a single neuron** — which is already a complete intelligent unit, not a passive part of something larger. A neuron runs this loop on its own microtubule lattice and thereby maintains its own self-model; it does not need to be wired into a network in order to be intelligent or to hold a model of itself. The learning is **retrospective**: it evaluates outcomes *after* they happen.
+When we say "the cell," we mean **a single neuron** — which is already a complete intelligent unit, not a passive part of something larger. A neuron runs this loop on its own microtubule lattice and thereby maintains its own self-model; it does not need to be wired into a network in order to be intelligent or to hold a model of itself. The learning is **retrospective**: it evaluates outcomes *after* they happen. (Full-cycle order per docs 20: SENSE → PROPOSE → ACT & WATCH → SCORE → LEARN & FORGET; this list starts at Sample because Integrate precedes it, and Apply + Observe merge into ACT & WATCH.)
 
 $$\boxed{\texttt{Sample} \;\rightarrow\; \texttt{Apply} \;\rightarrow\; \texttt{Observe} \;\rightarrow\; \texttt{Evaluate} \;\rightarrow\; \texttt{Update}}$$
 

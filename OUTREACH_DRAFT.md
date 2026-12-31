@@ -164,6 +164,15 @@ The outreach emails above are designed to elicit exactly this information withou
 
 ---
 
+## Email targets (NEW, Dec 30): macro physiological control loops as P3 anchors
+
+The designated P3 measurement needs τ_env at matched hierarchy levels. Macro-level timescales are the easiest to obtain from existing literature — unlike microscale ones, they are routinely measured in physiology:
+- **Baroreflex / cardiovascular control:** loop time ~1 s (pressure→HR response); env = blood chemistry/demand changes on ~minutes scale → candidate r/s pair at organ level.
+- **Respiratory rhythm entrainment:** loop ~3–10 s; env = chemoreceptor drive/behavioral state on tens of seconds.
+- **Circadian entrainment (clean anchor):** τ_loop ≈ 24 h oscillation period vs light–dark cycle 24 h → α ≈ 1 exactly at the W1 boundary; phase-response curves give direct budget measurements.
+
+Ask targets for: published τ_loop estimates AND matched-level τ_env values from the same study population, so m_i = s_i/r_i can be computed rather than inferred across sources (Study 7b's mixed-provenance failure mode). See `formal/scad_subcellular_macro.py` §D2 for the estimate table and tolerance spec.
+
 ## Appendix: The one-paragraph version (optional attachment)
 
 *A condensed statement of what this work is about, suitable as background when contacting researchers outside the immediate P3 question. Full narrative: [docs/43_life_cycle_narrative.md](docs/43_life_cycle_narrative.md).*

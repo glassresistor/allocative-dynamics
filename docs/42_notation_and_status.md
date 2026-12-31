@@ -101,6 +101,10 @@ Under a concave evaluation, the settled configuration solves a linear system wit
 
 Even with perfect $\alpha$, each level's update map must not amplify small errors without bound: conditioning below a critical value (set by the loop budget and noise floor) keeps tracking convergent; unbounded $\kappa$ degrades quality *regardless of nesting*. The two walls are independent — fixing one does not buy the other — which is why docs/17 treats variable-$k$ and variable-$\kappa$ scenarios as separate failure modes with separate test protocols.
 
+### 2.9 Minimal formulation pointer
+
+The scaling core reduces further to three numbers per level {α_n, κ_n, m_i} plus five checks, unified by one scalar Q(α,κ) = 1 − ρ*^α that reproduces both walls: see [docs/58 — minimal formulation of the scaling core](58_scad_minimal_formulation.md). Reproduce with `formal/scad_minimal_formulation.py`.
+
 ---
 
 ## 3. Identifier families — pointers, not definitions here

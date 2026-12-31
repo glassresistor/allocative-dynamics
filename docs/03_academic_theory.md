@@ -83,7 +83,7 @@ This is the load-bearing result set. Proven in Lean 4 unless marked otherwise.
 
 ### 4.2 Unit-hierarchy modification (U1–U7, symbolically verified)
 
-The question shifts from “which mechanism wins at what scale?” to “does one composite unit have a stable self-model when nested inside itself?” The base unit is **a neuron**, which already instantiates the full structure (lattice, eligibility-trace memory, retrospective evaluation, and — by Theorem I — its own self-model); nesting does not create intelligence, it composes units that already have it. The quantum step is **sampling** (one candidate), not computation (Grover search).
+The question shifts from “which mechanism wins at what scale?” to “does one composite unit have a stable self-model when nested inside itself?” The base unit is **a neuron**, which already instantiates the full structure (lattice, eligibility-trace memory, retrospective evaluation, and — by Theorem I — its own self-model); nesting does not create intelligence, it composes units that already have it. (Restated per P6 in docs/20 §2: a unit is a *family* of allocation loops on shared substrate; the scaling algebra tracks the family's aggregate budget α and interference-inflated κ, with disjoint multiplexing costing nothing.) The quantum step is **sampling** (one candidate), not computation (Grover search).
 
 - **U1:** $\tau_{\text{loop}} = 2L/v + t_{\text{sample}}$; with $\alpha_{\text{unit}} \propto 1/L$ there is **no diffusion wall**.
 - **U2.1:** sampling threshold $\gamma_{crit,samp} = 1/t_s$ is **size-independent** and *higher* than the computation threshold — sampling needs less coherence than Grover search.

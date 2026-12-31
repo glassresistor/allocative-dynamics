@@ -9,6 +9,8 @@
 
 A single neuron is already a complete intelligent unit. It does not need to be wired into a network to think or to hold a model of itself. Here is what it does in one cycle, told from the inside.
 
+*(Stage names below map onto docs/20's canonical five moves: Sample = PROPOSE (Move 2); Apply + Observe = ACT & WATCH (Move 3); Evaluate = SCORE (Move 4); Update + Forget = LEARN & FORGET (Move 5). Move 1, SENSE/Integrate, precedes them.)*
+
 ## 1. The body it must negotiate with (the lattice)
 
 Inside the neuron runs a cytoskeleton: a dense, load-bearing lattice of **microtubules** cross-linked into a scaffold that spans the cell body, the dendrites, and the axon. This is not inert packing material. It has its own dynamics — tension, buckling, growth-and-shrinkage (dynamic instability), transport by molecular motors. Call this autonomous behavior $f_{\text{lattice}}$. The key fact for everything that follows:
@@ -37,7 +39,7 @@ Because $f_{\text{lattice}}$ is independent, the actual outcome drifts from the 
 
 The neuron does not ask “did I *predict* the label correctly?” It asks **“did what I just *do* produce the outcome I needed?”** The evaluation scores the model $z$ against the *consequence of its own action on a body it cannot fully control*:
 
-$$E(M,\text{outcome}) \;=\; -\lvert M - E_{\text{opt}}\rvert^{2}, \qquad G = 1-\lvert\cos(\hat u,\hat v)\rvert,$$
+$$E(z,\text{outcome}) \;=\; -\lvert z - E_{\text{opt}}\rvert^{2}, \qquad G = 1-\lvert\cos(\hat u,\hat v)\rvert,$$
 
 where $\hat u$ is the intended direction and $\hat v$ the actual one. This **retrospective** evaluation is self-referential — the model scores *itself acting* — and that self-reference is what (by Theorem I, `docs/07` §4) yields a stable fixed point: a **self-model**. A predictive loop that scores against an external target has no such self-reference and no persistent self.
 

@@ -1,7 +1,7 @@
 # The Canonical Cycle, Walked Through Once
-### DRAFT v1 — a single, ordered explanation of one SCAD loop cycle (and why it nests)
+### Folded into docs/20 §1 — retained for the stage-merge decisions and meta-notes
 
-*Status: draft for testing. Purpose: replace the three competing step lists currently scattered across docs 08/10/20 with ONE canonical order, using current notation only. If this format works, fold into doc 20 and retire the divergent lists.*
+*Status: **folded into docs/20 §1** (the five moves now live there) — retained here for the stage-merge decisions (Apply+Observe→ACT & WATCH; Update+Forget→LEARN & FORGET), the notation fix applied to docs 10 ($M$ → $z$ in the score equation), and the meta-notes on what this writing experiment tests.*
 
 ---
 

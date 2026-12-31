@@ -78,9 +78,21 @@ run on a microtubule lattice. **Integrate** carries a signal across the lattice 
 $$\tau_{\text{loop}} = \frac{2L}{v} + t_{\text{sample}},$$
 and the regime parameter $\alpha = \tau_{\text{env}}/\tau_{\text{loop}}$ counts how many integration cycles complete before the environment changes.
 
+**The cycle, in order (canonical).** Composition notation reads right-to-left: one run of $\mathcal{U}=\operatorname{Eval}\circ\operatorname{Sample}\circ\operatorname{Integrate}$ executes **Integrate → Sample → Evaluate**. The full biological cycle has five moves; cite these names rather than ad-hoc step lists (worked version with plain-language detail: `draft_canonical_cycle_walkthrough.md`):
+
+| # | Move | Content | Scaling in $L$ |
+|:---:|:---|:---|:---|
+| 1 | SENSE (Integrate) | signal crosses the lattice at speed $v$ | linear ($2L/v$) |
+| 2 | PROPOSE (Sample) | one noisy event draws a candidate response | constant ($t_s$) |
+| 3 | ACT & WATCH | candidate committed; body's independent dynamics push back → gap $G>0$ | linear |
+| 4 | SCORE (Eval) | retrospective grading of the outcome against need, not prediction | — |
+| 5 | LEARN & FORGET | gated local update $w_i\leftarrow w_i+\eta G M_i\nabla_iG$; trace propagates and fades ($M_i\leftarrow\beta M_{i-1}-\nu M_i$) | — |
+
+Moves 3–4 are the body-side of Eval (commit, then grade); Move 5 is the self-map update that Theorems I/III analyze. One full cycle = $\mathcal{U}$ followed by its gated local update; nothing runs outside this order. Passive diffusion ($p_C$) appears in no move: it is the $L^2/2D$ background floor that moves 1–2 exist to avoid.
+
 **α ≥ 1 is an assumption, not a theorem.** The theory *assumes* that at least one integrate–sample–evaluate cycle completes before the environment changes meaningfully. This is postulated as P4 and treated throughout as the necessary condition for any functional tracking loop — below α = 1 the level freezes while its target drifts, so there is nothing to track. The assumption has been tested against external data (galactose-depletion dataset: clean CV separation at the α = 1 threshold, [docs 36](36_scad_galactose_alpha_analysis.md)), but it remains an empirical premise about biology, not a derived result. For the mathematical consequences of varying α — including the critical-depth wall where α crosses below 1 and the rate hierarchy showing fitness increases with α while Fisher speed decreases — see docs 07 §2–3, docs 17 (variable-k analysis), and `formal/theorem_C_rate_hierarchy.py`.
 
-Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes the diffusion wall by ~$10^4$ in maximum viable size — which is why a *neuron* (~10 µm, already a complete allocator) can be nested into an organ without its tracking quality washing out.
+Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes the diffusion wall by ~$10^4$ in maximum viable size — which is why a *neuron* (~10 µm, already a complete allocator) can be nested into an organ without its tracking quality washing out. That constant is **parametric, not postulated**: with $v=4\times10^{-3}$ m/s and $D=10^{-10}$ m²/s, the avoidance multiplier $L_{\max}/L_{\text{diff}}$ evaluates to ≈8.3×10³ for a cell-decision loop ($t_s$=60 s, $\tau_{env}$=1 h) — see `draft_scad_simplification_and_scale_extensions.md` §B.
 
 ---
 
@@ -93,6 +105,9 @@ Because $\tau_{\text{loop}}\propto L$ (not $L^2$), the composite unit removes th
 | **P3** | **Self-similar timescale:** the environment seen by level $n$ changes on $k\times$ the timescale of the level below ($\tau_{\text{env},n}=k\,\tau_{\text{env},n-1}$). | **The load-bearing empirical premise** — measurable, not settled by algebra. Its failure mode is analyzed in docs 17. |
 | **P4** | The evaluation function $E$ is (locally) strictly concave with uniform Hessian bounds; the loop runs ($\alpha_0>1$, i.e. base budget above one cycle). | Mathematical regularity for the self-model theorems — "A1–A3" are the three standing assumptions of docs/07 §4 that Theorem I leans on (capacity, budget, concavity); they are premises there, not results here. |
 | **P5** | One noisy sampling event per cycle — never sustained quantum coherence. | Hard boundary from decoherence physics (Tegmark 2000); keeps the theory defensible. |
+| **P6** | Multiplexing within a level is bounded by interference-driven conditioning: parallel allocation loops sharing substrate raise $\kappa$ with path overlap; disjoint multiplexing costs nothing. | New (Dec 30, owner-approved). Quantified as $M_{\max}=\lfloor(\kappa_{crit}-1)(1-c)/c\rfloor$ (`formal/scad_multiplexing.py`); model-level only, no biological verdict weight. |
+
+> **Restating P1–P2 as loop families.** A unit is not one loop but a *family* of allocation loops on shared substrate; the scaling algebra tracks the family's aggregate budget $\alpha$ (dominant process) and interference-inflated $\kappa$ (P6). Across levels, nesting remains how many becomes one: level $n$ coordinates $k$ children whose models are averaged plus corrected (P2). This keeps every existing proof intact while making "many" part of the theory rather than an unmodeled detail.
 
 ---
 
@@ -149,6 +164,7 @@ A single neuron is therefore **already a complete intelligent unit with its own 
 - **Walking** needs a third, plant-hardware wall; balance is a tighter wall than catching; relearning after model damage should be ~an order of magnitude faster than developmental learning (docs 19).
 - **Consolidation/sleep:** the need for offline consolidation scales with pathway overlap — large animals sleep to serialize shared-weight interference; cells/plants don't because there's nothing to serialize (N6, docs 12).
 - **Interpretive ambiguity ↔ conditioning — the Polysemy–Conditioning Prediction (P-SEM-1), from biosemiotics:** task-level polysemy $A$ (variance of a policy's scored outcome across context permutations preserving physical structure) should correlate with measured $\kappa_{\text{eff}}$, and high-polysemy tasks should fail at the **quality wall W2 before the timing wall W1** — code-duality is absorbed by conditioning, not budget. Falsified if high-$A$ tasks bind at W1 with in-range $\kappa_{\text{eff}}$. Derivation and operationalization: docs 31.
+- **Subcellular W1 boundary:** below the cell there is no lattice, so Integrate reverts to diffusion and the loop runs iff $\tau_{env} > t_s + L^2/2D \approx t_s$ — fast-switching gene-regulatory systems in fluctuating environments should show no allocation-like scoring. Testable against existing single-cell time-lapse data (lac-operon switching, p53 pulse statistics). `formal/scad_subcellular_macro.py` §D1.
 
 ---
 
