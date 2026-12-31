@@ -493,10 +493,15 @@ def HasRealEigenvalueAt {d : ℕ} (A : (Fin d → ℝ) → (Fin d → ℝ)) (c :
     Fixed to match `self_map` and the docs' derivation. -/
 def is_stable (eta xi : ℝ) (hessian_E : Matrix (Fin d) (Fin d) ℝ) :
   Prop :=
-  ∀ c : ℝ, -- every real eigenvalue of J_Φ = I + η·H − ξ·I satisfies |c| < 1
-    HasRealEigenvalueAt (fun (x : Fin d → ℝ) =>
-      fun i => x i + eta * (hessian_E.mulVec x) i - xi * x i)
-    c → abs c < 1
+  -- The hessian must be symmetric; for a real symmetric matrix every eigenvalue has a real
+  -- eigenvector, so the real-eigenvalue test below captures the full spectrum. This is the
+  -- setting of UNIT_HIERARCHY_PROOFS.md T4.1 (H = ∇²E(z*)). Without symmetry, complex
+  -- conjugate eigenvalues would escape this predicate and "stable" could be vacuous.
+  (∀ i j, hessian_E i j = hessian_E j i) ∧
+    ∀ c : ℝ, -- every real eigenvalue of J_Φ = I + η·H − ξ·I satisfies |c| < 1
+      HasRealEigenvalueAt (fun (x : Fin d → ℝ) =>
+        fun i => x i + eta * (hessian_E.mulVec x) i - xi * x i)
+      c → abs c < 1
 
 /-- THEOREM 4.1a (fixed-point conjunct of T4.1, kernel-checked): under strict concavity in the
     quadratic-form sense (negative-definite Hessian), the linearized self-map has exactly one fixed
@@ -555,13 +560,15 @@ theorem unique_stable_fixed_point (eta xi mu_bnd : ℝ) (H : Matrix (Fin d) (Fin
     (heta : 0 < eta) (hxi : 0 < xi)
     (hspec : eta * mu_bnd < 2 - xi)
     (hconcave : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i < 0)
-    (hbound : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i ≥ -mu_bnd * ∑ i, v i ^ 2) :
+    (hbound : ∀ v, v ≠ 0 → ∑ i, (H.mulVec v) i * v i ≥ -mu_bnd * ∑ i, v i ^ 2)
+    (hHsymm : ∀ i j, H i j = H j i) :
     ∃! zstar, is_fixed_point eta xi (fun z => fun i => (H.mulVec z) i) zstar ∧
       is_stable eta xi H := by
   have hfpt : ∃! zstar, is_fixed_point eta xi (fun z => fun i => (H.mulVec z) i) zstar :=
     unique_fixed_point_of_concavity eta xi H heta hxi hconcave
   -- Stability: bound every real eigenvalue c of J_Φ = I + η·H − ξ·I by |c| < 1.
   have hstab : is_stable eta xi H := by
+    refine ⟨hHsymm, ?_⟩
     intro c hc
     obtain ⟨v, hv0, hveq⟩ := hc
     have heq' : ∀ i, v i + eta * H.mulVec v i - xi * v i = c * v i := fun i => hveq i

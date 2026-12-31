@@ -95,7 +95,7 @@ This is a rigorous statement about the *linearized* dynamics; it is an **estimat
 
 This is the deep result the sketch called "the tension theorem," now stated in its provable form.
 
-**Model.** The self-model $m_t$ tracks a target $m^*_t$ that **drifts** by $\delta>0$ per step (environment non-stationarity) and is hit by i.i.d. perturbation $\xi_t$ of variance $\sigma^2$. Linearizing the damped ascent around the moving optimum (curvature $\mu$, damping folded in) gives the scalar error dynamics
+**Model.** The self-model $m_t$ tracks a target $m^*_t$ that **drifts** by $\delta>0$ per step (environment non-stationarity) and is hit by i.i.d. perturbation $\xi_t$ of positive variance $\sigma^2>0$. Linearizing the damped ascent around the moving optimum (curvature $\mu$, damping folded in) gives the scalar error dynamics
 $$e_{t+1}\;=\;(1-\eta\mu)\,e_t\;-\;\delta\;+\;\xi_t, \qquad e_t=m_t-m^*_t .$$
 
 **Statement.** The steady-state cost $C(\eta)=\underbrace{\delta^2/(\eta^2\mu^2)}_{\text{bias}^2\ (\text{lag})}\;+\;\underbrace{\sigma^2/(\eta\mu(2-\eta\mu))}_{\text{misadjustment variance}}$ has a **unique interior minimum** $\eta^{*}\in(0,2/\mu)$. It is **never at an endpoint**, and it shifts monotonically:
@@ -106,13 +106,18 @@ That is: **more noise → slower (more stable) optimum; more drift → faster (l
 
 **Bias.** Taking expectations in the steady state, $\mathbb{E}[e]=(1-\eta\mu)\mathbb{E}[e]-\delta$ $\Rightarrow$ $\mathbb{E}[e]=-\delta/(\eta\mu)$, so $\text{bias}^2=\delta^2/(\eta^2\mu^2)$ — strictly **decreasing** in $\eta$.
 
-**Variance.** The zero-mean part $v_{t+1}=(1-\eta\mu)v_t+\xi_t$ has steady-state variance $\sigma^2/(1-(1-\eta\mu)^2)=\sigma^2/(\eta\mu(2-\eta\mu))$ — strictly **increasing** in $\eta$ on $(0,2/\mu)$ (the stability range).
+**Variance and derivative.** The zero-mean part $v_{t+1}=(1-\eta\mu)v_t+\xi_t$ has steady-state variance $\sigma^2/(1-(1-\eta\mu)^2)=\sigma^2/(\eta\mu(2-\eta\mu))$. This term is **not** monotone on the whole stability interval: writing $y=\eta\mu\in(0,2)$, its denominator $y(2-y)$ increases on $(0,1)$ and decreases on $(1,2)$. The correct uniqueness argument uses the derivative of $C$.
 
-**Interior minimum.** $C(\eta)\to\infty$ as $\eta\to0^+$ (bias term $\sim\eta^{-2}$) and $C(\eta)\to\infty$ as $\eta\to(2/\mu)^-$ (variance denominator $\eta\mu(2-\eta\mu)\to0$). $C$ is continuous on $(0,2/\mu)$, so by the extreme-value theorem + IVT it attains a minimum at some $\eta^{*}\in(0,2/\mu)$ — an **interior** point. Since the bias term is strictly decreasing and the variance term strictly increasing, any interior critical point is the unique global minimum. ∎
+With $y=\eta\mu$,
+$$C(y)=\frac{\delta^2}{y^2}+\frac{\sigma^2}{y(2-y)},\qquad 0<y<2,$$
+and (since $dy=\mu\,d\eta$, the sign of $dC/d\eta$ is the sign of $dC/dy$)
+$$\frac{dC}{dy}=-\frac{2\delta^2}{y^3}+\frac{2\sigma^2(y-1)}{y^2(2-y)^2}
+ = \frac{2}{y^3}\Big(-\delta^2+\sigma^2 g(y)\Big),$$
+where $g(y)=\dfrac{y(y-1)}{(2-y)^2}$. For $0<y<1$, $g(y)<0$ and the bracket is negative, so $C'<0$. For $y>1$, $g'(y)=(3y-2)/(2-y)^3>0$, with $g(1+)=0$ and $g(y)\to\infty$ as $y\to2^-$; hence there is exactly one zero of $C'$, at some $y^{*}\in(1,2)$ satisfying $\delta^2=\sigma^2 g(y^{*})$. The sign pattern (negative before $y^{*}$, positive after) makes this the unique global minimum. Translating back gives a unique interior minimizer $\eta^{*}=y^{*}/\mu$ with $\eta^{*}\in(1/\mu,2/\mu)\subset(0,2/\mu)$; endpoints diverge as before (and we have assumed $\sigma^2>0$, so $g$ ranges over all positive values). ∎
 
 ### 3.2 Direction of the shift (verified)
 
-Numerically (and by implicit-function reasoning on $C'(\eta^{*})=0$): increasing $\sigma$ raises the variance term everywhere, pulling the balance to smaller $\eta$; increasing $\delta$ raises the bias term, pulling it to larger $\eta$. Confirmed in `theorems_I_III_verify.py` (§Tension block): e.g. at $(\delta,\sigma)=(0.5,0.3)$, $\eta^{*}\approx1.49$; raising $\sigma$ to $1.5$ drops $\eta^{*}$ to $\approx1.09$ (slower/stabler); raising $\delta$ to $2.0$ raises $\eta^{*}$ to $\approx1.82$ (faster/less lag).
+At the minimizer $C'(\eta^{*})=0$, equivalently $\delta^2=\sigma^2 g(\eta^{*}\mu)$ where $g(y)=y(y-1)/(2-y)^2$ is strictly increasing on $(1,2)$. Implicit-function differentiation gives $\partial\eta^{*}/\partial\sigma<0$ and $\partial\eta^{*}/\partial\delta>0$: more noise pulls the optimum to smaller (more stable) $\eta$, while more drift pulls it to larger (less-lag) $\eta$. Confirmed in `theorems_I_III_verify.py` (§Tension block): e.g. at $(\delta,\sigma)=(0.5,0.3)$, $\eta^{*}\approx1.49$; raising $\sigma$ to $1.5$ drops $\eta^{*}$ to $\approx1.09$ (slower/stabler); raising $\delta$ to $2.0$ raises $\eta^{*}$ to $\approx1.82$ (faster/less lag).
 
 ### 3.3 Multivariate extension (stated + numerically verified)
 

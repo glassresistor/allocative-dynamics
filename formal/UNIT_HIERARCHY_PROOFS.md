@@ -2,6 +2,8 @@
 ## The Cytoskeletal Loop as Composite Operator with Self-Referential Scaling
 
 **Status:** 15 results verified symbolically. 4 major theorems stated with proof sketches.
+
+> **Superseded (2026-12-30 audit):** This file is historical proof directions, not current ground truth. The basin-volume monotonicity claim (“V decreases monotonically with η”) and the α*≈3.5 prediction were later found to be false/unsupported; see `theorems_I_III_proofs.md` (corrected Tension theorem) and `AUDIT_LEDGER.md`.
 **Files:** `unit_hierarchy.lean` (definitions + theorems), `unit_hierarchy_verification.py` (sympy)
 **Companion:** `fitness_formal.lean` + `symbolic_verification.py` (original comparison framework, Theorems A–E)
 
