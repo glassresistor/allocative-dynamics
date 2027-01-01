@@ -1,0 +1,21 @@
+{
+ "tier": "exploratory",
+ "true_params": [
+  0.7,
+  0.1
+ ],
+ "truth_observables": {
+  "front_speed_sites_per_substep": 1,
+  "half_time_substeps": 2,
+  "plateau_mass_after_window": 0.198592
+ },
+ "admissible_sets_size": {
+  "front_speed_only": 90,
+  "half_time_only": 85,
+  "plateau_only": 2,
+  "speed_plus_halftime": 85
+ },
+ "speed_plus_halftime_recovers_truth": true,
+ "conclusion": "front speed pins beta; half-time then pins nu up to grid resolution; any single observable leaves a degenerate family -- inversion readiness statement only, no empirical claim",
+ "CAVEAT": "PARTIAL package: front_speed observable is measured after the full window and conflates advection with post-window plateau, so admissible_sets_size values are not interpretable as stated. speed_plus_halftime_recovers_truth=True is retained only as a smoke test that the truth pair lies in its own admissible set. Rework queued; no claims drawn from this artifact (docs/42 s7 exploratory tier)."
+}

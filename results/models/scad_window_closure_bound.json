@@ -1,0 +1,52 @@
+{
+ "claim_A_exact_bound_m_s_t_le_M0_beta_t": true,
+ "claim_A_worst_violation": null,
+ "claim_B_steady_state_carryover": [
+  {
+   "nu": 0.05,
+   "steady_state_tail_beyond_footprint": 0.05682643292759011,
+   "residual_inside_old_footprint_at_next_gate": 0.0318644812890625,
+   "exceeds_gate_threshold": true,
+   "inside_exceeds_gate_threshold": true
+  },
+  {
+   "nu": 0.1,
+   "steady_state_tail_beyond_footprint": 0.05696269133003963,
+   "residual_inside_old_footprint_at_next_gate": 0.01679616,
+   "exceeds_gate_threshold": true,
+   "inside_exceeds_gate_threshold": false
+  },
+  {
+   "nu": 0.2,
+   "steady_state_tail_beyond_footprint": 0.057483902784926426,
+   "residual_inside_old_footprint_at_next_gate": 0.00390625,
+   "exceeds_gate_threshold": true,
+   "inside_exceeds_gate_threshold": false
+  },
+  {
+   "nu": 0.35,
+   "steady_state_tail_beyond_footprint": 0.05764801,
+   "residual_inside_old_footprint_at_next_gate": 0.0002251875390625,
+   "exceeds_gate_threshold": true,
+   "inside_exceeds_gate_threshold": false
+  },
+  {
+   "nu": 0.6,
+   "steady_state_tail_beyond_footprint": 0.05764801,
+   "residual_inside_old_footprint_at_next_gate": 1e-08,
+   "exceeds_gate_threshold": true,
+   "inside_exceeds_gate_threshold": false
+  }
+ ],
+ "threshold_crossing_at_every_nu": true,
+ "study26_consistency_note": "ss(nu) exceeds M_THRESH at every nu in the grid, so gate-threshold crossing alone cannot explain Study 26's nu-selective retention leakage; selectivity must live in WHICH sites receive gradient during the residual window. Open mechanism question recorded per docs/42 discipline \u2014 not papered over.",
+ "study26_leaking_nus_predicted_from_inside_residual": [
+  0.05
+ ],
+ "study26_expected_leaking_nus": [
+  0.05,
+  0.1
+ ],
+ "tie_in_match": false,
+ "tier": "verification"
+}
