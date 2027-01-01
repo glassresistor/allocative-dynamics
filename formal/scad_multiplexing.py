@@ -12,7 +12,7 @@ overlapping paths (worst case). The Hessian condition number of this composite p
 exactly docs/17's kappa applied to the multiplexed evaluation: for G = D^T D, cond(G) =
 sigma_max^2/sigma_min^2 = mu_max/mu_min of -grad^2 E. Disjoint paths (c=0): kappa=1 for any M
 (multiplexing free, N6). Full overlap with conflicting goals: kappa -> inf at M>=2 (level
-degenerates to one allocator). Then compare against kappa_crit and read off the largest admissible co-hostable loops. Operative rule: one loop is always allowed; for M>=2, k_mult(M,c)<kappa_crit iff c < (kappa_crit-1)/(M+kappa_crit-1) = c_c(M). The script's M_max uses max(1,int(val)) with val=(kappa_crit-1)*(1-c)/c; the strict mathematical rule is ceil(val)-1, identical except when val is an exact integer.
+degenerates to one allocator). Then compare against kappa_crit and read off the largest admissible co-hostable loops. Operative rule: one loop is always allowed (kappa=1); for M>=2, k_mult(M,c)<kappa_crit iff c < (kappa_crit-1)/(M+kappa_crit-1) = c_c(M). M_max implements the strict inequality as max(1, ceil(val)-1) with val=(kappa_crit-1)*(1-c)/c — the largest admissible M>=1; this differs from plain floor only when val is an exact integer, where equality must be excluded (F5 fix, Dec 31).
 
 Deterministic. Run: python3 formal/scad_multiplexing.py
 """
@@ -69,12 +69,25 @@ for c in [0.0, 0.3, 0.5]:
         ok = (gc==float('inf') and km==float('inf')) or abs(gc-km)<0.06
         check(f"gram_cond(N=100,L=20,M={M},c={c}) ~ k_mult({M},{c})", ok)
 
-# max co-hostable loops
-def M_max(alpha_0, eps_floor, c):
-    kc = kappa_crit(alpha_0,eps_floor)
+# max co-hostable loops — strict W2 rule (F5 fix): largest M>=1 with k_mult(M,c)<kappa_crit.
+# One loop is always allowed (kappa=1 < kappa_crit); for M>=2 admissibility is M < val with
+# val=(kappa_crit-1)*(1-c)/c, so the answer is max(1, ceil(val)-1). Plain floor(int) differs
+# only when val is an exact integer, where the strict inequality must exclude equality.
+def m_max_strict(kc, c):
     if c<1e-9: return float('inf')
     val=(kc-1)*(1-c)/c
-    return max(1,int(val))
+    return max(1, math.ceil(val) - 1)
+
+def M_max(alpha_0, eps_floor, c):
+    return m_max_strict(kappa_crit(alpha_0,eps_floor), c)
+
+def _ref_scan(kc, c):
+    """Reference semantics for the boundary checks: largest M>=1 with k_mult(M,c)<kc."""
+    if c < 1e-9: return float('inf')
+    best = 1; M = 2
+    while M <= 4096 and ((1.0-c)+c*M)/(1.0-c) < kc:
+        best = M; M += 1
+    return best
 
 def M_max_brute(alpha_0,c):
     kc=kappa_crit(alpha_0,0.1); M=1
@@ -91,6 +104,14 @@ for alpha_0 in [1.5,3.0,5.0,20.0]:
 
 check("closed form matches brute force", all(
     M_max(a,0.1,c)==M_max_brute(a,c) for a in [3.0,5.0] for c in [0.2,0.4,0.6]))
+
+# F5 exact-integer boundary: strict rule must exclude equality where plain floor admits it.
+# Rational kappa_crit + binary-exact c keep val exact in floating point (no rounding luck).
+check("F5: strict rule excludes equality at exact-integer val",
+      m_max_strict(4.0, 0.5) == 2 and k_mult(3, 0.5) >= 4.0
+      and m_max_strict(4.0, 0.75) == 1 and k_mult(2, 0.75) >= 4.0)
+check("strict rule == reference scan on rational-K grid (incl. integer vals)",
+      all(m_max_strict(K,c)==_ref_scan(K,c) for K in [2.5,3.0,4.0] for c in [0.25,0.5,0.75]))
 
 check("c_c inversion brackets k_mult", all(
     (k_mult(M,c_c(M,K)-1e-9)<K) and not (k_mult(M,c_c(M,K)+1e-9)<K)

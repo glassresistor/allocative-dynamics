@@ -74,7 +74,8 @@ print("="*72); print("F2: multiplexing arm - basins vs co-hosted loops M"); prin
 alpha_0, eps_floor = 5.0, 0.1
 for c in [0.0, 0.3, 0.5]:
     kc = (eps_floor**(1/alpha_0)); kcrit=(1+kc)/(1-kc)
-    mmax = float('inf') if c<1e-9 else max(1,int((kcrit-1)*(1-c)/c))
+    # strict W2 rule (F5, same definition as Approach E's M_max): equality excluded at exact-integer val
+    mmax = float('inf') if c<1e-9 else max(1, math.ceil((kcrit-1)*(1-c)/c) - 1)
     print(f"  overlap c={c}: M_max boundary = {mmax}")
     Ms = list(range(1, min(mmax+2, 9))) if mmax != float('inf') else list(range(1,5))
     for M in Ms:
@@ -100,7 +101,7 @@ colors={0.0:'k',0.3:'g',0.5:'b'}
 for c in colors:
     ys=[basin_fraction(k_mult(M,c),5,0.1)*100 for M in Ms]
     ax2.plot(Ms,ys,'o-',color=colors[c],lw=1.8,label=f"overlap c={c}")
-kc=(0.1**0.2); kcrit=(1+kc)/(1-kc); mmax=int((kcrit-1)*0.5/0.5)
+kc=(0.1**0.2); kcrit=(1+kc)/(1-kc); mmax=max(1, math.ceil((kcrit-1)*0.5/0.5) - 1)  # strict rule (F5), same as F2 arm
 ax2.axvline(mmax,color='r',alpha=0.7,ls='--')
 ax2.text(mmax+0.15,40,f"M_max={mmax} (c=0.5)",color='r',fontsize=8)
 ax2.set_xlabel("co-hosted loops M"); ax2.set_ylabel("basin fraction [%]")
