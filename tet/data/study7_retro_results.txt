@@ -1,0 +1,48 @@
+==========================================================================
+STUDY-7 RETRO CHECK — monotonicity of tau_loop along the anchor chain
+TETC expectation: r_i > 1 for every size-ordered adjacent pair
+(tau_loop ~ 2L/v + t_s grows with L; env ratio s_i unconstrained here)
+==========================================================================
+
+  L0 -> L1:  yeast single-cell metabolic loop (galactose d...
+    tau_loop: 10800s -> 7200s   r_i = 0.667   [VIOLATION (loop time DECREASES going up)]
+    tau_env : 28800s -> 86400s   s_i = 3.000
+    m_i = s_i/r_i = 4.500   |log m| = 1.504 (tolerance 0.28)
+
+  L1 -> L2:  insect individual foraging trip / learning cy...
+    tau_loop: 7200s -> 259200s   r_i = 36.000   [OK]
+    tau_env : 86400s -> 2592000s   s_i = 30.000
+    m_i = s_i/r_i = 0.833   |log m| = 0.182 (tolerance 0.28)
+
+==========================================================================
+RESULT: 1 monotonicity violation(s):
+  L0->L1: r_i=0.667, m_i=4.50
+
+Reading (honest, no overclaim):
+  The L0->L1 pair has tau_loop DECREASE from yeast (~3 h) to insect (~2 h).
+  Under any co-scaling law where transport time grows with size, that is
+  backwards — so either (a) the anchor chain is NOT a size-ordered nesting
+  hierarchy of the same operator (yeast metabolic cycle vs individual foraging
+  trip are different KINDS of loops, not nested levels), or (b) one anchor's
+  tau_loop flag/definition is inconsistent with TETC's.
+  This does NOT falsify TETC — it questions whether Study-7-style cross-scale
+  chains count as nesting levels at all. Consequence for Phase 3: taxa selection
+  criterion #2 ('nested structure >= 3 levels with identifiable parent->child
+  hierarchy') must additionally require SIZE ORDERING of tau_loop across the
+  chain, or the central pair (mycelium+insect) risks reproducing this artifact.
+
+
+==========================================================================
+UNCERTAINTY PROPAGATION (Study-7 convention: half-decade log-normal,
+N=20000, seed=20261230) — robustness of the point estimates above
+==========================================================================
+  L0->L1: P(|log m|<=0.28) = 0.080 | median |log m| = 1.895 | P(r_i<1) [monotonicity violation] = 0.594
+  L1->L2: P(|log m|<=0.28) = 0.093 | median |log m| = 1.542 | P(r_i<1) [monotonicity violation] = 0.013
+
+  Interpretation rule (original phrasing was ambiguous about claim direction;
+  clarified post-hoc in cycle 4, logged per iteration-log rule): a point-estimate
+  label is ROBUST only if the probability of its SUPPORTING event exceeds ~0.9.
+  If that probability falls below ~0.1, the opposite claim holds with high
+  confidence and the label must be inverted or downgraded; probabilities in
+  between mean anchors' own uncertainty dominates -> 'indeterminate at anchor
+  resolution'.

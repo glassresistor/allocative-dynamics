@@ -1,0 +1,80 @@
+{
+  "schema_version": "validity-tracking/v1.3",
+  "supersedes": "v1.2 (schemas/validity_tracking_schema_v1_2_SUPERSEDED.json) \u2014 domain_classification enum extended with materials_science per docs/q6_m14b_schema_v1_3_candidates_decision.md Candidate A; NO F1/F2 changes",
+  "changelog_notes": [
+    "M2 (Q1): non-neuronal field extensions added per Week 8-12 findings \u2014 domain_classification and triage_rule_features now contractually expected on every validity tracking instance",
+    "triage_rule_features.temporal_nonlocality_treatment enum extended to five values: none, discrete_events, implicit_memory, explicit_delays, implicit_delay_architecture (Week 12 synthesis distinguishes Jansen-Rit-style functionally essential implicit delay from auxiliary-variable refractory factors; four-value taxonomy conflated them)",
+    "symbolic_layer_audit block records drift_source provenance (fixture_payload vs synthetic_canonical_fallback) per M1 W3 extractor upgrade \u2014 audit trail requirement for honesty boundary discipline",
+    "Missing v1.1 extension fields degrade gracefully to LOW-severity human review flags, never hard failures \u2014 preserves Week 11 Day 1-2 graceful degradation design intent",
+    "M9 (Q4): temporal_nonlocality_treatment enum extended with TWO evidenced values per the documented M8 decision record (docs/q3_m8_chemical_oscillator_corpus_and_v1_2_enum_decision.md Section 2): transport_mediated_memory (evidence: Brusselator/BZ reaction-diffusion class, Week 8 emergent refinement category, corpus-bound fixture brusselator_reaction_diffusion) and rate_independent_hysteresis_operator (evidence: SMA constitutive models / domain-wall pinning Preisach-play family / glassy aging line, docs/q3_m7_materials_memory_verification.md; NO fixture yet \u2014 M10 must add one with inspected-formulation provenance before any equation_class maps to this value)",
+    "M9 reclassification (documented, not silent \u2014 Q5 NO-GO trigger (a) discipline): reaction_diffusion_pde_system F2 moves unclassified -> transport_mediated_memory. Pre-v1.2 artifacts (data/q3_m8_batch_results.json and all earlier censuses/gate measurements) remain governed by v1.1 UNRELABELED per condition C1' \u2014 supersession lineage, not retroactive edit",
+    "rate_independent_hysteresis_operator is enum-present but mapping-absent by design: adding the value without an assessed canonical instance would violate the evidence bar this quarter established twice (M6b/M8)",
+    "M14b (Q6): domain_classification enum extended with materials_science per the enacted decision record (docs/q6_m14b_schema_v1_3_candidates_decision.md, committed 855aeb8 BEFORE this enactment per M8->M9 precedent). Evidence: n=2 assessed materials instances with directly inspected formulations \u2014 Preisach (Q4 M10, 2212fc1) and SMA internal-variable model (Q6 M14, b639860); satisfies the revisit condition recorded in docs/q5_m13_f3a_trigger_review_and_v1_3_evaluation.md",
+    "M14b documented reclassifications (not silent \u2014 Q5 NO-GO trigger (a) discipline): rate_independent_hysteresis_operator_class and sma_internal_variable_hysteresis_ode move domain_classification interdisciplinary_synthesis -> materials_science. Both prior labels were recorded in-code as honest degradation pending a materials value; pre-v1.3 artifacts (all batch results, gate measurements through q6_m14) remain v1.2-governed UNRELABELED per condition C1' extended to v1.3",
+    "Candidate B (materials F1 ontological level) DEFERRED with triggers TB1-TB3 recorded in the decision document \u2014 v1.3 touches exactly one axis by design"
+  ],
+  "required_top_level": [
+    "model_metadata",
+    "three_level_inquiry_status",
+    "transfer_assessment_verdicts",
+    "toolchain_compatibility_status"
+  ],
+  "required_nested": {
+    "three_level_inquiry_status": [
+      "level_1_approximate_law_failure",
+      "level_2_numerical_test_gap",
+      "level_3_abandonment_rule_evaluation"
+    ]
+  },
+  "v1_1_non_neuronal_extensions": {
+    "domain_classification": {
+      "type": "string",
+      "enum": [
+        "neuroscience",
+        "engineering_physics",
+        "biological_ecology",
+        "physical_chemistry",
+        "interdisciplinary_synthesis",
+        "materials_science",
+        "unclassified"
+      ],
+      "severity_if_missing": "low",
+      "derivation_note": "Deterministically mapped from equation_class via DOMAIN_MAP in pipeline; unknown/missing class yields 'unclassified' with LOW flag \u2014 matches Week 8-12 assessment domain attributions (laser=engineering_physics, predator-prey=biological_ecology)"
+    },
+    "triage_rule_features": {
+      "type": "object",
+      "required_subkeys": [
+        "ontological_description_level",
+        "temporal_nonlocality_treatment"
+      ],
+      "enums": {
+        "ontological_description_level": [
+          "single_cell",
+          "population",
+          "unclassified"
+        ],
+        "temporal_nonlocality_treatment": [
+          "none",
+          "discrete_events",
+          "implicit_memory",
+          "explicit_delays",
+          "implicit_delay_architecture",
+          "transport_mediated_memory",
+          "rate_independent_hysteresis_operator",
+          "unclassified"
+        ]
+      },
+      "severity_if_missing": "low",
+      "derivation_note": "Two-feature predictive triage rule inputs per cross_model_synthesis_condition_failure.md Section 2 \u2014 recording them on every instance makes the triage rule auditable against accumulated evidence rather than theoretical-only"
+    },
+    "symbolic_layer_audit": {
+      "type": "object",
+      "required_subkeys": [
+        "drift_source"
+      ],
+      "severity_if_missing": "low",
+      "derivation_note": "Populated by symbolic_condition_extractor output cross-reference; absent when extractor not run \u2014 LOW flag documents the gap honestly rather than fabricating provenance"
+    }
+  },
+  "extension_block_note": "Key 'v1_1_non_neuronal_extensions' retained verbatim across the v1.2 boundary so consumers and regression checks do not break on a rename; its CONTENT is now governed by v1.2"
+}

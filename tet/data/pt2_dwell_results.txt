@@ -1,0 +1,66 @@
+==========================================================================
+P-T2 FIRST PASS — dwell budget vs measured single-cell loop times
+R2 budgets: k=2: rho_max=1.52, k=5: rho_max=0.54, k=10: rho_max=0.42
+==========================================================================
+
+S1 yeast GAL network (docs/36)
+  tau_loop = 3.0 hr (range 2.8-4.2)
+  transport time 2L/v = 10-20 s at L=(5.0, 10.0) um, v=1.0 um/s
+  rho_measured = tau_loop / transport ~ 504 to 1512
+    vs rho_max(k=2) = 1.52: VIOLATED  (exceeds budget by ~332x at best corner)
+    vs rho_max(k=5) = 0.54: VIOLATED  (exceeds budget by ~933x at best corner)
+    vs rho_max(k=10) = 0.42: VIOLATED  (exceeds budget by ~1200x at best corner)
+
+S2 E. coli chemotaxis adaptation (Min et al., PNAS 2012; PMC3382544)
+  adaptation-time band (LIT-MEASURED, PMC3382544): 15-240 s (upper end is a lower bound: '>4 min')
+  diffusive crossing L^2/2D = 0.0-1.2 s at L=(1.0, 5.0) um, D=(10.0, 300.0)
+  rho band ~ 12.0 to 144000
+    vs rho_max(k=2) = 1.52: VIOLATED
+    vs rho_max(k=5) = 0.54: VIOLATED
+    vs rho_max(k=10) = 0.42: VIOLATED
+
+==========================================================================
+INTERPRETATION (honest, no new constants):
+
+  The two systems sit on opposite sides of the budget, and the contrast is the
+  finding — not a pass/fail:
+
+  S1 yeast GAL: rho ~ 500-2000x over budget. The measured loop time is NOT
+     transport-limited; it is dominated by network/circuit integration delay.
+     Under docs/20's reading (t_s constant in L, tau_loop = 2L/v + t_s), a
+     cellular-scale loop with hours-long response cannot satisfy the dwell
+     budget at ANY k. Two readings follow, both hypothesis-level:
+       R-A': the relevant 'L' in 2L/v is an effective information-processing
+            length (pathway/circuit extent), not physical cell diameter — then
+            the budget applies to that effective L and may be satisfied;
+       R-B': t_s is NOT constant across scales but grows with circuit complexity,
+            breaking docs/20's assumption and requiring a TETC amendment.
+     Either way this refines WHERE the diagonal mechanism can apply: it binds
+     only where tau_loop carries a genuine 2L/v transport term — which neither
+     measured system currently does at cellular scale.
+
+  S2 E. coli: SAME qualitative verdict as S1 once computed honestly — and now
+     backed by MEASURED kinetics instead of an assumed band (cycle-6 upgrade,
+     Min et al. PNAS 2012 / PMC3382544): adaptation times ~15 s to >4 min exceed
+     diffusive crossing (~ms at L=1-5 um), so rho ~ 12 to ~1.4e5 — VIOLATED at
+     every k with no corner escape (even the fastest measured adaptation time,
+     15 s, exceeds budget by ~8x at k=2). The ASSUMED-flag caveat that previously
+     softened this row is retired; S2 and S1 now both rest on LIT-MEASURED inputs.
+
+  ITERATION LOG (defect diagnosed before any claim was made, per Study-7 rule):
+     First run of this script printed 'S2 straddles/inside budget' in its
+     interpretation while its own computed rho band showed VIOLATED at every k —
+     an internal contradiction. Diagnosis: the interpretive text assumed a fast-
+     transport comparison that the numbers do not support (diffusive crossing is
+     milliseconds; adaptation is seconds-to-minutes). Fix applied in-code;
+     both systems are integration-dominated under the literal reading.
+
+  Verdict: REFORMULATION-REQUIRED — the literal P-T2 test cannot discriminate on
+  either measured system, because cellular-scale 'loops' in existing data are
+  network/biochemistry-delay dominated rather than transport dominated. The dwell
+  budget applies where tau_loop ~ 2L/v + t_s with a genuine transport term; that
+  regime is not yet characterized at matched scale by any corpus asset.
+  Next discriminating measurement: per-cell decomposition of tau_loop into
+  transport vs integration components (docs/36's constant activation lag across
+  depletion rates is the closest existing proxy for an integration-dominated loop).
+

@@ -1,0 +1,164 @@
+{
+ "work_package": "Q2 M5 - quantum coherence timescale Feature-3 axes exploration",
+ "generated": "2026-12-31",
+ "purpose": "Explore candidate third-feature (F3) axes for the two-feature predictive triage rule, using the quantum coherence timescales case - flagged in cross_domain_applicability_assessment.md as the only genuinely novel combination failing both F1 and F2 simultaneously - to decide whether extended framework development is warranted rather than extending current coverage.",
+ "candidate_axes": {
+  "F3A_representation_form": {
+   "definition": "What kind of mathematical object carries the core approximate law? state_space_differential: differential equations on a state space (ODE/DDE/PDE, incl. hybrid/piecewise-smooth). algebraic_observables: algebraic relations among measurement observables/expectation values; validity is about approximation boundaries of those relations rather than failure of an equation to track a trajectory.",
+   "values": [
+    "state_space_differential",
+    "algebraic_observables"
+   ],
+   "pre_assessment_identifiable": true,
+   "note": "A combinatorial/probabilistic value is conceivable but no tested case needs it; adding categories without evidence would violate the project's category discipline."
+  },
+  "F3B_approximation_hierarchy_type": {
+   "definition": "What generates the error under analysis? model_reduction (simplification of a finer model), coarse_graining (averaging over populations/spaces/scales), operator_surrogate (auxiliary variables approximating kernels/delays/convolutions), asymptotic_expansion (truncation of series expansions), piecewise_hybrid (ad-hoc reset/switching rules replacing continuous dynamics).",
+   "values": [
+    "model_reduction",
+    "coarse_graining",
+    "operator_surrogate",
+    "asymptotic_expansion",
+    "piecewise_hybrid"
+   ],
+   "pre_assessment_identifiable": false,
+   "note": "Value depends on which approximation the assessor elects to analyze - decided DURING assessment; fails pre-assessment identifiability (circularity documented in the analysis doc)."
+  }
+ },
+ "classifications": [
+  {
+   "eq_class": "smooth_conductance_based_ode",
+   "f1_ontological_description_level": "single_cell",
+   "f2_temporal_nonlocality_treatment": "none",
+   "domain_classification": "neuroscience",
+   "documented_adaptation": "direct transfer; biophysical assumption breakdown at L1",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "model_reduction",
+   "F3B_tentative": false
+  },
+  {
+   "eq_class": "smooth_ode_geometric_abstraction",
+   "f1_ontological_description_level": "single_cell",
+   "f2_temporal_nonlocality_treatment": "none",
+   "domain_classification": "neuroscience",
+   "documented_adaptation": "moderate semantic reframing (geometric phase-plane reinterpretation)",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "model_reduction",
+   "F3B_tentative": false
+  },
+  {
+   "eq_class": "smooth_bursting_ode",
+   "f1_ontological_description_level": "single_cell",
+   "f2_temporal_nonlocality_treatment": "none",
+   "domain_classification": "neuroscience",
+   "documented_adaptation": "direct transfer; exact polynomial drift",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "model_reduction",
+   "F3B_tentative": true
+  },
+  {
+   "eq_class": "hybrid_discontinuous_system",
+   "f1_ontological_description_level": "single_cell",
+   "f2_temporal_nonlocality_treatment": "discrete_events",
+   "domain_classification": "neuroscience",
+   "documented_adaptation": "framework extension: piecewise-smooth theory integration",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "piecewise_hybrid",
+   "F3B_tentative": false
+  },
+  {
+   "eq_class": "population_mean_field_description",
+   "f1_ontological_description_level": "population",
+   "f2_temporal_nonlocality_treatment": "implicit_memory",
+   "domain_classification": "neuroscience",
+   "documented_adaptation": "semantic reframing + finite-size correction hierarchy evaluation",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "coarse_graining",
+   "F3B_tentative": false
+  },
+  {
+   "eq_class": "implicit_delay_neural_mass",
+   "f1_ontological_description_level": "population",
+   "f2_temporal_nonlocality_treatment": "implicit_delay_architecture",
+   "domain_classification": "neuroscience",
+   "documented_adaptation": "interdisciplinary FDE + neurophysiology synthesis",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "operator_surrogate",
+   "F3B_tentative": false
+  },
+  {
+   "eq_class": "explicit_delay_differential_equation",
+   "f1_ontological_description_level": "single_cell",
+   "f2_temporal_nonlocality_treatment": "explicit_delays",
+   "domain_classification": "interdisciplinary_synthesis",
+   "documented_adaptation": "DDE synthesis (Lang-Kobayashi precedent)",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "asymptotic_expansion",
+   "F3B_tentative": true
+  },
+  {
+   "eq_class": "delayed_feedback_dynamical_system",
+   "f1_ontological_description_level": "single_cell",
+   "f2_temporal_nonlocality_treatment": "explicit_delays",
+   "domain_classification": "engineering_physics",
+   "documented_adaptation": "FDE theory mandatory; device-level ontology",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "asymptotic_expansion",
+   "F3B_tentative": false
+  },
+  {
+   "eq_class": "population_delay_dynamical_system",
+   "f1_ontological_description_level": "population",
+   "f2_temporal_nonlocality_treatment": "explicit_delays",
+   "domain_classification": "biological_ecology",
+   "documented_adaptation": "ecology + DDE bifurcation synthesis",
+   "F3A_representation_form": "state_space_differential",
+   "F3B_approximation_hierarchy_type": "operator_surrogate",
+   "F3B_tentative": false
+  }
+ ],
+ "quantum_coherence_case": {
+  "target_framework": "Quantum coherence timescale characterization: quantification of quantum coherence and its decay via coherence measures (fidelity-based, geometric, new-fidelity) characterized through algebraic relations between measure forms, observable-based expectation-value methodology, and uncertainty requirements.",
+  "source": "cross_domain_applicability_assessment.md Section 1 (Week 10 Day 5-7 literature survey)",
+  "F3A_representation_form": "algebraic_observables",
+  "f1_status": "no_match - no state-space description level applies to a measure-theoretic algebraic framework",
+  "f2_status": "outside_categories - coherence decay arises from environmental coupling/decoherence channels, which is none of none/discrete_events/implicit_memory/explicit_delays/implicit_delay_architecture",
+  "alternative_representation_note": "Representation-dependence caveat: the same physics can be modeled by a Lindblad-type master equation (state_space_differential), in which case F1 would read unclassified (the enum has no open-quantum-system category - itself a genuine gap) and F2 none (Markovian) or an implicit-memory value (non-Markovian convolution kernels). Either route requires adaptation beyond current coverage; F3A makes the requirement explicit instead of surfacing as dual-feature novelty.",
+  "assessed_verdict": "genuinely novel combination requiring extended framework development beyond current eight-variant coverage - flag stands, but is now explained by a single root cause (representation form) rather than two independent mismatches"
+ },
+ "evaluation_criteria": [
+  "C1 pre-assessment identifiability: readable from the model statement before detailed assessment begins",
+  "C2 root-cause explanation of the quantum dual failure (F1 and F2 fail simultaneously)",
+  "C3 verdict preservation on current corpus: extended rule must reproduce all documented adaptation verdicts",
+  "C4 classifiability gain: converts flagged novel-combination cases into routable categories with known adaptation patterns",
+  "C5 discriminative power within spectrum (secondary): adds information about expected adaptation complexity among existing classes"
+ ],
+ "evaluation": {
+  "F3A_representation_form": {
+   "C1": "HIGH - readable from the model statement before assessment begins",
+   "C2": "HIGH - one root cause explains both F1 and F2 failures simultaneously; dual failure is a symptom, not two independent novelties",
+   "C3": "PASS by construction - all 9 mapped classes are state_space_differential so the extended tree reduces to the unchanged two-feature rule on the current corpus (see checks)",
+   "C4": "HIGH - flagged novel-combination cases route to a documented adaptation template instead of an open-ended extension flag",
+   "C5": "NONE - zero variance on the current corpus; its role is as a pre-assessment gate, not a within-spectrum discriminator"
+  },
+  "F3B_approximation_hierarchy_type": {
+   "C1": "FAIL/MEDIUM - value depends on which approximation the assessor elects to analyze (decided during assessment); e.g. HH can be analyzed as a reduction of full channel kinetics or via linearization about fixed points",
+   "C2": "LOW - does not explain why F1/F2 fail for quantum cases; any hierarchy type could appear there",
+   "C3": "NOT VERIFIABLE without per-class judgment assignments that themselves require the detailed assessment (circularity); 2 of 9 assignments flagged tentative in classifications[]",
+   "C4": "NONE - does not convert novel-combination flags into routable categories",
+   "C5": "MEDIUM - correlates with Level-1 content filling but overlaps Feature 2's role"
+  }
+ },
+ "checks": {
+  "f1_f2_domain_values_verbatim_from_bvp": "PASS - all F1/F2/domain values in classifications[] taken verbatim from batch_validity_tracking_pipeline.TRIAGE_FEATURES/DOMAIN_MAP at generation time",
+  "fde_class_consistency_with_m4_retro": "PASS - the four classes with delay-framework F2 values are exactly the fde_classes list of q2_m4_w1_triage_v2_retro_results.json (implicit_delay_neural_mass, explicit_delay_differential_equation, delayed_feedback_dynamical_system, population_delay_dynamical_system)",
+  "verdict_preservation_under_F3A_gate": "PASS by construction - the Step-0 gate routes every current class to the unchanged two-feature rule (all state_space_differential), so all 9/9 documented verdicts from the M4 retro test are preserved without modification"
+ },
+ "decision": {
+  "extended_framework_development_warranted": true,
+  "scope": "Adaptation layer for non-differential representations: a Step-0 representation-form gate plus an assessment template for algebraic_observables cases (Level 1: which algebraic uncertainty-relation approximation boundary invalidates the measure interpretation; Level 2: coherence-witness/tomography-style discriminating tests; Level 3: graduated confidence on continuation of the relation hierarchy). Not a rewrite of the two-feature rule - all existing verdicts preserved by construction.",
+  "commitment_gating": "Per parallel_tracks_checkpoint_synthesis.md Section 3 Scenario C and Option A boundary, COMMITMENT to building this layer remains gated pending empirical motivation connecting such cases to project priorities. M5's contribution is that the need is now characterized precisely (bounded scope, known template shape), so a future encounter with real stakes yields a cheap bounded response rather than an open-ended strategic-expansion question.",
+  "schema_change": "NONE - F3A is recorded as a proposal in this artifact only; no schema v1.2 change made (premature absent empirical motivation)."
+ },
+ "boundary": "Option A secondary-track exploratory output: standalone methodology demonstration, not SCAD theory validation. No docs/20 section 2 OPEN designation is converted by any Q2 M5 work product."
+}

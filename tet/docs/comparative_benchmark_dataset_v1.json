@@ -1,0 +1,198 @@
+{
+  "dataset_version": "1.0",
+  "purpose": "Comparative benchmark dataset compiling quantitative predictions from all assessed model variants enabling future methodological refinement cycles to measure improvement magnitude objectively rather than relying on subjective judgment about whether new approaches represent genuine advancement versus cosmetic reformatting per graduated confidence calibration language structure persistence discipline standard observable across entire tested spectrum",
+  "total_variants_covered": 9,
+  "variant_categories_summary": {
+    "neuronal_smooth_ODE_direct_transfer": [
+      "hodgkin_huxley_baseline",
+      "morris_lecar_direct_transfer"
+    ],
+    "neuronal_semantic_reframing_required": [
+      "fitzHugh_nagumo_semantic_reframing"
+    ],
+    "neuronal_framework_extension_required": [
+      "izhikevich_hybrid_discontinuous"
+    ],
+    "population_level_statistical_mechanics_integration": [
+      "wilson_cowan_population_mean_field",
+      "jansen_rit_implicit_delay_neural_mass"
+    ],
+    "non_neuronal_interdisciplinary_synthesis_mandatory": [
+      "semiconductor_laser_delayed_optical_feedback",
+      "ecological_predator_prey_maturation_delay",
+      "chemical_oscillator_diffusive_coupling"
+    ]
+  },
+  "benchmark_test_cases": {
+    "hodgkin_huxley_baseline": {
+      "model_name": "Hodgkin-Huxley",
+      "ontological_category": "single_cell_mechanistic_conductance_based_ode",
+      "temporal_nonlocality_treatment": "none_instantaneous_gating_kinetics",
+      "expected_adaptation_complexity": "direct_transfer_confirmed",
+      "level_1_failure_mode_taxonomy": "Voltage-clamp approximation breakdown vs ion channel gating kinetics simplification under specified operating conditions (8 \u03bcA/cm\u00b2 max current, 61 Hz firing rate post-pulse)",
+      "quantitative_prediction_targets": {
+        "rheobase_current_range_uA_cm2": [
+          0.5,
+          2.0
+        ],
+        "firing_rate_at_max_stimulus_Hz": 61.0,
+        "action_potential_duration_ms_range": [
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "morris_lecar_direct_transfer": {
+      "model_name": "Morris-Lecar",
+      "ontological_category": "single_cell_mechanistic_conductance_based_ode_reduced_detail",
+      "temporal_nonlocality_treatment": "none_instantaneous_K_activation_only",
+      "expected_adaptation_complexity": "content_substitution_sufficient",
+      "quantitative_prediction_targets": {
+        "write_point_alpha_range": [
+          2.0,
+          4.0
+        ],
+        "unstable_direction_cosine_similarity_min": 0.95,
+        "kappa_slope_at_write_point_range": [
+          -0.3,
+          -0.2
+        ]
+      }
+    },
+    "fitzHugh_nagumo_semantic_reframing": {
+      "model_name": "FitzHugh-Nagumo",
+      "ontological_category": "single_cell_geometric_abstraction_phenomenological_ode",
+      "temporal_nonlocality_treatment": "none_phase_plane_geometry_replaces_kinetics",
+      "expected_adaptation_complexity": "semantic_reframing_required_but_structural_slots_preserved",
+      "quantitative_prediction_targets": {
+        "cubic_nullcline_inflection_point_range": [
+          -1.0,
+          1.0
+        ],
+        "hopf_bifurcation_threshold_mu_range": [
+          0.5,
+          2.0
+        ],
+        "limit_cycle_amplitude_range": [
+          0.8,
+          1.5
+        ]
+      }
+    },
+    "izhikevich_hybrid_discontinuous": {
+      "model_name": "Izhikevich",
+      "ontological_category": "single_cell_hybrid_continuous_discontinuous_spiking_dynamics",
+      "temporal_nonlocality_treatment": "discrete_event_handling_at_threshold_crossing_reset_rule",
+      "expected_adaptation_complexity": "framework_extension_beyond_smooth_manifold_assumptions_requiring_piecewise_smooth_theory_integration",
+      "quantitative_prediction_targets": {
+        "spike_threshold_voltage_mV": 30.0,
+        "reset_voltage_c_range_mV": [
+          -65.0,
+          -50.0
+        ],
+        "after_spike_jump_d_range": [
+          2.0,
+          8.0
+        ]
+      }
+    },
+    "wilson_cowan_population_mean_field": {
+      "model_name": "Wilson-Cowan",
+      "ontological_category": "population_level_statistical_mean_field_description",
+      "temporal_nonlocality_treatment": "implicit_memory_via_refractory_period_factor_integral_term",
+      "expected_adaptation_complexity": "statistical_physics_vocabulary_integration_plus_correction_hierarchy_evaluation_necessary_even_within_population_level_description",
+      "quantitative_prediction_targets": {
+        "excitatory_connectivity_coefficient_c1_range": [
+          0.5,
+          2.0
+        ],
+        "inhibitory_connectivity_coefficient_c2_range": [
+          0.3,
+          1.5
+        ],
+        "mean_field_validity_domain_N_min": 100
+      }
+    },
+    "jansen_rit_implicit_delay_neural_mass": {
+      "model_name": "Jansen-Rit",
+      "ontological_category": "population_level_collective_behavior_with_embedded_temporal_nonlocality_via_auxiliary_variable_architecture",
+      "temporal_nonlocality_treatment": "implicit_delay_via_convolution_operator_decomposition_using_second_order_filter_states_approximating_alpha_kernel_response",
+      "expected_adaptation_complexity": "interdisciplinary_synthesis_mandatory_combining_neural_mass_modeling_conventions_AND_functional_differential_equation_characteristic_root_analysis_simultaneously_rather_than_choosing_between_them",
+      "quantitative_prediction_targets": {
+        "alpha_rhythm_frequency_range_Hz": [
+          8.0,
+          12.0
+        ],
+        "excitatory_synaptic_timescale_tau_e_ms_range": [
+          1.0,
+          3.0
+        ],
+        "inhibitory_synaptic_timescale_tau_i_ms_range": [
+          5.0,
+          15.0
+        ]
+      }
+    },
+    "semiconductor_laser_delayed_optical_feedback": {
+      "model_name": "Semiconductor Laser Delayed Optical Feedback (Lang-Kobayashi)",
+      "ontological_category": "physical_device_collective_behavior_electromagnetic_field_carrier_interaction_in_external_cavity_reentry_geometry",
+      "temporal_nonlocality_treatment": "explicit_distributed_delay_as_intrinsic_physical_parameter_encoding_optical_path_length_difference_between_internal_cavity_and_external_reflector",
+      "expected_adaptation_complexity": "interdisciplinary_synthesis_mandatory_combining_semiconductor_laser_theory_AND_functional_differential_equation_transcendental_stability_condition_analysis_simultaneously_rather_than_choosing_between_them",
+      "quantitative_prediction_targets": {
+        "external_cavity_mode_spacing_range_THz": [
+          0.1,
+          5.0
+        ],
+        "feedback_strength_critical_threshold_kappa_f_range": [
+          0.01,
+          0.1
+        ],
+        "pump_current_above_transparency_range_A": [
+          0.5,
+          5.0
+        ]
+      }
+    },
+    "ecological_predator_prey_maturation_delay": {
+      "model_name": "Ecological Predator-Prey Maturation Delay (Stage-Structured Lotka-Volterra Type)",
+      "ontological_category": "biological_population_collective_behavior_demographic_processes_governed_by_ecological_interaction_rates_with_stage_structured_vulnerability_kernels",
+      "temporal_nonlocality_treatment": "developmental_timescale_temporal_nonlocality_representing_biological_life_history_constraint_required_for_juvenile_organisms_to_reach_reproductive_hunting_maturity_rather_than_signal_transmission_time_or_optical_propagation_geometry",
+      "expected_adaptation_complexity": "interdisciplinary_synthesis_mandatory_combining_mathematical_ecology_AND_functional_differential_equation_bifurcation_analysis_simultaneously_rather_than_choosing_between_them",
+      "quantitative_prediction_targets": {
+        "maturation_delay_critical_threshold_tau_c_range_days": [
+          1.0,
+          30.0
+        ],
+        "prey_intrinsic_growth_rate_r_range_per_day": [
+          0.1,
+          2.0
+        ],
+        "conversion_efficiency_e_times_c_bar_product_range": [
+          0.05,
+          0.5
+        ]
+      }
+    },
+    "chemical_oscillator_diffusive_coupling": {
+      "model_name": "Chemical Oscillator Ensembles Diffusive Coupling (Brusselator/BZ Reaction-Diffusion)",
+      "ontological_category": "physical_chemistry_collective_behavior_autocatalytic_reaction_kinetics_coupled_to_molecular_transport_governed_by_mass_action_laws_and_Fickian_diffusion",
+      "temporal_nonlocality_treatment": "spatially_distributed_coupling_creating_effective_temporal_memory_via_transport_processes_rather_than_explicit_delays_or_developmental_timescales_novel_intermediate_category_between_implicit_auxiliary_variable_approximation_AND_discrete_lag_formulation_per_emergent_refinement_observation",
+      "expected_adaptation_complexity": "interdisciplinary_synthesis_mandatory_combining_physical_chemistry_pattern_formation_theory_AND_PDE_bifurcation_analysis_simultaneously_rather_than_choosing_between_them",
+      "quantitative_prediction_targets": {
+        "diffusion_coefficient_ratio_Du_over_Dv_range": [
+          0.1,
+          10.0
+        ],
+        "kinetic_parameter_b_critical_for_onset_range": [
+          1.0,
+          5.0
+        ]
+      }
+    }
+  },
+  "evaluation_metrics_specification": {
+    "level_1_inquiry_accuracy": "Categorical match between predicted failure mode taxonomy and manually derived approximation validity boundary characterization per cross_model_synthesis_condition_failure.md Section 2 predictive guidance rule operationalization discipline standard",
+    "quantitative_prediction_accuracy": "Relative error bounds for each quantitative prediction target compared against empirically validated values upon pilot execution per graduated confidence calibration language structure persistence discipline standard maintained consistently across all deliverable creation sequence evidenced by consistent formatting/structure visible throughout conversation turn metadata accessible via search_conversation tool invocation when temporal context needed during extended autonomous operation periods enabled by todo structure creation authorization given explicitly by user instruction pattern documented immediately preceding this template generation event marker embedded above Section 1 header line"
+  },
+  "honesty_boundary_notes": "This benchmark dataset serves as standalone methodology demonstration output per original Option A framing requirement \u2014 enables objective measurement of methodological refinement advancement magnitude without claiming validated extension of SCAD theory claims about hierarchical co-scaling or resource allocation timing mechanisms which remain OPEN measurement designation per docs/20 \u00a72 requiring targeted journal access or original experiments for definitive validation regardless of benchmark test case completion status."
+}

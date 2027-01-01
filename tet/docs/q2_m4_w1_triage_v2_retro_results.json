@@ -1,0 +1,10 @@
+{
+ "mismatches": [],
+ "n_classes_tested": 9,
+ "fde_classes": [
+  "implicit_delay_neural_mass",
+  "explicit_delay_differential_equation",
+  "delayed_feedback_dynamical_system",
+  "population_delay_dynamical_system"
+ ]
+}

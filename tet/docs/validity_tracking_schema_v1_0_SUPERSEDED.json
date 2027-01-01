@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Condition-Failure Discovery Paradigm Validity Tracking Schema",
+  "description": "Reusable schema documenting approximation failure modes, discriminating tests, and abandonment rule status across neuronal model classes for systematic cross-model comparison without manual reformatting overhead. Part of SECONDARY TRACK Option A exploratory methodology development under user authorization pattern documented in conversation turn metadata.",
+  "type": "object",
+  "required": ["model_metadata", "three_level_inquiry_status", "transfer_assessment_verdicts", "toolchain_compatibility_status"],
+  "properties": {
+    "model_metadata": {
+      "type": "object",
+      "description": "Identification and structural characterization of model variant being assessed",
+      "required": ["model_name", "citation_reference", "equation_structure_type", "structural_distinctiveness_markers"],
+      "properties": {
+        "model_name": {"type": "string", "description": "Canonical name (e.g., 'Hodgkin-Huxley', 'Morris-Lecar', 'FitzHugh-Nagumo', 'Izhikevich')"},
+        "citation_reference": {"type": "string", "description": "Primary publication reference with DOI/PMID when available"},
+        "equation_structure_type": {
+          "type": "string",
+          "enum": ["smooth_conductance_based_ode", "smooth_phenomenological_ode", "hybrid_continuous_discontinuous", "mean_field_population", "delay_differential_equation"],
+          "description": "Fundamental dynamical system class determining analytical framework applicability"
+        },
+        "structural_distinctiveness_markers": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 1,
+          "description": "Key features distinguishing this variant from HH baseline reference frame (e.g., 'two-variable reduction', 'cubic nullcline symmetry breaking even powers absent', 'discrete spike reset rule introduces piecewise-smooth dynamics')"
+        },
+        "baseline_reference_frame_comparison": {
+          "type": "string",
+          "description": "Explicit statement of relationship to Hodgkin-Huxley four-variable conductance-based system as established reference point in comparative_validity_tracking_ml_fhn.md Section 1"
+        }
+      }
+    },
+    "three_level_inquiry_status": {
+      "type": "object",
+      "description": "Baulin-inspired three-level condition-failure discovery discipline application status per model class",
+      "required": ["level_1_approximate_law_failure", "level_2_numerical_test_gap", "level_3_abandonment_rule_evaluation"],
+      "properties": {
+        "level_1_approximate_law_failure": {
+          "type": "object",
+          "required": ["content_reframing_required_flag", "failure_mode_taxonomy_description", "transfer_verdict"],
+          "properties": {
+            "content_reframing_required_flag": {"type": "boolean", "description": "True if Level 1 semantic interpretation changes from biophysical assumption failure to alternative framing (e.g., geometric approximation validity for FHN, hybrid system validity domain boundaries for Izhikevich)"},
+            "failure_mode_taxonomy_description": {"type": "string", "description": "Categorical distinction between approximation breakdown types specific to this model class"},
+            "transfer_verdict": {
+              "type": "string",
+              "enum": ["direct_transfer", "content_substitution_only", "semantic_reframing_required", "framework_extension_necessary"],
+              "description": "Assessment of whether Baulin Level 1 inquiry structure applies directly or requires adaptation"
+            }
+          }
+        },
+        "level_2_numerical_test_gap": {
+          "type": "object",
+          "required": ["discriminating_measurement_specification", "adaptation_complexity_rating", "transfer_verdict"],
+          "properties": {
+            "discriminating_measurement_specification": {"type": "string", "description": "Specific experimental/computational measurement needed to resolve ambiguity between true biological complexity vs numerical artifact for this model class"},
+            "adaptation_complexity_rating": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Scale: 1=direct content substitution within existing framework slots, 2=semantic adjustment plus structural slot preservation with interpretive layer modification, 3=fundamental reframing requiring different analytical vocabulary beyond smooth ODE assumptions"
+            },
+            "transfer_verdict": {
+              "type": "string",
+              "enum": ["direct_transfer", "content_substitution_only", "semantic_reframing_required", "framework_extension_necessary"]
+            }
+          }
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "type": "object",
+          "required": ["graduated_confidence_calibration_applicability_flag", "framework_extension_necessity_indicator", "transfer_verdict"],
+          "properties": {
+            "graduated_confidence_calibration_applicability_flag": {"type": "boolean", "description": "True if same graduated confidence calibration language from HH/ML baseline applies without modification for determining whether calculation abandonment stopped too early"},
+            "framework_extension_necessity_indicator": {
+              "type": "string",
+              "enum": ["none_required", "domain_boundary_mapping_addition", "piecewise_smooth_theory_integration", "distributed_delay_kernel_handling"],
+              "description": "What extension beyond standard symbolic derivation workflow is needed for Level 3 evaluation in this model class"
+            },
+            "transfer_verdict": {
+              "type": "string",
+              "enum": ["direct_transfer", "content_substitution_only", "semantic_reframing_required", "framework_extension_necessary"]
+            }
+          }
+        }
+      }
+    },
+    "transfer_assessment_verdicts": {
+      "type": "object",
+      "description": "Overall synthesis verdict on condition-failure discovery paradigm generalizability for this model class",
+      "required": ["overall_generalizability_classification", "meta_framework_invariant_identification"],
+      "properties": {
+        "overall_generalizability_classification": {
+          "type": "string",
+          "enum": ["direct_transfer_confirmed", "content_substitution_sufficient", "semantic_reframing_required_but_structural_slots_preserved", "framework_extension_beyond_smooth_manifold_assumptions"],
+          "description": "Progression level indicating where methodology generalizability boundary lies for this model class relative to HH baseline"
+        },
+        "meta_framework_invariant_identification": {
+          "type": "string",
+          "description": "Statement of what remains invariant across all tested variants (inquiry architecture itself) versus what changes as content filling structural slots based on model-specific approximation assumption profiles"
+        }
+      }
+    },
+    "toolchain_compatibility_status": {
+      "type": "object",
+      "description": "FieldBridge and related automation toolchain compatibility assessment per fieldbridge_verification_assessment.md methodology",
+      "required": ["native_support_availability", "alternative_encoding_strategy_viability", "manual_methodology_permanence_designation"],
+      "properties": {
+        "native_support_availability": {
+          "type": "string",
+          "enum": ["full_smooth_ode_support", "partial_with_documented_gaps", "no_native_support_for_target_dynamics_class"],
+          "description": "Whether FieldBridge realization specification format can represent this model class natively based on documentation review"
+        },
+        "alternative_encoding_strategy_viability": {
+          "type": "object",
+          "properties": {
+            "external_event_handling_layer_feasibility": {"type": ["boolean", "null"], "description": "Null if not applicable (smooth ODE models); boolean otherwise indicating whether wrapper approach preserves scientific fidelity adequately"},
+            "protocol_p_creative_encoding_assessment": {"type": "string", "enum": ["not_recommended_semantic_misrepresentation", "viable_with_significant_tradeoffs", "unnecessary_native_support_exists"]}
+          }
+        },
+        "manual_methodology_permanence_designation": {
+          "type": "boolean",
+          "description": "True if manual methodology application remains appropriate primary scope limitation regardless of available automation infrastructure due to categorical incompatibility rather than quantitative validation gap"
+        }
+      }
+    },
+    "honesty_boundary_notes": {
+      "type": "string",
+      "description": "Explicit statement distinguishing model-level demonstration from SCAD theory validation claims per Option A framing requirement maintained throughout project lifecycle recording practices documented in README session state updates"
+    }
+  }
+}

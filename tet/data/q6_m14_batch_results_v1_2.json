@@ -1,0 +1,1004 @@
+{
+  "batch_summary": {
+    "total_models_processed": 22,
+    "successful_extractions": 20,
+    "failed_extractions": 2,
+    "validation_errors_count": 2,
+    "human_review_flags_count": 5,
+    "content_gap_count": 26,
+    "content_gaps_per_model": {
+      "alt_location_model": 2,
+      "brusselator_reaction_diffusion": 1,
+      "chay_neuron": 1,
+      "fhn_explicit_delay": 1,
+      "fhn_geometric": 1,
+      "gmm_ecosystem_hysteresis": 1,
+      "hh_baseline": 1,
+      "hindmarsh_rose": 1,
+      "inconsistent_model": 2,
+      "izhikevich_hybrid": 1,
+      "jansen_rit_dde": 1,
+      "laser_delay_feedback": 1,
+      "morris_lecar_pilot": 1,
+      "predator_prey_maturation": 1,
+      "preisach_hysteresis_operator": 1,
+      "scheffer_lake_bistability": 1,
+      "sma_transformation_hysteresis": 1,
+      "sparse_keys_model": 5,
+      "td_lee_delayed_lake": 1,
+      "wilson_cowan_meanfield": 1
+    },
+    "symbolic_audits_wired": 6,
+    "content_gap_count_post_merge": 26
+  },
+  "models": {
+    "alt_location_model": {
+      "model_metadata": {
+        "model_name": "alt_location_model",
+        "citation_reference": "[TO BE POPULATED]",
+        "equation_structure_type": "smooth_conductance_based_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "alt_location_model vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "pitchfork bifurcation at alpha=2.0 (Alt-location model)",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "alt_location_model batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "smooth_conductance_based_ode"
+      },
+      "symbolic_layer_audit": {
+        "symbolic_layer_status": "surface_computed",
+        "drift_source": "synthetic_canonical_fallback",
+        "drift_proxy": "pitchfork bifurcation at alpha=2.0 (Alt-location model)"
+      }
+    },
+    "brusselator_reaction_diffusion": {
+      "model_metadata": {
+        "model_name": "brusselator_reaction_diffusion",
+        "citation_reference": "Prigogine & Lefever Brusselator class; BZ-reaction literature line; diffusive coupling transport-mediated effective memory per Week 8 Day 1-2 emergent refinement category",
+        "equation_structure_type": "reaction_diffusion_pde_system",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "brusselator_reaction_diffusion vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "Turing/pattern onset via wavenumber-dependent dispersion lambda(k); Du/Dv ratio critical",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "brusselator_reaction_diffusion batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "physical_chemistry",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "transport_mediated_memory",
+        "source_equation_class": "reaction_diffusion_pde_system"
+      }
+    },
+    "chay_neuron": {
+      "model_metadata": {
+        "model_name": "chay_neuron",
+        "citation_reference": "Chay class: Chay 1983 line of work; payload is cubic-order truncation around rest, not full five-variable system",
+        "equation_structure_type": "smooth_conductance_based_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "chay_neuron vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "bursting via torus canard in (V,C) plane",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "chay_neuron batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "smooth_conductance_based_ode"
+      },
+      "symbolic_layer_audit": {
+        "symbolic_layer_status": "surface_computed",
+        "drift_source": "fixture_payload",
+        "drift_proxy": "cubic-order truncation of Chay conductance terms around rest"
+      }
+    },
+    "fhn_explicit_delay": {
+      "model_metadata": {
+        "model_name": "fhn_explicit_delay",
+        "citation_reference": "FHN-DDE class: FHN base above plus explicit u(t-tau) lag; routed to categorical exclusion per Week 9/12 DDE standing",
+        "equation_structure_type": "explicit_delay_differential_equation",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "fhn_explicit_delay vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "delay-induced Hopf; u(t-tau) represented symbolically as v_lagged",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "fhn_explicit_delay batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "interdisciplinary_synthesis",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "explicit_delays",
+        "source_equation_class": "explicit_delay_differential_equation"
+      }
+    },
+    "fhn_geometric": {
+      "model_metadata": {
+        "model_name": "fhn_geometric",
+        "citation_reference": "FHN class: FitzHugh 1961 / Nagumo-Arata-Yoshimura-Zabusky 1962; standard FHN cubic nonlinearity",
+        "equation_structure_type": "smooth_ode_geometric_abstraction",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "fhn_geometric vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "canard explosion boundary",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "fhn_geometric batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "smooth_ode_geometric_abstraction"
+      },
+      "symbolic_layer_audit": {
+        "symbolic_layer_status": "surface_computed",
+        "drift_source": "fixture_payload",
+        "drift_proxy": "standard FHN cubic nonlinearity; g is the failure-surface parameter"
+      }
+    },
+    "gmm_ecosystem_hysteresis": {
+      "model_metadata": {
+        "model_name": "gmm_ecosystem_hysteresis",
+        "citation_reference": "Hao/Wang/Liu et al. 2025 preprint rs-5799734 -> Advanced Science 2026 doi:10.1002/advs.202509008; algebraic state-response relation, no dynamics in formulation",
+        "equation_structure_type": "algebraic_state_response_relation",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "gmm_ecosystem_hysteresis vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "irreversible potential K vs dimensionless critical constant; forward/backward tipping points",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "gmm_ecosystem_hysteresis batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "interdisciplinary_synthesis",
+      "triage_rule_features": {
+        "ontological_description_level": "unclassified",
+        "temporal_nonlocality_treatment": "unclassified",
+        "source_equation_class": "algebraic_state_response_relation"
+      }
+    },
+    "hh_baseline": {
+      "model_metadata": {
+        "model_name": "hh_baseline",
+        "citation_reference": "HH class: Hodgkin & Huxley 1952 (J. Physiol.); fixture is an allocative reparameterization, not full HH",
+        "equation_structure_type": "smooth_conductance_based_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "hh_baseline vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "pitchfork bifurcation at alpha=2.0 (Hodgkin-Huxley allocative variant)",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "hh_baseline batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "smooth_conductance_based_ode"
+      },
+      "symbolic_layer_audit": {
+        "symbolic_layer_status": "surface_computed",
+        "drift_source": "fixture_payload",
+        "drift_proxy": "cubic-order Taylor truncation of conductance terms around rest (honesty: not full HH)"
+      }
+    },
+    "hindmarsh_rose": {
+      "model_metadata": {
+        "model_name": "hindmarsh_rose",
+        "citation_reference": "HR class: Hindmarsh & Rose 1984 (Philos. Trans. R. Soc. B); fixture x-equation is the exact HR cubic form",
+        "equation_structure_type": "smooth_bursting_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "hindmarsh_rose vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "burst-onset via saddle-node on invariant circle",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "hindmarsh_rose batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "smooth_bursting_ode"
+      },
+      "symbolic_layer_audit": {
+        "symbolic_layer_status": "surface_computed",
+        "drift_source": "fixture_payload",
+        "drift_proxy": "exact HR x-equation; cubic coefficient -a vanishes iff a=0 (quadratic regime)"
+      }
+    },
+    "inconsistent_model": {
+      "model_metadata": {
+        "model_name": "inconsistent_model",
+        "citation_reference": "[TO BE POPULATED]",
+        "equation_structure_type": "population_mean_field_description",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "inconsistent_model vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "pitchfork bifurcation at alpha=2.0 (Inconsistent model)",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "semantic_reframing_required_but_structural_slots_preserved",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "inconsistent_model batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "implicit_memory",
+        "source_equation_class": "population_mean_field_description"
+      }
+    },
+    "izhikevich_hybrid": {
+      "model_metadata": {
+        "model_name": "izhikevich_hybrid",
+        "citation_reference": "IZH class: Izhikevich 2003 (IEEE Trans. Neural Netw.); fixture uses truncated quadratic payload",
+        "equation_structure_type": "hybrid_discontinuous_system",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.1"
+        ],
+        "baseline_reference_frame_comparison": "izhikevich_hybrid vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "pitchfork bifurcation at alpha=2.0 (Izhikevich spiking model)",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "izhikevich_hybrid batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "discrete_events",
+        "source_equation_class": "hybrid_discontinuous_system"
+      }
+    },
+    "jansen_rit_dde": {
+      "model_metadata": {
+        "model_name": "jansen_rit_dde",
+        "citation_reference": "JR class: Jansen & Rit 1981 (Brain Res.); canonical JR is a nonlinear ODE system with implicit delay structure",
+        "equation_structure_type": "implicit_delay_neural_mass",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "jansen_rit_dde vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "alpha rhythm emergence via delay-induced Hopf",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "jansen_rit_dde batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "implicit_delay_architecture",
+        "source_equation_class": "implicit_delay_neural_mass"
+      }
+    },
+    "laser_delay_feedback": {
+      "model_metadata": {
+        "model_name": "laser_delay_feedback",
+        "citation_reference": "Laser-DDE class: Lang & Kobayashi 1990 (IEEE J. Quantum Electron.); fixture uses single round-trip delay term",
+        "equation_structure_type": "delayed_feedback_dynamical_system",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "laser_delay_feedback vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "LOB instability at tau=20 ns cavity round-trip",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "laser_delay_feedback batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "engineering_physics",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "explicit_delays",
+        "source_equation_class": "delayed_feedback_dynamical_system"
+      }
+    },
+    "morris_lecar_pilot": {
+      "model_metadata": {
+        "model_name": "morris_lecar_pilot",
+        "citation_reference": "ML class: Morris & Lecar 1981 (Biophys. J.); fixture payload is cubic-order truncation around rest",
+        "equation_structure_type": "smooth_conductance_based_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "morris_lecar_pilot vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "Hopf bifurcation at V=-40 mV (ML pilot)",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "morris_lecar_pilot batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "single_cell",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "smooth_conductance_based_ode"
+      },
+      "symbolic_layer_audit": {
+        "symbolic_layer_status": "surface_computed",
+        "drift_source": "fixture_payload",
+        "drift_proxy": "cubic-order truncation around rest; completes Morris-Lecar pilot validity instance"
+      }
+    },
+    "predator_prey_maturation": {
+      "model_metadata": {
+        "model_name": "predator_prey_maturation",
+        "citation_reference": "Stage-structured DDE ecology class (Gourley/Kuang line of work); point-delay reduction, no age kernel in payload",
+        "equation_structure_type": "population_delay_dynamical_system",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "predator_prey_maturation vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "maturation-delay-induced Hopf in Lotka-Volterra plane",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "predator_prey_maturation batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "biological_ecology",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "explicit_delays",
+        "source_equation_class": "population_delay_dynamical_system"
+      }
+    },
+    "preisach_hysteresis_operator": {
+      "model_metadata": {
+        "model_name": "preisach_hysteresis_operator",
+        "citation_reference": "Preisach class: Preisach 1935 (Z. Phys. 94:277-302, 'Ueber die magnetische Nachwirkung'); relay hysteron R_(alpha,beta) with history-dependent output; continuous model y(t)=double-integral_{alpha>=beta} mu(alpha,beta)*R_(alpha,beta)x(t); Mayergoyz 1991/2003 mathematical treatment; formulation directly inspected per Q4 condition C2'",
+        "equation_structure_type": "rate_independent_hysteresis_operator_class",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "preisach_hysteresis_operator vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "major/minor loop family via relay superposition; wiping-out property of Preisach plane",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "preisach_hysteresis_operator batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "interdisciplinary_synthesis",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "rate_independent_hysteresis_operator",
+        "source_equation_class": "rate_independent_hysteresis_operator_class"
+      }
+    },
+    "scheffer_lake_bistability": {
+      "model_metadata": {
+        "model_name": "scheffer_lake_bistability",
+        "citation_reference": "Scheffer class: Scheffer et al. 1993 line of work; nutrient-algal-turbidity feedback bistability, plain ODE no memory terms",
+        "equation_structure_type": "population_memory_free_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "scheffer_lake_bistability vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "saddle-node fold pair in nutrient loading; hysteresis loop via positive turbidity feedback",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "scheffer_lake_bistability batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "biological_ecology",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "none",
+        "source_equation_class": "population_memory_free_ode"
+      }
+    },
+    "sma_transformation_hysteresis": {
+      "model_metadata": {
+        "model_name": "sma_transformation_hysteresis",
+        "citation_reference": "Boyd-Lagoudas lineage SMA class: Xu/Solomou/Lagoudas arXiv:1812.10466 (AIAA); Gibbs free energy G(sigma,T,\u03a5) with \u03a5={transformation strain, TRIP strain, internal stress beta, martensite fraction xi}; eps_t-dot = Lambda*xi_dot switching forward/reverse on sign of xi_dot; smooth hardening f(xi) regularizes plateau without rate terms; formulation directly inspected per Q6 condition C1'''",
+        "equation_structure_type": "sma_internal_variable_hysteresis_ode",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "sma_transformation_hysteresis vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "stress-induced forward/reverse transformation hysteresis loop; TRIP strain accumulation under cycling",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "sma_transformation_hysteresis batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "interdisciplinary_synthesis",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "rate_independent_hysteresis_operator",
+        "source_equation_class": "sma_internal_variable_hysteresis_ode"
+      }
+    },
+    "sparse_keys_model": {
+      "model_metadata": {
+        "model_name": "sparse_keys_model",
+        "citation_reference": "[TO BE POPULATED]",
+        "equation_structure_type": "unknown",
+        "structural_distinctiveness_markers": [],
+        "baseline_reference_frame_comparison": "sparse_keys_model vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "sparse_keys_model batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "unclassified",
+      "triage_rule_features": {
+        "ontological_description_level": "unclassified",
+        "temporal_nonlocality_treatment": "unclassified",
+        "source_equation_class": "unknown"
+      }
+    },
+    "td_lee_delayed_lake": {
+      "model_metadata": {
+        "model_name": "td_lee_delayed_lake",
+        "citation_reference": "Delayed-feedback ecology class: stochastic TD-LEE formulation with explicit lags in feedback loops (2017); payload is delay-free core structure",
+        "equation_structure_type": "population_explicit_delay_dynamical_system",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "td_lee_delayed_lake vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "delay-induced regime-shift bifurcation in delayed feedback loop",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "td_lee_delayed_lake batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "biological_ecology",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "explicit_delays",
+        "source_equation_class": "population_explicit_delay_dynamical_system"
+      }
+    },
+    "wilson_cowan_meanfield": {
+      "model_metadata": {
+        "model_name": "wilson_cowan_meanfield",
+        "citation_reference": "WC class: Wilson & Cowan 1973; mean-field E-I population description",
+        "equation_structure_type": "population_mean_field_description",
+        "structural_distinctiveness_markers": [
+          "kappa_slope: -0.25"
+        ],
+        "baseline_reference_frame_comparison": "wilson_cowan_meanfield vs HH baseline"
+      },
+      "three_level_inquiry_status": {
+        "level_1_approximate_law_failure": {
+          "content_reframing_required_flag": false,
+          "failure_mode_taxonomy_description": "oscillation onset via Hopf in E-I balance plane",
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_2_numerical_test_gap": {
+          "discriminating_measurement_specification": "Write point: \u03b1=2.0, mode: [0.707, -0.707]",
+          "adaptation_complexity_rating": 1,
+          "transfer_verdict": "direct_transfer"
+        },
+        "level_3_abandonment_rule_evaluation": {
+          "graduated_confidence_calibration_applicability_flag": true,
+          "framework_extension_necessity_indicator": "none_required",
+          "transfer_verdict": "direct_transfer"
+        }
+      },
+      "transfer_assessment_verdicts": {
+        "overall_generalizability_classification": "direct_transfer_confirmed",
+        "meta_framework_invariant_identification": ""
+      },
+      "toolchain_compatibility_status": {
+        "native_support_availability": "full_smooth_ode_support",
+        "alternative_encoding_strategy_viability": {
+          "external_event_handling_layer_feasibility": null,
+          "protocol_p_creative_encoding_assessment": "unnecessary_native_support_exists"
+        },
+        "manual_methodology_permanence_designation": false
+      },
+      "honesty_boundary_notes": "wilson_cowan_meanfield batch extraction \u2014 model-level methodological transfer assessment only per Option A framing",
+      "domain_classification": "neuroscience",
+      "triage_rule_features": {
+        "ontological_description_level": "population",
+        "temporal_nonlocality_treatment": "implicit_memory",
+        "source_equation_class": "population_mean_field_description"
+      }
+    }
+  }
+}

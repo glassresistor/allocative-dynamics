@@ -1,0 +1,57 @@
+========================================================================
+R1 — IDENTITY CHECK: co-scaling diagonal <=> gamma - beta == t
+========================================================================
+  t=0.20: transport exponent a=1-3t=+0.40; diagonal needs gamma-beta = 0.20
+  t=0.25: transport exponent a=1-3t=+0.25; diagonal needs gamma-beta = 0.25
+  t=0.30: transport exponent a=1-3t=+0.10; diagonal needs gamma-beta = 0.30
+  verify: exact diagonal + rho=0 -> max|log m_i| over n<=6, k=2: 1.11e-16 (identity holds numerically)
+  verify: exact diagonal + rho=0 -> max|log m_i| over n<=6, k=5: 1.11e-16 (identity holds numerically)
+  verify: exact diagonal + rho=0 -> max|log m_i| over n<=6, k=10: 2.22e-16 (identity holds numerically)
+
+========================================================================
+R2 — SAMPLING-DWELL BUDGET on the exact diagonal
+   rho = t_s / (transport time at base level); mismatch monotone in rho,
+   worst at base level; tolerance |log m| <= 0.28, depth n <= 6.
+========================================================================
+  k= 2: rho_max =  1.515  -> t_s may occupy up to 151.5% of base transport time   [rho=0.38:worst|logm|=0.118 rho=0.76:worst|logm|=0.192 rho=1.52:worst|logm|=0.280]
+  k= 5: rho_max =  0.535  -> t_s may occupy up to  53.5% of base transport time   [rho=0.13:worst|logm|=0.086 rho=0.27:worst|logm|=0.160 rho=0.53:worst|logm|=0.280]
+  k=10: rho_max =  0.423  -> t_s may occupy up to  42.3% of base transport time   [rho=0.11:worst|logm|=0.082 rho=0.21:worst|logm|=0.155 rho=0.42:worst|logm|=0.280]
+  sensitivity (k=10):  t=0.20: rho_max=0.484  t=0.30: rho_max=0.388
+
+========================================================================
+R3 — OFF-DIAGONAL DRIFT: delta = |(gamma-beta) - t|
+   per-level log mismatch ~ 3*delta*ln k (rho->0); alpha_n = a0*k^(3*d*n).
+   Study-2 resolution spec (+/-0.28 on adjacent-level log ratio)
+   implies delta_max(k) = 0.28 / (3*ln k):
+========================================================================
+  k= 2: delta_max = 0.1347
+  k= 5: delta_max = 0.0580
+  k=10: delta_max = 0.0405
+
+  n_crit where alpha_n < 1 (delta = delta_max(k), rho->0):
+    k= 2 delta_max=0.1347: a0=3: n_crit=  3.9; a0=5: n_crit=  5.7; a0=10: n_crit=  8.2
+    k= 5 delta_max=0.0580: a0=3: n_crit=  3.9; a0=5: n_crit=  5.7; a0=10: n_crit=  8.2
+    k=10 delta_max=0.0405: a0=3: n_crit=  3.9; a0=5: n_crit=  5.7; a0=10: n_crit=  8.2
+
+  Cross-check vs docs/17 Part-1/M3: systematic per-level log-mismatch
+  -0.15..-0.3 gave critical depths at levels 5-7 (alpha_0 in {3,5,10}).
+  Our parameterization maps delta -> per-level mismatch 3*delta*ln k;
+    k=2: delta_max=0.1347 corresponds to per-level mismatch 0.28 (at tolerance edge)
+    k=5: delta_max=0.0580 corresponds to per-level mismatch 0.28 (at tolerance edge)
+    k=10: delta_max=0.0405 corresponds to per-level mismatch 0.28 (at tolerance edge)
+
+========================================================================
+FALSIFIABLE PREDICTIONS (carry into Phase 3 design)
+========================================================================
+
+  P-T1 (identity test, measurable today): regress tau_transport-proxy and S/P on M
+       within a taxon+size band; TETC's co-scaling survives iff |delta| <= delta_max(k).
+       Current status: t is LIT-PROXY (0.25); gamma-beta has NO measured value —
+       the identity is untested, not confirmed.
+  P-T2 (dwell budget): on an exact diagonal, sampling dwell must stay below
+       rho_max of base transport time (see R2 table) or invariance degrades upward;
+       testable against single-cell switching statistics and particle-brain sims.
+  P-T3 (cross-taxa drift): taxa with measured delta > delta_max(k) are predicted to
+       show level-dependent alpha drift beyond Study-2 tolerance, at the n_crit depth
+       in R3 — a quantitative threshold set by allometry alone, no fitting.
+

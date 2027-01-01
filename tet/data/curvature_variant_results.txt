@@ -1,0 +1,40 @@
+==========================================================================
+A/B — Admissible beta window per k (robust over t in [0.20, 0.30])
+gamma = 1.195 LIT; flagged beta range (0.67, 0.9)
+==========================================================================
+  k= 2: delta_max=0.1347 | beta window [0.860, 1.030] (width 0.169) | overlap with flagged range: width=0.040 -> OVERLAP
+  k= 5: delta_max=0.0580 | beta window [0.937, 0.953] (width 0.016) | overlap with flagged range: width=0.000 -> DISJOINT
+  k=10: delta_max=0.0405 | robust window EMPTY (would-be [0.954, 0.936], upper<lower) — no beta survives the full flagged t-range at this k
+
+==========================================================================
+C — Surface-limited small-size branch (beta = 2/3)
+==========================================================================
+  t=0.20: delta=0.328 -> k=2: FAIL (d/dmax=2.4) | k=5: FAIL (d/dmax=5.7) | k=10: FAIL (d/dmax=8.1)
+  t=0.30: delta=0.228 -> k=2: FAIL (d/dmax=1.7) | k=5: FAIL (d/dmax=3.9) | k=10: FAIL (d/dmax=5.6)
+  Reading: surface-limited metabolism makes the identity FAIL harder at
+  every k — consistent with Phase 2c R-A (tau_env != S/P below organism
+  scale), not with a rescue via small-size allometry.
+
+==========================================================================
+D — Alternative coupling-law sketches (hypotheses, flagged ASSUMED)
+==========================================================================
+
+  H-alt1 POWER-CONSTRAINED LOOP RATE:
+     If cycle rate is bounded by available power: tau_loop >= E_cycle/(phi*P),
+     then in mass units t = -beta < 0 — SIGN-MISMATCH with the observed
+     quarter-POWER positive transport times (heart period ~ M^+1/4).
+     Falsifier if adopted: requires E_cycle itself to scale as M^(beta+t)...
+     Status: sketch only; no computation attempted because the sign conflict
+     is already visible. Recorded so future rounds don't re-derive it blind.
+
+  H-alt2 SEASONALITY-AS-TAU_ENV (Phase 2c R-A operationalization):
+     If tau_env ~ resource phenology, roughly SIZE-INVARIANT across mammals
+     (c_alt ~ 0), then the diagonal c = 1-a requires a=1 i.e. t=0 — which
+     contradicts measured quarter-power timescales directly.
+     Consequence: under H-alt2 the co-scaling mechanism CANNOT explain organism-
+     level nesting via allometry at all; nesting quality would have to come from
+     something else (e.g., docs/48's wave-based decoupling, SP-3 in docs/45).
+     Falsifier: any measured c_alt != 0 within a taxon+size band.
+     Status: hypothesis-level; the Phase-3 design already routes this as branch
+     R-A (tau_env measurement decides), so no separate test needed here.
+

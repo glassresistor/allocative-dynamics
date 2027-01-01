@@ -114,3 +114,7 @@ p_*.png
 
 # citizen-scad/ is its own git repo (PR-based intake scaffold); tracked separately
 citizen-scad/
+
+# --- TETC integration (Dec 31, 2026): generated FieldBridge fixtures + pipeline outputs stay out of the corpus repo,
+#     mirroring the standalone repo's tet/.gitignore; regenerate via tet/scripts/generate_fieldbridge_fixtures.py ---
+/tet/fixtures/

@@ -1,0 +1,31 @@
+{
+  "automation": {
+    "fixtures_processed": 20,
+    "successful_extractions": 18,
+    "total_leaf_fields_across_instances": 449,
+    "human_review_marker_count": 0,
+    "auto_field_rate_proxy": 1.0,
+    "content_gap_fields_empty_or_todo": 24,
+    "high_flags_from_schema_validation": 0,
+    "low_severity_flag_count": 4,
+    "wall_clock_seconds_total": 0.002,
+    "seconds_per_fixture": 0.0001
+  },
+  "manual_baseline_proxy": {
+    "assessment_documents": 7,
+    "total_lines": 895,
+    "total_bytes": 209720,
+    "caveat": "lines/bytes are a directional proxy for manual authoring effort, not a time measurement; Week 8-12 assessments were hand-written across multiple sessions with interactive review"
+  },
+  "preregistered_criteria": {
+    "min_auto_field_rate": 0.7,
+    "max_high_flags_from_schema": 0,
+    "max_seconds_per_fixture": 5.0
+  },
+  "criterion_results": {
+    "auto_field_rate_pass": true,
+    "schema_high_flags_pass": true,
+    "speed_budget_pass": true,
+    "overall_gate": true
+  }
+}

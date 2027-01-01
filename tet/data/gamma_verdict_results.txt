@@ -1,0 +1,50 @@
+==========================================================================
+GAMMA EXTRACTION VERDICT — mammalian fat-reserve operationalization
+gamma = 1.195 +/- 0.025 (LIT); beta in (0.67, 0.9); t in (0.2, 0.3)
+==========================================================================
+  k= 2: delta_max=0.1347 | central delta=0.195 -> MARGINAL | n_crit(a0=5) at this delta: 4.0 levels
+  k= 5: delta_max=0.0580 | central delta=0.195 -> FAIL | n_crit(a0=5) at this delta: 1.7 levels
+  k=10: delta_max=0.0405 | central delta=0.195 -> FAIL | n_crit(a0=5) at this delta: 1.2 levels
+
+==========================================================================
+Monte Carlo (N=20000, uniform beta/t, normal gamma) — fraction of draws
+passing delta <= delta_max(k), and median n_crit(a0=5):
+==========================================================================
+  k= 2: P(pass) =  0.390 | median n_crit(a0=5) = 4.846726659857745
+  k= 5: P(pass) =  0.098 | median n_crit(a0=5) = 2.0873715557900865
+  k=10: P(pass) =  0.056 | median n_crit(a0=5) = 1.4590101054014788
+
+Corner analysis (delta vs delta_max):
+  best case for identity g=1.170 b=0.90 t=0.30 -> delta=0.030: k=2: PASS (d/dmax=0.22) | k=5: PASS (d/dmax=0.52) | k=10: PASS (d/dmax=0.74)
+  central              g=1.195 b=0.75 t=0.25 -> delta=0.195: k=2: FAIL (d/dmax=1.45) | k=5: FAIL (d/dmax=3.36) | k=10: FAIL (d/dmax=4.81)
+  worst admissible     g=1.220 b=0.67 t=0.20 -> delta=0.350: k=2: FAIL (d/dmax=2.60) | k=5: FAIL (d/dmax=6.04) | k=10: FAIL (d/dmax=8.63)
+
+==========================================================================
+VERDICT (honest reading, no overclaim):
+
+  Under the S/P operationalization of tau_env and mammalian fat allometry,
+  the co-scaling identity gamma - beta = t FAILS at central values:
+  delta ~ 0.195 exceeds delta_max for every k in {2, 5, 10} (worst case is
+  only marginal). Two readings follow, both recorded per status discipline:
+
+  R-A: tau_env != S/P at organism level. Fasting endurance (S/P) measures an
+       INTERNAL buffer against starvation; 'environment renewal' for an organism
+       plausibly means resource phenology / seasonality — external timescales not
+       derivable from storage allometry. Yeakel et al.'s own mechanism (fat scales
+       with FORAGING SCARCITY, a 37% surplus independent of size) supports reading
+       gamma as an ecological imprint rather than a physiological clock.
+       => The identity is untested under this operationalization; it needs direct
+          tau_env measurement at matched levels — exactly Phase 1's bottleneck.
+
+  R-B: if S/P IS the right tau_env (e.g., for hibernators / famine-prone taxa),
+       TETC's diagonal fails for mammals and the pre-registered fallback fires:
+       a theory of NESTING BREAKDOWN, with delta_max as its quantitative failure
+       criterion. Predicted signature: level-dependent alpha drift beyond Study-2
+       tolerance in taxa whose gamma-beta departs from t by > 0.13 (k=2).
+
+  Small-size regime: searches for invertebrate/yeast reserve allometry found NO
+  published mass-scaling regressions for glycogen/TAG/trehalose pools — the
+  literature is mechanistic, not allometric, at cellular scale. gamma there is
+  UNMEASURABLE from existing data; new measurement needed (consistent with the
+  Phase-1 finding that tau_env infrastructure is the bottleneck).
+
