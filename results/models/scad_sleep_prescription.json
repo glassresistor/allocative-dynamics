@@ -1,0 +1,43 @@
+{
+ "tier": "exploratory",
+ "target_retention": 0.99,
+ "prescription_table": {
+  "d2_nu0.05": {
+   "retention_at_k0": 0.79,
+   "interference_load_drop_at_k0": 0.21,
+   "k_star_for_recovery": null,
+   "verdict_style": "no-finite-gap: ownership gating required"
+  },
+  "d2_nu0.1": {
+   "retention_at_k0": 0.79,
+   "interference_load_drop_at_k0": 0.21,
+   "k_star_for_recovery": null,
+   "verdict_style": "no-finite-gap: ownership gating required"
+  },
+  "d2_nu0.35": {
+   "retention_at_k0": 0.79,
+   "interference_load_drop_at_k0": 0.21,
+   "k_star_for_recovery": null,
+   "verdict_style": "no-finite-gap: ownership gating required"
+  },
+  "d14_nu0.05": {
+   "retention_at_k0": 0.958,
+   "interference_load_drop_at_k0": 0.042,
+   "k_star_for_recovery": 2,
+   "verdict_style": "gap-sufficient"
+  },
+  "d14_nu0.1": {
+   "retention_at_k0": 0.958,
+   "interference_load_drop_at_k0": 0.042,
+   "k_star_for_recovery": 2,
+   "verdict_style": "gap-sufficient"
+  },
+  "d14_nu0.35": {
+   "retention_at_k0": 1.0,
+   "interference_load_drop_at_k0": 0.0,
+   "k_star_for_recovery": 0,
+   "verdict_style": "gap-sufficient"
+  }
+ },
+ "note": "k* in propagation substeps between last update of task A and first gated update of task B; disjoint-footprint loads only. Overlapping-footprint loads (d=2 cells) show no finite gap works - Study 26 R4-aux + 26b agree: downtime cannot repair direct conflict, ownership-aware gating (Study 27) is the fix."
+}
