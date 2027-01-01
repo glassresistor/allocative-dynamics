@@ -1,5 +1,7 @@
 # ROLLBACK — unwind map for the stated worst case
 
+> **Dec 31, 2026 — integration update:** `tet/` is now tracked content of the allocative-dynamics repo (no embedded `.git`; see tet/README.md *Integration note*). Option A's `rm -rf tet/` no longer applies as written — full discard now means reverting the integration commit in the parent repo. The standalone history remains fully recoverable: ref `refs/tet-history/master`, bundle `TETC_history.bundle` (parent root), local backup `archive/backups/tet-embedded-repo.git`. Option B's per-commit reverts apply to that preserved history (`git revert` against commits reachable from the ref).
+
 **Purpose:** this project was built on an explicit promise: "worst case we don't like it" → roll it back. This doc makes that path concrete instead of implicit-in-git.
 
 ## Option A — full discard (cleanest)

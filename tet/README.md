@@ -3,6 +3,8 @@
 
 **Status:** v0 + first data rounds, 2026-12-30. Nothing here is committed theory yet; this directory exists so the idea can grow (or die) without touching the SCAD corpus. Six commits to date — each phase is an independent rollback point.
 
+> **Dec 31, 2026 update:** rolled into the allocative-dynamics repository as tracked content under `tet/` (branding unchanged; standalone history preserved at `refs/tet-history/master` + `TETC_history.bundle`). See *Integration note* at the end of this file — statements above describing a standalone repo are historical.
+
 ## What this project is
 
 SCAD's strongest result — `α_n = α₀` (scale-invariant loop budget, docs/17 P1) — rests on **P3: self-similar timescales across nesting levels**, which is assumed rather than derived or measured. TETC starts from the premise that a "better" theory should not replace SCAD's loop 𝒰 = Eval ∘ Sample ∘ Integrate, but demote P3 from postulate to hypothesis-to-be-derived:
@@ -241,3 +243,15 @@ GO recorded at `docs/q7_closeout_and_q8_gate.md` §5: a steady-state quarter con
 Q8 steady-state review (passive): delta re-run + three-set lapse detection; executes on schedule or immediately upon Q8-C2 input. The M7 materials-family ledger opened in Q3 is fully closed — one family bound (`b639860`), two assessed non-fitting with falsifiable reopen paths (`1356633`).
 
 Boundary unchanged: Scenario B standing preserved; no docs/20 §2 OPEN designation converted by any Q7 work product.
+
+---
+
+## Integration into the allocative-dynamics repo (Dec 31, 2026 — dated note; supersedes standalone-repo statements above)
+
+Per owner instruction this project was rolled into the parent **allocative-dynamics** repository as regular tracked content under `tet/`, with branding kept exactly as-is: the project remains **TETC — Transport-Energy Timescale Coupling**, and no SCAD / SCAD+ / NSN naming convention was altered. What changed mechanically:
+
+- `tet/` is no longer an embedded git repo; its `.git` directory is preserved locally at `archive/backups/tet-embedded-repo.git` (the parent's archive policy keeps that path out of the corpus).
+- **History preservation:** all 56 standalone commits were fetched into the parent repo's object store and pinned at the ref `refs/tet-history/master` — every commit hash cited anywhere in these docs (e.g. `8d73b64`, `eed21b6`) still resolves with `git show <hash>` from the repo root. A portable copy of the full history is committed at the parent root as `TETC_history.bundle`; restore a standalone clone with `git clone TETC_history.bundle <dir>`.
+- The relative layout is unchanged, so every lineage pointer into the parent corpus and every script path still resolves exactly as before; the corpus remained read-only throughout.
+- Two files that were tracked in the standalone repo are not tracked here, per parent policy: generated FieldBridge fixtures under `fixtures/` (regenerate with `scripts/generate_fieldbridge_fixtures.py`; the standalone `.gitignore` rule is mirrored at the parent root) and `rs_tmp.log` (`*.log` noise rule; content remains on disk and inside the preserved history).
+- Rollback semantics changed accordingly — see the dated note at the top of `ROLLBACK.md`. The Q8 steady-state posture (trigger-review-only) is unaffected: this was a repository-mechanics pass, not a theory change.
