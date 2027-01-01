@@ -1,0 +1,41 @@
+{
+ "tier": "exploratory",
+ "levels": {
+  "L0_na10": {
+   "nu_coscale": 0.1,
+   "co_scaling": 0.86,
+   "flat": 0.86
+  },
+  "L1_na5": {
+   "nu_coscale": 0.05,
+   "co_scaling": 1.0751,
+   "flat": 1.0751
+  },
+  "L2_na3": {
+   "nu_coscale": 0.025,
+   "co_scaling": 1.15,
+   "flat": 1.15
+  },
+  "L3_na3": {
+   "nu_coscale": 0.0125,
+   "co_scaling": 1.15,
+   "flat": 1.15
+  }
+ },
+ "predictions": {
+  "D1_coscale_stays_high": true,
+  "D2_flat_degrades_with_depth": false,
+  "coscale_series": [
+   0.86,
+   1.0751,
+   1.15,
+   1.15
+  ],
+  "flat_series": [
+   0.86,
+   1.0751,
+   1.15,
+   1.15
+  ]
+ }
+}

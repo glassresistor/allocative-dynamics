@@ -1,0 +1,55 @@
+{
+ "tier": "exploratory",
+ "grid": {
+  "M1_c0.0": {
+   "hostable_mean": 1.0,
+   "entropy_mean": 0.0
+  },
+  "M1_c0.25": {
+   "hostable_mean": 1.0,
+   "entropy_mean": 0.0
+  },
+  "M1_c0.5": {
+   "hostable_mean": 1.0,
+   "entropy_mean": 0.0
+  },
+  "M2_c0.0": {
+   "hostable_mean": 2.0,
+   "entropy_mean": 0.998
+  },
+  "M2_c0.25": {
+   "hostable_mean": 2.0,
+   "entropy_mean": 1.0
+  },
+  "M2_c0.5": {
+   "hostable_mean": 2.0,
+   "entropy_mean": 1.0
+  },
+  "M4_c0.0": {
+   "hostable_mean": 3.5,
+   "entropy_mean": 0.993
+  },
+  "M4_c0.25": {
+   "hostable_mean": 4.0,
+   "entropy_mean": 1.0
+  },
+  "M4_c0.5": {
+   "hostable_mean": 4.0,
+   "entropy_mean": 1.0
+  },
+  "M6_c0.0": {
+   "hostable_mean": 5.833,
+   "entropy_mean": 0.997
+  },
+  "M6_c0.25": {
+   "hostable_mean": 5.833,
+   "entropy_mean": 1.0
+  },
+  "M6_c0.5": {
+   "hostable_mean": 5.833,
+   "entropy_mean": 1.0
+  }
+ },
+ "directional_P1_hostable_shrinks_with_c": true,
+ "directional_P2_entropy_rises_with_contention": true
+}
