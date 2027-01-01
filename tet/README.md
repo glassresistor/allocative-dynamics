@@ -1,9 +1,9 @@
-# TETC — Transport-Energy Timescale Coupling
-### A greenfield successor to SCAD, built to be disposable
+# SCAD · TETC — Transport-Energy Timescale Coupling
+### An extension experiment inside the SCAD corpus (imported Dec 31, 2026; formerly a standalone greenfield)
 
 **Status:** v0 + first data rounds, 2026-12-30. Nothing here is committed theory yet; this directory exists so the idea can grow (or die) without touching the SCAD corpus. Six commits to date — each phase is an independent rollback point.
 
-> **Dec 31, 2026 update:** rolled into the allocative-dynamics repository as tracked content under `tet/` (branding unchanged; standalone history preserved at `refs/tet-history/master` + `TETC_history.bundle`). See *Integration note* at the end of this file — statements above describing a standalone repo are historical.
+> **Dec 31, 2026 update:** rolled into the allocative-dynamics repository as tracked content under `tet/`; branding folded under SCAD per owner follow-up — this is a SCAD extension experiment, not a separate project (historical docs and commits retain their original TETC naming). Standalone history preserved at `refs/tet-history/master` + `TETC_history.bundle`. See *Integration note* at the end of this file.
 
 ## What this project is
 
@@ -255,3 +255,5 @@ Per owner instruction this project was rolled into the parent **allocative-dynam
 - The relative layout is unchanged, so every lineage pointer into the parent corpus and every script path still resolves exactly as before; the corpus remained read-only throughout.
 - Two files that were tracked in the standalone repo are not tracked here, per parent policy: generated FieldBridge fixtures under `fixtures/` (regenerate with `scripts/generate_fieldbridge_fixtures.py`; the standalone `.gitignore` rule is mirrored at the parent root) and `rs_tmp.log` (`*.log` noise rule; content remains on disk and inside the preserved history).
 - Rollback semantics changed accordingly — see the dated note at the top of `ROLLBACK.md`. The Q8 steady-state posture (trigger-review-only) is unaffected: this was a repository-mechanics pass, not a theory change.
+
+**Branding update (later Dec 31, owner follow-up):** supersedes the no-rename decision above at presentation level only — the front-facing title now reads **SCAD · TETC**, and the root README frames this as an extension experiment inside the corpus rather than a separate greenfield successor. The historical record is untouched: bookkeeping entry 18 in the parent corpus, the integration commit message, all pre-existing doc prose, `refs/tet-history/master`, and `TETC_history.bundle` retain original TETC naming.
