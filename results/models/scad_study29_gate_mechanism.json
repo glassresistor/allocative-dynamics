@@ -1,0 +1,259 @@
+{
+ "study": 29,
+ "verdict": "INCONCLUSIVE",
+ "post_hoc_mechanism": {
+  "status": "POST-HOC \u2014 not frozen, no verdict weight; candidate re-specification pending owner approval",
+  "finding": "R1 mechanism directionally wrong (B-tail cannot reach A at d=14); true source is A's own persistent tail gating edge sites open during B-phase conflict updates",
+  "self_tail_max_after_wave": {
+   "0.02": 0.04851,
+   "0.04": 0.03821,
+   "0.06": 0.02987,
+   "0.08": 0.02317,
+   "0.1": 0.01782,
+   "0.12": 0.01359,
+   "0.14": 0.01026,
+   "0.16": 0.00767,
+   "0.18": 0.00567,
+   "0.2": 0.00415,
+   "0.22": 0.00299,
+   "0.24": 0.00213,
+   "0.26": 0.00149,
+   "0.28": 0.00103,
+   "0.3": 0.0007
+  },
+  "nu_star_selftail_crossing_M_THRESH": 0.16,
+  "R1_prime_candidate_holds": true
+ },
+ "rules": {
+  "R1_analytic_interval": false,
+  "R2_sim_exposure_match": false,
+  "R3_weight_tracking": true
+ },
+ "r2_violations": {
+  "slow_missing_exposure": [],
+  "fast_nonzero_exposure": [
+   [
+    2,
+    0.2,
+    0.7698
+   ],
+   [
+    2,
+    0.22,
+    0.7698
+   ],
+   [
+    2,
+    0.24,
+    0.7698
+   ],
+   [
+    2,
+    0.26,
+    0.7698
+   ],
+   [
+    2,
+    0.28,
+    0.7698
+   ],
+   [
+    2,
+    0.3,
+    0.7698
+   ]
+  ]
+ },
+ "nu_star_analytic": 0.02,
+ "frozen_rule_source": "this docstring, pre-execution",
+ "analytic_tail_max_on_A_sites": {
+  "2_0.02": 0.0,
+  "2_0.04": 0.0,
+  "2_0.06": 0.0,
+  "2_0.08": 0.0,
+  "2_0.1": 0.0,
+  "2_0.12": 0.0,
+  "2_0.14": 0.0,
+  "2_0.16": 0.0,
+  "2_0.18": 0.0,
+  "2_0.2": 0.0,
+  "2_0.22": 0.0,
+  "2_0.24": 0.0,
+  "2_0.26": 0.0,
+  "2_0.28": 0.0,
+  "2_0.3": 0.0,
+  "14_0.02": 0.0,
+  "14_0.04": 0.0,
+  "14_0.06": 0.0,
+  "14_0.08": 0.0,
+  "14_0.1": 0.0,
+  "14_0.12": 0.0,
+  "14_0.14": 0.0,
+  "14_0.16": 0.0,
+  "14_0.18": 0.0,
+  "14_0.2": 0.0,
+  "14_0.22": 0.0,
+  "14_0.24": 0.0,
+  "14_0.26": 0.0,
+  "14_0.28": 0.0,
+  "14_0.3": 0.0
+ },
+ "sim": {
+  "2": {
+   "0.02": {
+    "exposure_frac": 0.7702,
+    "open_delta_mean": -0.00454,
+    "retention": 1.0
+   },
+   "0.04": {
+    "exposure_frac": 0.7702,
+    "open_delta_mean": -0.00454,
+    "retention": 1.0
+   },
+   "0.06": {
+    "exposure_frac": 0.7702,
+    "open_delta_mean": -0.00454,
+    "retention": 1.0
+   },
+   "0.08": {
+    "exposure_frac": 0.7702,
+    "open_delta_mean": -0.00454,
+    "retention": 1.0
+   },
+   "0.1": {
+    "exposure_frac": 0.7702,
+    "open_delta_mean": -0.00454,
+    "retention": 1.0
+   },
+   "0.12": {
+    "exposure_frac": 0.7702,
+    "open_delta_mean": -0.00454,
+    "retention": 1.0
+   },
+   "0.14": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.16": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.18": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.2": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.22": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.24": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.26": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.28": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   },
+   "0.3": {
+    "exposure_frac": 0.7698,
+    "open_delta_mean": -0.00234,
+    "retention": 1.0
+   }
+  },
+  "14": {
+   "0.02": {
+    "exposure_frac": 0.0033,
+    "open_delta_mean": -0.20999,
+    "retention": 1.0
+   },
+   "0.04": {
+    "exposure_frac": 0.0033,
+    "open_delta_mean": -0.20999,
+    "retention": 1.0
+   },
+   "0.06": {
+    "exposure_frac": 0.0033,
+    "open_delta_mean": -0.20999,
+    "retention": 1.0
+   },
+   "0.08": {
+    "exposure_frac": 0.0033,
+    "open_delta_mean": -0.20999,
+    "retention": 1.0
+   },
+   "0.1": {
+    "exposure_frac": 0.0033,
+    "open_delta_mean": -0.20999,
+    "retention": 1.0
+   },
+   "0.12": {
+    "exposure_frac": 0.0033,
+    "open_delta_mean": -0.20999,
+    "retention": 1.0
+   },
+   "0.14": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.16": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.18": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.2": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.22": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.24": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.26": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.28": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   },
+   "0.3": {
+    "exposure_frac": 0.0,
+    "open_delta_mean": null,
+    "retention": 1.0
+   }
+  }
+ },
+ "closed_site_note": "gate skips update entirely; closed-site delta is 0 by construction",
+ "scope": "explains boundary location + leakage channel sign/magnitude, not fast-plateau internals"
+}
