@@ -73,6 +73,7 @@ fi
 run_check "corpus: internal links resolve (check_corpus.py)" "$PYTHON" scripts/check_corpus.py
 run_check "ledger: claims.yaml matches its sources"          "$PYTHON" scripts/build_claims.py --check
 run_check "notation: one meaning per symbol (docs/42 §1)"    "$PYTHON" scripts/check_notation.py corpus
+run_check "paths: merged-layout ref audit (link_audit.py)"   "$PYTHON" formal/timescale_coupling/scripts/link_audit.py
 run_check "artifacts: committed PDFs carry current notation"  "$PYTHON" scripts/check_notation.py --artifacts
 
 # ------------------------------------------------- formal: nesting/type framework
