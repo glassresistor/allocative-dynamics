@@ -97,6 +97,96 @@ def rewrite_links(body_html, md_path, page_dir):
 
     return re.sub(r'<a href="([^"]*)">(.*?)</a>', repl, body_html, flags=re.S)
 
+IMG_TAG_RE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]*)("[^>]*>)', flags=re.S)
+
+def rewrite_images(body_html, md_path, out_rel):
+    """Copy referenced local images into _site/images/ (structure preserved) and
+    point <img src> at the site copy so graphs render inline on Pages instead of
+    bouncing to a GitHub blob viewer page. Returns (html, n_copied)."""
+    copied = set()
+    page_dir = os.path.dirname(out_rel)
+    def repl(m):
+        src = m.group(2)
+        if re.match(r"^(https?:|data:)", src):
+            return m.group(0)
+        base = src.partition("#")[0]
+        target = None
+        for d in (os.path.dirname(md_path) or ".", "."):
+            p = os.path.normpath(os.path.join(d, base))
+            if os.path.exists(p):
+                target = p
+                break
+        if target is None:
+            return m.group(0)
+        rel = os.path.relpath(os.path.abspath(target), REPO).replace(os.sep, "/")
+        dest = os.path.join(SITE_DIR, "images", rel)
+        if rel not in copied:
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy2(target, dest)
+            copied.add(rel)
+        url = os.path.relpath(dest, start=os.path.join(SITE_DIR, page_dir))
+        return m.group(1) + url.replace(os.sep, "/") + m.group(3)
+    new_html = IMG_TAG_RE.sub(repl, body_html)
+    return new_html, len(copied)
+
+def copy_image_tree():
+    """Copy every result graph into _site/images/results/... (gallery source)."""
+    n = 0
+    for root, _dirs, files in os.walk(os.path.join(REPO, "results")):
+        for f in sorted(files):
+            if f.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".svg")):
+                src = os.path.join(root, f)
+                rel = os.path.relpath(src, REPO).replace(os.sep, "/")
+                dest = os.path.join(SITE_DIR, "images", rel)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                shutil.copy2(src, dest)
+                n += 1
+    return n
+
+def build_gallery_html():
+    """Gallery index of every result graph, grouped by directory; captions pulled
+    from the sibling JSON's study/audit/title field when present."""
+    import json as _json
+    groups = {}
+    for root, _dirs, files in os.walk(os.path.join(REPO, "results")):
+        pngs = sorted(f for f in files if f.lower().endswith(".png"))
+        if not pngs:
+            continue
+        rel_dir = os.path.relpath(root, REPO).replace(os.sep, "/")
+        rows = []
+        for f in pngs:
+            stem = os.path.splitext(f)[0]
+            cap = ""
+            jp = os.path.join(root, stem + ".json")
+            if os.path.exists(jp):
+                try:
+                    j = _json.load(open(jp))
+                    if isinstance(j, dict):
+                        for k in ("study", "audit", "title", "verdict"):
+                            if k in j and isinstance(j[k], (str, int, float)):
+                                cap = f"{k}: {j[k]}"
+                                break
+                except Exception:
+                    pass
+            url = "images/results/" + os.path.relpath(os.path.join(root, f),
+                                                      os.path.join(REPO, "results")).replace(os.sep, "/")
+            rows.append((f, cap, url))
+        groups[rel_dir] = rows
+    parts = ['<h1>Graph gallery</h1>',
+             '<p>Every result figure in the corpus, grouped by output directory. '
+             'Captions come from each graph\u2019s sibling JSON when one exists; '
+             'the regression gate (<code>make verify</code>) keeps them reproducible.</p>']
+    for gdir in sorted(groups):
+        parts.append(f'<h2>{gdir}</h2>')
+        for fname, cap, url in groups[gdir]:
+            label = html.escape(cap) if cap else html.escape(os.path.splitext(fname)[0])
+            parts.append(
+                f'<figure style="margin:1.2em 0"><a href="{url}">'
+                f'<img src="{url}" alt="{label}" loading="lazy" '
+                f'style="max-width:100%;border:1px solid #d7dee8"></a>'
+                f'<figcaption style="font-size:.85rem;color:#5b6b7f">{label}</figcaption></figure>')
+    return "\n".join(parts)
+
 SITE_CSS = r"""
 :root { --ink:#1c2430; --accent:#2c5f8a; --deep:#16324f; --paper-bg:#fbfcfd; --line:#d7dee8; }
 * { box-sizing:border-box; }
@@ -155,6 +245,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 <nav class="topbar">
   <span class="brand">Allocative Dynamics (SCAD)</span>
   <a href="{idx_href}">Index</a>
+  <a href="{dl}gallery.html">Graph gallery</a>
   <a href="{dl}downloads/Allocative_Dynamics_theory.pdf" download>Volume PDF</a>
   <a href="{dl}downloads/Allocative_Dynamics_MAPs_poster.pdf" download>Poster PDF</a>
   <a href="{repo}" rel="noopener">GitHub</a>
@@ -191,6 +282,7 @@ def main():
         dl_prefix = "../" if in_docs else ""
 
         body_html = rewrite_links(body, src_md, page_dir)
+        body_html, _n_img = rewrite_images(body_html, src_md, out_rel)
 
         nav_bits = []
         if i > 0:
@@ -223,11 +315,20 @@ def main():
     with open(os.path.join(SITE_DIR, "assets", "site.css"), "w", encoding="utf-8") as f:
         f.write(SITE_CSS)
 
+    # ---- graph gallery + full image tree (Pages integration) --------------
+    n_imgs = copy_image_tree()
+    gallery_html = PAGE_TMPL.format(
+        title="Graph gallery", css_rel="assets/site.css", idx_href="index.html",
+        dl="", repo=REPO_URL, body=build_gallery_html(),
+        prev_next='<span></span><span></span>',
+        stamp=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"))
+    open(os.path.join(SITE_DIR, "gallery.html"), "w", encoding="utf-8").write(gallery_html)
+
     pdfs = sorted(f for f in os.listdir(".") if f.endswith(".pdf"))
     for fname in pdfs:
         shutil.copy2(fname, os.path.join(SITE_DIR, "downloads", fname))
 
-    print(f"site built: {len(built)} pages -> _site/ (+{len(pdfs)} PDF downloads)")
+    print(f"site built: {len(built)} pages + gallery -> _site/ (+{n_imgs} images, +{len(pdfs)} PDF downloads)")
     return 0
 
 
