@@ -1,0 +1,11 @@
+{
+  "methods_excerpts": [],
+  "results_excerpts": [],
+  "temporal_quantitative_sentences": [
+    "Our approach could detect proliferative cells within a minute after an electrical stimulation, as opposed to the typical duration of 12\u201348 h required by conventional culture-based detection methods ( 58 ).",
+    "Application of electrical stimulation was accompanied with time-lapse imaging with 2 frames per second (fps) for 1 min.",
+    "Cell growth was monitored using phase contrast (exposure time: 100 ms).",
+    "ThT fluorescence was detected using a single-band filter set consisting of excitation filter (Ex) 438/24 nm, emission filter (Em) 483/32 nm, and dichroic mirror 458 nm (Semrock), with exposure time of 150 ms.",
+    "The exposure time for the imaging of both YFP and mCherry was 300 ms."
+  ]
+}

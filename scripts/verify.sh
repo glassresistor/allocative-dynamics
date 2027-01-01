@@ -84,6 +84,8 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: digital twin (digital_maps.py)"            "$PYTHON" digital_maps.py
   run_check "sim: U6 discriminator harness"                  "$PYTHON" u6_discriminator/u6_harness.py
   run_check "sim: symbolic verification (sympy)"             "$PYTHON" formal/symbolic_verification.py
+  run_check "formal: W2-basin minority lemma (deterministic, no artifacts)" "$PYTHON" formal/scad_w2_basin_lemma.py
+  run_check "formal: classical-sampling feasibility envelope (no artifacts)" "$PYTHON" formal/scad_classical_sampling_feasibility.py
   run_check "sim: stage B body+NSN learning arms (~4-15 s)"   "$PYTHON" scad_life/experiments/run_stage_b.py
   run_check "sim: study 7b provenance sensitivity (fixed seed)" "$PYTHON" falsification_studies/study7b_provenance_sensitivity.py
   run_check "sim: study 13a drift-shape testbed (<2 s, fixed seeds)" "$PYTHON" falsification_studies/study13a_drift_shape.py

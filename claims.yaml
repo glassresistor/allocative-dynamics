@@ -32,7 +32,7 @@ hypotheses:
   - id: N4
     name: "*Nesting scale invariance*: $\\alpha_n = \\alpha_0$ for all levels — falls out of the $k^n$ cancellation between loop time and environment time; a single neuron is already the full unit, so nesting composes intelligence rather than creating it"
     extends_prior: "Scale-invariance principle → dynamical derivation from nesting (no prior statement found)"
-    raw_status: "**Proven** in Lean 4 (U3.1, ring-proven + sympy)"
+    raw_status: "**Proven given P3** — algebraic identity under self-similar timescales (Lean/ring/sympy); empirical content remains the designated τ_env/τ_loop measurement"
     glyph: "✅"
     status_key: proven_or_verified
     source: "docs/45_bookkeeping.md (hypothesis ledger)"

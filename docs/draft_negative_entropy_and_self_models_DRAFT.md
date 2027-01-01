@@ -12,7 +12,7 @@
 **Model.** e_{t+1} = A·e_t + s·z_t with A's per-direction multipliers from Approach F (speed-optimal η*), z ~ N(0,I). Rigorous Gaussian facts used — no new physics invented:
 - stationary variance per direction v∞_j = s²/(1−a_j²)  [AR(1); MC verified to ≤3.5% over 8 directions]
 - basin measure P(‖e_{α₀}‖ < ε_floor)  [seeded Monte Carlo; noiseless limit reproduces Approach F exactly: 0.994 vs 0.994, 0.307 vs 0.307]
-- **injection-side feasibility (new): s² < ε_floor²·(1−ρ*²)** — per-cycle noise variance must fit under the convergence floor given contraction strength
+- **injection-side feasibility (new, per-coordinate):** s² < ε_floor²·(1−ρ*²) is a worst-direction/per-coordinate condition; for the d-dimensional norm basin used by Approach F/G use a dimension-corrected criterion (conservative sufficient form: s² < ε_floor²·(1−ρ*²)/d, or a chi-square quantile condition on stationary variance)
 - order extracted per cycle ΔI = ½ln(1+ρ²SNR)  [U5, docs/21]
 
 **Results.** (i) Noise is brutally effective against basins: at κ=3, s=0.05 drops the basin measure from 99.4% to 8.8%. Dimensional note: this is a *norm* criterion in d=8 — per-coordinate ledger margins are optimistic by ~√d relative to the norm test; stated honestly rather than hidden. (ii) First-passage statistics make the wall distributional: κ=3, budget 8 → P(within budget)=100%, median t=3, q90=4 deterministically; with s=0.05 → P=36.7%, median 5, q90 7. This is the hitting-time formalization Program B (docs/52) wants; Freidlin–Wentzell tail connections remain directional only — quasi-potential barriers not yet computed against these distributions.
@@ -26,9 +26,9 @@
 
 **What "negative entropy" means here (and only here):** a self-model that holds its error variance inside ε_floor — the basin robustly populated rather than vacuously nonempty — while evaluation extracts more order per cycle than sampling injects. This is Schrödinger-style operational negentropy: maintained low-entropy internal state paid for by dissipation, quantified entirely in corpus units (nats via ΔI; variance via v∞). No vitalism, no consciousness claim.
 
-**The sustainability criterion.** A level's self-model persists iff both hold at every cycle of its budget:
+**The sustainability criterion.** A level's self-model persists when both feasibility conditions hold; W2 is budget-side, and the injection condition must be dimension-corrected for norm basins:
 1. **Budget-side (W2):** ρ*^α₀ < ε_floor — enough cycles per environment change to converge.
-2. **Injection-side:** s² < ε_floor²(1−ρ*²) — noise variance fits under the floor given contraction.
+2. **Injection-side:** s² < ε_floor²(1−ρ*²) is necessary/per-coordinate, but not sufficient in d>1; pair it with a dimension-corrected norm-variance feasibility condition (e.g., conservative s² < ε_floor²(1−ρ*²)/d or a chi-square quantile bound).
 
 **The P3 payoff.** Because α_n = α₀ at every level *given* P3 (U3.1), both conditions are **identical in form at every nesting scale**: if timescales self-similate, the negentropy feasibility budget scales uniformly from synapse to organism — one criterion, all levels. That is a genuinely new structural statement tying measure theory back to the load-bearing premise: P3 isn't just about tracking quality surviving nesting; it's what makes *the thermodynamic feasibility condition scale-invariant too*.
 

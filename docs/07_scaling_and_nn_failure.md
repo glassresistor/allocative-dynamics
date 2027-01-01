@@ -58,7 +58,7 @@ The scale-invariance result is clean and, *within its assumptions*, not an assum
 
 **Setup.** A hierarchy of depth $n$: level 0 is a single unit on a lattice of size $L_0$; level 1 is $k$ level-0 units coordinated by a parent; level 2 is $k$ parents, etc. The coordination rule: the parent's model is the average of its children's models plus an inter-child communication correction.
 
-**Claim.** If the base loop runs ($\alpha_0 > 1$), then $\alpha_n = \alpha_0$ for **all** $n$.
+**Claim.** If the base loop runs ($\alpha_0 > 1$) and P3 holds (each level's environment timescale scales by k, $\tau_{\text{env},n}=k\,\tau_{\text{env},n-1}$), then $\alpha_n = \alpha_0$ for **all** $n$.
 
 **Proof.** Two facts about nesting:
 1. The loop time at level $n$ is $k$ times that below it: $\tau_n = k\,\tau_{n-1}$, hence $\tau_n = \tau_0\,k^n$.
@@ -113,10 +113,10 @@ The **axe test**: damage the cerebellum and the system does not die; it reorgani
 
 ## §4 · The self-model at scale — Theorem I **[proven on paper; machine-checked algebra + numerics]**
 
-**Statement.** Let $\mathcal{U}$ have model capacity $d\ge1$ and the hierarchy depth $n$, branching $k\ge2$. If $\alpha_0>1$, the self-map $\Phi_n$ has a **unique, stable fixed point** $z^*$ in the self-representation subspace.
+**Statement.** Let $\mathcal{U}$ have model capacity $d\ge1$ and the hierarchy depth $n$, branching $k\ge2$. If $\alpha_0>1$ and P3 holds (so that $\alpha_n=\alpha_0>1$ at every level), the self-map $\Phi_n$ has a **unique, stable fixed point** $z^*$ in the self-representation subspace.
 
 Three ingredients combine:
-1. **U3.1 (proven):** $\alpha_n = \alpha_0 > 1$ for all $n$ — the loop runs at every level.
+1. **U3.1 given P3:** $\alpha_n = \alpha_0 > 1$ for all $n$ — the loop runs at every level; if P3 fails, this premise can fail at depth even though it holds algebraically under self-similar timescales.
 2. **U4.2 (proven):** the self-representation dimension is $d_{\text{self}}(n) = (k^n-1)/(k-1)$, and $d\cdot k^n \ge d_{\text{self}}(n)$ for all $n$ when $d\ge1$ — i.e. $d_{\min}<1$ for all $k\ge2$: **the model always has enough capacity to represent itself.**
 3. **T4.1 (proof direction):** if the evaluation function $E$ is strictly concave, $\Phi$ has a unique stable fixed point for $\eta < (2-\xi)/\mu_{\max}$.
 

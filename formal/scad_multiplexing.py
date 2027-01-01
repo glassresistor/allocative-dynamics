@@ -12,8 +12,7 @@ overlapping paths (worst case). The Hessian condition number of this composite p
 exactly docs/17's kappa applied to the multiplexed evaluation: for G = D^T D, cond(G) =
 sigma_max^2/sigma_min^2 = mu_max/mu_min of -grad^2 E. Disjoint paths (c=0): kappa=1 for any M
 (multiplexing free, N6). Full overlap with conflicting goals: kappa -> inf at M>=2 (level
-degenerates to one allocator). Then compare against kappa_crit and read off max co-hostable
-loops; closed form M_max = floor((kappa_crit-1)*(1-c)/c), values < 1 => only M=1.
+degenerates to one allocator). Then compare against kappa_crit and read off the largest admissible co-hostable loops. Operative rule: one loop is always allowed; for M>=2, k_mult(M,c)<kappa_crit iff c < (kappa_crit-1)/(M+kappa_crit-1) = c_c(M). The script's M_max uses max(1,int(val)) with val=(kappa_crit-1)*(1-c)/c; the strict mathematical rule is ceil(val)-1, identical except when val is an exact integer.
 
 Deterministic. Run: python3 formal/scad_multiplexing.py
 """
@@ -43,6 +42,12 @@ def k_mult(M,c):
     lam_min = 1.0-c
     if lam_min <= 1e-9: return float('inf')
     return ((1.0-c)+c*M)/lam_min
+
+def c_c(M,kappa_crit):
+    """Critical pairwise overlap below which M>=2 loops stay under kappa_crit."""
+    if M < 2 or kappa_crit <= 1:
+        raise ValueError("c_c requires M>=2 and kappa_crit>1")
+    return (kappa_crit-1)/(M+kappa_crit-1)
 
 # sanity check against explicit site-level construction
 def gram_cond(N,L,M,c):
@@ -86,6 +91,10 @@ for alpha_0 in [1.5,3.0,5.0,20.0]:
 
 check("closed form matches brute force", all(
     M_max(a,0.1,c)==M_max_brute(a,c) for a in [3.0,5.0] for c in [0.2,0.4,0.6]))
+
+check("c_c inversion brackets k_mult", all(
+    (k_mult(M,c_c(M,K)-1e-9)<K) and not (k_mult(M,c_c(M,K)+1e-9)<K)
+    for M in [2,3,7] for K in [kappa_crit(3.0,0.1), kappa_crit(5.0,0.1)]))
 
 nfail=sum(1 for _,ok in PASS if not ok)
 print(f"\n{len(PASS)-nfail}/{len(PASS)} checks passed")

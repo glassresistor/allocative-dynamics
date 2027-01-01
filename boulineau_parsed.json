@@ -1,0 +1,22 @@
+{
+  "temporal_quantitative_sentences": [
+    "The duration of the lag phase was about 20 min, comparable to batch culture data [2] , [29] .",
+    "Upon the shift, the mean fluorescence increased and reached a steady state level on a timescale that is similar to that observed for the growth rate (about 300 min, Figure 2B ).",
+    "\u0394T\u00b5 2 on the other hand displayed a broad and asymmetric distribution that extended to lag times of up to hundreds of minutes (79 min on average) ( Figure 3B ).",
+    "These delays thus exceed by far the average lag time of 20 min.",
+    "The time between the shift and the moment at which fluorescence reaches half-maximum, which we here denote as \u0394T F , was distributed with a width and shape similar to that of \u0394T\u00b5 2 (133 min on average) ( Figure 3C ).",
+    "In particular, at the moment of glucose exhaustion (\u0394T\u00b5 1 ) the lac operon in these cells was still \u2018off\u2019, with expression at low repressed levels (N = 31, mean fluorescence 15 min after the time of shift: 0.76\u00b10.34 (SD) a.u.).",
+    "The latter is seen by \u0394T F being systematically larger than \u0394T\u00b5 2 by up to hundreds of minutes ( Figure 2D ), and hence cannot be explained by the \u223c10 min GFP maturation time [30] .",
+    "An initial population of 100 cells was simulated for 210 min on both glucose and lactose, after which external glucose decreased exponentially (decay time \u03c4 = 5 min, Figure 4B ).",
+    "While most cells showed sharply decreased growth around 20 min after the shift, a small fraction of the cells did not and instead maintained a high growth rate (\u223c15% of cells, green trace, Figure 5A ).",
+    "Cells which did not reach the induction threshold in the time of the simulations are placed at \u0394T\u03bc 2 = 500 min.",
+    "We find that the threshold level of transporters required to initiate this positive feedback is small, with just a few lac transporters at the time of shift sufficient for a rapid induction within \u223c90 min (see Figure 5D and Figure S7 ).",
+    "On the other hand, cells without permease at the time of shift exhibit a very broad distribution of induction delays (mean \u0394T F \u2248180 min), with a significant probability of not being induced at all within the time-frame of the simulations.",
+    "The major component of this delay is waiting for a first stochastic burst of production caused by a partial repressor dissociation (mean waiting time of \u223c200 min), consistent with a previous study of lac induction kinetics [20] and a recent theoretical model [37] .",
+    "The persistence of correlations between sisters for lag times up to 250 min is surprisingly long, but consistent with the expected decorrelation time for protein concentrations, which are much longer in the lag phase due to the slow growth and volume expansion (the doubling time during lag phase can",
+    "Paradoxically, the expression of the lac enzymes importing and metabolizing lactose was repressed at the time of shift, and turning on their expression required of order 100 min \u2013 conditions that seems more consistent with an obligatory lag phase.",
+    "Phase contrast images (300 ms exposure time with GIF filter) were taken every 75 secs; fluorescence images every 25 min (1000 ms exposure) or 15 min (500 ms exposure).",
+    "The instantaneous exponential growth rate was determined by fitting the length versus time data to an exponential function in a 12 to 24 min time window.",
+    "(A) Distributions of time of shift - time of birth for cells with growth arrest (N = 105, mean = 27\u00b112 min (SD); light grey) and continuously growing cells (N = 22, mean = 28\u00b19.8 min (SD); dark grey), showing that the two distributions are similar."
+  ]
+}
