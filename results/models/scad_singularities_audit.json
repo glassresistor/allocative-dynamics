@@ -1,0 +1,170 @@
+{
+  "audit": "SCAD singular/degenerate-limit audit [EXPLORATORY]",
+  "findings": {
+    "S1_Q_discontinuity_at_alpha_1": {
+      "Q_left_limit": 0.0,
+      "Q_right_limit": 0.75,
+      "classification": "true-domain-boundary",
+      "example": {
+        "kappa": 3.0,
+        "xi": 0.5
+      },
+      "jump_size": 0.75,
+      "note": "W1 postulates the loop does not run at alpha<=1; Q jumps by the full single-window elimination fraction. The theory never states the jump size -- a discontinuity is fine for a phase boundary but should be declared."
+    },
+    "S2_kappa_crit_domain": {
+      "classification": "true-domain-boundary",
+      "domain_condition": "q < 1-xi, i.e. eps_floor < (1-xi)^alpha0",
+      "formula": "kappa_crit=((1-xi)+q)/((1-xi)-q), q=eps_floor^(1/alpha0)",
+      "note": "When eps_floor >= (1-xi)^alpha0 no finite conditioning rescues quality: the wall binds for every kappa. docs/58 does not state this precondition.",
+      "unrescuable_grid_points_alpha0_2": [
+        {
+          "eps_floor": 0.1,
+          "one_minus_xi": 0.3,
+          "q": 0.3162,
+          "xi": 0.7
+        },
+        {
+          "eps_floor": 0.2,
+          "one_minus_xi": 0.3,
+          "q": 0.4472,
+          "xi": 0.7
+        }
+      ]
+    },
+    "S3_conditioning_ceiling": {
+      "classification": "true-domain-boundary",
+      "limit": "rho* -> (1-xi) as kappa->inf; residual floor (1-xi)^alpha",
+      "note": "Above the xi threshold no amount of conditioning helps: W2 binds from the irreducible-error side. Complements S2 (eps-side) as a dual bound.",
+      "xi_threshold_eps_floor_lt_alpha0_2": {
+        "0.01": 0.9,
+        "0.05": 0.776393,
+        "0.1": 0.683772
+      }
+    },
+    "S4_carryover_divergence": {
+      "classification": "open-mechanism-gap",
+      "corpus_operating_point": {
+        "beta_per_substep": 0.7,
+        "cycle_sum_1_over_1_minus_rho": 1.061,
+        "rho_cycle = beta^WAVE_STEPS (8)": 0.0576
+      },
+      "note": "The pole is real but the corpus does NOT sit near it: Study-26's per-cycle residual rho=beta^WAVE_STEPS~0.058 gives a bounded cycle-sum ~1.06, so un-gated accumulation cannot by itself explain slow-fade leakage -- this sharpens entry 29's open question (why nu-selectivity at all when steady carryover is small and sub-threshold-mismatched) rather than answering it. Separately: Study-27 retention>1 overshoots show the retention observable is a ratio, not a probability -- metric-artifact risk.",
+      "quantity": "sum_{t=0}^{inf} beta^t = 1/(1-beta)",
+      "samples": [
+        {
+          "beta": 0.5,
+          "infinite_sum_pole": null,
+          "mass_200_cycles": 2.0
+        },
+        {
+          "beta": 0.8,
+          "infinite_sum_pole": null,
+          "mass_200_cycles": 5.0
+        },
+        {
+          "beta": 0.9,
+          "infinite_sum_pole": null,
+          "mass_200_cycles": 10.0
+        },
+        {
+          "beta": 0.958,
+          "infinite_sum_pole": null,
+          "mass_200_cycles": 23.805
+        },
+        {
+          "beta": 0.99,
+          "infinite_sum_pole": null,
+          "mass_200_cycles": 86.602
+        },
+        {
+          "beta": 0.999,
+          "infinite_sum_pole": null,
+          "mass_200_cycles": 181.351
+        }
+      ]
+    },
+    "S5_mmax_strict_boundary": {
+      "boundary_values": {
+        "0.5": {
+          "m_max_strict": 1,
+          "raw_ceil_minus_1": 0
+        },
+        "1.0": {
+          "m_max_strict": 1,
+          "raw_ceil_minus_1": 0
+        },
+        "2.0": {
+          "m_max_strict": 1,
+          "raw_ceil_minus_1": 1
+        },
+        "3.0": {
+          "m_max_strict": 2,
+          "raw_ceil_minus_1": 2
+        },
+        "3.0001": {
+          "m_max_strict": 3,
+          "raw_ceil_minus_1": 3
+        }
+      },
+      "classification": "benign-clamp",
+      "classification_note": null,
+      "note": "At integer val the strict rule drops by a full basin vs non-strict (entry 21 F5); for val<=1 raw algebra predicts <=0 basins and the max(1,) clamp hides it. The theory should say what M_max=1-by-clamp means: zero-basin => W2 binds?",
+      "rule": "m_max_strict(val) = max(1, ceil(val)-1)"
+    },
+    "S6_nesting_underflow": {
+      "classification": "true-domain-boundary",
+      "critical_depth_formula": "n* = ln(1/alpha0)/ln(1/mbar)",
+      "example_alpha0_3_mbar_0.7": {
+        "alphas": {
+          "1": {
+            "Q_float64": 0.9455905897939922,
+            "alpha_n": 2.0999999999999996
+          },
+          "10": {
+            "Q_float64": 0.0,
+            "alpha_n": 0.08474257469999995
+          },
+          "20": {
+            "Q_float64": 0.0,
+            "alpha_n": 0.002393767988928357
+          },
+          "5": {
+            "Q_float64": 0.0,
+            "alpha_n": 0.5042099999999998
+          }
+        },
+        "n_star": -3.08
+      },
+      "non_decaying_case": "If any level has m_i >= 1 the product never crosses 1: W1 can never be triggered by depth alone.",
+      "numerical_zero_note": "docs/58 geometric case alpha_60 = 2.3e-177 underflows rho*^alpha to exactly 0 in float64 long before physical meaning ends; the corpus already recomputes it exactly -- keep exact arithmetic for deep stacks."
+    },
+    "S7_footprint_divergence": {
+      "classification": "open-mechanism-gap",
+      "law": "footprint ~ k^-n (nested-interleaving co-scaled arm); per-site mass ~ k^n",
+      "note": "Per-site mass grows without bound while the lattice observable w_i saturates at its grid cap (1.0): beyond some depth the flat-parameter arm's degradation is measuring saturation, not physics. Needs a per-site quantization floor in the theory.",
+      "samples_k_2.3": [
+        {
+          "depth_n": 1,
+          "footprint": 0.43478261,
+          "per_site_mass_if_unit_total": 2.3
+        },
+        {
+          "depth_n": 5,
+          "footprint": 0.01553677,
+          "per_site_mass_if_unit_total": 64.363
+        },
+        {
+          "depth_n": 10,
+          "footprint": 0.00024139,
+          "per_site_mass_if_unit_total": 4142.651
+        },
+        {
+          "depth_n": 20,
+          "footprint": 6e-08,
+          "per_site_mass_if_unit_total": 17161558.313
+        }
+      ]
+    }
+  }
+}
