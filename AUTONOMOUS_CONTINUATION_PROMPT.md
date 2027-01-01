@@ -51,6 +51,10 @@ The core object of the theory is the composite loop 𝒰 = Eval ∘ Sample ∘ I
 7. **External-ask artifacts (prepare, do not send):** refresh the journal-access request language (`docs/journal_access_request_language.md`, `docs/journal_access_gap_analysis_expansion.md`) and the FieldBridge contact template so they are copy-paste ready for the owner; verify every citation/DOI in them resolves.
 8. **Only if triggered:** F3A adaptation layer (parked with revisit triggers T1–T3 in the timescale-coupling records) or schema v1.4 work — do not start without a fired trigger or explicit owner direction.
 
+## 5b. Stretch track (owner-approved Dec 31, after Study 26)
+
+Owner authorized stretch exploration with adjustable goalposts when bars are mis-specified by construction; governance for this is docs/42 §7 ([EXPLORATORY] tier). Completed packages: Study 26 interleaved-trace phase diagram (entry 22), then the stretch batch — trace-age switching calibration, ownership-aware gating arm (verdict-bearing falsifier), allocative-lattice literal-U simulator, nested-interleaving depth survival, sleep-prescription draft, window-closure exact bound, trace-inversion identifiability demo (entries 23-30). When continuing: treat exploratory-tier output as mechanism material only; promote via the §7 path when a claim deserves verdict weight. New queue entries enter here or in HARD_OFF_PROMPT.
+
 When the queue empties: run another adversarial pass over docs/20 + docs/58 + the merged timescale-coupling material in HARD_OFF findings format (severity, both-sides citations, minimal fix), then re-examine `docs/HARD_OFF_PROMPT.md`'s known-intentional-open-items list for anything newly closable.
 
 ## 6. Autonomy boundaries

@@ -157,3 +157,14 @@ Unaffected: lattice trace mass $M_i$ and its rule (unchanged), metabolic $\lambd
 - `formal/scad_connectome_trace_test.py` and its committed output `results/models/connectome_trace_test.json` keep `kappa` for trace fade rate.
 
 These exceptions, plus this document's own legacy table, are encoded in `scripts/check_notation.py`, which `make verify` runs against both the corpus prose **and** the committed PDF artifacts — so a renamed-docs-but-stale-PDF failure (found once on 2026-12-26) now fails the gate instead of shipping.
+
+## 7. The exploratory tier ([EXPLORATORY] tag)
+
+Added Dec 31, 2026 under owner approval for stretch work ("It's OK to adjust goalposts if it's looking like they are too strict" — the Study 26 rule-revision precedent, bookkeeping entry 22). Pre-registration discipline (§4 of HARD_OFF_PROMPT) stays law for any run that carries a verdict; but discovery runs whose purpose is mechanism exploration or curve calibration should not be forced into frozen magnitude bars guessed before the mechanism scale is known — Study 26's v1/v2 bars were unreachable by construction, and bending them ad hoc after seeing results would have been worse than either keeping them or formalizing an alternative.
+
+**Rules of the tier:**
+- A discovery run may proceed without pre-registered verdict rules **iff** every claim it produces carries the tag `[EXPLORATORY — no verdict weight]` in its docstring, artifacts (JSON `"tier": "exploratory"` field), and any prose citing it.
+- Exploratory output is excluded from claims.yaml, from docs/37 ledger entries, and from README status tables until promoted.
+- **Promotion path:** an exploratory claim becomes verdict-bearing only via a bookkeeping entry that (a) states frozen rules written before the confirming run, (b) records why the earlier bars were mis-specified if they were, and (c) names the owner approval if any. Study 26 v3 is the template: noise-matched bars + directional triple, revision logged in-script.
+- Determinism still applies: fixed seeds, byte-identical reruns, artifacts committed; only the *verdict machinery* is optional at this tier.
+- The tag never attaches to a postulate status change or an OPEN-designation conversion — those remain owner-only escalations regardless of tier.
