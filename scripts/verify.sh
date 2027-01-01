@@ -87,6 +87,7 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: symbolic verification (sympy)"             "$PYTHON" formal/symbolic_verification.py
   run_check "formal: W2-basin minority lemma (deterministic, no artifacts)" "$PYTHON" formal/scad_w2_basin_lemma.py
   run_check "formal: classical-sampling feasibility envelope (no artifacts)" "$PYTHON" formal/scad_classical_sampling_feasibility.py
+  run_check "sim: study 26 interleaved-trace phase diagram (fixed seeds)" "$PYTHON" formal/scad_trace_interleaving.py
   run_check "sim: stage B body+NSN learning arms (~4-15 s)"   "$PYTHON" scad_life/experiments/run_stage_b.py
   run_check "sim: study 7b provenance sensitivity (fixed seed)" "$PYTHON" falsification_studies/study7b_provenance_sensitivity.py
   run_check "sim: study 13a drift-shape testbed (<2 s, fixed seeds)" "$PYTHON" falsification_studies/study13a_drift_shape.py
