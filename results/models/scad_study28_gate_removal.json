@@ -1,0 +1,96 @@
+{
+ "study": 28,
+ "verdict": "SUPPORTED",
+ "branch": "nu-selectivity is GATING-CAUSED (destroyed by gate removal; carryover bounded)",
+ "frozen_rule_source": "docs/59 Part IV V2 (committed before execution)",
+ "noise_bar_2sd": 0.000743,
+ "carryover_cap": 0.06,
+ "max_measured_carryover": 0.0576,
+ "conditions": {
+  "a_gated_selectivity": true,
+  "b_destroyed_ungated": true,
+  "c_carryover_bounded": true
+ },
+ "selectivity": {
+  "2": {
+   "gated": {
+    "ret_nu060": 0.8798,
+    "slow_mean": 0.79,
+    "fast_plateau": 0.8798,
+    "slow_drop": 0.0898,
+    "selectivity_gap": 0.0898
+   },
+   "ungated": {
+    "ret_nu060": 0.65,
+    "slow_mean": 0.65,
+    "fast_plateau": 0.65,
+    "slow_drop": 0.0
+   },
+   "protective_gain_at_slow_fade": 0.14
+  },
+  "14": {
+   "gated": {
+    "ret_nu060": 1.0,
+    "slow_mean": 0.958,
+    "fast_plateau": 1.0,
+    "slow_drop": 0.042,
+    "selectivity_gap": 0.042
+   },
+   "ungated": {
+    "ret_nu060": 0.3,
+    "slow_mean": 0.3,
+    "fast_plateau": 0.3,
+    "slow_drop": 0.0
+   },
+   "protective_gain_at_slow_fade": 0.658
+  }
+ },
+ "steady_state_carryover": {
+  "2": {
+   "0.05": {
+    "max_over_seeds": 0.0576,
+    "mean_over_seeds": 0.0571
+   },
+   "0.1": {
+    "max_over_seeds": 0.0576,
+    "mean_over_seeds": 0.0572
+   },
+   "0.2": {
+    "max_over_seeds": 0.0576,
+    "mean_over_seeds": 0.0575
+   },
+   "0.35": {
+    "max_over_seeds": 0.0576,
+    "mean_over_seeds": 0.0576
+   },
+   "0.6": {
+    "max_over_seeds": 0.0576,
+    "mean_over_seeds": 0.0576
+   }
+  },
+  "14": {
+   "0.05": {
+    "max_over_seeds": 0.0,
+    "mean_over_seeds": 0.0
+   },
+   "0.1": {
+    "max_over_seeds": 0.0,
+    "mean_over_seeds": 0.0
+   },
+   "0.2": {
+    "max_over_seeds": 0.0,
+    "mean_over_seeds": 0.0
+   },
+   "0.35": {
+    "max_over_seeds": 0.0,
+    "mean_over_seeds": 0.0
+   },
+   "0.6": {
+    "max_over_seeds": 0.0,
+    "mean_over_seeds": 0.0
+   }
+  }
+ },
+ "observable_hygiene": "raw retention is a ratio (may exceed 1); protective_gain = gated - ungated reported alongside",
+ "consistency_gate": "reproduced Study 26 committed retentions exactly at d in {2,14}"
+}

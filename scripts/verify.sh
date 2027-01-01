@@ -91,6 +91,7 @@ if [ "$RUN_SIMS" = 1 ]; then
   run_check "sim: study 27 ownership-aware gating falsifier (fixed seeds)" "$PYTHON" formal/scad_ownership_gating.py
   run_check "formal: window-closure exact-rational bound (Claim A)" "$PYTHON" formal/scad_window_closure_bound.py
   run_check "formal: singularity/degenerate-limit audit [EXPLORATORY]" "$PYTHON" formal/scad_singularities_audit.py
+  run_check "sim: study 28 gate-removal ablation (fixed seeds, consistency-gated)" "$PYTHON" formal/scad_study28_gate_removal.py
   run_check "sim: stage B body+NSN learning arms (~4-15 s)"   "$PYTHON" scad_life/experiments/run_stage_b.py
   run_check "sim: study 7b provenance sensitivity (fixed seed)" "$PYTHON" falsification_studies/study7b_provenance_sensitivity.py
   run_check "sim: study 13a drift-shape testbed (<2 s, fixed seeds)" "$PYTHON" falsification_studies/study13a_drift_shape.py
